@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lớp 8 · Unit 7 – Environmental Protection (The Secret Garden · The Empty Pot · The Hummingbird and the Forest Fire)</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap"><style>:root{--ink:#2a2140;--paper:#fff8e8;--gold:#e9a820;--indigo:#232a63;--teal:#1f8a8a;--rose:#c75b8a;--hl:#ffe27a;--g:#ffd1e3;--w:#c8efe3}
+html,body{margin:0;height:100%;background:#12163f;overflow:hidden;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:'Baloo 2','Nunito',system-ui,sans-serif;margin:0;line-height:1.15}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#book{position:fixed;inset:0;perspective:2800px;background:#12163f}
+.sheet{position:absolute;inset:0;transform-origin:left center;backface-visibility:hidden;will-change:transform}
+.sheet.cur{transform:none;opacity:1;z-index:10;transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity 0s;box-shadow:0 0 40px #0008}
+.sheet.next{transform:none;opacity:1;z-index:5;pointer-events:none}
+.sheet.past{transform:rotateY(-112deg);opacity:0;z-index:30;pointer-events:none;transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .25s ease .65s;box-shadow:14px 0 50px #000a}
+.sheet.far{opacity:0;visibility:hidden;z-index:1;pointer-events:none}
+.paper{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:16px 20px calc(78px + env(safe-area-inset-bottom));background:var(--paper);background-image:linear-gradient(90deg,#0002 0,#0000 14px)}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:100;display:flex;align-items:center;gap:10px;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#12163fe6;backdrop-filter:blur(6px)}
+#nav button{background:#ffffff1f;color:#fff;border:0;border-radius:12px;min-width:48px;height:42px;font-size:20px}
+#nav button:active{background:#ffffff40}
+#dots{display:flex;gap:5px;align-items:center;flex-wrap:wrap;max-width:60vw;justify-content:center}
+#dots button{min-width:0;width:11px;height:11px;border-radius:50%;padding:0;background:#ffffff44}
+#dots button.on{background:var(--gold);transform:scale(1.35)}
+#pg{color:#fff;font-weight:800;font-size:14px;min-width:120px;text-align:center}
+@media (max-width:640px){#dots{display:none}}
+.ph{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ph h2{font-size:clamp(24px,3.4vw,38px);color:var(--indigo)}
+.ph .pn{font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--rose)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-weight:800;font-size:14px;margin:0 0 12px}
+.legend span{padding:3px 10px;border-radius:99px}
+.lg{background:var(--g)}.lw{background:var(--w)}
+.cover{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;margin:-16px -20px;padding:20px 20px 80px;background:radial-gradient(ellipse at 50% 30%,#3b4399,#171b4a 70%)}
+.cover svg{width:min(72vw,520px)}
+.cover h1{font-size:clamp(34px,6vw,64px);color:#ffd24a;text-shadow:0 3px 0 #0006}
+.cover .sub{font-size:clamp(16px,2.2vw,24px);margin-top:6px;opacity:.92}
+.cover .hint{margin-top:18px;font-size:15px;opacity:.75}
+.cover .tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.cover .tags b{padding:5px 14px;border-radius:99px;font-size:15px}
+.keys{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-bottom:16px}
+.key{border-radius:20px;padding:16px 18px;box-shadow:0 3px 12px #0002}
+.key.g{background:var(--g)}.key.w{background:var(--w)}
+.key .big{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:clamp(24px,3.6vw,40px);font-weight:800}
+.key .use{font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+.key .eg{font-size:clamp(16px,2vw,21px);margin-top:6px}
+.words{display:grid;gap:10px;grid-template-columns:repeat(6,1fr)}
+.word{background:#fff;border-radius:16px;padding:8px 6px 10px;text-align:center;box-shadow:0 2px 8px #0002}
+.word svg{width:64px;height:64px}
+.word b{display:block;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:clamp(16px,2vw,22px)}
+.word span{font-size:clamp(13px,1.5vw,16px);opacity:.8}
+.recall{margin-top:16px;background:#fff3c4;border:2px dashed var(--gold);border-radius:16px;padding:10px 14px;font-size:clamp(15px,1.8vw,19px)}
+@media (max-width:760px){.keys{grid-template-columns:1fr}.words{grid-template-columns:repeat(3,1fr)}}
+.story{display:grid;gap:14px;grid-template-columns:1fr}
+.scene{background:#fff;border-radius:18px;box-shadow:0 3px 14px #0002;overflow:hidden;display:flex;flex-direction:column}
+.scene svg{width:100%;display:block;background:#bfe6f5}
+.scene .tx{padding:6px 14px 12px}
+.scene p{margin:8px 0;font-size:clamp(16px,1.85vw,21px);line-height:1.5}
+.scene mark{padding:1px 4px;border-radius:6px;font-weight:800}
+mark.g{background:var(--g)}mark.w{background:var(--w)}
+mark.sg{background:transparent!important;color:#0b57b8;font-weight:800;border-bottom:3px solid #2f8cf0;border-radius:0;padding:0 1px}
+.scene .qq{font-size:clamp(14px,1.6vw,17px);background:#eef0ff;border-radius:12px;padding:6px 10px;font-weight:700;color:var(--indigo)}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--indigo);color:#fff;font-weight:800;font-size:15px;margin-right:6px}
+@media (orientation:landscape) and (min-width:820px){.story{grid-template-columns:repeat(3,1fr)}}
+@media (orientation:portrait) and (min-width:600px){.scene{flex-direction:row}.scene svg{width:46%;flex:none;height:auto}.scene .tx{flex:1;align-self:center}}
+.chant{background:linear-gradient(135deg,#fff,#fff3d6);border-radius:22px;padding:18px 22px;box-shadow:0 3px 14px #0002}
+.chant p{margin:8px 0;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:600;font-size:clamp(20px,3vw,32px)}
+.chant em{font-family:'Nunito',system-ui,sans-serif;font-style:normal;font-size:14px;opacity:.65;font-weight:700;margin-left:8px}
+.chant .g{color:var(--rose)}.chant .w{color:var(--teal)}
+.two{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-top:16px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 3px 12px #0002}
+.card ol{margin:6px 0 0;padding-left:24px;font-size:clamp(16px,1.9vw,20px);line-height:1.6}
+.gr{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media (max-width:760px){.gr{grid-template-columns:1fr}}
+.gc{border-radius:20px;padding:14px 18px;box-shadow:0 3px 12px #0002}
+.gc.g{background:var(--g)}.gc.w{background:var(--w)}
+.gc h3{font-size:clamp(22px,3vw,32px)}
+.gc .tg{font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.gc ul{margin:8px 0 0;padding-left:20px;font-size:clamp(15px,1.8vw,19px);line-height:1.55}
+.gc li{margin-bottom:6px}
+.rule{margin:14px 0;background:var(--indigo);color:#fff;border-radius:16px;padding:12px 18px;font-size:clamp(16px,2vw,21px);font-weight:700}
+.rule b{color:#ffd24a}
+table.ft{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px #0002;font-size:clamp(15px,1.8vw,19px)}
+table.ft th,table.ft td{padding:8px 12px;border-bottom:1px solid #eadfc3;text-align:left}
+table.ft th{background:#efe6cc}
+.bad{color:#b3261e}.good{color:#1c7a3d}
+.ex{background:#fff;border-radius:20px;padding:14px 18px 18px;margin-bottom:16px;box-shadow:0 3px 12px #0002}
+.ex h3{font-size:clamp(20px,2.6vw,28px);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 4px;border-radius:10px;background:var(--indigo);color:#fff;font-size:20px}
+.sc{margin-left:auto;font-family:'Nunito',system-ui,sans-serif;font-size:15px;font-weight:800;background:#eef0ff;border-radius:99px;padding:2px 12px;color:var(--indigo)}
+.ins{margin:4px 0 10px;opacity:.8;font-size:15px}
+.q{padding:10px 0;border-top:1px dashed #d8cdb0;font-size:clamp(16px,1.9vw,20px)}
+.q p{margin:0 0 8px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{border:2px solid #d9cfe9;background:#faf7ff;border-radius:12px;padding:8px 14px;color:var(--ink);font-weight:700;min-height:44px}
+.opts button.ok{background:#c8efd2;border-color:#2e9a54}
+.opts button.no{background:#ffd9d6;border-color:#d1493f;opacity:.6}
+.fb{min-height:20px;font-size:15px;font-weight:700;margin-top:6px}
+.fb.good{color:#1c7a3d}.fb.bad{color:#b3261e}
+.build{padding:10px 0;border-top:1px dashed #d8cdb0;display:grid;grid-template-columns:190px 1fr;column-gap:14px;align-items:center}
+.bh{grid-row:1/3}.build .slots,.build .pool,.build .fb{grid-column:2}
+@media (max-width:640px){.build{grid-template-columns:1fr}.bh{grid-row:auto}.build .slots,.build .pool,.build .fb{grid-column:1}}
+.bh{display:flex;align-items:center;gap:10px;font-weight:700}
+.bh svg{width:44px;height:44px}
+.slots,.pool{display:flex;gap:6px;flex-wrap:wrap;min-height:48px;align-items:center}
+.slots{border-bottom:3px solid var(--gold);margin-bottom:8px;padding-bottom:4px}
+.tile{border:0;background:var(--indigo);color:#fff;border-radius:10px;padding:8px 13px;font-weight:800;font-size:clamp(16px,2vw,21px);min-height:44px;min-width:40px;box-shadow:0 3px 0 #0005}
+.slots .tile{background:var(--teal)}
+.build.done .slots .tile{background:#2e9a54}
+.tc h3{margin:18px 0 6px;color:var(--indigo)}
+.tc{font-size:clamp(15px,1.8vw,19px);line-height:1.55}
+.tc table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #0002;margin:6px 0}
+.tc td,.tc th{padding:6px 10px;border-bottom:1px solid #eadfc3;text-align:left;vertical-align:top}
+.tc th{background:#efe6cc;white-space:nowrap}
+.vi{font-size:clamp(13px,1.5vw,16px);color:#6b6480;font-style:italic;margin:2px 0 8px;line-height:1.4}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:70px;position:relative}.mcol{display:grid;gap:7px;align-content:start}
+.mt button{border:2px solid #d9cfe9;background:#faf7ff;border-radius:12px;padding:8px 12px;color:var(--ink);font-weight:700;font-size:clamp(13px,1.55vw,17px);min-height:44px;text-align:left}
+.mt button.sel{border-color:#7a4fd0;background:#ece3ff}.mt button.ok{background:#c8efd2;border-color:#2e9a54}.mt button.no{background:#ffd9d6;border-color:#d1493f}
+.mt b{opacity:.6;margin-right:4px}
+.mt .lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.ln{stroke-width:5;stroke-linecap:round;fill:none}.ln.ok{stroke:#2e9a54;opacity:.85;stroke-dasharray:600;animation:dr .35s ease-out}.ln.tmp{stroke:#7a4fd0;opacity:.8}
+@keyframes dr{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+.mt .ml{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.mt .ml.s1{border-left:7px solid #1f8a8a}.mt .ml.s2{border-left:7px solid #c75b8a}.mt .ml.s3{border-left:7px solid #e9a820}
+.mt .ml.ok,.mt .mr.ok{background:#c8efd2;border-color:#2e9a54}
+.choose .opts{flex-direction:column;align-items:stretch}.choose .opts button{text-align:left}
+.recap{border:2px dashed #b9a7e0;background:#faf7ff;border-radius:14px;padding:8px 14px;margin:8px 0;font-size:clamp(14px,1.7vw,18px)}.recap b{color:#6a3fb5}
+.stg{display:block;font-size:11px;opacity:.7;font-style:normal;margin-top:2px}
+.bonus{border:2px solid #e9a820}.bonus .tag{background:#e9a820;color:#3a2b00}
+.moral{margin:10px 4px 2px;padding:10px 16px;border-radius:16px;background:#fff3c4;border:2px dashed #e0a800;font-weight:800;font-size:1.12em;text-align:center;color:#6b4a00;break-inside:avoid}
+.saying{margin:10px 4px 0;padding:10px 14px;border-radius:14px;background:#eaf6ff;border:2px solid #bfe0f7;font-size:.95em;line-height:1.6}.saying b{color:#1f6aa5}
+.sgk{margin:10px 4px 0;padding:10px 14px;border-radius:14px;background:#eef5ff;border:2px solid #bcd6fa;font-size:.95em;line-height:1.7}.sgk>b{color:#0b57b8}
+.read{background:#fff;border-radius:20px;padding:16px 22px;box-shadow:0 3px 12px #0002;margin-bottom:16px;display:grid;grid-template-columns:1fr 34%;gap:18px;align-items:start}
+.read p{font-size:clamp(16px,1.9vw,20px);line-height:1.65;margin:0 0 10px;text-indent:1.4em}
+.read svg{width:100%;border-radius:14px;background:#bfe6f5}
+.read .fact{background:#f2f7ff;border-radius:12px;padding:8px 12px;font-size:clamp(14px,1.6vw,17px);margin-top:10px}
+@media (max-width:760px){.read{grid-template-columns:1fr}}
+.gl{font-size:clamp(14px,1.6vw,17px);color:#4a4466;margin-top:6px}.gl b{color:#0b57b8}
+</style><style>@media print{
+ @page{size:A4;margin:10mm}
+ html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #nav{display:none!important}
+ #book{position:static!important;perspective:none!important;background:none!important}
+ .sheet{position:relative!important;inset:auto!important;opacity:1!important;visibility:visible!important;transform:none!important;box-shadow:none!important;transition:none!important;page-break-after:always;break-after:page;will-change:auto!important;backface-visibility:visible!important}
+ .sheet:last-child{page-break-after:auto!important}
+ .paper{height:auto!important;overflow:visible!important;padding:0!important;background:#fff!important}
+ .cover{margin:0!important;min-height:250mm;background:#fff8e8!important;color:#232a63!important;padding:10mm!important}
+ .cover svg{background:#232a63;border-radius:24px;padding:8px}
+ .cover h1{color:#c75b8a!important;text-shadow:none!important}
+ .scene,.ex,.card,.key,.gc,.word,.read{box-shadow:none!important;border:1.5px solid #cfc3a3}
+ .scene{break-inside:avoid}.q,.build{break-inside:avoid}
+ .opts button::before{content:"○ "}
+ .opts button{background:#fff!important;border:1.5px solid #888!important}
+ .tile{background:#fff!important;color:#222!important;border:1.5px solid #555!important;box-shadow:none!important}
+ .slots{min-height:42px!important;border-bottom:1.5px solid #555!important}
+ .sc{display:none!important}.fb{display:none!important}
+ .ph h2{font-size:28px}.ph{break-after:avoid;page-break-after:avoid}
+ .story{gap:5mm!important}
+ .scene{flex-direction:row!important}.scene svg{width:46%!important;flex:none}.scene .tx{flex:1;align-self:center}
+ .scene p{font-size:17px!important}.scene .qq{font-size:14px!important}
+ .story{grid-template-columns:1fr!important}
+ .ex{break-inside:avoid!important;margin-bottom:5mm;padding:8px 14px!important}
+ .words{gap:10px}.word svg{width:70px;height:70px}.word b{font-size:20px}.word span{font-size:14px}
+ .q{display:flex!important;flex-wrap:wrap;align-items:center;gap:2px 14px;padding:3px 0!important}
+ .q>p{flex:1 1 50%;margin:2px 0!important}.opts{flex:0 1 auto}
+ .opts button{min-height:28px!important;padding:2px 10px!important;font-size:15px}
+ .choose .q{display:block!important}.choose .opts{flex-direction:column;align-items:flex-start}
+ .mt .lines{display:none}.mt{gap:36px}.mt button{font-size:14px!important;min-height:28px!important;padding:2px 8px!important;background:#fff!important;border:1.5px solid #888!important}.mcol{gap:3px!important}
+ .mt .ml::after{content:"  ○";float:right}.mt .mr::before{content:"○  "}
+ .build{padding:2px 0!important}.slots{min-height:26px!important}.bh svg{width:34px!important;height:34px!important}
+ .bonus{break-inside:avoid}
+ .read{grid-template-columns:1fr 30%!important;box-shadow:none!important}.read p{font-size:16px!important}
+ .zx .paper{zoom:.78}.zs .paper{zoom:.9}
+}
+</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Classic Tales"><link rel="apple-touch-icon" href="../icon.png"></head><body>
+<div id="book"></div><nav id="nav"><button id="prev" aria-label="Trang trước">◀</button><div id="dots"></div><span id="pg"></span><button id="next" aria-label="Trang sau">▶</button><button id="fs" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></nav>
+<script>window.MODE="all";
+/* ===== Classic Tales lớp 8 – shared library (same engine as lớp 6–7) ===== */
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const G=(x,y,s,i,f)=>`<g transform="translate(${x} ${y}) scale(${f?-s:s} ${s})">${i}</g>`;
+const SH=`<ellipse rx="24" ry="5" fill="#0003"/>`;
+const spark=(x,y,r=7,c='#ffd24a')=>`<path d="M${x} ${y-r}L${x+r*.3} ${y-r*.3}L${x+r} ${y}L${x+r*.3} ${y+r*.3}L${x} ${y+r}L${x-r*.3} ${y+r*.3}L${x-r} ${y}L${x-r*.3} ${y-r*.3}Z" fill="${c}"/>`;
+const svg=(w,h,i)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${i}</svg>`;
+/* caption on picture (white box so it is readable on any background) */
+const cap=(t,c='#2a2140')=>{const f=t.length>34?13:t.length>26?15:17,w=Math.min(380,t.length*f*.52+24);return `<rect x="10" y="10" width="${w}" height="${f+14}" rx="9" fill="#fffffff0"/><text x="22" y="${f+17}" font-family="Nunito,sans-serif" font-size="${f}" font-weight="800" fill="${c}">${esc(t)}</text>`};
+const say=(x,y,t,c='#2a2140')=>{const w=t.length*7.4+20;return `<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-16" width="${w}" height="26" rx="13" fill="#fff" stroke="${c}" stroke-width="2"/><text y="3" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" font-weight="800" fill="${c}">${esc(t)}</text></g>`};
+/* ---------- people (origin = feet) ---------- */
+const SKIN='#e3a273';
+const man=(c,hat='',hair='#4a3a2a',skin=SKIN,legs='#4a3a2a')=>`${SH}<rect x="-13" y="-42" width="11" height="40" rx="5" fill="${legs}"/><rect x="2" y="-42" width="11" height="40" rx="5" fill="${legs}"/><rect x="-15" y="-5" width="14" height="7" rx="3.5" fill="#2b1f14"/><rect x="1" y="-5" width="14" height="7" rx="3.5" fill="#2b1f14"/><rect x="-18" y="-80" width="36" height="42" rx="12" fill="${c}"/><rect x="-29" y="-76" width="11" height="32" rx="5.5" fill="${skin}"/><rect x="18" y="-76" width="11" height="32" rx="5.5" fill="${skin}"/><circle cy="-94" r="17" fill="${skin}"/><path d="M-17 -96a17 17 0 0 1 34 0q-17 -9 -34 0z" fill="${hair}"/><circle cx="-6" cy="-95" r="2" fill="#2b1b17"/><circle cx="6" cy="-95" r="2" fill="#2b1b17"/><path d="M-6 -88q6 5 12 0" stroke="#7a3b1e" stroke-width="2" fill="none" stroke-linecap="round"/>${hat}`;
+const woman=(c,h,skin=SKIN)=>`${SH}<path d="M-22 -2L-15 -74h30L22 -2z" fill="${c}"/><path d="M-12 -2L-8 -52h16l4 50z" fill="#fff" opacity=".35"/><rect x="-27" y="-72" width="10" height="30" rx="5" fill="${skin}"/><rect x="17" y="-72" width="10" height="30" rx="5" fill="${skin}"/><circle cy="-90" r="16" fill="${skin}"/><path d="M-19 -90a19 19 0 0 1 38 0v8q-19 -14 -38 0z" fill="${h}"/><rect x="-20" y="-92" width="8" height="28" rx="4" fill="${h}"/><rect x="12" y="-92" width="8" height="28" rx="4" fill="${h}"/><circle cx="-5" cy="-88" r="2" fill="#2b1b17"/><circle cx="5" cy="-88" r="2" fill="#2b1b17"/><path d="M-6 -81q6 6 12 0" stroke="#7a3b1e" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+const beard=(c='#e4e4ea',l=26)=>`<path d="M-13 -88q13 ${l} 26 0q-13 7 -26 0z" fill="${c}"/>`;
+const kidB=(c,hair='#4a3a2a',hat='')=>`<g transform="scale(.74)">${man(c,hat,hair)}</g>`;
+const kidG=(c,hair='#6b3a1e')=>`<g transform="scale(.74)">${woman(c,hair)}</g>`;
+const crownStr='<path d="M-14 -106l4 -14l6 8l4 -10l4 10l6 -8l4 14z" fill="#ffd24a"/>';
+const tiara='<path d="M-10 -104l2 -12l6 7l2 -9l2 9l6 -7l2 12z" fill="#ffd24a"/>';
+const oldMan=(c='#7a6a5a',hat='')=>man(c,hat,'#dddddd')+beard();
+const oldWoman=(c='#8a5aa0')=>woman(c,'#e4e4ea');
+const king=(c='#7a2a8a')=>man(c,crownStr,'#cfcfcf')+beard('#cfcfcf',18);
+const emperor=(c='#b8322a')=>man(c,crownStr,'#2a2a2a');
+const queen=(c='#7a2a8a')=>woman(c,'#2a2a2a')+tiara;
+const prince=(c='#2a5db0')=>man(c,'<path d="M-12 -108l3 -11l5 7l4 -9l4 9l5 -7l3 11z" fill="#ffd24a"/>','#f0c24a');
+const princess=(c='#f2c14a',h='#e8a23a')=>woman(c,h)+tiara;
+const guard=(c='#c0392b')=>man(c,'<path d="M-18 -106h36l-4 -12h-28z" fill="#2a2a2a"/>','#2a2a2a');
+const capHat=(c)=>`<path d="M-18 -104h36l-4 -14h-28z" fill="${c}"/>`;
+const wizHat=(c)=>`<path d="M-16 -104l16 -40l16 40z" fill="${c}"/>`;
+const greek=(c='#f4f0e6',band='#c9a02a')=>man(c,`<rect x="-17" y="-106" width="34" height="5" rx="2.5" fill="${band}"/>`,'#3a2a1a','#d99a6a','#d99a6a');
+/* ---------- animals ---------- */
+const fox=()=>`${SH}<ellipse cx="-2" cy="-32" rx="34" ry="18" fill="#e8742a"/><rect x="-28" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="-8" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="14" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="26" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><path d="M-34 -38q-30 -10 -34 -34q20 4 36 24z" fill="#e8742a"/><path d="M-66 -70q8 6 6 14l-8 -6z" fill="#fff"/><circle cx="34" cy="-50" r="17" fill="#e8742a"/><path d="M22 -62l-2 -20l14 10zM40 -64l6 -18l8 16z" fill="#b8541a"/><path d="M42 -48l24 6q4 8 -4 10l-20 -2z" fill="#fff3e0"/><circle cx="68" cy="-42" r="3" fill="#222"/><circle cx="38" cy="-54" r="4" fill="#fff"/><circle cx="39" cy="-54" r="2" fill="#222"/>`;
+const cat=(c='#d98a3a')=>`${SH}<ellipse cx="0" cy="-30" rx="32" ry="28" fill="${c}"/><path d="M28 -14q34 -6 30 -40" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="-6" cy="-72" r="22" fill="${c}"/><path d="M-26 -84l2 -24l15 13zM14 -84l-2 -24l-15 13z" fill="${c}"/><circle cx="-14" cy="-74" r="3" fill="#222"/><circle cx="2" cy="-74" r="3" fill="#222"/><path d="M-10 -66q4 4 8 0" stroke="#7a3b1e" stroke-width="2" fill="none"/>`;
+const dog=(c='#8a5a2b')=>`${SH}<ellipse cx="0" cy="-34" rx="40" ry="22" fill="${c}"/><rect x="-30" y="-26" width="9" height="26" rx="4" fill="#6b4226"/><rect x="18" y="-26" width="9" height="26" rx="4" fill="#6b4226"/><path d="M-38 -44q-18 -10 -22 -28l14 4z" fill="${c}"/><circle cx="40" cy="-52" r="17" fill="${c}"/><ellipse cx="30" cy="-62" rx="7" ry="13" fill="#6b4226"/><path d="M48 -48l18 4q3 8 -4 9l-14 -2z" fill="#f2d9b0"/><circle cx="66" cy="-44" r="3" fill="#222"/><circle cx="44" cy="-56" r="3" fill="#222"/>`;
+const rabbit=(c='#f4f4f4',coat='')=>`${SH}<ellipse cx="0" cy="-26" rx="22" ry="24" fill="${coat||c}"/><ellipse cx="-8" cy="-86" rx="7" ry="22" fill="${c}"/><ellipse cx="9" cy="-86" rx="7" ry="22" fill="${c}"/><circle cy="-52" r="18" fill="${c}"/><circle cx="-7" cy="-55" r="2.6" fill="#222"/><circle cx="7" cy="-55" r="2.6" fill="#222"/><circle cy="-48" r="3" fill="#f27a9a"/>`;
+const bird=(c='#9a6a3a')=>`${SH}<ellipse cx="0" cy="-30" rx="22" ry="16" fill="${c}"/><circle cx="18" cy="-42" r="11" fill="${c}"/><path d="M27 -42l12 3l-12 4z" fill="#e8a23a"/><circle cx="21" cy="-45" r="2" fill="#222"/><path d="M-20 -32l-22 -6l6 14z" fill="${c}"/><path d="M-4 -30q-10 -14 6 -22" stroke="#00000033" stroke-width="5" fill="none"/>`;
+const robin=()=>bird('#8a5a3a')+`<ellipse cx="10" cy="-30" rx="10" ry="9" fill="#e8542a"/>`;
+const pigeon=(c='#9aa4b4')=>`<ellipse cx="0" cy="-26" rx="24" ry="15" fill="${c}"/><circle cx="20" cy="-40" r="10" fill="#7a8494"/><path d="M29 -40l9 3l-9 3z" fill="#e8a23a"/><circle cx="22" cy="-43" r="2" fill="#e86a2a"/><path d="M-22 -28l-20 -4l8 12z" fill="#7a8494"/><path d="M-6 -30q4 -22 22 -26q-4 18 -22 26z" fill="#c8ced8"/><path d="M-4 -12v10M6 -12v10" stroke="#e86a6a" stroke-width="3"/>`;
+const horse=(c='#8a5a2b',m='#3a2414')=>`${SH}<ellipse cx="0" cy="-44" rx="44" ry="20" fill="${c}"/><rect x="-34" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="-16" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="12" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="28" y="-34" width="9" height="34" rx="4" fill="${c}"/><path d="M30 -56l16 -34l20 8l-10 34z" fill="${c}"/><path d="M46 -90l26 6q6 10 -4 14l-18 -2z" fill="${c}"/><path d="M34 -60l10 -30" stroke="${m}" stroke-width="8"/><path d="M-44 -50q-16 8 -10 32" stroke="${m}" stroke-width="7" fill="none"/><circle cx="58" cy="-86" r="2.6" fill="#222"/>`;
+const fish=(c='#ffb020')=>`<path d="M-26 0q26 -24 50 0q-24 24 -50 0z" fill="${c}"/><path d="M-26 0l-16 -14v28z" fill="${c}"/><circle cx="12" cy="-4" r="3" fill="#222"/>${spark(20,-18,5)}`;
+const hummingbird=()=>`<ellipse cx="0" cy="0" rx="16" ry="8" fill="#2fae7a"/><circle cx="14" cy="-6" r="7" fill="#2fae7a"/><path d="M20 -6l20 2l-20 2z" fill="#333"/><path d="M-2 -4q-10 -26 10 -30q4 16 -10 30z" fill="#7fd9b8"/><path d="M-16 0l-12 6l2 -10z" fill="#1f7a5a"/><circle cx="16" cy="-8" r="1.6" fill="#222"/><ellipse cx="6" cy="2" rx="6" ry="4" fill="#e84a6a"/>`;
+const elephant=()=>`${SH}<ellipse cx="0" cy="-46" rx="46" ry="30" fill="#9aa0aa"/><rect x="-34" y="-30" width="14" height="30" rx="6" fill="#9aa0aa"/><rect x="18" y="-30" width="14" height="30" rx="6" fill="#9aa0aa"/><circle cx="44" cy="-62" r="22" fill="#9aa0aa"/><path d="M60 -56q14 20 4 40" stroke="#9aa0aa" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="34" cy="-62" rx="12" ry="16" fill="#878d97"/><circle cx="52" cy="-68" r="2.6" fill="#222"/>`;
+const deer=()=>`${SH}<ellipse cx="0" cy="-40" rx="32" ry="14" fill="#c08a4a"/><rect x="-24" y="-32" width="6" height="32" fill="#a8743a"/><rect x="18" y="-32" width="6" height="32" fill="#a8743a"/><path d="M24 -48l10 -24" stroke="#c08a4a" stroke-width="10"/><circle cx="36" cy="-76" r="9" fill="#c08a4a"/><path d="M32 -84l-6 -14M40 -84l6 -14" stroke="#7a5a2a" stroke-width="3"/>`;
+/* ---------- scenery ---------- */
+const sky=c=>`<rect width="400" height="260" fill="${c}"/>`;
+const ground=(c='#e5c487',y=205)=>`<rect y="${y}" width="400" height="${260-y}" fill="${c}"/>`;
+const sun=`<circle cx="340" cy="46" r="24" fill="#ffd24a"/>`;
+const tree=(c='#4fa05a')=>`<rect x="-4" y="-34" width="8" height="34" fill="#8a5a2b"/><circle cy="-48" r="22" fill="${c}"/><circle cx="-12" cy="-40" r="14" fill="${c}"/><circle cx="12" cy="-40" r="14" fill="${c}"/>`;
+const bigTree=(x,y,s=1.7,c='#2a6a3a')=>`<g transform="translate(${x} ${y}) scale(${s})">${tree(c)}</g>`;
+const cloudS=(x,y,s=1,c='#fff')=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><circle cx="0" cy="0" r="18"/><circle cx="22" cy="-6" r="22"/><circle cx="46" cy="2" r="16"/></g>`;
+const hillB=()=>sky('#bfe6f5')+sun+`<path d="M-20 205Q100 100 220 205z" fill="#8fc56f"/><path d="M180 205Q300 110 430 205z" fill="#7bb862"/>`+ground('#9ccf7a',205);
+const roadB=()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+`<path d="M-10 238q160 -34 420 -8" stroke="#d9c08a" stroke-width="30" fill="none"/>`;
+const nightB=(g='#3a4a3a')=>`<rect width="400" height="260" fill="#1f2a4a"/>${spark(60,40,4,'#fff')}${spark(150,70,3,'#fff')}${spark(300,36,4,'#fff')}${spark(350,90,3,'#fff')}<circle cx="320" cy="50" r="20" fill="#f5eeb8"/>`+ground(g,205);
+const forestB=()=>`<rect width="400" height="260" fill="#2f4a3a"/>`+[40,120,200,280,360].map((x,i)=>`<g transform="translate(${x} ${215-i%2*8}) scale(1.5)">${tree('#2a6a3a')}</g>`).join('')+`<rect y="215" width="400" height="45" fill="#3a5a3a"/>`;
+const gardenB=()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205);
+const roomB=(wall='#f6e3bc',floor='#b8844a')=>`<rect width="400" height="260" fill="${wall}"/><rect y="205" width="400" height="55" fill="${floor}"/>`;
+const winS=(x=36,y=46,c='#bfe6f5')=>`<rect x="${x}" y="${y}" width="76" height="70" fill="${c}" stroke="#8a5a2b" stroke-width="6"/><path d="M${x+38} ${y}v70M${x} ${y+35}h76" stroke="#8a5a2b" stroke-width="4"/>`;
+const tableS=(x,y,w=120)=>`<rect x="${x}" y="${y}" width="${w}" height="14" fill="#c9a77a"/><rect x="${x+10}" y="${y+14}" width="8" height="${205-y-14}" fill="#a8855a"/><rect x="${x+w-18}" y="${y+14}" width="8" height="${205-y-14}" fill="#a8855a"/>`;
+const bedS=(x,y,c='#d6372b',h=16)=>`<g transform="translate(${x} ${y})"><rect width="90" height="16" fill="#8a5a2b"/><rect x="3" y="-14" width="84" height="14" rx="5" fill="${c}"/><rect x="3" y="-20" width="26" height="8" rx="4" fill="#fff"/></g>`;
+const houseS=(x,y=100,w=110,c='#e8c88a',r='#8a5a2b')=>`<g transform="translate(${x} ${y})"><rect y="40" width="${w}" height="68" fill="${c}"/><path d="M-10 42L${w/2} -8L${w+10} 42z" fill="${r}"/><rect x="${w/2-11}" y="68" width="22" height="40" rx="11" fill="#5a3a1a"/><rect x="14" y="58" width="22" height="20" fill="#bfe6f5"/><rect x="${w-36}" y="58" width="22" height="20" fill="#bfe6f5"/></g>`;
+const hutS=(x,y=120,c='#c9a06a')=>`<g transform="translate(${x} ${y})"><rect y="30" width="90" height="56" fill="${c}"/><path d="M-12 32L45 -14L102 32z" fill="#a8843a"/><rect x="34" y="50" width="22" height="36" fill="#5a3a1a"/></g>`;
+const castleB=(sk='#e8d6f2')=>`<rect width="400" height="260" fill="${sk}"/><rect y="205" width="400" height="55" fill="#b89ad0"/><rect x="40" y="60" width="60" height="145" fill="#a88ac0"/><rect x="300" y="60" width="60" height="145" fill="#a88ac0"/><path d="M34 62l36 -40l36 40zM294 62l36 -40l36 40z" fill="#7a5a9a"/><rect x="100" y="110" width="200" height="95" fill="#c8aae0"/><rect x="175" y="140" width="50" height="65" rx="25" fill="#5a3a7a"/>`;
+const hallB=(w='#e8d6f2',f='#b89ad0')=>`<rect width="400" height="260" fill="${w}"/><rect y="205" width="400" height="55" fill="${f}"/><rect x="250" y="40" width="110" height="80" fill="#00000014"/><path d="M40 205V60M90 205V60" stroke="#ffffff88" stroke-width="10"/>`;
+const throne=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-30" y="-100" width="60" height="100" rx="8" fill="#c0392b"/><rect x="-36" y="-50" width="72" height="14" fill="#ffd24a"/><circle cy="-104" r="8" fill="#ffd24a"/></g>`;
+const seaB=()=>sky('#bfe6f5')+sun+`<rect y="170" width="400" height="90" fill="#4a98d8"/><path d="M0 182q20 -8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0" stroke="#bfe6f5" stroke-width="3" fill="none"/>`;
+const shipT=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-70 -20h140l-20 28h-100z" fill="#6a4a2a"/><rect x="-4" y="-90" width="6" height="72" fill="#5a3a1a"/><path d="M2 -88l50 36h-50z" fill="#fff"/><path d="M-4 -80l-40 28h40z" fill="#f4f4f4"/></g>`;
+const riverB=`<path d="M0 195Q100 180 200 197T400 192V260H0z" fill="#5aa8e0"/>`;
+const caveW=()=>`<rect width="400" height="260" fill="#6a5a4a"/><path d="M-10 205Q60 60 200 50Q340 60 410 205z" fill="#3a2a1a"/><rect y="205" width="400" height="55" fill="#5a4a3a"/>`;
+const townB=(sk='#bfe6f5')=>sky(sk)+`<rect x="20" y="110" width="70" height="95" fill="#d8b890"/><path d="M14 112l41 -34l41 34z" fill="#8a5a2b"/><rect x="110" y="96" width="60" height="109" fill="#c9b0a0"/><path d="M104 98l36 -30l36 30z" fill="#6a4a2b"/><rect x="290" y="100" width="80" height="105" fill="#c9a888"/><path d="M284 102l46 -38l46 38z" fill="#7a4a2b"/>`+[[40,130],[130,120],[150,150],[310,130],[345,130]].map(([x,y])=>`<rect x="${x}" y="${y}" width="14" height="16" fill="#bfe6f5"/>`).join('')+ground('#b8b0a0',205);
+const shopB=(w='#fbe3c8')=>`<rect width="400" height="260" fill="${w}"/><rect y="205" width="400" height="55" fill="#a8744a"/><rect x="20" y="70" width="360" height="10" fill="#8a5a2b"/><rect x="20" y="130" width="360" height="10" fill="#8a5a2b"/>`+[40,90,140,190,240,290,340].map((x,i)=>`<rect x="${x}" y="${48-i%2*6}" width="22" height="${22+i%2*6}" rx="3" fill="${['#d6372b','#4a8ad8','#e9a820','#4fa05a'][i%4]}"/><rect x="${x+4}" y="${108-i%3*4}" width="18" height="${22+i%3*4}" rx="3" fill="${['#c75b8a','#1f8a8a','#e8742a'][i%3]}"/>`).join('');
+const marketB=()=>sky('#bfe6f5')+sun+ground('#d8c8a0',205)+stallS(30,205,'#d6372b')+stallS(150,205,'#4a8ad8')+stallS(270,205,'#e9a820');
+const stallS=(x,y,c='#d6372b')=>`<g transform="translate(${x} ${y})"><rect x="0" y="-70" width="6" height="70" fill="#8a5a2b"/><rect x="94" y="-70" width="6" height="70" fill="#8a5a2b"/><path d="M-8 -70h116l-10 -22h-96z" fill="${c}"/><rect x="0" y="-30" width="100" height="30" fill="#c9a77a"/><circle cx="18" cy="-36" r="6" fill="#ff8a2a"/><circle cx="38" cy="-36" r="6" fill="#ffd24a"/><circle cx="58" cy="-36" r="6" fill="#d6372b"/><circle cx="78" cy="-36" r="6" fill="#4fa05a"/></g>`;
+const hrtS=(x,y,s=1,c="#ff5c8a")=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 8C-14 -2 -12 -14 -5 -14Q0 -14 0 -8Q0 -14 5 -14C12 -14 14 -2 0 8z" fill="${c}"/>`;
+const flower=(x,y,c='#ff7aa8',s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-2" y="-30" width="4" height="30" fill="#4fa05a"/>${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-42" rx="6" ry="10" fill="${c}" transform="rotate(${a} 0 -34)"/>`).join('')}<circle cy="-34" r="6" fill="#ffd24a"/></g>`;
+const coin=(x,y,r=9)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffd24a" stroke="#c9a23a" stroke-width="2"/>`;
+const coins=(x,y)=>coin(x,y)+coin(x+16,y+4)+coin(x+8,y-12);
+const bagS=(x,y,s=1,c='#c9a050')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-18 0q-6 -26 4 -34h28q10 8 4 34z" fill="${c}"/><rect x="-10" y="-38" width="20" height="8" fill="#8a6a2a"/></g>`;
+const fireS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-22 0q-8 -40 14 -60q-2 22 10 26q4 -26 18 -40q14 30 2 74z" fill="#ff7a1a"/><path d="M-10 0q-2 -22 10 -30q4 14 12 14q2 8 -4 16z" fill="#ffd24a"/></g>`;
+const smokeS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#8a8a8a" opacity=".75"><circle r="16"/><circle cx="18" cy="-16" r="20"/><circle cx="-6" cy="-36" r="18"/><circle cx="22" cy="-50" r="24"/></g>`;
+const moonS=(x,y,r=40)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f3efc2"/><circle cx="${x-r*.35}" cy="${y-r*.3}" r="${r*.18}" fill="#ddd8a5"/><circle cx="${x+r*.3}" cy="${y+r*.25}" r="${r*.22}" fill="#ddd8a5"/>`;
+const stars=()=>[[30,30],[90,60],[150,24],[210,70],[260,20],[330,64],[370,30],[60,110],[180,120]].map(([x,y])=>spark(x,y,4,'#fff')).join('');
+const spaceB=()=>`<rect width="400" height="260" fill="#0f1438"/>`+stars();
+const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}" font-family="Nunito,sans-serif">${t}</text>`;
+const arrowR=(x,y,c='#c0392b')=>`<path d="M${x} ${y}h40l-10 -10M${x+40} ${y}l-10 10" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+const w74=(f,s=.8,tx=40,ty=76)=>`<g transform="translate(${tx} ${ty}) scale(${s})">${f}</g>`;
+
+/* ---------- exercise widgets ---------- */
+const IC={};
+const icon=n=>svg(80,80,IC[n]||'');
+const Q=(n,p,o,a,why)=>`<div class="q" data-a="${a}" data-why="${esc(why||'')}"><p><b>${n}.</b> ${p}</p><div class="opts">${o.map((x,k)=>`<button data-k="${k}">${x}</button>`).join('')}</div><div class="fb"></div></div>`;
+let SEED=7;const rnd=()=>{SEED=(SEED*9301+49297)%233280;return SEED/233280};
+const shuf=(arr,orig)=>{let a=[...arr],t=0;do{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}t++}while(a.join('')===orig&&a.length>1&&t<20);return a};
+const B=(ans,join,hint)=>{const toks=shuf(ans.split(join),ans.split(join).join(''));return `<div class="build" data-ans="${esc(ans)}" data-join="${join}"><div class="bh">${hint}</div><div class="slots"></div><div class="pool">${toks.map(t=>`<button class="tile">${esc(t)}</button>`).join('')}</div><div class="fb"></div></div>`};
+const EX=(tag,title,ins,body,count)=>`<div class="ex"><h3><span class="tag">${tag}</span>${title}<span class="sc">0 / ${count}</span></h3><p class="ins">${ins}</p>${body}</div>`;
+const T2=['True','False'];
+const mkQ=(items)=>items.map(([p,o,a,w],i)=>Q(i+1,p,o,a,w)).join('');
+const ex=(tag,title,ins,items)=>EX(tag,title,ins,mkQ(items),items.length);
+const rot=(items)=>items.map(([p,o,a,w],i)=>{if(o===T2)return [p,o,a,w];const n=o.length,k=(i*2+1)%n;return [p,o.map((_,j)=>o[(j+k)%n]),(a-k+n)%n,w]});
+const exr=(t,ti,ins,items)=>ex(t,ti,ins,rot(items));
+const mc=(q,right,w1,w2,why)=>[q,[right,w1,w2],0,why];
+const tf=(q,ans,why)=>[q,T2,ans?0:1,why];
+const ch3=(a,b,c,why)=>['',[a,b,c],0,why];
+const ak=(items)=>items.map((r,i)=>(i+1)+' '+(r[1]===T2?T2[r[2]]:r[1][r[2]])).join(' · ');
+const kc=(items)=>rot(items).map((r,i)=>(i+1)+' '+'abc'[r[2]]).join(' · ');
+const pm=n=>{const k=[5,7,3,11].find(k=>{let g=(a,b)=>b?g(b,a%b):a;return g(k,n)===1});return [...Array(n)].map((_,j)=>(j*k+2)%n)};
+const keyOf=(perm)=>perm.map((_,i)=>(i+1)+' '+'abcdefghijkl'[perm.indexOf(i)]).join(' · ');
+const matchEx=(tag,title,qa,perm,ins)=>{
+ const L=qa.map((x,i)=>`<button class="ml s${x[2]||0}" data-w="${i}"><b>${i+1}.</b> ${x[0]}</button>`).join('');
+ const R=perm.map((k,j)=>`<button class="mr" data-w="${k}"><b>${'abcdefghijkl'[j]}.</b> ${qa[k][1]}</button>`).join('');
+ return `<div class="ex mex"><h3><span class="tag">${tag}</span>${title}<span class="sc">0 / ${qa.length}</span></h3><p class="ins">${ins||'Kéo từ câu hỏi bên trái sang câu trả lời đúng bên phải (hoặc bấm câu hỏi rồi bấm đáp án). Bản in: nối bằng bút chì.'}</p><div class="mt"><svg class="lines" aria-hidden="true"></svg><div class="mcol">${L}</div><div class="mcol">${R}</div></div><div class="fb"></div></div>`};
+const IV=(w,vi)=>`${icon(w)}<span>${vi}</span>`;
+const bonusWrap=s=>s.replace('class="ex"','class="ex bonus"');
+const unsc=(tag,items)=>bonusWrap(EX('⭐ '+tag,'Unscramble the word','Bấm các chữ cái theo đúng thứ tự để xếp thành từ.',items.map(([w,vi])=>B(w,'',IV(w,vi))).join(''),items.length));
+const mksent=(tag,sents)=>bonusWrap(EX('⭐ '+tag,'Make the sentence','Bấm các từ theo đúng thứ tự để xếp thành câu.',sents.map((s,i)=>B(s,' ',`<span>${i+1}. Sắp xếp thành câu</span>`)).join(''),sents.length));
+const choose=(tag,items)=>EX('⭐ '+tag,'Choose the correct sentence','Mỗi nhóm chỉ có 1 câu đúng. Chọn câu đúng.',mkQ(items),items.length).replace('class="ex"','class="ex bonus choose"');
+const orderB=(tag,lines)=>bonusWrap(EX('⭐ '+tag,'Put the events in order','Bấm các câu theo đúng thứ tự trong truyện.',lines.map(([t,s])=>B(s,' → ',`<span>${t}</span>`)).join(''),lines.length));
+const hd=(pn,t)=>`<div class="ph"><span class="pn">${pn}</span><h2>${t}</h2></div>`;
+const ep=(title,badge,T,SCs,recall,legend)=>`<div class="ph"><span class="pn">${badge}</span><h2>${title}</h2></div>
+${recall?`<div class="recap"><b>Remember:</b> ${recall}</div>`:''}${legend?`<div class="legend">${legend}</div>`:''}
+<div class="story">${T.map((t,i)=>`<div class="scene">${svg(400,260,SCs[i]())}<div class="tx"><p><span class="num">${t[2]}</span>${t[0]}</p><div class="qq">❓ ${t[1]}</div></div></div>`).join('')}</div>`;
+const epp=(title,badge,T,A,recall,legend,per=3)=>{if(T.length!==A.length)throw new Error(title+': text '+T.length+' vs art '+A.length);const n=Math.ceil(T.length/per),o=[];for(let k=0;k<n;k++){o.push(ep(title,badge+' · '+(k+1)+'/'+n,T.slice(k*per,k*per+per).map((t,j)=>[t[0],t[1],k*per+j+1]),A.slice(k*per,k*per+per),k?null:recall,legend))}return o};
+const coverPage=(art,title,sub,tags)=>`<div class="cover">${svg(400,280,art)}<h1>${title}</h1><div class="sub">${sub}</div><div class="tags">${tags.map(([t,c])=>`<b style="background:${c}">${t}</b>`).join('')}</div><div class="hint">Bấm ▶ để lật trang · chạm 1 lần để ẩn nút</div></div>`;
+
+/* ---------- G8 builder ---------- */
+const G8={};
+const S=w=>`<mark class="sg">${w}</mark>`;
+const IF=w=>`<mark class="g">${w}</mark>`;
+const WL=w=>`<mark class="w">${w}</mark>`;
+G8.ex=(s)=>{
+ const n=s.n,rows=[],mcs=a=>a.map(r=>mc(...r)),PM=pm(s.QA.length);
+ const A=matchEx('A',`Match: questions about ${s.title}`,s.QA,PM);rows.push([n+'A',keyOf(PM)]);
+ let Bx,bi;const b=s.b;
+ if(b.type==='tf'){bi=b.items.map(([q,v,w])=>tf(q,v,w));Bx=exr('B','True or False?','Đúng hay sai? Chọn True hoặc False.',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='who'){bi=mcs(b.items);Bx=exr('B','Who said it?','Ai nói / làm việc này? Chọn nhân vật.',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='odd'){Bx=ex('B','Odd one out','Chọn từ khác loại với ba từ còn lại.',b.items);rows.push([n+'B',b.items.map((r,i)=>(i+1)+' '+r[1][r[2]]).join(' · ')])}
+ else if(b.type==='vocab'){bi=mcs(b.items);Bx=exr('B','Words in a new context','Chọn từ đúng (từ trong truyện, câu mới).',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='why'){bi=mcs(b.items);Bx=exr('B','Why? Think about the story','Vì sao? Chọn lí do đúng.',bi);rows.push([n+'B',ak(bi)])}
+ const gi=mcs(s.g),C=exr('C',s.gt,s.gi,gi);rows.push([n+'C',ak(gi)]);
+ const rv=mcs(s.rv);let D='',E='';
+ if(s.g2){const g2=mcs(s.g2);D=exr('D',s.g2t||s.gt,s.g2i||'Chọn dạng đúng.',g2);rows.push([n+'D',ak(g2)]);E=exr('E',s.rt,s.ri,rv);rows.push([n+'E',ak(rv)])}
+ else{D=exr('D',s.rt,s.ri,rv);rows.push([n+'D',ak(rv)])}
+ const bon=s.bonus.map(([t,d],i)=>{const L='FGH'[i];
+  if(t==='unsc'){rows.push([n+' ⭐'+L,d.map(x=>x[0]).join(' · ')]);return unsc(L,d)}
+  if(t==='sent'){rows.push([n+' ⭐'+L,d.join(' · ')]);return mksent(L,d.map(x=>x.replace(/[.,!?]/g,'')))}
+  if(t==='order'){rows.push([n+' ⭐'+L,d.map(x=>x[1]).join(' / ')]);return orderB(L,d)}
+  const it=d.map(x=>ch3(...x));rows.push([n+' ⭐'+L,kc(it)]);return choose(L,rot(it))}).join('');
+ const t=s.title,N=s.n;
+ const pages=s.g2?[hd(`Story ${N} · ${t} · Exercises 1`,s.h1)+A+Bx,hd(`Story ${N} · ${t} · Exercises 2`,s.h2)+C+D+E,hd(`Story ${N} · ${t} · ⭐ Bonus`,'Làm một mình khi xong sớm')+bon]
+  :[hd(`Story ${N} · ${t} · Exercises`,s.h1)+A+Bx+C+D,hd(`Story ${N} · ${t} · ⭐ Bonus`,'Làm một mình khi xong sớm')+bon];
+ return {pages,rows};
+};
+G8.gram=(s)=>`<div class="ph"><span class="pn">Grammar · Story ${s.n}</span><h2>${s.h}</h2></div>
+<div class="gr"><div class="gc g"><div class="tg">${s.gh}</div><h3>${s.gt}</h3><ul>${s.gl.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div class="gc w"><div class="tg">${s.wh}</div><h3>${s.wt}</h3><ul>${s.wl.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+${s.extra||''}<div class="rule">${s.rule}</div>
+<div class="recap"><b>Look back at the story:</b> ${s.recap}</div>
+<div class="recall"><b>Again:</b> ${s.recall}</div>`;
+G8.reading=(r,unit)=>{
+ const tfI=r.tf.map(([q,v,w])=>tf(q,v,w)),qI=r.q.map(x=>mc(...x));
+ const page=hd(`Unit ${unit} · Reading`,r.title)+`<div class="read"><div>${r.paras.map(p=>`<p>${p}</p>`).join('')}<div class="gl"><b>Glossary:</b> ${r.gloss}</div></div><div>${svg(400,260,r.art)}<div class="fact">💡 ${r.fact}</div></div></div>`+
+  exr('R1','True or False?','Đọc bài rồi chọn True hoặc False.',tfI)+exr('R2','Read and choose','Chọn câu trả lời đúng theo bài đọc.',qI);
+ return {page,rows:[['Reading R1',ak(tfI)],['Reading R2',ak(rot(qI))]]};
+};
+G8.words=(s)=>`<div class="ph"><span class="pn">Unit ${s.unit} · Today</span><h2>Key sentences and new words</h2></div>
+<div class="keys">${s.keys.map(([c,use,big,eg])=>`<div class="key ${c}"><div class="use">${use}</div><div class="big">${big}</div><div class="eg">${eg}</div></div>`).join('')}</div>
+<div class="words">${s.voc.map(([w,v,st])=>`<div class="word">${icon(w)}<b>${w}</b><span>${v}</span><i class="stg">${st==='123'?'★ in all 3 stories':'Story '+st}</i></div>`).join('')}</div>
+<div class="recall"><b>Again:</b> ${s.again}</div>
+<div class="sgk"><b>Từ SGK Unit ${s.unit} – ${s.topic} (gạch chân xanh trong truyện):</b> ${s.sgk.map(([w,v])=>`<b>${w}</b> ${v}`).join(' · ')}<br><b>Ôn từ unit trước:</b> ${s.prev}</div>
+<div class="saying"><b>Bài học cuối mỗi truyện:</b> ${s.morals.map(([e,v])=>`<b>${e}</b> = ${v}`).join(' · ')}</div>`;
+G8.teacher=(rows,sess,rot)=>`<div class="ph"><span class="pn">Teacher only</span><h2>Trang giáo viên</h2></div><div class="tc"><h3>Đáp án</h3><table>${rows.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>
+<h3>Các buổi của unit (90 phút / buổi)</h3><table>${sess.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>
+<h3>Xoay tua và ghi chú</h3><p>${rot}</p></div>`;
+/* assemble a whole unit */
+G8.unit=(U)=>{
+ const P=[],NM=[],CL=[];const add=(h,nm,cl='')=>{P.push(h);NM.push(nm);CL.push(cl)};
+ add(U.cover,'Bìa');add(G8.words(U.wordsSpec),'Từ mới','zs');
+ const rows=[];
+ U.stories.forEach((st,k)=>{
+  const pages=epp(st.title,`Story ${k+1}`+(k?' · Short story':''),st.T,st.A,st.recall,U.legend);
+  pages.forEach((p,i)=>add(p+(i===pages.length-1?`<div class="moral">💡 ${st.moral}</div>`:''),`Truyện ${k+1} (${i+1}/${pages.length})`));
+  add(typeof st.gram==='string'?st.gram:G8.gram(st.gram),`Ngữ pháp ${k+1}`);
+  const X=st.ex.pages?st.ex:G8.ex(st.ex);X.pages.forEach((p,i)=>add(p,i===X.pages.length-1?`Bài ⭐ truyện ${k+1}`:`Bài tập truyện ${k+1}`,'zx'));rows.push(...X.rows);
+ });
+ const R=G8.reading(U.reading,U.unit);add(R.page,'Bài đọc thông tin','zx');rows.push(...R.rows);
+ if(U.plus)U.plus.forEach((q,i)=>{const it=q.items.map(r=>mc(...r));add(G8.gram(Object.assign({n:'+'},q.gram)).replace('Grammar · Story +','Grammar plus').replace('Look back at the story:','Example:'),'Ngữ pháp thêm');add(hd(`Unit ${U.unit} · Grammar plus`,q.title)+exr('P'+(i+1),q.title,q.ins,it),'Bài tập thêm','zx');rows.push(['Plus '+(i+1),ak(it)])});
+ add(U.chant,'Chant');
+ const QR=U.review,PMR=pm(QR.length);
+ add(hd(`Unit ${U.unit} · Review`,'All 3 stories')+matchEx('★','Match: all 3 stories',QR,PMR,'Kéo từ câu hỏi bên trái sang đáp án đúng bên phải. Màu viền = truyện 1, 2, 3.')+EX('★','Put the stories in order','Bấm các câu theo đúng thứ tự của truyện.',U.order.map(([t,s])=>B(s,' → ',`<span>${t}</span>`)).join(''),U.order.length),'Ôn cả unit','zx');
+ rows.push(['Review ★',keyOf(PMR)],['Order',U.order.map(x=>x[1]).join(' / ')]);
+ add(G8.teacher(rows,U.sessions,U.rotNote),'Giáo viên');
+ return {P,NM,CL};
+};
+
+// TITLE: Lớp 8 · Unit 7 – Environmental Protection (The Secret Garden · The Empty Pot · The Hummingbird and the Forest Fire)
+/* ===== art ===== */
+const mary=(c='#7a6a9a')=>kidG(c,'#e8c06a');
+const colin=()=>kidB('#e8e0f0');
+const dickon=()=>kidB('#6a8a3a');
+const wallB=(open)=>sky('#cfe6f0')+ground('#8aa86a',205)+`<rect x="0" y="80" width="400" height="125" fill="#9a8a7a"/>`+[...Array(8)].map((_,i)=>`<path d="M${i*50} 80v125" stroke="#7a6a5a" stroke-width="2"/>`).join('')+`<path d="M0 90q100 30 200 0t200 0" stroke="#4a8a3a" stroke-width="16" fill="none"/>`+(open?`<rect x="250" y="120" width="44" height="85" fill="#3a5a2a"/>`:'');
+const deadGarden=()=>sky('#d8d8d0')+ground('#a8a080',205)+[80,170,300].map(x=>`<path d="M${x} 205v-60M${x} 165l-20 -20M${x} 155l18 -16" stroke="#7a6a5a" stroke-width="5" fill="none"/>`).join('');
+const liveGarden=()=>gardenB()+bigTree(80,210,1.4,'#3f9a4a')+[150,190,230,270,310,350].map((x,i)=>flower(x,205,['#f07ca0','#ffd24a','#d33','#a05ab8','#fff','#f07ca0'][i])).join('');
+const keyS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle r="8" fill="none" stroke="#c9a02a" stroke-width="4"/><path d="M8 0h22M24 0v8M30 0v6" stroke="#c9a02a" stroke-width="4"/></g>`;
+const wheel=(x,y)=>`<g transform="translate(${x} ${y})"><circle cx="-24" r="18" fill="none" stroke="#555" stroke-width="5"/><circle cx="24" r="18" fill="none" stroke="#555" stroke-width="5"/><path d="M-30 -20h60v-40h-50z" fill="#c9b8a8"/></g>`;
+const ping=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${kidB('#5a9ae8','#2a2a2a')}</g>`;
+const potS=(x,y,s=1,plant)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-22 -36h44l-6 36h-32z" fill="#c9743a"/><rect x="-25" y="-40" width="50" height="8" fill="#a8582a"/>${plant?`<path d="M0 -40v-30" stroke="#3a8a3a" stroke-width="3"/><circle cx="0" cy="-74" r="10" fill="${plant}"/><path d="M0 -54q-14 -4 -16 -14q12 0 16 10zM0 -50q14 -4 16 -14q-12 0 -16 10z" fill="#4fa05a"/>`:''}</g>`;
+const seedS=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="3" fill="#8a5a2b"/>`;
+const chinaB=()=>sky('#f6e8d0')+`<path d="M20 120l80 -30l80 30z" fill="#c0392b"/><rect x="36" y="120" width="128" height="85" fill="#e8d0a0"/>`+`<path d="M220 120l80 -30l80 30z" fill="#c0392b"/><rect x="236" y="120" width="128" height="85" fill="#e8d0a0"/>`+ground('#c9b080',205);
+const forestFire=(n)=>`<rect width="400" height="260" fill="${n?'#4a2a1a':'#2f4a3a'}"/>`+[40,120,200,280,360].map((x,i)=>`<g transform="translate(${x} ${215-i%2*8}) scale(1.5)">${tree(n?'#5a4a2a':'#2a6a3a')}</g>`).join('')+`<rect y="205" width="400" height="55" fill="#3a2a1a"/>`+(n?[60,150,250,340].map(x=>fireS(x,205,.9+n*.1)).join(''):'');
+const hb=(x,y,s=1)=>G(x,y,s,hummingbird());
+const drop=(x,y)=>`<path d="M${x} ${y-10}q-6 8 0 12q6 -4 0 -12z" fill="#5ab8e8"/>`;
+const lion=()=>`${SH}<ellipse cx="0" cy="-30" rx="32" ry="16" fill="#d8a040"/><circle cx="34" cy="-44" r="20" fill="#a8582a"/><circle cx="36" cy="-44" r="12" fill="#e8b860"/><circle cx="40" cy="-48" r="2" fill="#222"/>${[-22,-6,10,22].map(x=>`<rect x="${x}" y="-20" width="7" height="20" fill="#d8a040"/>`).join('')}`;
+const monkey=()=>`${SH}<ellipse cx="0" cy="-28" rx="14" ry="18" fill="#8a5a3a"/><circle cy="-56" r="13" fill="#8a5a3a"/><circle cy="-54" r="8" fill="#e8c8a0"/><circle cx="-3" cy="-56" r="1.6" fill="#222"/><circle cx="3" cy="-56" r="1.6" fill="#222"/><path d="M12 -20q22 0 18 -24" stroke="#8a5a3a" stroke-width="4" fill="none"/>`;
+const lakeS=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="60" ry="14" fill="#5ab8e8"/>`;
+/* Story 1: The Secret Garden (18) */
+const A1=[
+ ()=>sky('#f6e8c0')+sun+ground('#d8c090',205)+G(200,246,1.0,mary())+cap('Mary is a lonely, unhappy girl.'),
+ ()=>sky('#a8b0b8')+houseS(80,80,240,'#b8a898')+G(200,246,.8,mary())+cap('She goes to live in a big, cold house.'),
+ ()=>roomB('#c8c0b8','#8a7a6a')+G(150,246,1.0,mary())+G(250,246,1.0,woman('#5a7a9a','#3a2a1a'),true)+say(250,72,'There\'s a secret garden…','#5a7a9a')+cap('A maid tells her about a locked garden.'),
+ ()=>wallB()+G(150,246,1.0,mary())+G(260,150,1,robin())+cap('She meets a friendly robin.'),
+ ()=>wallB()+G(150,246,1.0,mary())+keyS(250,230,1.4)+G(280,230,1,robin())+cap('The robin shows her an old key.'),
+ ()=>wallB(true)+G(160,246,1.0,mary())+cap('She finds a hidden door!'),
+ ()=>deadGarden()+G(200,246,1.0,mary())+cap('The garden looks dead.'),
+ ()=>deadGarden()+G(160,246,1.0,mary())+`<path d="M240 205q4 -16 8 -18q4 2 6 18" fill="#5ab85a"/>`+cap('But she sees small green shoots.'),
+ ()=>deadGarden()+G(130,246,1.0,mary())+G(260,246,1.0,dickon(),true)+G(320,246,.6,rabbit('#c9a06a'))+cap('She meets Dickon, a nature boy.'),
+ ()=>deadGarden()+G(130,246,1.0,mary())+G(250,246,1.0,dickon(),true)+`<path d="M180 205h120" stroke="#6a4a2a" stroke-width="6"/>`+cap('They work in the garden secretly.'),
+ ()=>nightB()+houseS(80,80,240,'#6a6a7a')+qm(200,60,'Crying?','#ffd24a',18)+G(200,246,.8,mary())+cap('One night she hears crying.','#2a2140'),
+ ()=>roomB('#c8c0b8','#8a7a6a')+bedS(220,205)+G(250,180,.8,colin())+G(120,246,1.0,mary())+cap('She finds her cousin Colin.'),
+ ()=>roomB('#c8c0b8','#8a7a6a')+bedS(220,205)+G(250,180,.8,colin())+G(120,246,1.0,mary())+say(120,72,'Come to the garden!','#7a6a9a')+cap('He thinks he is very ill.'),
+ ()=>liveGarden()+wheel(200,230)+G(200,196,.6,colin())+G(110,246,1.0,mary())+G(300,246,1.0,dickon(),true)+cap('They take Colin to the garden.'),
+ ()=>liveGarden()+G(200,246,1.0,colin())+G(110,246,1.0,mary())+G(300,246,1.0,dickon(),true)+cap('Colin stands up!'),
+ ()=>liveGarden()+G(160,246,1.0,colin())+G(240,246,1.0,mary())+G(300,150,1,robin())+cap('The garden is full of life.'),
+ ()=>liveGarden()+G(200,246,1.0,man('#3a3a5a','','#3a2a1a'))+G(300,246,1.0,colin(),true)+cap('Colin\'s father comes home.'),
+ ()=>liveGarden()+G(120,246,1.0,man('#3a3a5a','','#3a2a1a'))+G(200,246,1.0,colin())+G(260,246,1.0,mary())+G(320,246,1.0,dickon())+hrtS(200,70,1.5)+cap('Everyone is happy again.')
+];
+const ST1=[
+ [`Mary Lennox was a thin, angry girl. She lived in India with her rich parents, but they never had time for her. ${IF('When her parents died')}, Mary was sent to England to live with her uncle.`,`Where did Mary live first?`],
+ [`Her uncle's house was huge and cold, with a hundred rooms. Most of the doors were locked. Her uncle was always sad and travelled most of the time. Mary felt lonely and bored.`,`What was her uncle's house like?`],
+ [`Martha, a friendly maid, told her a secret. “There's a garden here, but nobody can go in. ${WL('After your aunt died')}, your uncle locked the door and buried the key.” Mary wanted to find that garden.`,`Why was the garden locked?`],
+ [`Every day Mary walked around the long walls of the gardens. One day a little robin sang to her from a tree. It hopped down and looked at her with bright eyes. Mary smiled for the first time.`,`Who sang to Mary?`],
+ [`${IF('While the robin was digging')} for worms, Mary saw something in the earth. It was an old, rusty key! “Is this the key to the secret garden?” she whispered.`,`What did Mary find?`],
+ [`A few days later, the wind blew the ivy on the wall. Mary saw a small wooden door behind the leaves. ${IF('As soon as she saw it')}, she put the key in the lock. It turned!`,`What did the wind show her?`],
+ [`Inside, the garden was grey and quiet. Old roses hung from the walls. Weeds covered the ground. Nobody looked after the garden for ten years. “Is everything dead?” Mary wondered.`,`What was the garden like inside?`],
+ [`Then she saw tiny green shoots coming out of the earth. “It's not dead! It's alive!” she cried. She pulled out the weeds with her hands ${WL('until it was')} too dark to see.`,`What did Mary see coming out of the earth?`],
+ [`Martha's brother Dickon came to help. He knew everything about nature. Birds, rabbits and squirrels were never afraid of him. He knew how to ${S('protect')} every animal's ${S('habitat')}.`,`Who was Dickon?`],
+ [`Mary and Dickon worked in the garden every day. They planted seeds and cut the dead branches. They didn't use any ${S('toxic')} sprays. “${WL('Before we plant')} new flowers, we must clean the soil,” said Dickon.`,`What did Mary and Dickon plant?`],
+ [`One stormy night, Mary heard someone crying in the house. ${IF('When she followed')} the sound, she found a room at the end of a long, dark corridor.`,`What did Mary hear one night?`],
+ [`In the bed lay a pale boy. It was her cousin Colin, her uncle's son. He never went out because he thought he was very ill. “I will die soon,” he said. “Nobody wants to see me.”`,`Who was the boy in the bed?`],
+ [`Mary told him about the robin, the key and the garden. “You need fresh air, not medicine,” she said. “${IF('When the spring comes')}, we'll take you there.” Colin's eyes became bright.`,`What did Mary tell Colin about?`],
+ [`${IF('As soon as the weather was')} warm, Mary and Dickon pushed Colin in his wheelchair to the garden. The trees were green and the flowers were opening. Colin could not believe his eyes.`,`How did Colin get to the garden?`],
+ [`Every day Colin came to the garden. He breathed fresh air and ate well. One afternoon, he held Dickon's arm and stood up. Then he took a step. “I can walk!” he shouted.`,`What did Colin do one afternoon?`],
+ [`Soon the garden was full of life. Bees flew from flower to flower, and the robin built a nest. The children felt strong and happy. Nature made them well.`,`What did the robin build?`],
+ [`${WL('After he came')} back from a long trip, Colin's father walked to the garden door. He heard children laughing inside. Then a boy ran out, straight into his arms. It was Colin!`,`Who came home?`],
+ [`The father cried with happiness. “The garden is alive again,” he said, “and so is my son.” From that day, the family looked after the garden together.`,`What did the family do from that day?`]
+];
+/* Story 2: The Empty Pot (12) */
+const A2=[
+ ()=>chinaB()+G(200,246,1.0,emperor('#d8a020'))+flower(300,205,'#f07ca0')+flower(330,205,'#ffd24a')+cap('The old Emperor loves flowers.'),
+ ()=>chinaB()+G(200,246,1.0,emperor('#d8a020'))+[100,140,260,300].map((x,i)=>G(x,246,.7,i%2?kidG('#c0392b'):kidB('#5a9ae8'))).join('')+cap('He gives every child a seed.'),
+ ()=>chinaB()+G(200,246,1.0,ping(0,0))+seedS(220,190)+cap('Ping gets a seed too.'),
+ ()=>roomB('#f6e8d0','#c9a06a')+potS(250,205,1.2)+G(140,246,1.0,ping(0,0))+cap('He plants it in a pot.'),
+ ()=>roomB('#f6e8d0','#c9a06a')+potS(250,205,1.2)+G(140,246,1.0,ping(0,0))+drop(250,150)+cap('He waters it every day.'),
+ ()=>roomB('#f6e8d0','#c9a06a')+potS(250,205,1.2)+G(140,246,1.0,ping(0,0))+qm(250,120,'Nothing!','#c0392b',18)+cap('Nothing grows.'),
+ ()=>roomB('#f6e8d0','#c9a06a')+potS(250,205,1.2)+G(130,246,1.0,ping(0,0))+G(320,246,1.0,oldMan('#7a5a3a'))+cap('His father says, “Be honest.”'),
+ ()=>chinaB()+[60,110,160,250,300,350].map((x,i)=>potS(x,205,.7,['#f07ca0','#ffd24a','#d33','#a05ab8','#f07ca0','#ffd24a'][i])).join('')+cap('Other children bring beautiful flowers.'),
+ ()=>chinaB()+potS(200,205,.9)+G(150,246,1.0,ping(0,0))+cap('Ping carries his empty pot.'),
+ ()=>chinaB()+potS(260,205,.9)+G(150,246,1.0,emperor('#d8a020'))+G(260,180,.6,ping(0,0))+cap('The Emperor stops at Ping.'),
+ ()=>chinaB()+G(150,246,1.0,emperor('#d8a020'))+G(250,246,1.0,ping(0,0),true)+say(150,72,'The seeds were cooked!','#d8a020')+cap('“All the seeds were cooked!”'),
+ ()=>chinaB()+G(200,246,1.0,ping(0,0))+`<path d="M184 128l6 -14l10 10l10 -10l6 14z" fill="#ffd24a"/>`+cap('Ping becomes the new Emperor.')
+];
+const ST2=[
+ [`Long ago in China, there was a boy called Ping. He loved flowers, and everything he planted grew beautifully. The old Emperor loved flowers too. He had no children, so he needed to choose the next emperor.`,`What did Ping love?`],
+ [`One day the Emperor called all the children of the country to the palace. He gave each child a seed. “${IF('When the spring comes')}, show me what you have grown,” he said. “The best one will be the next emperor.”`,`What did the Emperor give each child?`],
+ [`Ping was very excited. He held his seed carefully and ran home. “${WL('Before I plant')} it, I'll find the best pot and the richest soil,” he thought.`,`Where did Ping run?`],
+ [`He filled a pot with good soil and planted the seed. He put the pot in the sun. ${IF('Every time he passed')} it, he looked for a little green shoot.`,`Where did Ping put the pot?`],
+ [`He watered it every day. ${WL('After a month passed')}, nothing grew. He moved the seed into a bigger pot with better soil. He waited and waited. Still nothing grew.`,`What did Ping do every day?`],
+ [`${IF('When spring arrived')}, all the other children dressed in fine clothes and went to the palace with their flowers. Ping's pot was still empty. He was ashamed and did not want to go.`,`Was Ping's pot full or empty?`],
+ [`His father put his hand on Ping's shoulder. “You did your best,” he said. “Your best is good enough. Go to the Emperor and show him the truth.” So Ping went.`,`What did Ping's father say?`],
+ [`At the palace, there were hundreds of children with beautiful flowers: red, pink, yellow and purple. The Emperor walked slowly past them. He looked at every flower, but he did not smile.`,`What did the other children bring?`],
+ [`Ping stood at the back with his empty pot. Some children laughed at him. “Why did you bring an empty pot?” they asked. Ping looked down at the ground.`,`Where did Ping stand?`],
+ [`${IF('When the Emperor saw')} Ping, he stopped. “Why did you bring an empty pot?” he asked. Ping started to cry. “I'm sorry. I took care of it, but the seed didn't grow.”`,`What did the Emperor ask Ping?`],
+ [`The Emperor smiled. “I cooked all the seeds ${WL('before I gave')} them to you,” he said. “No seed could grow. All the other children changed their seeds. You were the only honest one.”`,`What had the Emperor done to the seeds?`],
+ [`“You will be the next emperor,” said the old Emperor. Ping became a wise and honest ruler. He ${S('protected')} the forests and the rivers of his country, and he never told a lie.`,`Who became the next emperor?`]
+];
+/* Story 3: The Hummingbird (12) */
+const A3=[
+ ()=>forestFire(0)+G(200,246,.8,deer())+G(300,246,.7,monkey())+hb(120,100)+cap('A big forest is full of animals.'),
+ ()=>forestFire(1)+cap('One day a fire starts.','#2a2140'),
+ ()=>forestFire(2)+G(120,246,.8,deer())+G(220,246,.7,monkey())+G(320,246,.6,lion())+cap('All the animals run away.','#2a2140'),
+ ()=>sky('#e8a878')+ground('#8a9a6a',205)+lakeS(200,220)+G(100,246,.8,lion())+G(300,246,.7,elephant())+cap('They stand by the lake and watch.'),
+ ()=>sky('#e8a878')+ground('#8a9a6a',205)+lakeS(200,220)+hb(200,170,1.2)+drop(220,200)+cap('A tiny hummingbird flies to the lake.'),
+ ()=>forestFire(2)+hb(200,100,1.2)+drop(210,130)+cap('She drops water on the fire.','#2a2140'),
+ ()=>sky('#e8a878')+ground('#8a9a6a',205)+lakeS(200,220)+hb(200,140,1.2)+G(310,246,.7,elephant())+cap('Again and again she flies.'),
+ ()=>sky('#e8a878')+ground('#8a9a6a',205)+G(110,246,.8,lion())+hb(250,140,1.2)+say(110,72,'What are you doing?','#a8582a')+cap('The lion laughs at her.'),
+ ()=>sky('#e8a878')+ground('#8a9a6a',205)+G(110,246,.8,lion())+hb(250,140,1.2)+say(250,90,'I\'m doing what I can.','#2fae7a')+cap('“I am doing what I can.”'),
+ ()=>sky('#e8a878')+ground('#8a9a6a',205)+lakeS(200,220)+G(150,246,.9,elephant())+`<path d="M170 200q30 -50 60 -70" stroke="#5ab8e8" stroke-width="6" fill="none"/>`+cap('The elephant fills his trunk.'),
+ ()=>forestFire(1)+G(100,246,.8,elephant())+G(200,246,.7,monkey())+G(300,246,.7,deer())+[120,220,320].map(x=>drop(x,120)).join('')+cap('Everyone helps.','#2a2140'),
+ ()=>forestFire(0)+hb(200,100,1.2)+G(120,246,.8,elephant())+G(300,246,.7,monkey())+cap('The forest is saved.')
+];
+const ST3=[
+ [`Deep in a South American forest lived thousands of animals: lions, elephants, monkeys, deer and colourful birds. It was a rich ${S('ecosystem')}. Every animal had its own ${S('habitat')}, and all of them needed the forest.`,`What animals lived in the forest?`],
+ [`One hot, dry summer, there was no rain for months. ${IF('While the animals were sleeping')}, a small fire started. The wind blew, and soon the fire was huge. Smoke filled the sky.`,`When did the fire start?`],
+ [`${IF('As soon as they smelt')} the smoke, all the animals ran out of the forest. The monkeys jumped from tree to tree. The deer ran as fast as they could. The big lion ran first.`,`Who ran first?`],
+ [`They stopped at the edge of a lake and watched their home burn. “Our forest will disappear,” cried the monkeys. “Many ${S('species')} will become ${S('extinct')}!” But nobody did anything.`,`Where did the animals stop?`],
+ [`Then a tiny hummingbird flew down to the lake. She took one drop of water in her small beak. It was only as big as a tear.`,`What did the hummingbird take?`],
+ [`She flew into the smoke and dropped the water on the fire. Then she flew back to the lake. She didn't stop ${WL('until she was')} very tired.`,`Where did she drop the water?`],
+ [`She flew to the lake and back, again and again. Her feathers became hot and black. The other animals watched her and shook their heads.`,`What happened to her feathers?`],
+ [`The lion laughed. “What are you doing, little bird? You can't put out this fire. You are too small. One drop of water is nothing!”`,`What did the lion say?`],
+ [`The hummingbird did not stop. ${IF('When she flew')} past the lion, she said, “I know I can't stop the fire alone. But I am doing what I can.” And she flew back into the smoke.`,`What did the hummingbird answer?`],
+ [`The animals were quiet. Then the elephant walked into the lake. He filled his long trunk with water. “${WL('Before it is')} too late, let's help her!” he said.`,`What did the elephant do?`],
+ [`The monkeys carried water in leaves. The deer kicked earth onto the flames. Even the lion helped. ${IF('When everyone worked')} together, the fire became smaller and smaller.`,`How did the monkeys carry water?`],
+ [`At last the fire went out. Part of the forest was black, but most of it was safe. ${WL('After the rain came')}, new plants grew. The animals never forgot the tiny bird who did what she could.`,`What happened after the rain came?`]
+];
+Object.assign(IC,{
+ garden:flower(28,66,'#f07ca0')+flower(52,66,'#ffd24a'), key:w74(keyS(0,0),1.6,26,40), robin:w74(robin(),1,40,62), wall:`<rect x="10" y="20" width="60" height="44" fill="#9a8a7a"/><path d="M10 28q30 10 60 0" stroke="#4a8a3a" stroke-width="8" fill="none"/>`,
+ weed:`<path d="M30 70q-4 -30 -16 -40M40 70v-50M50 70q4 -30 16 -40" stroke="#5a8a3a" stroke-width="4" fill="none"/>`, wheelchair:w74(wheel(0,0),.9,40,62),
+ seed:`<ellipse cx="40" cy="40" rx="16" ry="10" fill="#8a5a2b"/>`, pot:w74(potS(0,0,1),1.3,40,70), soil:`<path d="M10 60q30 -26 60 0z" fill="#6a4a2a"/>`, honest:w74(ping(0,0),.45,40,76),
+ hummingbird:w74(hummingbird(),1.4,40,46), smoke:smokeS(40,60,.8)
+});
+const GT='Mệnh đề trạng ngữ chỉ thời gian',GI='when / while / as soon as / before / after / until + mệnh đề. Mệnh đề thời gian đứng đầu câu thì có dấu phẩy. Nói về tương lai: mệnh đề thời gian dùng hiện tại đơn, không dùng will.';
+const X1=G8.ex({n:1,title:'The Secret Garden',
+ QA:[['Where did Mary live first?','In India.'],['What was her uncle\'s house like?','Huge and cold.'],['Why was the garden locked?','Her aunt died there.'],['Who sang to Mary?','A robin.'],['What did Mary find?','An old key.'],['Who was Dickon?','Martha\'s brother, a nature boy.'],['Who was the boy in the bed?','Her cousin Colin.'],['What did Colin do one afternoon?','He stood up and walked.'],['Who came home?','Colin\'s father.']],
+ b:{type:'tf',items:[['Mary was happy in India.',0,'Sai. She was lonely and angry.'],['The robin helped Mary find the key.',1,'Đúng.'],['Dickon used toxic sprays.',0,'Sai. They didn\'t use any.'],['Colin was really very ill.',0,'Sai. He only thought so.'],['Colin learned to walk in the garden.',1,'Đúng.']]},
+ gt:GT,gi:GI,h1:'Questions · True/False',h2:'Time clauses · Review',
+ g:[['______ her parents died, Mary went to England.','When','Until','While','Khi một việc xảy ra → When.'],['______ the robin was digging, Mary saw a key.','While','After','Until','Việc đang diễn ra → While.'],['______ she saw the door, she put the key in.','As soon as','Until','While','Ngay khi → As soon as.'],['She pulled weeds ______ it was too dark.','until','before','while','Cho đến khi → until.'],['______ we plant flowers, we must clean the soil.','Before','After','Until','Trước khi → Before.'],['When the spring ______, we\'ll take you.','comes','will come','came','Tương lai: mệnh đề thời gian dùng hiện tại.']],
+ g2:[['______ he came back, the father went to the garden.','After','Before','Until','Sau khi → After.'],['I\'ll call you as soon as I ______ home.','get','will get','got','Không dùng will sau as soon as.'],['Wait here ______ I come back.','until','while','after','Cho đến khi → until.'],['She was reading ______ the phone rang.','when','until','before','Đang làm thì việc khác xen vào → when.']],g2t:'More time clauses',g2i:'Chú ý dấu phẩy và thì của động từ.',
+ rt:'Review: Units 1–6',ri:'Ôn Unit 1–6.',rv:[['If you help, the garden ______ grow. (Unit 6)','will','is','does','will + V.'],['She found ______ old key. (Unit 5)','an','a','the','an + old.'],['______ did she find? – A key. (Unit 4)','What','Who','Where','Hỏi vật.'],['It was cold, ______ she was happy. (Unit 3)','but','so','or','Trái ý.']],
+ bonus:[['unsc',[['garden','khu vườn'],['robin','chim cổ đỏ'],['weed','cỏ dại']]],['sent',['When Mary found the key, she was happy.','Colin walked after he got stronger.','They worked until it was dark.']],['ch',[['When the spring comes, we will go.','When the spring will come, we go.','When the spring come, we will go.','Mệnh đề thời gian: hiện tại.'],['She waited until he came.','She waited until he will come.','She waited when until he came.','until + mệnh đề.'],['After he ate, he slept.','After he ate he, slept.','After, he ate he slept.','Dấu phẩy sau mệnh đề thời gian.']]]]});
+const X2=G8.ex({n:2,title:'The Empty Pot',
+ QA:[['What did Ping love?','Flowers.'],['What did the Emperor give each child?','A seed.'],['Where did Ping put the pot?','In the sun.'],['What did he do every day?','He watered it.'],['Was his pot full or empty?','Empty.'],['What did his father say?','“You did your best.”'],['What had the Emperor done to the seeds?','He cooked them.'],['Who became the next emperor?','Ping.']],
+ b:{type:'why',items:[['Why did the Emperor need to choose someone?','He had no children.','He was angry.','He wanted to travel.','Cảnh 1.'],['Why didn\'t the seed grow?','It was cooked.','Ping forgot to water it.','The pot was small.','Cảnh 11.'],['Why did Ping not want to go?','He was ashamed.','He was ill.','It was raining.','Cảnh 6.'],['Why did Ping become emperor?','He was honest.','He was the strongest.','His flower was the biggest.','Cảnh 11.']]},
+ gt:GT,gi:GI,h1:'Questions · Why? · Time clauses · Review',
+ g:[['When the spring ______, show me your flower.','comes','will come','came','Mệnh đề thời gian: hiện tại.'],['______ I plant it, I\'ll find the best pot.','Before','After','Until','Trước khi → Before.'],['Every time he ______ it, he looked for a shoot.','passed','passes','will pass','Quá khứ → passed.'],['______ a month passed, nothing grew.','After','Before','While','Sau khi → After.'],['When the Emperor ______ Ping, he stopped.','saw','sees','will see','Quá khứ.'],['I cooked the seeds ______ I gave them to you.','before','after','until','Trước khi → before.']],
+ rt:'Review: Story 1 + Unit 6',ri:'Ôn truyện 1 và Unit 6.',rv:[['______ the robin was digging, Mary saw a key. (Story 1)','While','Until','Before','While.'],['She worked ______ it was dark.','until','while','when','until.'],['If you are honest, you ______ win. (Unit 6)','will','are','do','will.'],['If the seed ______, I will be happy.','grows','will grow','grew','If + hiện tại.']],
+ bonus:[['order',[['The Empty Pot','The Emperor gave seeds → Ping watered his pot → Nothing grew → Ping became emperor']]],['ch',[['As soon as he got home, he planted it.','As soon as he will get home, he planted it.','As soon he got home, he planted it.','as soon as + quá khứ.'],['He waited until spring came.','He waited until spring will come.','He waited while until spring came.','until + mệnh đề.'],['Before he went, he cried.','Before he went he, cried.','Before, he went he cried.','Dấu phẩy.']]]]});
+const X3=G8.ex({n:3,title:'The Hummingbird and the Forest Fire',
+ QA:[['What animals lived in the forest?','Lions, elephants, monkeys and deer.'],['When did the fire start?','While the animals were sleeping.'],['Who ran first?','The lion.'],['Where did the animals stop?','At a lake.'],['What did the hummingbird take?','One drop of water.'],['What did the lion say?','“You can\'t put out this fire.”'],['What did the elephant do?','He filled his trunk with water.'],['What happened after the rain?','New plants grew.']],
+ b:{type:'vocab',items:[['Many animals lose their ______ when forests burn.','habitat','species','smoke','habitat = môi trường sống.'],['The tiger is an ______ animal. There are very few left.','endangered','extinct','toxic','endangered = có nguy cơ tuyệt chủng.'],['Dinosaurs are ______. None are alive today.','extinct','endangered','habitat','extinct = đã tuyệt chủng.'],['A forest is an ______: plants and animals live together.','ecosystem','extinction','pollution','ecosystem = hệ sinh thái.']]},
+ gt:GT,gi:GI,h1:'Questions · Words in a new context · Time clauses · Review',
+ g:[['______ the animals were sleeping, a fire started.','While','Until','Before','Đang diễn ra → While.'],['______ they smelt the smoke, they ran.','As soon as','Until','While','Ngay khi.'],['She didn\'t stop ______ she was tired.','until','when','after','until.'],['When she ______ past the lion, she spoke.','flew','flies','fly','Quá khứ.'],['______ it is too late, let\'s help!','Before','After','While','Trước khi.'],['______ the rain came, new plants grew.','After','Before','Until','Sau khi.']],
+ rt:'Review: Stories 1–2',ri:'Ôn truyện 1 và 2.',rv:[['I cooked the seeds ______ I gave them to you. (Story 2)','before','after','until','before.'],['When the spring ______, show me. (Story 2)','comes','will come','came','hiện tại.'],['______ she saw the door, she opened it. (Story 1)','As soon as','Until','While','As soon as.'],['She waited ______ he came.','until','while','when','until.']],
+ bonus:[['unsc',[['smoke','khói'],['lake','hồ'],['drop','giọt']]],['sent',['While they were sleeping, a fire started.','She didn\'t stop until she was tired.','I am doing what I can.']]]});
+const g1=G8.gram({n:1,h:'Time clauses (1)',gh:'when / while / as soon as',gt:'khi / trong khi / ngay khi',gl:['<mark class="g">When her parents died</mark>, Mary went to England.','<mark class="g">While the robin was digging</mark>, Mary saw a key.','<mark class="g">As soon as she saw it</mark>, she opened the door.'],wh:'before / after / until',wt:'trước / sau / cho đến khi',wl:['<mark class="w">Before we plant</mark> new flowers, we must clean the soil.','She pulled weeds <mark class="w">until it was</mark> dark.'],
+ extra:`<table class="ft"><tr><th>Liên từ</th><th>Nghĩa</th><th>Ví dụ</th></tr><tr><td>when</td><td>khi</td><td>When it rains, I stay home.</td></tr><tr><td>while</td><td>trong khi (đang)</td><td>While I was reading, he came.</td></tr><tr><td>as soon as</td><td>ngay khi</td><td>As soon as I get home, I'll call.</td></tr><tr><td>before / after</td><td>trước / sau khi</td><td>Wash your hands before you eat.</td></tr><tr><td>until</td><td>cho đến khi</td><td>Wait until I come.</td></tr></table>`,
+ rule:'Nói về tương lai, mệnh đề thời gian dùng <b>hiện tại đơn</b>: <span class="bad">✗ When the spring will come, …</span> <span class="good">✓ When the spring comes, we\'ll take you.</span>',
+ recap:'“<b>When the spring comes</b>, we\'ll take you there.”',recall:'Unit 6: <b>If you ask</b>, it <b>will help</b>. · Unit 5: <b>a</b> key → <b>the</b> key.'});
+const g2=G8.gram({n:2,h:'Time clauses (2): before / after',gh:'before',gt:'việc A trước việc B',gl:['I cooked the seeds <mark class="w">before I gave</mark> them to you.'],wh:'after',wt:'việc A sau việc B',wl:['<mark class="w">After a month passed</mark>, nothing grew.'],
+ rule:'Mệnh đề thời gian đứng <b>đầu</b> câu → có dấu phẩy. Đứng <b>sau</b> → không dấu phẩy.',
+ recap:'“<b>When the Emperor saw</b> Ping, he stopped.”',recall:'Story 1: <b>While the robin was digging</b>, Mary saw a key.'});
+const g3=G8.gram({n:3,h:'until / as soon as / while',gh:'while + V-ing',gt:'đang diễn ra',gl:['<mark class="g">While the animals were sleeping</mark>, a fire started.'],wh:'until',wt:'cho đến khi',wl:['She didn\'t stop <mark class="w">until she was</mark> very tired.'],
+ rule:'<b>not … until</b>: mãi đến khi … mới. She didn\'t stop until she was tired.',
+ recap:'“<b>As soon as they smelt</b> the smoke, they ran.”',recall:'Story 2: I cooked the seeds <b>before I gave</b> them to you.'});
+const READ={title:'Protecting Our Environment',
+ paras:[`Our planet is in danger. Air ${S('pollution')} from cars and factories makes people ill. ${S('Toxic')} chemicals go into rivers and kill fish. Every year, millions of tonnes of ${S('plastic rubbish')} end up in the ocean.`,
+ `When forests are cut down, animals lose their ${S('habitats')}. Many ${S('species')}, like the tiger and the saola in Viet Nam, are ${S('endangered')}. If we don't act, they will face ${S('extinction')}. Every species is important to the ${S('ecosystem')}.`,
+ `What can teenagers do? First, remember the ${S('3Rs')}: Reduce, Reuse and Recycle. Bring your own bottle and bag. Before you throw something away, think: can I use it again? Turn off the lights when you leave a room.`,
+ `You can also reduce your ${S('carbon footprint')}. Walk or cycle to school instead of going by motorbike. Join a group to ${S('plant trees')} or clean up a beach. Small actions, like the hummingbird's drops of water, can ${S('protect')} our planet.`],
+ gloss:'<b>chemical</b> hoá chất · <b>reduce</b> giảm · <b>recycle</b> tái chế · <b>saola</b> sao la',
+ fact:'The saola was discovered in Viet Nam in 1992. It is one of the rarest animals on Earth.',
+ art:gardenB()+[80,140].map(x=>bigTree(x,210,1.1,'#3f9a4a')).join('')+G(240,246,.9,kidB('#4a8ad8'))+G(320,246,.9,kidG('#c75b8a'))+`<path d="M220 180l-10 20" stroke="#6a4a2a" stroke-width="4"/>`+`<g transform="translate(330 140)"><path d="M-10 0l10 -20l10 20z" fill="#4fa05a"/><path d="M-8 -4l-6 -4M8 -4l6 -4" stroke="#4fa05a" stroke-width="3"/></g>`,
+ tf:[['Plastic rubbish ends up in the ocean.',1,'Đúng.'],['The saola is an endangered species.',1,'Đúng.'],['The 3Rs are Read, Rest and Run.',0,'Sai. Reduce, Reuse, Recycle.'],['Going by motorbike reduces your carbon footprint.',0,'Sai. Walking or cycling does.'],['Small actions can protect our planet.',1,'Đúng.']],
+ q:[['What happens when forests are cut down?','Animals lose their habitats.','More fish live.','The air gets cleaner.','Đoạn 2.'],['What should you do before you throw something away?','Think if you can use it again.','Burn it.','Buy a new one.','Đoạn 3.'],['How can you reduce your carbon footprint?','Walk or cycle to school.','Use more plastic.','Leave the lights on.','Đoạn 4.'],['Which animal is endangered in Viet Nam?','The saola.','The chicken.','The cat.','Đoạn 2.']]};
+const coverArt=`<rect width="400" height="280" fill="#d8f0d8"/><rect y="215" width="400" height="65" fill="#9ccf7a"/>${bigTree(60,230,1.3,'#3f9a4a')}${G(130,262,.8,mary())}${G(180,180,.9,robin())}${potS(240,262,.9)}${G(280,262,.8,ping(0,0))}${hb(350,110,1.3)}${fireS(350,262,.6)}`;
+var BOOK=G8.unit({unit:7,
+ cover:coverPage(coverArt,'Environmental Protection','Classic Tales · Lớp 8 · Unit 7 · 3 stories + reading',[['1 The Secret Garden','#3f9a4a'],['2 The Empty Pot','#c9743a'],['3 The Hummingbird and the Forest Fire','#2fae7a']]),
+ legend:`<span class="lg">when / while / as soon as</span><span class="lw">before / after / until</span>`,
+ wordsSpec:{unit:7,topic:'Environmental protection',keys:[['g','when / while / as soon as','khi / trong khi / ngay khi','<mark class="g">When her parents died</mark>, …'],['w','before / after / until','trước / sau / cho đến khi','… <mark class="w">until it was</mark> dark.']],
+  voc:[['garden','khu vườn','1'],['key','chìa khoá','1'],['robin','chim cổ đỏ','1'],['wall','bức tường','1'],['weed','cỏ dại','1'],['wheelchair','xe lăn','1'],['seed','hạt giống','2'],['pot','chậu','2'],['soil','đất trồng','2'],['honest','trung thực','2'],['hummingbird','chim ruồi','3'],['smoke','khói','3']],
+  again:'Unit 6: <b>If …, … will …</b> · Unit 5: <b>a / an / the</b> · Unit 4: <b>Wh-questions</b>.',
+  sgk:[['pollution','sự ô nhiễm'],['toxic','độc hại'],['habitat','môi trường sống'],['species','loài'],['endangered','có nguy cơ tuyệt chủng'],['extinction','sự tuyệt chủng'],['ecosystem','hệ sinh thái'],['carbon footprint','dấu chân carbon'],['plastic rubbish','rác nhựa'],['protect','bảo vệ'],['plant trees','trồng cây'],['3Rs','giảm, tái sử dụng, tái chế']],
+  prev:'Unit 6: lifestyle, maintain · Unit 5: tradition',
+  morals:[['Nature heals.','Thiên nhiên chữa lành.'],['Be honest, even when it is hard.','Hãy trung thực, kể cả khi khó khăn.'],['Do what you can.','Làm những gì bạn có thể.']]},
+ stories:[
+  {title:'The Secret Garden',T:ST1,A:A1,recall:'Unit 6: <b>If you ask</b> for a cottage, it <b>will give</b> us one.',moral:'Nature heals.',gram:g1,ex:X1},
+  {title:'The Empty Pot',T:ST2,A:A2,recall:'Story 1: <b>When the spring comes</b>, we\'ll take you there.',moral:'Be honest, even when it is hard.',gram:g2,ex:X2},
+  {title:'The Hummingbird and the Forest Fire',T:ST3,A:A3,recall:'Story 2: I cooked the seeds <b>before I gave</b> them to you.',moral:'Do what you can.',gram:g3,ex:X3}],
+ reading:READ,
+ chant:`<div class="ph"><span class="pn">Chant</span><h2>Before, after, until!</h2></div>
+<div class="chant"><p class="w">Before you go, <span>turn off the light!</span> <em>(tắt đèn)</em></p><p class="w">After you eat, <span>recycle it right!</span> <em>(bỏ vào thùng)</em></p><p class="g">When you see rubbish, <span>pick it up!</span> <em>(cúi nhặt)</em></p><p class="w">Don't stop until <span>the planet's clean!</span> <em>(giơ tay)</em></p></div>
+<div class="two"><div class="card"><h3>🎭 Ask and answer</h3><ol><li>A: What do you do before you leave a room?</li><li>B: I turn off the lights.</li><li>A: What will you do when you see plastic on the beach?</li><li>B: I will pick it up.</li></ol></div>
+<div class="card"><h3>💬 Think and say</h3><ol><li>When I go to school, I …</li><li>Before I throw something away, I …</li><li>As soon as I get home, I …</li><li>Name 3 endangered species.</li></ol></div></div>`,
+ review:[['Where did Mary go?','To her uncle\'s house in England.',1],['What did the robin show her?','A key.',1],['Who helped in the garden?','Dickon.',1],['What did Colin learn?','To walk.',1],['What did the Emperor give?','Seeds.',2],['Why didn\'t Ping\'s seed grow?','It was cooked.',2],['What did the other children do?','Changed their seeds.',2],['Who became emperor?','Ping.',2],['What started in the forest?','A fire.',3],['What did the hummingbird carry?','Drops of water.',3],['Who laughed at her?','The lion.',3],['Who helped first?','The elephant.',3]],
+ order:[['The Secret Garden','Mary found a key → She opened the garden → She met Colin → Colin walked'],['The Empty Pot','Ping got a seed → Nothing grew → He took the empty pot → He became emperor'],['The Hummingbird','A fire started → The animals ran → The bird carried water → Everyone helped']],
+ sessions:[['Buổi 1','The Secret Garden (18 cảnh) → when / while / as soon as / before / after / until → bài tập.'],['Buổi 2','Gọi nhớ truyện 1. The Empty Pot (12) → before / after → bài tập.'],['Buổi 3','Gọi nhớ truyện 1–2. The Hummingbird (12) → until / while → bài tập.'],['Buổi 4','Bài đọc Protecting Our Environment + R1, R2. Chant và hỏi đáp.'],['Buổi 5','Review cả unit.'],['90 phút','0–5 gọi nhớ · 5–45 đọc truyện · 45–80 bài tập · 80–90 ⭐.'],['Ôn giãn cách','Cuối buổi: nói 1 câu “Before I …”. Đầu buổi sau: 5 câu chọn liên từ. Sau 1 tuần: viết 3 việc bảo vệ môi trường bằng câu có when/before. Sau 3–4 tuần: Review.']],
+ rotNote:'Unit này dùng True/False, Why?, Words in a new context. Từ SGK môi trường tập trung ở truyện 3 và bài đọc.'});
+
+/* ---------- render + navigation ---------- */
+(function(){
+let {P,NM,CL}=BOOK;
+if(window.MODE==='student'){const k=NM.indexOf('Giáo viên');if(k>=0){P=P.slice(0,k);NM=NM.slice(0,k);CL=CL.slice(0,k)}}
+const book=document.getElementById('book'),dots=document.getElementById('dots'),pg=document.getElementById('pg');
+book.innerHTML=P.map((h,i)=>`<section class="sheet far ${CL[i]}" aria-label="${NM[i]}"><div class="paper">${h}</div></section>`).join('');
+dots.innerHTML=P.map((_,i)=>`<button data-go="${i}" title="${NM[i]}" aria-label="${NM[i]}"></button>`).join('');
+let cur=0;
+function show(n){
+  cur=Math.max(0,Math.min(P.length-1,n));
+  [...book.children].forEach((s,j)=>{s.className='sheet '+(CL[j]||'')+' '+(j<cur?'past':j===cur?'cur':j===cur+1?'next':'far');s.setAttribute('aria-hidden',j===cur?'false':'true')});
+  [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===cur));
+  pg.textContent=(cur+1)+' / '+P.length+' · '+NM[cur];
+}
+window.show=show;show(0);
+document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('prev').onclick=()=>show(cur-1);
+dots.onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.go)};
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+let sx=0,sy=0,sOk=false;
+book.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;sOk=!e.target.closest('input,textarea,.ml,.tile')},{passive:true});
+
+document.getElementById('fs').onclick=()=>{try{const d=document,e=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement){const r=(d.exitFullscreen||d.webkitExitFullscreen).call(d);r&&r.catch&&r.catch(()=>{})}else{const r=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);r&&r.catch&&r.catch(()=>{})}}catch(_){}};
+})();
+/* ---------- exercise logic ---------- */
+function score(el){const ex=el.closest('.ex');if(!ex)return;const all=ex.querySelectorAll('.q,.build').length,done=ex.querySelectorAll('.q.done,.build.done').length;ex.querySelector('.sc').textContent=done+' / '+all}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.opts button');
+  if(b){const q=b.closest('.q');if(q.classList.contains('done')||b.classList.contains('no'))return;const fb=q.querySelector('.fb');
+    if(+b.dataset.k===+q.dataset.a){q.classList.add('done');b.classList.add('ok');fb.className='fb good';fb.textContent='✔ '+q.dataset.why}
+    else{b.classList.add('no');fb.className='fb bad';fb.textContent='✘ Chưa đúng, thử lại nhé!'}
+    score(q);return}
+  const t=e.target.closest('.tile');
+  if(t){const bd=t.closest('.build');if(bd.classList.contains('done'))return;
+    const slots=bd.querySelector('.slots'),pool=bd.querySelector('.pool'),fb=bd.querySelector('.fb');
+    if(t.parentNode===pool)slots.appendChild(t);else pool.appendChild(t);
+    if(!pool.children.length){const got=[...slots.children].map(x=>x.textContent).join(bd.dataset.join);
+      if(got===bd.dataset.ans){bd.classList.add('done');fb.className='fb good';fb.textContent='✔ '+bd.dataset.ans}
+      else{fb.className='fb bad';fb.textContent='✘ Chưa đúng, bấm vào ô để bỏ ra rồi xếp lại.'}}
+    else{fb.textContent='';fb.className='fb'}
+    score(bd)}
+});
+(function(){
+ const NS='http://www.w3.org/2000/svg';
+ const P=(el,box,side)=>{const r=el.getBoundingClientRect();return [(side==='r'?r.right:r.left)-box.left,r.top+r.height/2-box.top]};
+ const mk=(ex,x1,y1,x2,y2,cls)=>{const l=document.createElementNS(NS,'line');l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);l.setAttribute('class',cls);ex.querySelector('.lines').appendChild(l);return l};
+ function check(ex,a,b){
+  if(a.dataset.w===b.dataset.w){
+   const box=ex.querySelector('.mt').getBoundingClientRect();const [x1,y1]=P(a,box,'r'),[x2,y2]=P(b,box,'l');
+   mk(ex,x1,y1,x2,y2,'ln ok');a.classList.remove('sel');a.classList.add('ok');b.classList.add('ok');
+   const tot=ex.querySelectorAll('.mr').length,n=ex.querySelectorAll('.mr.ok').length;
+   ex.querySelector('.sc').textContent=n+' / '+tot;const fb=ex.querySelector('.fb');fb.className='fb good';fb.textContent=n===tot?'✔ Giỏi lắm! Nối đúng hết.':'';
+  }else{b.classList.add('no');a.classList.add('no');setTimeout(()=>{b.classList.remove('no');a.classList.remove('no')},450)}
+ }
+ let drag=null;
+ document.addEventListener('pointerdown',e=>{const a=e.target.closest('.ml');if(!a||a.classList.contains('ok'))return;const ex=a.closest('.mex');
+  ex.querySelectorAll('.ml.sel').forEach(x=>x.classList.remove('sel'));a.classList.add('sel');
+  const box=ex.querySelector('.mt').getBoundingClientRect();const [x1,y1]=P(a,box,'r');drag={ex,a,l:mk(ex,x1,y1,x1,y1,'ln tmp'),box,moved:false}});
+ document.addEventListener('pointermove',e=>{if(!drag)return;drag.moved=true;drag.l.setAttribute('x2',e.clientX-drag.box.left);drag.l.setAttribute('y2',e.clientY-drag.box.top)});
+ const end=(e,cancel)=>{if(!drag)return;const d=drag;drag=null;d.l.remove();if(cancel||!d.moved)return;
+  const t=document.elementFromPoint(e.clientX,e.clientY),b=t&&t.closest('.mr');if(b&&d.ex.contains(b)&&!b.classList.contains('ok'))check(d.ex,d.a,b)};
+ document.addEventListener('pointerup',e=>end(e,false));document.addEventListener('pointercancel',e=>end(e,true));
+ document.addEventListener('click',e=>{const b=e.target.closest('.mr');if(!b||b.classList.contains('ok'))return;const ex=b.closest('.mex'),a=ex&&ex.querySelector('.ml.sel');if(a)check(ex,a,b)});
+})();
+
+(()=>{if(window.__imm)return;window.__imm=1;
+const SEL='button,a,input,textarea,select,label,canvas,svg a,.ml,.mr,.tile,.build,.q,.ex,.mex,.opts,.card,.chip,.clr,.gb,.line,.match,.slot,.tb,.w,.yrow,.read,.reset,.pc,#sheet,#nav,nav';
+const st=document.createElement('style');st.textContent='body.imm #nav,body.imm nav.bar,body.imm #fs,body.imm #note{display:none!important}body.imm .paper{padding-bottom:16px!important}#immTip{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:300;background:#000b;color:#fff;font:600 14px system-ui,sans-serif;padding:8px 14px;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .3s}#immTip.on{opacity:1}';document.head.appendChild(st);
+const tip=document.createElement('div');tip.id='immTip';document.body.appendChild(tip);let tt;
+document.addEventListener('click',e=>{if(e.target.closest(SEL))return;const s=window.getSelection&&String(getSelection());if(s)return;
+const on=document.body.classList.toggle('imm');tip.textContent='Chạm 1 lần để hiện lại nút';tip.classList.toggle('on',on);clearTimeout(tt);tt=setTimeout(()=>tip.classList.remove('on'),1600);
+try{const d=document,de=d.documentElement,fe=d.fullscreenElement||d.webkitFullscreenElement;let r;if(on&&!fe){const f=de.requestFullscreen||de.webkitRequestFullscreen;r=f&&f.call(de)}else if(!on&&fe){const x=d.exitFullscreen||d.webkitExitFullscreen;r=x&&x.call(d)}r&&r.catch&&r.catch(()=>{})}catch(_){}});})();
+(()=>{const W=document.createTreeWalker(document.body,4);let n;while(n=W.nextNode()){const v=n.nodeValue;if(v.indexOf('Vuốt')<0)continue;n.nodeValue=v.replace('Vuốt sang trái hoặc bấm ▶ để lật trang','Bấm ▶ để lật trang · chạm 1 lần để ẩn nút').replace('Vuốt sang trái để lật trang.','Bấm › để lật trang, chạm 1 lần để ẩn nút.')}})();
+</script><a id="homeBtn" href="../index.html" aria-label="Mục lục">☰</a><style>#homeBtn{position:fixed;top:calc(8px + env(safe-area-inset-top));left:8px;z-index:250;width:40px;height:40px;border-radius:12px;background:#12163fcc;color:#fff;font:20px/40px system-ui;text-align:center;text-decoration:none}body.imm #homeBtn{display:none}</style></body></html>

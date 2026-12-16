@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lớp 9 · Unit 3 – Healthy Living for Teens (Florence Nightingale · Edward Jenner · The Belly and the Members)</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap"><style>:root{--ink:#2a2140;--paper:#fff8e8;--gold:#e9a820;--indigo:#232a63;--teal:#1f8a8a;--rose:#c75b8a;--hl:#ffe27a;--g:#ffd1e3;--w:#c8efe3}
+html,body{margin:0;height:100%;background:#12163f;overflow:hidden;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:'Baloo 2','Nunito',system-ui,sans-serif;margin:0;line-height:1.15}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#book{position:fixed;inset:0;perspective:2800px;background:#12163f}
+.sheet{position:absolute;inset:0;transform-origin:left center;backface-visibility:hidden;will-change:transform}
+.sheet.cur{transform:none;opacity:1;z-index:10;transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity 0s;box-shadow:0 0 40px #0008}
+.sheet.next{transform:none;opacity:1;z-index:5;pointer-events:none}
+.sheet.past{transform:rotateY(-112deg);opacity:0;z-index:30;pointer-events:none;transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .25s ease .65s;box-shadow:14px 0 50px #000a}
+.sheet.far{opacity:0;visibility:hidden;z-index:1;pointer-events:none}
+.paper{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:16px 20px calc(78px + env(safe-area-inset-bottom));background:var(--paper);background-image:linear-gradient(90deg,#0002 0,#0000 14px)}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:100;display:flex;align-items:center;gap:10px;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#12163fe6;backdrop-filter:blur(6px)}
+#nav button{background:#ffffff1f;color:#fff;border:0;border-radius:12px;min-width:48px;height:42px;font-size:20px}
+#nav button:active{background:#ffffff40}
+#dots{display:flex;gap:5px;align-items:center;flex-wrap:wrap;max-width:60vw;justify-content:center}
+#dots button{min-width:0;width:11px;height:11px;border-radius:50%;padding:0;background:#ffffff44}
+#dots button.on{background:var(--gold);transform:scale(1.35)}
+#pg{color:#fff;font-weight:800;font-size:14px;min-width:120px;text-align:center}
+@media (max-width:640px){#dots{display:none}}
+.ph{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ph h2{font-size:clamp(24px,3.4vw,38px);color:var(--indigo)}
+.ph .pn{font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--rose)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-weight:800;font-size:14px;margin:0 0 12px}
+.legend span{padding:3px 10px;border-radius:99px}
+.lg{background:var(--g)}.lw{background:var(--w)}
+.cover{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;margin:-16px -20px;padding:20px 20px 80px;background:radial-gradient(ellipse at 50% 30%,#3b4399,#171b4a 70%)}
+.cover svg{width:min(72vw,520px)}
+.cover h1{font-size:clamp(34px,6vw,64px);color:#ffd24a;text-shadow:0 3px 0 #0006}
+.cover .sub{font-size:clamp(16px,2.2vw,24px);margin-top:6px;opacity:.92}
+.cover .hint{margin-top:18px;font-size:15px;opacity:.75}
+.cover .tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.cover .tags b{padding:5px 14px;border-radius:99px;font-size:15px}
+.keys{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-bottom:16px}
+.key{border-radius:20px;padding:16px 18px;box-shadow:0 3px 12px #0002}
+.key.g{background:var(--g)}.key.w{background:var(--w)}
+.key .big{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:clamp(24px,3.6vw,40px);font-weight:800}
+.key .use{font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+.key .eg{font-size:clamp(16px,2vw,21px);margin-top:6px}
+.words{display:grid;gap:10px;grid-template-columns:repeat(6,1fr)}
+.word{background:#fff;border-radius:16px;padding:8px 6px 10px;text-align:center;box-shadow:0 2px 8px #0002}
+.word svg{width:64px;height:64px}
+.word b{display:block;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:clamp(16px,2vw,22px)}
+.word span{font-size:clamp(13px,1.5vw,16px);opacity:.8}
+.recall{margin-top:16px;background:#fff3c4;border:2px dashed var(--gold);border-radius:16px;padding:10px 14px;font-size:clamp(15px,1.8vw,19px)}
+@media (max-width:760px){.keys{grid-template-columns:1fr}.words{grid-template-columns:repeat(3,1fr)}}
+.story{display:grid;gap:14px;grid-template-columns:1fr}
+.scene{background:#fff;border-radius:18px;box-shadow:0 3px 14px #0002;overflow:hidden;display:flex;flex-direction:column}
+.scene svg{width:100%;display:block;background:#bfe6f5}
+.scene .tx{padding:6px 14px 12px}
+.scene p{margin:5px 0;font-size:clamp(15px,1.78vw,20px);line-height:1.42}
+.scene mark{padding:1px 4px;border-radius:6px;font-weight:800}
+mark.g{background:var(--g)}mark.w{background:var(--w)}
+mark.sg{background:transparent!important;color:#0b57b8;font-weight:800;border-bottom:3px solid #2f8cf0;border-radius:0;padding:0 1px}
+.scene .qq{font-size:clamp(14px,1.6vw,17px);background:#eef0ff;border-radius:12px;padding:6px 10px;font-weight:700;color:var(--indigo)}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--indigo);color:#fff;font-weight:800;font-size:15px;margin-right:6px}
+@media (orientation:landscape) and (min-width:820px){.story{grid-template-columns:repeat(3,1fr)}}
+@media (orientation:portrait) and (min-width:600px){.scene{flex-direction:row}.scene svg{width:46%;flex:none;height:auto}.scene .tx{flex:1;align-self:center}}
+.chant{background:linear-gradient(135deg,#fff,#fff3d6);border-radius:22px;padding:18px 22px;box-shadow:0 3px 14px #0002}
+.chant p{margin:8px 0;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:600;font-size:clamp(20px,3vw,32px)}
+.chant em{font-family:'Nunito',system-ui,sans-serif;font-style:normal;font-size:14px;opacity:.65;font-weight:700;margin-left:8px}
+.chant .g{color:var(--rose)}.chant .w{color:var(--teal)}
+.two{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-top:16px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 3px 12px #0002}
+.card ol{margin:6px 0 0;padding-left:24px;font-size:clamp(16px,1.9vw,20px);line-height:1.6}
+.gr{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media (max-width:760px){.gr{grid-template-columns:1fr}}
+.gc{border-radius:20px;padding:14px 18px;box-shadow:0 3px 12px #0002}
+.gc.g{background:var(--g)}.gc.w{background:var(--w)}
+.gc h3{font-size:clamp(22px,3vw,32px)}
+.gc .tg{font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.gc ul{margin:8px 0 0;padding-left:20px;font-size:clamp(15px,1.8vw,19px);line-height:1.55}
+.gc li{margin-bottom:6px}
+.rule{margin:14px 0;background:var(--indigo);color:#fff;border-radius:16px;padding:12px 18px;font-size:clamp(16px,2vw,21px);font-weight:700}
+.rule b{color:#ffd24a}
+table.ft{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px #0002;font-size:clamp(15px,1.8vw,19px)}
+table.ft th,table.ft td{padding:8px 12px;border-bottom:1px solid #eadfc3;text-align:left}
+table.ft th{background:#efe6cc}
+.bad{color:#b3261e}.good{color:#1c7a3d}
+.ex{background:#fff;border-radius:20px;padding:14px 18px 18px;margin-bottom:16px;box-shadow:0 3px 12px #0002}
+.ex h3{font-size:clamp(20px,2.6vw,28px);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 4px;border-radius:10px;background:var(--indigo);color:#fff;font-size:20px}
+.sc{margin-left:auto;font-family:'Nunito',system-ui,sans-serif;font-size:15px;font-weight:800;background:#eef0ff;border-radius:99px;padding:2px 12px;color:var(--indigo)}
+.ins{margin:4px 0 10px;opacity:.8;font-size:15px}
+.q{padding:10px 0;border-top:1px dashed #d8cdb0;font-size:clamp(16px,1.9vw,20px)}
+.q p{margin:0 0 8px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{border:2px solid #d9cfe9;background:#faf7ff;border-radius:12px;padding:8px 14px;color:var(--ink);font-weight:700;min-height:44px}
+.opts button.ok{background:#c8efd2;border-color:#2e9a54}
+.opts button.no{background:#ffd9d6;border-color:#d1493f;opacity:.6}
+.fb{min-height:20px;font-size:15px;font-weight:700;margin-top:6px}
+.fb.good{color:#1c7a3d}.fb.bad{color:#b3261e}
+.build{padding:10px 0;border-top:1px dashed #d8cdb0;display:grid;grid-template-columns:190px 1fr;column-gap:14px;align-items:center}
+.bh{grid-row:1/3}.build .slots,.build .pool,.build .fb{grid-column:2}
+@media (max-width:640px){.build{grid-template-columns:1fr}.bh{grid-row:auto}.build .slots,.build .pool,.build .fb{grid-column:1}}
+.bh{display:flex;align-items:center;gap:10px;font-weight:700}
+.bh svg{width:44px;height:44px}
+.slots,.pool{display:flex;gap:6px;flex-wrap:wrap;min-height:48px;align-items:center}
+.slots{border-bottom:3px solid var(--gold);margin-bottom:8px;padding-bottom:4px}
+.tile{border:0;background:var(--indigo);color:#fff;border-radius:10px;padding:8px 13px;font-weight:800;font-size:clamp(16px,2vw,21px);min-height:44px;min-width:40px;box-shadow:0 3px 0 #0005}
+.slots .tile{background:var(--teal)}
+.build.done .slots .tile{background:#2e9a54}
+.tc h3{margin:18px 0 6px;color:var(--indigo)}
+.tc{font-size:clamp(15px,1.8vw,19px);line-height:1.55}
+.tc table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #0002;margin:6px 0}
+.tc td,.tc th{padding:6px 10px;border-bottom:1px solid #eadfc3;text-align:left;vertical-align:top}
+.tc th{background:#efe6cc;white-space:nowrap}
+.vi{font-size:clamp(13px,1.5vw,16px);color:#6b6480;font-style:italic;margin:2px 0 8px;line-height:1.4}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:70px;position:relative}.mcol{display:grid;gap:7px;align-content:start}
+.mt button{border:2px solid #d9cfe9;background:#faf7ff;border-radius:12px;padding:8px 12px;color:var(--ink);font-weight:700;font-size:clamp(13px,1.55vw,17px);min-height:44px;text-align:left}
+.mt button.sel{border-color:#7a4fd0;background:#ece3ff}.mt button.ok{background:#c8efd2;border-color:#2e9a54}.mt button.no{background:#ffd9d6;border-color:#d1493f}
+.mt b{opacity:.6;margin-right:4px}
+.mt .lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.ln{stroke-width:5;stroke-linecap:round;fill:none}.ln.ok{stroke:#2e9a54;opacity:.85;stroke-dasharray:600;animation:dr .35s ease-out}.ln.tmp{stroke:#7a4fd0;opacity:.8}
+@keyframes dr{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+.mt .ml{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.mt .ml.s1{border-left:7px solid #1f8a8a}.mt .ml.s2{border-left:7px solid #c75b8a}.mt .ml.s3{border-left:7px solid #e9a820}
+.mt .ml.ok,.mt .mr.ok{background:#c8efd2;border-color:#2e9a54}
+.choose .opts{flex-direction:column;align-items:stretch}.choose .opts button{text-align:left}
+.recap{border:2px dashed #b9a7e0;background:#faf7ff;border-radius:14px;padding:8px 14px;margin:8px 0;font-size:clamp(14px,1.7vw,18px)}.recap b{color:#6a3fb5}
+.stg{display:block;font-size:11px;opacity:.7;font-style:normal;margin-top:2px}
+.bonus{border:2px solid #e9a820}.bonus .tag{background:#e9a820;color:#3a2b00}
+.moral{margin:10px 4px 2px;padding:10px 16px;border-radius:16px;background:#fff3c4;border:2px dashed #e0a800;font-weight:800;font-size:1.12em;text-align:center;color:#6b4a00;break-inside:avoid}
+.saying{margin:10px 4px 0;padding:10px 14px;border-radius:14px;background:#eaf6ff;border:2px solid #bfe0f7;font-size:.95em;line-height:1.6}.saying b{color:#1f6aa5}
+.sgk{margin:10px 4px 0;padding:10px 14px;border-radius:14px;background:#eef5ff;border:2px solid #bcd6fa;font-size:.95em;line-height:1.7}.sgk>b{color:#0b57b8}
+.read{background:#fff;border-radius:20px;padding:16px 22px;box-shadow:0 3px 12px #0002;margin-bottom:16px;display:grid;grid-template-columns:1fr 34%;gap:18px;align-items:start}
+.read p{font-size:clamp(16px,1.9vw,20px);line-height:1.65;margin:0 0 10px;text-indent:1.4em}
+.read svg{width:100%;border-radius:14px;background:#bfe6f5}
+.read .fact{background:#f2f7ff;border-radius:12px;padding:8px 12px;font-size:clamp(14px,1.6vw,17px);margin-top:10px}
+@media (max-width:760px){.read{grid-template-columns:1fr}}
+.gl{font-size:clamp(14px,1.6vw,17px);color:#4a4466;margin-top:6px}.gl b{color:#0b57b8}
+</style><style>@media print{
+ @page{size:A4;margin:10mm}
+ html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #nav{display:none!important}
+ #book{position:static!important;perspective:none!important;background:none!important}
+ .sheet{position:relative!important;inset:auto!important;opacity:1!important;visibility:visible!important;transform:none!important;box-shadow:none!important;transition:none!important;page-break-after:always;break-after:page;will-change:auto!important;backface-visibility:visible!important}
+ .sheet:last-child{page-break-after:auto!important}
+ .paper{height:auto!important;overflow:visible!important;padding:0!important;background:#fff!important}
+ .cover{margin:0!important;min-height:250mm;background:#fff8e8!important;color:#232a63!important;padding:10mm!important}
+ .cover svg{background:#232a63;border-radius:24px;padding:8px}
+ .cover h1{color:#c75b8a!important;text-shadow:none!important}
+ .scene,.ex,.card,.key,.gc,.word,.read{box-shadow:none!important;border:1.5px solid #cfc3a3}
+ .scene{break-inside:avoid}.q,.build{break-inside:avoid}
+ .opts button::before{content:"○ "}
+ .opts button{background:#fff!important;border:1.5px solid #888!important}
+ .tile{background:#fff!important;color:#222!important;border:1.5px solid #555!important;box-shadow:none!important}
+ .slots{min-height:42px!important;border-bottom:1.5px solid #555!important}
+ .sc{display:none!important}.fb{display:none!important}
+ .ph h2{font-size:28px}.ph{break-after:avoid;page-break-after:avoid}
+ .story{gap:5mm!important}
+ .scene{flex-direction:row!important}.scene svg{width:46%!important;flex:none}.scene .tx{flex:1;align-self:center}
+ .scene p{font-size:17px!important}.scene .qq{font-size:14px!important}
+ .story{grid-template-columns:1fr!important}
+ .ex{break-inside:avoid!important;margin-bottom:5mm;padding:8px 14px!important}
+ .words{gap:10px}.word svg{width:70px;height:70px}.word b{font-size:20px}.word span{font-size:14px}
+ .q{display:flex!important;flex-wrap:wrap;align-items:center;gap:2px 14px;padding:3px 0!important}
+ .q>p{flex:1 1 50%;margin:2px 0!important}.opts{flex:0 1 auto}
+ .opts button{min-height:28px!important;padding:2px 10px!important;font-size:15px}
+ .choose .q{display:block!important}.choose .opts{flex-direction:column;align-items:flex-start}
+ .mt .lines{display:none}.mt{gap:36px}.mt button{font-size:14px!important;min-height:28px!important;padding:2px 8px!important;background:#fff!important;border:1.5px solid #888!important}.mcol{gap:3px!important}
+ .mt .ml::after{content:"  ○";float:right}.mt .mr::before{content:"○  "}
+ .build{padding:2px 0!important}.slots{min-height:26px!important}.bh svg{width:34px!important;height:34px!important}
+ .bonus{break-inside:avoid}
+ .read{grid-template-columns:1fr 30%!important;box-shadow:none!important}.read p{font-size:16px!important}
+ .zx .paper{zoom:.78}.zs .paper{zoom:.9}
+}
+</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Classic Tales"><link rel="apple-touch-icon" href="../icon.png"></head><body>
+<div id="book"></div><nav id="nav"><button id="prev" aria-label="Trang trước">◀</button><div id="dots"></div><span id="pg"></span><button id="next" aria-label="Trang sau">▶</button><button id="fs" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></nav>
+<script>window.MODE="all";
+/* ===== Classic Tales lớp 8 – shared library (same engine as lớp 6–7) ===== */
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const G=(x,y,s,i,f)=>`<g transform="translate(${x} ${y}) scale(${f?-s:s} ${s})">${i}</g>`;
+const SH=`<ellipse rx="24" ry="5" fill="#0003"/>`;
+const spark=(x,y,r=7,c='#ffd24a')=>`<path d="M${x} ${y-r}L${x+r*.3} ${y-r*.3}L${x+r} ${y}L${x+r*.3} ${y+r*.3}L${x} ${y+r}L${x-r*.3} ${y+r*.3}L${x-r} ${y}L${x-r*.3} ${y-r*.3}Z" fill="${c}"/>`;
+const svg=(w,h,i)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${i}</svg>`;
+/* caption on picture (white box so it is readable on any background) */
+const cap=(t,c='#2a2140')=>{const f=t.length>34?13:t.length>26?15:17,w=Math.min(380,t.length*f*.52+24);return `<rect x="10" y="10" width="${w}" height="${f+14}" rx="9" fill="#fffffff0"/><text x="22" y="${f+17}" font-family="Nunito,sans-serif" font-size="${f}" font-weight="800" fill="${c}">${esc(t)}</text>`};
+const say=(x,y,t,c='#2a2140')=>{const w=t.length*7.4+20;return `<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-16" width="${w}" height="26" rx="13" fill="#fff" stroke="${c}" stroke-width="2"/><text y="3" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" font-weight="800" fill="${c}">${esc(t)}</text></g>`};
+/* ---------- people (origin = feet) ---------- */
+const SKIN='#e3a273';
+const man=(c,hat='',hair='#4a3a2a',skin=SKIN,legs='#4a3a2a')=>`${SH}<rect x="-13" y="-42" width="11" height="40" rx="5" fill="${legs}"/><rect x="2" y="-42" width="11" height="40" rx="5" fill="${legs}"/><rect x="-15" y="-5" width="14" height="7" rx="3.5" fill="#2b1f14"/><rect x="1" y="-5" width="14" height="7" rx="3.5" fill="#2b1f14"/><rect x="-18" y="-80" width="36" height="42" rx="12" fill="${c}"/><rect x="-29" y="-76" width="11" height="32" rx="5.5" fill="${skin}"/><rect x="18" y="-76" width="11" height="32" rx="5.5" fill="${skin}"/><circle cy="-94" r="17" fill="${skin}"/><path d="M-17 -96a17 17 0 0 1 34 0q-17 -9 -34 0z" fill="${hair}"/><circle cx="-6" cy="-95" r="2" fill="#2b1b17"/><circle cx="6" cy="-95" r="2" fill="#2b1b17"/><path d="M-6 -88q6 5 12 0" stroke="#7a3b1e" stroke-width="2" fill="none" stroke-linecap="round"/>${hat}`;
+const woman=(c,h,skin=SKIN)=>`${SH}<path d="M-22 -2L-15 -74h30L22 -2z" fill="${c}"/><path d="M-12 -2L-8 -52h16l4 50z" fill="#fff" opacity=".35"/><rect x="-27" y="-72" width="10" height="30" rx="5" fill="${skin}"/><rect x="17" y="-72" width="10" height="30" rx="5" fill="${skin}"/><circle cy="-90" r="16" fill="${skin}"/><path d="M-19 -90a19 19 0 0 1 38 0v8q-19 -14 -38 0z" fill="${h}"/><rect x="-20" y="-92" width="8" height="28" rx="4" fill="${h}"/><rect x="12" y="-92" width="8" height="28" rx="4" fill="${h}"/><circle cx="-5" cy="-88" r="2" fill="#2b1b17"/><circle cx="5" cy="-88" r="2" fill="#2b1b17"/><path d="M-6 -81q6 6 12 0" stroke="#7a3b1e" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+const beard=(c='#e4e4ea',l=26)=>`<path d="M-13 -88q13 ${l} 26 0q-13 7 -26 0z" fill="${c}"/>`;
+const kidB=(c,hair='#4a3a2a',hat='')=>`<g transform="scale(.74)">${man(c,hat,hair)}</g>`;
+const kidG=(c,hair='#6b3a1e')=>`<g transform="scale(.74)">${woman(c,hair)}</g>`;
+const crownStr='<path d="M-14 -106l4 -14l6 8l4 -10l4 10l6 -8l4 14z" fill="#ffd24a"/>';
+const tiara='<path d="M-10 -104l2 -12l6 7l2 -9l2 9l6 -7l2 12z" fill="#ffd24a"/>';
+const oldMan=(c='#7a6a5a',hat='')=>man(c,hat,'#dddddd')+beard();
+const oldWoman=(c='#8a5aa0')=>woman(c,'#e4e4ea');
+const king=(c='#7a2a8a')=>man(c,crownStr,'#cfcfcf')+beard('#cfcfcf',18);
+const emperor=(c='#b8322a')=>man(c,crownStr,'#2a2a2a');
+const queen=(c='#7a2a8a')=>woman(c,'#2a2a2a')+tiara;
+const prince=(c='#2a5db0')=>man(c,'<path d="M-12 -108l3 -11l5 7l4 -9l4 9l5 -7l3 11z" fill="#ffd24a"/>','#f0c24a');
+const princess=(c='#f2c14a',h='#e8a23a')=>woman(c,h)+tiara;
+const guard=(c='#c0392b')=>man(c,'<path d="M-18 -106h36l-4 -12h-28z" fill="#2a2a2a"/>','#2a2a2a');
+const capHat=(c)=>`<path d="M-18 -104h36l-4 -14h-28z" fill="${c}"/>`;
+const wizHat=(c)=>`<path d="M-16 -104l16 -40l16 40z" fill="${c}"/>`;
+const greek=(c='#f4f0e6',band='#c9a02a')=>man(c,`<rect x="-17" y="-106" width="34" height="5" rx="2.5" fill="${band}"/>`,'#3a2a1a','#d99a6a','#d99a6a');
+/* ---------- animals ---------- */
+const fox=()=>`${SH}<ellipse cx="-2" cy="-32" rx="34" ry="18" fill="#e8742a"/><rect x="-28" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="-8" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="14" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="26" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><path d="M-34 -38q-30 -10 -34 -34q20 4 36 24z" fill="#e8742a"/><path d="M-66 -70q8 6 6 14l-8 -6z" fill="#fff"/><circle cx="34" cy="-50" r="17" fill="#e8742a"/><path d="M22 -62l-2 -20l14 10zM40 -64l6 -18l8 16z" fill="#b8541a"/><path d="M42 -48l24 6q4 8 -4 10l-20 -2z" fill="#fff3e0"/><circle cx="68" cy="-42" r="3" fill="#222"/><circle cx="38" cy="-54" r="4" fill="#fff"/><circle cx="39" cy="-54" r="2" fill="#222"/>`;
+const cat=(c='#d98a3a')=>`${SH}<ellipse cx="0" cy="-30" rx="32" ry="28" fill="${c}"/><path d="M28 -14q34 -6 30 -40" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="-6" cy="-72" r="22" fill="${c}"/><path d="M-26 -84l2 -24l15 13zM14 -84l-2 -24l-15 13z" fill="${c}"/><circle cx="-14" cy="-74" r="3" fill="#222"/><circle cx="2" cy="-74" r="3" fill="#222"/><path d="M-10 -66q4 4 8 0" stroke="#7a3b1e" stroke-width="2" fill="none"/>`;
+const dog=(c='#8a5a2b')=>`${SH}<ellipse cx="0" cy="-34" rx="40" ry="22" fill="${c}"/><rect x="-30" y="-26" width="9" height="26" rx="4" fill="#6b4226"/><rect x="18" y="-26" width="9" height="26" rx="4" fill="#6b4226"/><path d="M-38 -44q-18 -10 -22 -28l14 4z" fill="${c}"/><circle cx="40" cy="-52" r="17" fill="${c}"/><ellipse cx="30" cy="-62" rx="7" ry="13" fill="#6b4226"/><path d="M48 -48l18 4q3 8 -4 9l-14 -2z" fill="#f2d9b0"/><circle cx="66" cy="-44" r="3" fill="#222"/><circle cx="44" cy="-56" r="3" fill="#222"/>`;
+const rabbit=(c='#f4f4f4',coat='')=>`${SH}<ellipse cx="0" cy="-26" rx="22" ry="24" fill="${coat||c}"/><ellipse cx="-8" cy="-86" rx="7" ry="22" fill="${c}"/><ellipse cx="9" cy="-86" rx="7" ry="22" fill="${c}"/><circle cy="-52" r="18" fill="${c}"/><circle cx="-7" cy="-55" r="2.6" fill="#222"/><circle cx="7" cy="-55" r="2.6" fill="#222"/><circle cy="-48" r="3" fill="#f27a9a"/>`;
+const bird=(c='#9a6a3a')=>`${SH}<ellipse cx="0" cy="-30" rx="22" ry="16" fill="${c}"/><circle cx="18" cy="-42" r="11" fill="${c}"/><path d="M27 -42l12 3l-12 4z" fill="#e8a23a"/><circle cx="21" cy="-45" r="2" fill="#222"/><path d="M-20 -32l-22 -6l6 14z" fill="${c}"/><path d="M-4 -30q-10 -14 6 -22" stroke="#00000033" stroke-width="5" fill="none"/>`;
+const robin=()=>bird('#8a5a3a')+`<ellipse cx="10" cy="-30" rx="10" ry="9" fill="#e8542a"/>`;
+const pigeon=(c='#9aa4b4')=>`<ellipse cx="0" cy="-26" rx="24" ry="15" fill="${c}"/><circle cx="20" cy="-40" r="10" fill="#7a8494"/><path d="M29 -40l9 3l-9 3z" fill="#e8a23a"/><circle cx="22" cy="-43" r="2" fill="#e86a2a"/><path d="M-22 -28l-20 -4l8 12z" fill="#7a8494"/><path d="M-6 -30q4 -22 22 -26q-4 18 -22 26z" fill="#c8ced8"/><path d="M-4 -12v10M6 -12v10" stroke="#e86a6a" stroke-width="3"/>`;
+const horse=(c='#8a5a2b',m='#3a2414')=>`${SH}<ellipse cx="0" cy="-44" rx="44" ry="20" fill="${c}"/><rect x="-34" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="-16" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="12" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="28" y="-34" width="9" height="34" rx="4" fill="${c}"/><path d="M30 -56l16 -34l20 8l-10 34z" fill="${c}"/><path d="M46 -90l26 6q6 10 -4 14l-18 -2z" fill="${c}"/><path d="M34 -60l10 -30" stroke="${m}" stroke-width="8"/><path d="M-44 -50q-16 8 -10 32" stroke="${m}" stroke-width="7" fill="none"/><circle cx="58" cy="-86" r="2.6" fill="#222"/>`;
+const fish=(c='#ffb020')=>`<path d="M-26 0q26 -24 50 0q-24 24 -50 0z" fill="${c}"/><path d="M-26 0l-16 -14v28z" fill="${c}"/><circle cx="12" cy="-4" r="3" fill="#222"/>${spark(20,-18,5)}`;
+const hummingbird=()=>`<ellipse cx="0" cy="0" rx="16" ry="8" fill="#2fae7a"/><circle cx="14" cy="-6" r="7" fill="#2fae7a"/><path d="M20 -6l20 2l-20 2z" fill="#333"/><path d="M-2 -4q-10 -26 10 -30q4 16 -10 30z" fill="#7fd9b8"/><path d="M-16 0l-12 6l2 -10z" fill="#1f7a5a"/><circle cx="16" cy="-8" r="1.6" fill="#222"/><ellipse cx="6" cy="2" rx="6" ry="4" fill="#e84a6a"/>`;
+const elephant=()=>`${SH}<ellipse cx="0" cy="-46" rx="46" ry="30" fill="#9aa0aa"/><rect x="-34" y="-30" width="14" height="30" rx="6" fill="#9aa0aa"/><rect x="18" y="-30" width="14" height="30" rx="6" fill="#9aa0aa"/><circle cx="44" cy="-62" r="22" fill="#9aa0aa"/><path d="M60 -56q14 20 4 40" stroke="#9aa0aa" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="34" cy="-62" rx="12" ry="16" fill="#878d97"/><circle cx="52" cy="-68" r="2.6" fill="#222"/>`;
+const deer=()=>`${SH}<ellipse cx="0" cy="-40" rx="32" ry="14" fill="#c08a4a"/><rect x="-24" y="-32" width="6" height="32" fill="#a8743a"/><rect x="18" y="-32" width="6" height="32" fill="#a8743a"/><path d="M24 -48l10 -24" stroke="#c08a4a" stroke-width="10"/><circle cx="36" cy="-76" r="9" fill="#c08a4a"/><path d="M32 -84l-6 -14M40 -84l6 -14" stroke="#7a5a2a" stroke-width="3"/>`;
+/* ---------- scenery ---------- */
+const sky=c=>`<rect width="400" height="260" fill="${c}"/>`;
+const ground=(c='#e5c487',y=205)=>`<rect y="${y}" width="400" height="${260-y}" fill="${c}"/>`;
+const sun=`<circle cx="340" cy="46" r="24" fill="#ffd24a"/>`;
+const tree=(c='#4fa05a')=>`<rect x="-4" y="-34" width="8" height="34" fill="#8a5a2b"/><circle cy="-48" r="22" fill="${c}"/><circle cx="-12" cy="-40" r="14" fill="${c}"/><circle cx="12" cy="-40" r="14" fill="${c}"/>`;
+const bigTree=(x,y,s=1.7,c='#2a6a3a')=>`<g transform="translate(${x} ${y}) scale(${s})">${tree(c)}</g>`;
+const cloudS=(x,y,s=1,c='#fff')=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><circle cx="0" cy="0" r="18"/><circle cx="22" cy="-6" r="22"/><circle cx="46" cy="2" r="16"/></g>`;
+const hillB=()=>sky('#bfe6f5')+sun+`<path d="M-20 205Q100 100 220 205z" fill="#8fc56f"/><path d="M180 205Q300 110 430 205z" fill="#7bb862"/>`+ground('#9ccf7a',205);
+const roadB=()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+`<path d="M-10 238q160 -34 420 -8" stroke="#d9c08a" stroke-width="30" fill="none"/>`;
+const nightB=(g='#3a4a3a')=>`<rect width="400" height="260" fill="#1f2a4a"/>${spark(60,40,4,'#fff')}${spark(150,70,3,'#fff')}${spark(300,36,4,'#fff')}${spark(350,90,3,'#fff')}<circle cx="320" cy="50" r="20" fill="#f5eeb8"/>`+ground(g,205);
+const forestB=()=>`<rect width="400" height="260" fill="#2f4a3a"/>`+[40,120,200,280,360].map((x,i)=>`<g transform="translate(${x} ${215-i%2*8}) scale(1.5)">${tree('#2a6a3a')}</g>`).join('')+`<rect y="215" width="400" height="45" fill="#3a5a3a"/>`;
+const gardenB=()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205);
+const roomB=(wall='#f6e3bc',floor='#b8844a')=>`<rect width="400" height="260" fill="${wall}"/><rect y="205" width="400" height="55" fill="${floor}"/>`;
+const winS=(x=36,y=46,c='#bfe6f5')=>`<rect x="${x}" y="${y}" width="76" height="70" fill="${c}" stroke="#8a5a2b" stroke-width="6"/><path d="M${x+38} ${y}v70M${x} ${y+35}h76" stroke="#8a5a2b" stroke-width="4"/>`;
+const tableS=(x,y,w=120)=>`<rect x="${x}" y="${y}" width="${w}" height="14" fill="#c9a77a"/><rect x="${x+10}" y="${y+14}" width="8" height="${205-y-14}" fill="#a8855a"/><rect x="${x+w-18}" y="${y+14}" width="8" height="${205-y-14}" fill="#a8855a"/>`;
+const bedS=(x,y,c='#d6372b',h=16)=>`<g transform="translate(${x} ${y})"><rect width="90" height="16" fill="#8a5a2b"/><rect x="3" y="-14" width="84" height="14" rx="5" fill="${c}"/><rect x="3" y="-20" width="26" height="8" rx="4" fill="#fff"/></g>`;
+const houseS=(x,y=100,w=110,c='#e8c88a',r='#8a5a2b')=>`<g transform="translate(${x} ${y})"><rect y="40" width="${w}" height="68" fill="${c}"/><path d="M-10 42L${w/2} -8L${w+10} 42z" fill="${r}"/><rect x="${w/2-11}" y="68" width="22" height="40" rx="11" fill="#5a3a1a"/><rect x="14" y="58" width="22" height="20" fill="#bfe6f5"/><rect x="${w-36}" y="58" width="22" height="20" fill="#bfe6f5"/></g>`;
+const hutS=(x,y=120,c='#c9a06a')=>`<g transform="translate(${x} ${y})"><rect y="30" width="90" height="56" fill="${c}"/><path d="M-12 32L45 -14L102 32z" fill="#a8843a"/><rect x="34" y="50" width="22" height="36" fill="#5a3a1a"/></g>`;
+const castleB=(sk='#e8d6f2')=>`<rect width="400" height="260" fill="${sk}"/><rect y="205" width="400" height="55" fill="#b89ad0"/><rect x="40" y="60" width="60" height="145" fill="#a88ac0"/><rect x="300" y="60" width="60" height="145" fill="#a88ac0"/><path d="M34 62l36 -40l36 40zM294 62l36 -40l36 40z" fill="#7a5a9a"/><rect x="100" y="110" width="200" height="95" fill="#c8aae0"/><rect x="175" y="140" width="50" height="65" rx="25" fill="#5a3a7a"/>`;
+const hallB=(w='#e8d6f2',f='#b89ad0')=>`<rect width="400" height="260" fill="${w}"/><rect y="205" width="400" height="55" fill="${f}"/><rect x="250" y="40" width="110" height="80" fill="#00000014"/><path d="M40 205V60M90 205V60" stroke="#ffffff88" stroke-width="10"/>`;
+const throne=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-30" y="-100" width="60" height="100" rx="8" fill="#c0392b"/><rect x="-36" y="-50" width="72" height="14" fill="#ffd24a"/><circle cy="-104" r="8" fill="#ffd24a"/></g>`;
+const seaB=()=>sky('#bfe6f5')+sun+`<rect y="170" width="400" height="90" fill="#4a98d8"/><path d="M0 182q20 -8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0" stroke="#bfe6f5" stroke-width="3" fill="none"/>`;
+const shipT=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-70 -20h140l-20 28h-100z" fill="#6a4a2a"/><rect x="-4" y="-90" width="6" height="72" fill="#5a3a1a"/><path d="M2 -88l50 36h-50z" fill="#fff"/><path d="M-4 -80l-40 28h40z" fill="#f4f4f4"/></g>`;
+const riverB=`<path d="M0 195Q100 180 200 197T400 192V260H0z" fill="#5aa8e0"/>`;
+const caveW=()=>`<rect width="400" height="260" fill="#6a5a4a"/><path d="M-10 205Q60 60 200 50Q340 60 410 205z" fill="#3a2a1a"/><rect y="205" width="400" height="55" fill="#5a4a3a"/>`;
+const townB=(sk='#bfe6f5')=>sky(sk)+`<rect x="20" y="110" width="70" height="95" fill="#d8b890"/><path d="M14 112l41 -34l41 34z" fill="#8a5a2b"/><rect x="110" y="96" width="60" height="109" fill="#c9b0a0"/><path d="M104 98l36 -30l36 30z" fill="#6a4a2b"/><rect x="290" y="100" width="80" height="105" fill="#c9a888"/><path d="M284 102l46 -38l46 38z" fill="#7a4a2b"/>`+[[40,130],[130,120],[150,150],[310,130],[345,130]].map(([x,y])=>`<rect x="${x}" y="${y}" width="14" height="16" fill="#bfe6f5"/>`).join('')+ground('#b8b0a0',205);
+const shopB=(w='#fbe3c8')=>`<rect width="400" height="260" fill="${w}"/><rect y="205" width="400" height="55" fill="#a8744a"/><rect x="20" y="70" width="360" height="10" fill="#8a5a2b"/><rect x="20" y="130" width="360" height="10" fill="#8a5a2b"/>`+[40,90,140,190,240,290,340].map((x,i)=>`<rect x="${x}" y="${48-i%2*6}" width="22" height="${22+i%2*6}" rx="3" fill="${['#d6372b','#4a8ad8','#e9a820','#4fa05a'][i%4]}"/><rect x="${x+4}" y="${108-i%3*4}" width="18" height="${22+i%3*4}" rx="3" fill="${['#c75b8a','#1f8a8a','#e8742a'][i%3]}"/>`).join('');
+const marketB=()=>sky('#bfe6f5')+sun+ground('#d8c8a0',205)+stallS(30,205,'#d6372b')+stallS(150,205,'#4a8ad8')+stallS(270,205,'#e9a820');
+const stallS=(x,y,c='#d6372b')=>`<g transform="translate(${x} ${y})"><rect x="0" y="-70" width="6" height="70" fill="#8a5a2b"/><rect x="94" y="-70" width="6" height="70" fill="#8a5a2b"/><path d="M-8 -70h116l-10 -22h-96z" fill="${c}"/><rect x="0" y="-30" width="100" height="30" fill="#c9a77a"/><circle cx="18" cy="-36" r="6" fill="#ff8a2a"/><circle cx="38" cy="-36" r="6" fill="#ffd24a"/><circle cx="58" cy="-36" r="6" fill="#d6372b"/><circle cx="78" cy="-36" r="6" fill="#4fa05a"/></g>`;
+const hrtS=(x,y,s=1,c="#ff5c8a")=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 8C-14 -2 -12 -14 -5 -14Q0 -14 0 -8Q0 -14 5 -14C12 -14 14 -2 0 8z" fill="${c}"/>`;
+const flower=(x,y,c='#ff7aa8',s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-2" y="-30" width="4" height="30" fill="#4fa05a"/>${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-42" rx="6" ry="10" fill="${c}" transform="rotate(${a} 0 -34)"/>`).join('')}<circle cy="-34" r="6" fill="#ffd24a"/></g>`;
+const coin=(x,y,r=9)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffd24a" stroke="#c9a23a" stroke-width="2"/>`;
+const coins=(x,y)=>coin(x,y)+coin(x+16,y+4)+coin(x+8,y-12);
+const bagS=(x,y,s=1,c='#c9a050')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-18 0q-6 -26 4 -34h28q10 8 4 34z" fill="${c}"/><rect x="-10" y="-38" width="20" height="8" fill="#8a6a2a"/></g>`;
+const fireS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-22 0q-8 -40 14 -60q-2 22 10 26q4 -26 18 -40q14 30 2 74z" fill="#ff7a1a"/><path d="M-10 0q-2 -22 10 -30q4 14 12 14q2 8 -4 16z" fill="#ffd24a"/></g>`;
+const smokeS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#8a8a8a" opacity=".75"><circle r="16"/><circle cx="18" cy="-16" r="20"/><circle cx="-6" cy="-36" r="18"/><circle cx="22" cy="-50" r="24"/></g>`;
+const moonS=(x,y,r=40)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f3efc2"/><circle cx="${x-r*.35}" cy="${y-r*.3}" r="${r*.18}" fill="#ddd8a5"/><circle cx="${x+r*.3}" cy="${y+r*.25}" r="${r*.22}" fill="#ddd8a5"/>`;
+const stars=()=>[[30,30],[90,60],[150,24],[210,70],[260,20],[330,64],[370,30],[60,110],[180,120]].map(([x,y])=>spark(x,y,4,'#fff')).join('');
+const spaceB=()=>`<rect width="400" height="260" fill="#0f1438"/>`+stars();
+const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}" font-family="Nunito,sans-serif">${t}</text>`;
+const arrowR=(x,y,c='#c0392b')=>`<path d="M${x} ${y}h40l-10 -10M${x+40} ${y}l-10 10" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+const w74=(f,s=.8,tx=40,ty=76)=>`<g transform="translate(${tx} ${ty}) scale(${s})">${f}</g>`;
+
+/* ---------- exercise widgets ---------- */
+const IC={};
+const icon=n=>svg(80,80,IC[n]||'');
+const Q=(n,p,o,a,why)=>`<div class="q" data-a="${a}" data-why="${esc(why||'')}"><p><b>${n}.</b> ${p}</p><div class="opts">${o.map((x,k)=>`<button data-k="${k}">${x}</button>`).join('')}</div><div class="fb"></div></div>`;
+let SEED=7;const rnd=()=>{SEED=(SEED*9301+49297)%233280;return SEED/233280};
+const shuf=(arr,orig)=>{let a=[...arr],t=0;do{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}t++}while(a.join('')===orig&&a.length>1&&t<20);return a};
+const B=(ans,join,hint)=>{const toks=shuf(ans.split(join),ans.split(join).join(''));return `<div class="build" data-ans="${esc(ans)}" data-join="${join}"><div class="bh">${hint}</div><div class="slots"></div><div class="pool">${toks.map(t=>`<button class="tile">${esc(t)}</button>`).join('')}</div><div class="fb"></div></div>`};
+const EX=(tag,title,ins,body,count)=>`<div class="ex"><h3><span class="tag">${tag}</span>${title}<span class="sc">0 / ${count}</span></h3><p class="ins">${ins}</p>${body}</div>`;
+const T2=['True','False'];
+const mkQ=(items)=>items.map(([p,o,a,w],i)=>Q(i+1,p,o,a,w)).join('');
+const ex=(tag,title,ins,items)=>EX(tag,title,ins,mkQ(items),items.length);
+const rot=(items)=>items.map(([p,o,a,w],i)=>{if(o===T2)return [p,o,a,w];const n=o.length,k=(i*2+1)%n;return [p,o.map((_,j)=>o[(j+k)%n]),(a-k+n)%n,w]});
+const exr=(t,ti,ins,items)=>ex(t,ti,ins,rot(items));
+const mc=(q,right,w1,w2,why)=>[q,[right,w1,w2],0,why];
+const tf=(q,ans,why)=>[q,T2,ans?0:1,why];
+const ch3=(a,b,c,why)=>['',[a,b,c],0,why];
+const ak=(items)=>items.map((r,i)=>(i+1)+' '+(r[1]===T2?T2[r[2]]:r[1][r[2]])).join(' · ');
+const kc=(items)=>rot(items).map((r,i)=>(i+1)+' '+'abc'[r[2]]).join(' · ');
+const pm=n=>{const k=[5,7,3,11].find(k=>{let g=(a,b)=>b?g(b,a%b):a;return g(k,n)===1});return [...Array(n)].map((_,j)=>(j*k+2)%n)};
+const keyOf=(perm)=>perm.map((_,i)=>(i+1)+' '+'abcdefghijkl'[perm.indexOf(i)]).join(' · ');
+const matchEx=(tag,title,qa,perm,ins)=>{
+ const L=qa.map((x,i)=>`<button class="ml s${x[2]||0}" data-w="${i}"><b>${i+1}.</b> ${x[0]}</button>`).join('');
+ const R=perm.map((k,j)=>`<button class="mr" data-w="${k}"><b>${'abcdefghijkl'[j]}.</b> ${qa[k][1]}</button>`).join('');
+ return `<div class="ex mex"><h3><span class="tag">${tag}</span>${title}<span class="sc">0 / ${qa.length}</span></h3><p class="ins">${ins||'Kéo từ câu hỏi bên trái sang câu trả lời đúng bên phải (hoặc bấm câu hỏi rồi bấm đáp án). Bản in: nối bằng bút chì.'}</p><div class="mt"><svg class="lines" aria-hidden="true"></svg><div class="mcol">${L}</div><div class="mcol">${R}</div></div><div class="fb"></div></div>`};
+const IV=(w,vi)=>`${icon(w)}<span>${vi}</span>`;
+const bonusWrap=s=>s.replace('class="ex"','class="ex bonus"');
+const unsc=(tag,items)=>bonusWrap(EX('⭐ '+tag,'Unscramble the word','Bấm các chữ cái theo đúng thứ tự để xếp thành từ.',items.map(([w,vi])=>B(w,'',IV(w,vi))).join(''),items.length));
+const mksent=(tag,sents)=>bonusWrap(EX('⭐ '+tag,'Make the sentence','Bấm các từ theo đúng thứ tự để xếp thành câu.',sents.map((s,i)=>B(s,' ',`<span>${i+1}. Sắp xếp thành câu</span>`)).join(''),sents.length));
+const choose=(tag,items)=>EX('⭐ '+tag,'Choose the correct sentence','Mỗi nhóm chỉ có 1 câu đúng. Chọn câu đúng.',mkQ(items),items.length).replace('class="ex"','class="ex bonus choose"');
+const orderB=(tag,lines)=>bonusWrap(EX('⭐ '+tag,'Put the events in order','Bấm các câu theo đúng thứ tự trong truyện.',lines.map(([t,s])=>B(s,' → ',`<span>${t}</span>`)).join(''),lines.length));
+const hd=(pn,t)=>`<div class="ph"><span class="pn">${pn}</span><h2>${t}</h2></div>`;
+const ep=(title,badge,T,SCs,recall,legend)=>`<div class="ph"><span class="pn">${badge}</span><h2>${title}</h2></div>
+${recall?`<div class="recap"><b>Remember:</b> ${recall}</div>`:''}${legend?`<div class="legend">${legend}</div>`:''}
+<div class="story">${T.map((t,i)=>`<div class="scene">${svg(400,260,SCs[i]())}<div class="tx"><p><span class="num">${t[2]}</span>${t[0]}</p><div class="qq">❓ ${t[1]}</div></div></div>`).join('')}</div>`;
+const epp=(title,badge,T,A,recall,legend,per=3)=>{if(T.length!==A.length)throw new Error(title+': text '+T.length+' vs art '+A.length);const n=Math.ceil(T.length/per),o=[];for(let k=0;k<n;k++){o.push(ep(title,badge+' · '+(k+1)+'/'+n,T.slice(k*per,k*per+per).map((t,j)=>[t[0],t[1],k*per+j+1]),A.slice(k*per,k*per+per),k?null:recall,legend))}return o};
+const coverPage=(art,title,sub,tags)=>`<div class="cover">${svg(400,280,art)}<h1>${title}</h1><div class="sub">${sub}</div><div class="tags">${tags.map(([t,c])=>`<b style="background:${c}">${t}</b>`).join('')}</div><div class="hint">Bấm ▶ để lật trang · chạm 1 lần để ẩn nút</div></div>`;
+
+/* ---------- G8 builder ---------- */
+const G8={};
+const S=w=>`<mark class="sg">${w}</mark>`;
+const IF=w=>`<mark class="g">${w}</mark>`;
+const WL=w=>`<mark class="w">${w}</mark>`;
+G8.ex=(s)=>{
+ const n=s.n,rows=[],mcs=a=>a.map(r=>mc(...r)),PM=pm(s.QA.length);
+ const A=matchEx('A',`Match: questions about ${s.title}`,s.QA,PM);rows.push([n+'A',keyOf(PM)]);
+ let Bx,bi;const b=s.b;
+ if(b.type==='tf'){bi=b.items.map(([q,v,w])=>tf(q,v,w));Bx=exr('B','True or False?','Đúng hay sai? Chọn True hoặc False.',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='who'){bi=mcs(b.items);Bx=exr('B','Who said it?','Ai nói / làm việc này? Chọn nhân vật.',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='odd'){Bx=ex('B','Odd one out','Chọn từ khác loại với ba từ còn lại.',b.items);rows.push([n+'B',b.items.map((r,i)=>(i+1)+' '+r[1][r[2]]).join(' · ')])}
+ else if(b.type==='vocab'){bi=mcs(b.items);Bx=exr('B','Words in a new context','Chọn từ đúng (từ trong truyện, câu mới).',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='why'){bi=mcs(b.items);Bx=exr('B','Why? Think about the story','Vì sao? Chọn lí do đúng.',bi);rows.push([n+'B',ak(bi)])}
+ const gi=mcs(s.g),C=exr('C',s.gt,s.gi,gi);rows.push([n+'C',ak(gi)]);
+ const rv=mcs(s.rv);let D='',E='';
+ if(s.g2){const g2=mcs(s.g2);D=exr('D',s.g2t||s.gt,s.g2i||'Chọn dạng đúng.',g2);rows.push([n+'D',ak(g2)]);E=exr('E',s.rt,s.ri,rv);rows.push([n+'E',ak(rv)])}
+ else{D=exr('D',s.rt,s.ri,rv);rows.push([n+'D',ak(rv)])}
+ const bon=s.bonus.map(([t,d],i)=>{const L='FGH'[i];
+  if(t==='unsc'){rows.push([n+' ⭐'+L,d.map(x=>x[0]).join(' · ')]);return unsc(L,d)}
+  if(t==='sent'){rows.push([n+' ⭐'+L,d.join(' · ')]);return mksent(L,d.map(x=>x.replace(/[.,!?]/g,'')))}
+  if(t==='order'){rows.push([n+' ⭐'+L,d.map(x=>x[1]).join(' / ')]);return orderB(L,d)}
+  const it=d.map(x=>ch3(...x));rows.push([n+' ⭐'+L,kc(it)]);return choose(L,rot(it))}).join('');
+ const t=s.title,N=s.n;
+ const pages=s.g2?[hd(`Story ${N} · ${t} · Exercises 1`,s.h1)+A+Bx,hd(`Story ${N} · ${t} · Exercises 2`,s.h2)+C+D+E,hd(`Story ${N} · ${t} · ⭐ Bonus`,'Làm một mình khi xong sớm')+bon]
+  :[hd(`Story ${N} · ${t} · Exercises`,s.h1)+A+Bx+C+D,hd(`Story ${N} · ${t} · ⭐ Bonus`,'Làm một mình khi xong sớm')+bon];
+ return {pages,rows};
+};
+G8.gram=(s)=>`<div class="ph"><span class="pn">Grammar · Story ${s.n}</span><h2>${s.h}</h2></div>
+<div class="gr"><div class="gc g"><div class="tg">${s.gh}</div><h3>${s.gt}</h3><ul>${s.gl.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div class="gc w"><div class="tg">${s.wh}</div><h3>${s.wt}</h3><ul>${s.wl.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+${s.extra||''}<div class="rule">${s.rule}</div>
+<div class="recap"><b>Look back at the story:</b> ${s.recap}</div>
+<div class="recall"><b>Again:</b> ${s.recall}</div>`;
+G8.reading=(r,unit)=>{
+ const tfI=r.tf.map(([q,v,w])=>tf(q,v,w)),qI=r.q.map(x=>mc(...x));
+ const page=hd(`Unit ${unit} · Reading`,r.title)+`<div class="read"><div>${r.paras.map(p=>`<p>${p}</p>`).join('')}<div class="gl"><b>Glossary:</b> ${r.gloss}</div></div><div>${svg(400,260,r.art)}<div class="fact">💡 ${r.fact}</div></div></div>`+
+  exr('R1','True or False?','Đọc bài rồi chọn True hoặc False.',tfI)+exr('R2','Read and choose','Chọn câu trả lời đúng theo bài đọc.',qI);
+ return {page,rows:[['Reading R1',ak(tfI)],['Reading R2',ak(rot(qI))]]};
+};
+G8.words=(s)=>`<div class="ph"><span class="pn">Unit ${s.unit} · Today</span><h2>Key sentences and new words</h2></div>
+<div class="keys">${s.keys.map(([c,use,big,eg])=>`<div class="key ${c}"><div class="use">${use}</div><div class="big">${big}</div><div class="eg">${eg}</div></div>`).join('')}</div>
+<div class="words">${s.voc.map(([w,v,st])=>`<div class="word">${icon(w)}<b>${w}</b><span>${v}</span><i class="stg">${st==='123'?'★ in all 3 stories':'Story '+st}</i></div>`).join('')}</div>
+<div class="recall"><b>Again:</b> ${s.again}</div>
+<div class="sgk"><b>Từ SGK Unit ${s.unit} – ${s.topic} (gạch chân xanh trong truyện):</b> ${s.sgk.map(([w,v])=>`<b>${w}</b> ${v}`).join(' · ')}<br><b>Ôn từ unit trước:</b> ${s.prev}</div>
+<div class="saying"><b>Bài học cuối mỗi truyện:</b> ${s.morals.map(([e,v])=>`<b>${e}</b> = ${v}`).join(' · ')}</div>`;
+G8.teacher=(rows,sess,rot)=>`<div class="ph"><span class="pn">Teacher only</span><h2>Trang giáo viên</h2></div><div class="tc"><h3>Đáp án</h3><table>${rows.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>
+<h3>Các buổi của unit (90 phút / buổi)</h3><table>${sess.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>
+<h3>Xoay tua và ghi chú</h3><p>${rot}</p></div>`;
+/* assemble a whole unit */
+G8.unit=(U)=>{
+ const P=[],NM=[],CL=[];const add=(h,nm,cl='')=>{P.push(h);NM.push(nm);CL.push(cl)};
+ add(U.cover,'Bìa');add(G8.words(U.wordsSpec),'Từ mới','zs');
+ const rows=[];
+ U.stories.forEach((st,k)=>{
+  const pages=epp(st.title,`Story ${k+1}`+(k?' · Short story':''),st.T,st.A,st.recall,U.legend);
+  pages.forEach((p,i)=>add(p+(i===pages.length-1?`<div class="moral">💡 ${st.moral}</div>`:''),`Truyện ${k+1} (${i+1}/${pages.length})`));
+  add(typeof st.gram==='string'?st.gram:G8.gram(st.gram),`Ngữ pháp ${k+1}`);
+  const X=st.ex.pages?st.ex:G8.ex(st.ex);X.pages.forEach((p,i)=>add(p,i===X.pages.length-1?`Bài ⭐ truyện ${k+1}`:`Bài tập truyện ${k+1}`,'zx'));rows.push(...X.rows);
+ });
+ const R=G8.reading(U.reading,U.unit);add(R.page,'Bài đọc thông tin','zx');rows.push(...R.rows);
+ if(U.plus)U.plus.forEach((q,i)=>{const it=q.items.map(r=>mc(...r));add(G8.gram(Object.assign({n:'+'},q.gram)).replace('Grammar · Story +','Grammar plus').replace('Look back at the story:','Example:'),'Ngữ pháp thêm');add(hd(`Unit ${U.unit} · Grammar plus`,q.title)+exr('P'+(i+1),q.title,q.ins,it),'Bài tập thêm','zx');rows.push(['Plus '+(i+1),ak(it)])});
+ add(U.chant,'Chant');
+ const QR=U.review,PMR=pm(QR.length);
+ add(hd(`Unit ${U.unit} · Review`,'All 3 stories')+matchEx('★','Match: all 3 stories',QR,PMR,'Kéo từ câu hỏi bên trái sang đáp án đúng bên phải. Màu viền = truyện 1, 2, 3.')+EX('★','Put the stories in order','Bấm các câu theo đúng thứ tự của truyện.',U.order.map(([t,s])=>B(s,' → ',`<span>${t}</span>`)).join(''),U.order.length),'Ôn cả unit','zx');
+ rows.push(['Review ★',keyOf(PMR)],['Order',U.order.map(x=>x[1]).join(' / ')]);
+ add(G8.teacher(rows,U.sessions,U.rotNote),'Giáo viên');
+ return {P,NM,CL};
+};
+
+/* lớp 9 shared helpers */
+const eye=(x,y,r=2.4)=>`<circle cx="${x}" cy="${y}" r="${r+1.2}" fill="#fff"/><circle cx="${x+.4}" cy="${y}" r="${r*.6}" fill="#1d1410"/>`;
+const P=(x,f,s=1,fl)=>G(x,246,s,f,fl);
+const ship2=(x,y,s=1,c='#6a4a2a')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-60 0h120l-18 26h-84z" fill="${c}"/><rect x="-4" y="-70" width="6" height="70" fill="#5a3a1a"/><path d="M2 -66l40 30h-40z" fill="#f4f0e6"/><path d="M-4 -60l-36 26h36z" fill="#e8e0d0"/></g>`;
+const rockS=(x,y,s=1,c='#6a6a6a')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M-40 0l14 -30l20 -10l22 14l24 26z" fill="${c}"/>`;
+const lighthouse=(x,y=60,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-16 0h32l10 140h-52z" fill="#f4f4f4"/><path d="M-13 40h26l3 30h-32zM-9 100h18" fill="#c0392b"/><rect x="-14" y="-24" width="28" height="24" fill="#ffd24a"/><path d="M-18 -24l18 -16l18 16z" fill="#2a2a2a"/></g>`;
+const stormS=()=>`<rect width="400" height="260" fill="#3a4258"/><rect y="170" width="400" height="90" fill="#2a4a6a"/>`+[0,60,120,180,240,300,360].map(x=>`<path d="M${x} 180q15 -16 30 0t30 0" stroke="#bcd" stroke-width="3" fill="none"/>`).join('')+[30,110,190,270,350].map(x=>`<path d="M${x} 20l-10 50" stroke="#9ab" stroke-width="2"/>`).join('');
+const leafS=(x,y,s=1,c='#4a8a3a')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0q14 -14 0 -30q-14 16 0 30z" fill="${c}"/>`;
+const wallIvy=(n)=>`<rect width="400" height="260" fill="#b8a48a"/>`+[...Array(8)].map((_,i)=>`<rect x="${i*50}" y="0" width="48" height="260" fill="none" stroke="#a08a70"/>`).join('')+`<path d="M200 260q-40 -80 10 -150q40 -60 -10 -100" stroke="#5a4a2a" stroke-width="4" fill="none"/>`+[[180,200],[225,170],[190,140],[220,110],[195,80],[215,50],[200,30]].slice(0,n).map(([x,y])=>leafS(x,y,1.1)).join('');
+const bookS=(x,y,c='#2a5db0',s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-14" y="-18" width="28" height="22" rx="2" fill="${c}"/><path d="M0 -18v22" stroke="#fff" stroke-width="2"/></g>`;
+const potS=(x,y,s=1,c='#b8642a')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M-12 0q-14 -18 -4 -34h32q10 16 -4 34z" fill="${c}"/>`;
+const bottleS=(x,y,s=1,c='#5aa86a')=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-8" y="-24" width="16" height="24" rx="4" fill="${c}"/><rect x="-3" y="-32" width="6" height="9" fill="${c}"/></g>`;
+const bulbS=(x,y,s=1,on=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cy="-14" r="14" fill="${on?'#ffe46a':'#ddd'}"/><rect x="-6" y="-2" width="12" height="10" fill="#888"/>${on?spark(0,-14,22,'#fff3a0'):''}</g>`;
+const phoneOld=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-14" y="-40" width="28" height="40" fill="#5a3a1a"/><circle cy="-30" r="7" fill="#222"/><rect x="-4" y="-56" width="8" height="18" fill="#222"/></g>`;
+const broomS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0v-70" stroke="#8a5a2b" stroke-width="5"/><path d="M-12 0l4 24h16l4 -24z" fill="#d8b04a"/></g>`;
+const bucketS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 -24h28l-4 24h-20z" fill="#8a8a9a"/><path d="M-14 -24q14 -16 28 0" stroke="#555" stroke-width="2" fill="none"/></g>`;
+const iceB=()=>`<rect width="400" height="260" fill="#cfe6f8"/><rect y="200" width="400" height="60" fill="#f4fbff"/>`+[[60,200,40],[150,200,30],[300,200,50]].map(([x,y,h])=>`<path d="M${x-30} ${y}l30 -${h*2}l30 ${h*2}z" fill="#e4f2fc"/>`).join('');
+const palaceIce=()=>iceB()+`<path d="M120 200v-90l20 -30l20 30v-20l40 -50l40 50v20l20 -30l20 30v90z" fill="#bfe0f6" stroke="#8ab8d8"/>`;
+const shellS=(x,y,s=1)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0l-16 -20q16 -14 32 0z" fill="#f4c0a0"/>`;
+const turtle=(s=1)=>`<g transform="scale(${s})"><ellipse rx="34" ry="20" cy="-20" fill="#4a8a5a"/><circle cx="36" cy="-24" r="10" fill="#6aaa6a"/>${eye(39,-26,1.6)}<ellipse cx="-24" cy="-4" rx="10" ry="5" fill="#6aaa6a"/><ellipse cx="22" cy="-4" rx="10" ry="5" fill="#6aaa6a"/></g>`;
+const boxS=(x,y,s=1,c='#8a5a2b')=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-26" y="-34" width="52" height="34" fill="${c}"/><rect x="-28" y="-40" width="56" height="10" fill="#6a3a1a"/><circle cy="-18" r="4" fill="#ffd24a"/></g>`;
+const mtB=(c='#8a9aa8')=>sky('#bfe6f5')+`<path d="M0 205l90 -130l70 80l80 -120l90 110l70 -60v120z" fill="${c}"/>`+ground('#9ccf7a',205);
+const volcB=()=>sky('#e8b080')+`<path d="M60 205l110 -130h60l110 130z" fill="#6a4a3a"/><path d="M170 75q30 -40 60 0" fill="#e8542a"/>`+smokeS(200,50,1)+ground('#8a6a4a',205);
+const caveIn=(c='#3a3030')=>`<rect width="400" height="260" fill="${c}"/><path d="M0 0h400v40q-200 40 -400 0z" fill="#2a2020"/>`+[[60,40],[140,50],[260,45],[340,38]].map(([x,h])=>`<path d="M${x-10} 30l10 ${h}l10 -${h}z" fill="#5a4a40"/>`).join('')+`<rect y="205" width="400" height="55" fill="#4a3a30"/>`;
+const ufall=()=>sky('#bfe6f5')+`<rect x="0" y="80" width="400" height="40" fill="#5aa8e0"/><rect x="0" y="120" width="400" height="140" fill="#cfe8f4"/>`+[...Array(12)].map((_,i)=>`<path d="M${i*34} 120v140" stroke="#9ad0ec" stroke-width="6"/>`).join('');
+const barrel=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-20" y="-44" width="40" height="44" rx="10" fill="#9a6a3a"/><path d="M-20 -32h40M-20 -12h40" stroke="#5a3a1a" stroke-width="3"/></g>`;
+const goose=(s=1,c='#f4f4f4')=>`<g transform="scale(${s})"><ellipse cy="-20" rx="26" ry="16" fill="${c}"/><path d="M18 -26q14 -30 4 -40" stroke="${c}" stroke-width="9" fill="none"/><circle cx="22" cy="-66" r="7" fill="${c}"/>${eye(24,-68,1.4)}<path d="M28 -66l10 3l-10 3z" fill="#e8a020"/></g>`;
+const boatS=(x,y,s=1,c='#8a5a2b')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-50 0h100l-14 18h-72z" fill="${c}"/></g>`;
+const trainS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-70" y="-40" width="60" height="40" fill="#2a2a3a"/><rect x="-10" y="-30" width="60" height="30" fill="#c0392b"/><rect x="50" y="-30" width="50" height="30" fill="#2a5db0"/><circle cx="-50" cy="4" r="8"/><circle cx="20" cy="4" r="8"/><circle cx="75" cy="4" r="8"/>${smokeS(-60,-50,.6)}</g>`;
+const globeS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle r="30" fill="#4a98d8"/><path d="M-20 -14q10 -8 18 0q4 10 -6 16q-12 0 -12 -16zM8 6q12 -6 16 6q-6 12 -16 6z" fill="#5ab84a"/></g>`;
+const dictS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-24" y="-40" width="48" height="40" fill="#7a2a2a"/><rect x="-20" y="-36" width="40" height="4" fill="#ffd24a"/><text y="-14" text-anchor="middle" font-size="9" fill="#ffd24a" font-weight="800">A–Z</text></g>`;
+const pumpS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-10" y="-60" width="20" height="60" fill="#5a5a6a"/><path d="M-10 -50h-24v8" stroke="#5a5a6a" stroke-width="6" fill="none"/><path d="M10 -56l24 -14" stroke="#5a5a6a" stroke-width="5"/></g>`;
+const subB=()=>`<rect width="400" height="260" fill="#0f3a5a"/>`+[...Array(14)].map((_,i)=>`<circle cx="${(i*67)%400}" cy="${(i*41)%240}" r="3" fill="#5a9ac8"/>`).join('')+`<path d="M0 230q60 -20 120 0t120 0t160 -10v40h-400z" fill="#c8b070"/>`;
+const nautilus=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="110" ry="24" fill="#4a5a6a"/><rect x="-20" y="-40" width="40" height="20" rx="6" fill="#4a5a6a"/>${[-60,-20,20,60].map(x=>`<circle cx="${x}" cy="0" r="7" fill="#ffe46a"/>`).join('')}<path d="M110 0l20 -14v28z" fill="#3a4a5a"/></g>`;
+const octo=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${[-30,-15,0,15,30].map(d=>`<path d="M${d} 0q${d/2} 30 ${d} 50" stroke="#a84a7a" stroke-width="8" fill="none"/>`).join('')}<ellipse cy="-14" rx="32" ry="28" fill="#c85a8a"/>${eye(-10,-16,3)}${eye(10,-16,3)}</g>`;
+const columns=()=>sky('#bfe6f5')+sun+ground('#e5d4a7',205)+[70,140,260,330].map(x=>`<rect x="${x-10}" y="90" width="20" height="115" fill="#f4f0e6"/>`).join('')+`<rect x="50" y="80" width="300" height="14" fill="#f4f0e6"/><path d="M50 80l150 -40l150 40z" fill="#e8e0d0"/>`;
+const desk=(x,y=205)=>`<rect x="${x}" y="${y-60}" width="120" height="10" fill="#8a5a2b"/><rect x="${x+8}" y="${y-50}" width="8" height="50" fill="#6a3a1a"/><rect x="${x+104}" y="${y-50}" width="8" height="50" fill="#6a3a1a"/>`;
+const feather=(x,y,s=1,c='#e8e0c0')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0q-10 -30 6 -60q10 30 -6 60z" fill="${c}"/>`;
+const lab=()=>roomB('#e4eaf0','#8a8a9a')+desk(130)+[150,180,210].map((x,i)=>bottleS(x,145,1,['#5aa86a','#5ab8e8','#c75b8a'][i])).join('');
+/* auto teacher sessions */
+const SESS=(t,gr,rd,say)=>[['Buổi 1',`${t[0]} → ${gr[0]} → bài tập.`],['Buổi 2',`Gọi nhớ truyện 1. ${t[1]} → ${gr[1]} → bài tập.`],['Buổi 3',`Gọi nhớ truyện 1–2. ${t[2]} → ${gr[2]} → bài tập.`],['Buổi 4',`Bài đọc ${rd} + R1, R2. Chant và hỏi đáp.`],['Buổi 5','Review cả unit.'],['90 phút','0–5 gọi nhớ · 5–45 đọc truyện · 45–80 bài tập · 80–90 ⭐.'],['Ôn giãn cách',say]];
+const CHANT=(title,lines,qa,think)=>`<div class="ph"><span class="pn">Chant</span><h2>${title}</h2></div><div class="chant">${lines.map(l=>`<p>${l}</p>`).join('')}</div><div class="two"><div class="card"><h3>🎭 Ask and answer</h3><ol>${qa.map(x=>`<li>${x}</li>`).join('')}</ol></div><div class="card"><h3>💬 Think and say</h3><ol>${think.map(x=>`<li>${x}</li>`).join('')}</ol></div></div>`;
+const rat=()=>`<ellipse rx="16" ry="3" fill="#0002"/><path d="M-18 -8q-20 0 -24 -14" stroke="#c88" stroke-width="2" fill="none"/><ellipse cy="-10" rx="20" ry="10" fill="#6a6a6a"/><circle cx="18" cy="-14" r="8" fill="#6a6a6a"/><circle cx="14" cy="-22" r="4" fill="#8a8a8a"/>${eye(21,-16,1.4)}`;
+const bowlS=(x,y)=>`<path d="M${x-14} ${y}h28q0 14 -14 14q-14 0 -14 -14z" fill="#d8d0c0"/>`;
+const lantern=(x,y)=>`<rect x="${x-8}" y="${y-18}" width="16" height="20" fill="#ffd24a" stroke="#555" stroke-width="2"/>`;
+const desert=()=>sky('#f8e0b0')+sun+`<path d="M0 205q100 -50 200 0t200 0v55h-400z" fill="#e8c070"/>`+ground('#e5c487',225);
+const camel=(s=1)=>`<g transform="scale(${s})"><ellipse cy="-50" rx="40" ry="18" fill="#c9a060"/><ellipse cx="-8" cy="-66" rx="16" ry="12" fill="#c9a060"/><path d="M36 -56q14 -30 20 -36" stroke="#c9a060" stroke-width="10"/><circle cx="58" cy="-94" r="8" fill="#c9a060"/>${[-28,-12,14,28].map(x=>`<rect x="${x}" y="-36" width="6" height="36" fill="#b8904a"/>`).join('')}</g>`;
+
+// TITLE: Lớp 9 · Unit 3 – Healthy Living for Teens (Florence Nightingale · Edward Jenner · The Belly and the Members)
+/* ===== art ===== */
+const flo=(c='#3a3a5a')=>woman(c,'#5a3a2a')+`<path d="M-16 -104q16 -12 32 0v6h-32z" fill="#f4f4f4"/>`;
+const floKid=()=>kidG('#8a5aa0','#5a3a2a');
+const father=()=>man('#2a2a3a','','#7a6a5a');
+const mother=()=>woman('#6a3a5a','#5a3a2a');
+const soldierW=(c='#c0392b')=>man(c,'','#5a3a2a');
+const lampS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-10 0h20l4 -18h-28z" fill="#c9a050"/><circle cy="-22" r="9" fill="#ffd24a"/>${spark(0,-22,16,'#fff3a0')}</g>`;
+const ward=(dark,dirty)=>`<rect width="400" height="260" fill="${dark?'#2a2a3a':'#cfc8b8'}"/><rect y="205" width="400" height="55" fill="${dark?'#1e1e2a':'#8a7a64'}"/>`+[30,130,230,330].map(x=>bedS(x,205,'#e8e0d0',12)).join('')+(dirty?[60,170,280].map(x=>`<ellipse cx="${x}" cy="230" rx="22" ry="5" fill="#5a4a30"/>`).join(''):'');
+const jenner=()=>man('#2a4a3a','','#e8e8e8');
+const milkmaid=()=>woman('#7aa0c8','#c9a050');
+const james=()=>kidB('#c8a060','#6a4a2a');
+const cow=(s=1)=>`<g transform="scale(${s})"><ellipse cy="-36" rx="40" ry="20" fill="#f4f4f4"/><ellipse cx="-10" cy="-40" rx="12" ry="8" fill="#2a2a2a"/><rect x="-30" y="-20" width="8" height="20" fill="#f4f4f4"/><rect x="20" y="-20" width="8" height="20" fill="#f4f4f4"/><circle cx="44" cy="-44" r="13" fill="#f4f4f4"/>${eye(46,-46,1.8)}<path d="M38 -56l-6 -8M50 -56l6 -8" stroke="#c9a050" stroke-width="3"/></g>`;
+const farm=()=>sky('#bfe6f5')+sun+ground('#9ccf7a',190)+`<path d="M0 190h400" stroke="#8a5a2b" stroke-width="4"/>`+[30,90,150,210,270,330,390].map(x=>`<rect x="${x}" y="170" width="5" height="24" fill="#8a5a2b"/>`).join('');
+const needle=(x,y)=>`<path d="M${x} ${y}l40 -14" stroke="#888" stroke-width="3"/><rect x="${x+30}" y="${y-22}" width="16" height="8" fill="#cfe8ff" transform="rotate(-20 ${x+30} ${y-22})"/>`;
+const spots=(x,y)=>[[0,0],[8,6],[-6,10],[4,-8]].map(([a,b])=>`<circle cx="${x+a}" cy="${y+b}" r="2.5" fill="#c0392b"/>`).join('');
+const bodyFace=(x,y,s=1,sad)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle r="40" fill="#f1c9a5"/>${eye(-14,-8,4)}${eye(14,-8,4)}<path d="M-14 ${sad?18:12}q14 ${sad?-10:10} 28 0" stroke="#5a2a1a" stroke-width="4" fill="none"/></g>`;
+const handC=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-16" y="-20" width="32" height="30" rx="10" fill="#f1c9a5"/>${[-12,-4,4,12].map(d=>`<rect x="${d-3}" y="-38" width="6" height="20" rx="3" fill="#f1c9a5"/>`).join('')}${eye(-6,-6,2)}${eye(6,-6,2)}</g>`;
+const footC=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 -40h18v30h20q10 10 0 14h-38z" fill="#f1c9a5"/>${eye(-4,-26,2)}</g>`;
+const bellyC=(x,y,s=1,sad)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="40" ry="34" fill="#f4b8a0"/>${eye(-12,-8,3)}${eye(12,-8,3)}<path d="M-10 ${sad?12:8}q10 ${sad?-8:8} 20 0" stroke="#5a2a1a" stroke-width="3" fill="none"/></g>`;
+const mouthC=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="26" ry="14" fill="#c0392b"/><rect x="-16" y="-8" width="32" height="6" fill="#fff"/>${eye(-10,-24,2)}${eye(10,-24,2)}</g>`;
+const bodyRoom=()=>sky('#fbeede')+ground('#f0d8c0',205);
+/* Story 1 (15) */
+const A1=[
+ ()=>gardenB()+houseS(230,90,140,'#f0e0c8','#8a5a4a')+P(130,floKid(),1)+G(180,246,.5,dog())+cap('Florence grows up in a rich family.'),
+ ()=>roomB('#f2e6d0')+P(120,floKid(),1)+G(200,230,.7,`<g transform="rotate(-70)">${kidB('#5a7a5a')}</g>`)+cap('She loves to look after sick people.'),
+ ()=>roomB('#f2e6d0','#a8744a')+P(120,flo('#6a4a8a'),1)+P(240,father(),1,true)+P(300,mother(),1,true)+say(270,80,'A nurse? Never!','#2a2a3a')+cap('Her parents say no.'),
+ ()=>roomB('#e8eef4','#8a8a9a')+bookS(200,150,'#2a5db0',1.5)+P(120,flo(),1)+P(280,woman('#2a2a4a','#ccc'),1,true)+cap('She trains as a nurse.'),
+ ()=>seaB()+ship2(200,200,1.3)+cap('1854: she sails to the war.'),
+ ()=>ward(false,true)+G(90,226,.9,rat())+G(310,230,.8,rat())+P(200,flo(),1)+cap('The hospital is dirty and full of rats.'),
+ ()=>ward(false,true)+P(150,flo(),1)+P(250,man('#5a5a5a','','#7a7a7a'),1,true)+say(250,80,'We don’t need you.','#5a5a5a')+cap('The doctors don’t want her help.'),
+ ()=>ward()+broomS(140,205)+bucketS(250,205)+P(110,flo(),1)+P(300,woman('#5a5a6a','#7a4a2a'),1,true)+cap('The nurses clean everything.'),
+ ()=>ward()+`<rect x="160" y="150" width="80" height="12" fill="#8a5a2b"/>`+[180,220].map(x=>`<ellipse cx="${x}" cy="148" rx="14" ry="6" fill="#d8d0c0"/>`).join('')+P(110,flo(),1)+P(300,soldierW(),1,true)+cap('Good food and fresh air.'),
+ ()=>ward(true)+lampS(200,170,1.2)+P(200,flo(),1)+cap('The Lady with the Lamp.','#2a2140'),
+ ()=>ward(true)+lampS(150,170,1)+P(150,flo(),1)+G(300,180,.8,`<g transform="rotate(-80)">${soldierW()}</g>`)+cap('She writes letters for the soldiers.','#2a2140'),
+ ()=>ward()+P(200,flo(),1)+`<rect x="40" y="60" width="90" height="70" fill="#fff" stroke="#888"/><path d="M50 70l15 40l15 -20l15 35" stroke="#c0392b" stroke-width="4" fill="none"/>`+cap('Fewer and fewer soldiers die.'),
+ ()=>townB()+P(200,flo(),1)+[90,130,270,310].map(x=>P(x,man('#5a6a8a'),.9,x>200)).join('')+cap('She comes home a hero.'),
+ ()=>roomB('#e8eef4','#8a8a9a')+P(110,flo(),1)+[200,250,300].map(x=>P(x,woman('#3a3a5a','#5a3a2a'),.9,true)).join('')+cap('The first nursing school.'),
+ ()=>roomB('#f2e6d0')+P(150,flo('#2a2a3a'),1)+`<circle cx="270" cy="100" r="40" fill="#5ab8e8"/><path d="M270 100l0 -40a40 40 0 0 1 36 22z" fill="#c0392b"/>`+cap('Her charts change hospitals forever.')
+];
+const ST1=[
+ [`Florence Nightingale was born in 1820 into a rich English family. She had a big house, nice clothes and many servants. But Florence didn't want a life of parties. She wanted to do something useful with her life.`,`What kind of family was Florence born into?`],
+ [`When her family or her dog was ill, Florence looked after them. She was happiest when she was helping someone. At seventeen she said, "I want to be a nurse." In those days, nursing was not a respected job.`,`What did Florence want to be?`],
+ [`Her parents were shocked. "${IF('If you become a nurse')}, you ${WL('will shame')} the family," said her mother. "${IF('If you want to help people')}, you ${WL('can give')} money to the poor." Florence was very unhappy, but she didn't ${S('give up')}.`,`What did her mother say?`],
+ [`After many years, her father agreed. Florence went to Germany to learn nursing. She studied very hard and worked long hours. She learned that clean beds and fresh air were a ${S('priority')} for sick people.`,`Where did Florence learn nursing?`],
+ [`In 1854, Britain went to war in Crimea, far away near Russia. The newspapers said that thousands of soldiers were dying in a terrible army hospital. Florence took thirty-eight nurses and sailed there at once.`,`Where did Florence sail to?`],
+ [`The hospital was a nightmare. It was dark and dirty, and there were rats under the beds. There was no soap, few blankets and bad water. More soldiers died from illness than from fighting.`,`What was under the beds?`],
+ [`At first the army doctors didn't want her help. "${IF('If you stay')}, you ${WL('must follow')} our orders," they said. So Florence waited. Then a big battle came, and the wards were full. Now they needed every nurse.`,`What did the doctors say at first?`],
+ [`Florence and her nurses cleaned everything. They washed the floors, the sheets and the soldiers. "${IF('If we keep the wards clean')}, more men ${WL('might live')}," she said. She bought soap, towels and medicine with her own money.`,`What did the nurses clean?`],
+ [`She also started a proper kitchen. The soldiers got a ${S('well-balanced')} diet with meat, vegetables and fresh bread. She opened the windows to let in fresh air. Slowly, the men began to feel stronger.`,`What kind of diet did the soldiers get?`],
+ [`Every night, Florence walked through the long, dark wards with a small lamp. She stopped by each bed to check on the men. The soldiers loved her. They called her "the Lady with the Lamp".`,`What did the soldiers call her?`],
+ [`She worked twenty hours a day. She wrote letters to the soldiers' families and helped them send money home. She knew that ${S('mental health')} was important too. "${IF('If a man is lonely')}, he ${WL('can’t get')} better," she said.`,`What did she write for the soldiers?`],
+ [`She also counted things carefully: beds, deaths, illnesses. With her numbers, she drew new kinds of charts. They showed clearly that clean hospitals saved lives. Before long, fewer and fewer soldiers were dying.`,`What did her charts show?`],
+ [`When the war ended in 1856, Florence came home a hero. Songs and poems were written about her. But she hated being famous. She was tired and often ill, but she still worked every day from her bed.`,`How did Florence feel about being famous?`],
+ [`In 1860, she opened the first school for nurses in London. She taught them: "${IF('If you want to be a good nurse')}, you ${WL('should learn')} to observe." Soon her nurses were working in hospitals all over the world.`,`What did she open in 1860?`],
+ [`Florence lived until she was ninety. Thanks to her, nursing became a respected job, and hospitals became clean and safe. Today, nurses around the world celebrate her birthday, 12 May, as International Nurses Day.`,`When is International Nurses Day?`]
+];
+/* Story 2 (12) */
+const A2=[
+ ()=>townB()+[120,200,280].map(x=>G(x,230,.8,`<g transform="rotate(-80)">${man('#7a7a7a')}</g>`)+spots(x,195)).join('')+cap('A terrible disease: smallpox.'),
+ ()=>sky('#bfe6f5')+houseS(240,100,120,'#f0e0c8')+ground('#9ccf7a',205)+P(150,jenner(),1)+cap('Edward Jenner, a country doctor.'),
+ ()=>farm()+G(280,190,1,cow())+P(140,milkmaid(),1)+say(140,80,'I can’t catch it!','#7aa0c8')+cap('The milkmaids never get smallpox.'),
+ ()=>farm()+P(120,jenner(),1)+P(240,milkmaid(),1,true)+`<circle cx="262" cy="150" r="5" fill="#c0392b"/>`+cap('Sarah has cowpox on her hand.'),
+ ()=>roomB('#f2e6d0')+P(110,jenner(),1)+P(220,man('#7a6a5a'),1,true)+P(270,james(),1,true)+cap('James, the gardener’s son.'),
+ ()=>roomB('#f2e6d0')+P(130,jenner(),1)+P(230,james(),1,true)+needle(150,170)+cap('14 May 1796.'),
+ ()=>roomB('#f2e6d0')+bedS(220,205)+G(240,184,.7,`<g transform="rotate(-80)">${james()}</g>`)+P(120,jenner(),1)+cap('James feels a little ill, then better.'),
+ ()=>roomB('#f2e6d0')+P(130,jenner(),1)+P(230,james(),1,true)+qm(200,90,'?','#2a4a3a',40)+cap('Now the dangerous test.'),
+ ()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+P(150,james(),1)+P(260,jenner(),1,true)+hrtS(205,90,1.4)+cap('James does not get smallpox!'),
+ ()=>townB()+`<rect x="120" y="60" width="160" height="110" fill="#f4ecd8" stroke="#888"/>`+G(200,160,.5,man('#5a5a5a'))+G(200,110,.3,cow())+cap('People laugh at the idea.'),
+ ()=>globeS(200,120,2.2)+[90,310].map(x=>P(x,man('#5a6a8a'),.9)).join('')+cap('The vaccine spreads around the world.'),
+ ()=>roomB('#e8eef4','#8a8a9a')+P(150,woman('#f4f4f4','#3a2a1a'),1)+P(240,kidG('#ffb020'),1,true)+needle(170,160)+cap('Vaccines protect us today.')
+];
+const ST2=[
+ [`Two hundred and fifty years ago, a terrible disease called smallpox killed millions of people. It covered the body with red spots, and many children died. People who survived often had ugly scars or became blind.`,`What did smallpox cover the body with?`],
+ [`Edward Jenner was a doctor in a small village in the English countryside. He loved nature and asked a lot of questions. He wanted to find a way to stop smallpox, but he didn't know where to start.`,`Where did Edward Jenner work?`],
+ [`One day a young milkmaid said something interesting. "I can't catch smallpox. I've had cowpox." Cowpox was a mild disease that milkmaids caught from cows. ${IF('If you catch cowpox')}, you ${WL('won’t get')} smallpox, the farmers said.`,`What did the farmers say about cowpox?`],
+ [`Jenner watched the milkmaids for years. It was true: they never got smallpox. In 1796, a milkmaid called Sarah Nelmes came to him with cowpox spots on her hand. "${IF('If the farmers are right')}, I ${WL('can save')} millions," he thought.`,`What did Sarah Nelmes have on her hand?`],
+ [`He needed a healthy child for his test. His gardener had an eight-year-old son called James Phipps. Jenner explained his idea. The gardener was nervous, but he trusted the doctor and agreed.`,`Who was James Phipps?`],
+ [`On 14 May 1796, Jenner made two small cuts on James's arm. He put a little liquid from Sarah's cowpox spots into them. "${IF('If you feel ill')}, you ${WL('must tell')} me," he said kindly.`,`What did Jenner put into the cuts?`],
+ [`A few days later, James had a slight fever and a headache. He lost his appetite for one day. Then he felt better and went out to play again. So far, so good.`,`How did James feel a few days later?`],
+ [`Now came the dangerous part. Six weeks later, Jenner put real smallpox into James's arm. Everyone waited. ${IF('If the idea is wrong')}, the boy ${WL('might die')}. Jenner couldn't sleep at night.`,`What did Jenner put into James's arm six weeks later?`],
+ [`Days passed, and James stayed healthy. He did not get smallpox! Jenner tested more people, and it worked every time. He called his method "vaccination", from "vacca", the Latin word for cow.`,`Where does the word "vaccination" come from?`],
+ [`At first, many people laughed at him. One newspaper drew funny pictures of people with cows' heads growing out of their arms. Some doctors said he was dangerous. But Jenner kept working and sharing his results for free.`,`What did one newspaper draw?`],
+ [`Slowly, people saw that vaccination worked. It spread to Europe, America and Asia. Doctors in many countries thanked him. Jenner never got rich because he didn't want money for his discovery.`,`Why didn't Jenner get rich?`],
+ [`In 1980, smallpox disappeared from the world completely. Today, vaccines protect us from many diseases. ${IF('If you want to stay healthy')}, you ${WL('should have')} your vaccinations, eat well and get enough sleep.`,`When did smallpox disappear?`]
+];
+/* Story 3 (12) */
+const A3=[
+ ()=>bodyRoom()+bodyFace(200,90,1)+handC(110,190)+footC(290,200)+bellyC(200,190,.8)+cap('The parts of the body.'),
+ ()=>bodyRoom()+handC(100,170)+footC(170,190)+mouthC(250,150)+bellyC(330,190,.8)+say(140,80,'We do all the work!','#c0392b')+cap('The hands and feet are angry.'),
+ ()=>bodyRoom()+bellyC(250,170,1)+handC(110,170)+say(140,80,'You do nothing!','#c0392b')+cap('“The belly just eats.”'),
+ ()=>bodyRoom()+handC(110,170)+footC(190,190)+mouthC(280,150)+say(200,70,'Let’s stop working!','#c0392b')+cap('They make a plan.'),
+ ()=>bodyRoom()+handC(110,170)+mouthC(250,150)+`<path d="M60 120l40 30" stroke="#888" stroke-width="5"/>`+cap('The hands don’t bring food.'),
+ ()=>bodyRoom()+mouthC(200,150,1.2)+cap('The mouth stays closed.'),
+ ()=>bodyRoom()+bellyC(200,170,1,true)+cap('The belly gets empty.'),
+ ()=>bodyRoom()+handC(110,180,.9)+footC(200,200,.9)+say(150,90,'I feel so weak…','#888')+cap('The hands and feet get weak.'),
+ ()=>bodyRoom()+bodyFace(200,110,1.2,true)+cap('The whole body is ill.'),
+ ()=>bodyRoom()+handC(110,170)+bellyC(270,170,.9)+say(150,80,'We were wrong!','#c0392b')+cap('They understand at last.'),
+ ()=>bodyRoom()+handC(100,170)+mouthC(200,150)+bellyC(300,180,.8)+`<ellipse cx="160" cy="130" rx="16" ry="12" fill="#c0392b"/>`+cap('They work together again.'),
+ ()=>bodyRoom()+bodyFace(200,100,1.1)+handC(100,200)+footC(300,210)+hrtS(200,30,1.2)+cap('The body is healthy again.')
+];
+const ST3=[
+ [`Once upon a time, the parts of the body could talk. The hands worked, the feet walked, the mouth chewed, and the eyes watched. In the middle sat the belly. It just waited for food and did nothing else, or so they thought.`,`What did the belly do, according to the others?`],
+ [`One day the hands were angry. "We work from morning till night," they said. "We cook, we carry and we build." "We walk everywhere," said the feet. "And I chew all day," said the mouth. "We are all ${S('stressed out')}!"`,`Why were the hands angry?`],
+ [`"And what does the belly do?" asked the hands. "Nothing! It just sits there and eats everything we bring." All the parts agreed. "It's not fair. The belly is lazy, and we do all the work."`,`What did all the parts say about the belly?`],
+ [`So they made a plan. "${IF('If we stop working')}, the belly ${WL('will have to')} find its own food," said the hands. "Let's see how it likes that!" Everyone agreed: from tomorrow, nobody would work for the belly.`,`What was their plan?`],
+ [`The next day, the hands didn't bring any food. They lay still and did nothing. The feet refused to walk to the kitchen. The hands laughed. "${IF('If the belly is hungry')}, it ${WL('can get')} up and cook!"`,`What did the hands do the next day?`],
+ [`The mouth kept itself tightly closed, and the teeth had nothing to chew. "No more work for us," they said happily. They felt free and proud. For the first day, everything seemed fine.`,`What did the mouth do?`],
+ [`But the belly was empty. Soon it began to rumble loudly. "Please," it said, "I need food. ${IF('If you don’t feed me')}, we ${WL('may all')} become ill." The others only laughed.`,`What did the belly say?`],
+ [`On the second day, the hands felt strangely weak. They could hardly lift a cup. The feet were too tired to stand. "I don't understand," said the hands. "We aren't working, but we're exhausted."`,`How did the hands feel on the second day?`],
+ [`On the third day, the whole body was ill. The eyes couldn't see clearly, and the head was dizzy. The heart beat slowly. Everyone was lying down, too weak to move. They were frightened.`,`What happened on the third day?`],
+ [`At last, they understood. The belly was not lazy at all. It took the food and gave strength to every part of the body. "We were wrong," said the hands. "${IF('If the belly is weak')}, we ${WL('can’t work')} either."`,`What did the belly really do?`],
+ [`So the hands brought food, and the mouth chewed it slowly. They chose a ${S('well-balanced')} meal: rice, vegetables, fish and fruit. Little by little, strength came back to every part of the body.`,`What kind of meal did they choose?`],
+ [`From that day on, the parts of the body worked together as a team. Nobody said the belly was lazy again. They all knew that ${S('physical health')} needs every part, and each part needs the others.`,`How did the parts of the body work after that?`]
+];
+Object.assign(IC,{
+ nurse:w74(flo(),.45,40,76), lamp:lampS(40,66,1.4), soap:`<rect x="16" y="34" width="48" height="28" rx="10" fill="#f4c0d8"/><circle cx="60" cy="28" r="6" fill="#cfe8ff"/><circle cx="50" cy="20" r="4" fill="#cfe8ff"/>`, chart:`<rect x="12" y="14" width="56" height="54" fill="#fff" stroke="#888"/><path d="M18 56l12 -18l12 8l14 -26" stroke="#c0392b" stroke-width="4" fill="none"/>`,
+ cow:w74(cow(),.7,34,64), milkmaid:w74(milkmaid(),.45,40,76), vaccine:needle(14,58), spots:`<circle cx="40" cy="40" r="26" fill="#f1c9a5"/>`+spots(40,40),
+ belly:bellyC(40,42,.8), hands:handC(40,56,1), feet:footC(40,66,1), mouth:mouthC(40,46,1)
+});
+const GT='Động từ khuyết thiếu trong câu điều kiện loại 1',GI='If + S + V (hiện tại đơn), S + will / can / may / might / must / should + V. Dùng can (có thể), must (phải), should (nên), may/might (có lẽ).';
+const X1=G8.ex({n:1,title:'Florence Nightingale',
+ QA:[['When was Florence born?','In 1820.'],['What did she want to be?','A nurse.'],['Where did she learn nursing?','In Germany.'],['Where was the war?','In Crimea.'],['What was under the hospital beds?','Rats.'],['What diet did the soldiers get?','A well-balanced diet.'],['What did the soldiers call her?','The Lady with the Lamp.'],['What did her charts show?','Clean hospitals saved lives.'],['What did she open in 1860?','A school for nurses.']],
+ b:{type:'who',items:[['“If you become a nurse, you will shame the family.”','Her mother','A soldier','A doctor','Mẹ Florence nói.'],['“If you stay, you must follow our orders.”','The army doctors','Her father','The nurses','Các bác sĩ quân đội nói.'],['“If we keep the wards clean, more men might live.”','Florence','Her mother','A soldier','Florence nói.'],['“The Lady with the Lamp.”','The soldiers','Her parents','The newspapers in Germany','Lính gọi cô như vậy.']]},
+ gt:GT,gi:GI,h1:'Questions · Who said it · Modals in conditionals · Review',
+ g:[['If you want to help people, you ______ give money.','can','can to','cans','can + V.'],['If you stay, you ______ follow our orders.','must','must to','musted','must + V.'],['If we keep the wards clean, more men ______ live.','might','might to','mights','might + V.'],['If you want to be a good nurse, you ______ learn to observe.','should','should to','shoulds','should + V.'],['If a man ______ lonely, he can’t get better.','is','will be','be','Vế If dùng hiện tại đơn.']],
+ rt:'Review: Unit 1–2',ri:'Ôn Wh- + to V và so sánh kép.',rv:[['She didn’t know what ______. (Unit 1)','to do','do','doing','what to do.'],['The cleaner the ward, ______ the men got. (Unit 2)','the healthier','healthier','the healthiest','the + so sánh hơn.'],['Fewer ______ soldiers were dying.','and fewer','and less','or fewer','fewer and fewer.'],['She didn’t give ______.','up','in','on','give up.']],
+ bonus:[['unsc',[['nurse','y tá'],['lamp','cây đèn'],['chart','biểu đồ']]],['sent',['If you stay you must follow our orders.','She learned how to be a nurse.','Clean hospitals save lives.']],['ch',[['If you are tired, you should rest.','If you are tired, you should to rest.','If you will be tired, you should rest.','should + V'],['If it rains, we might stay home.','If it will rain, we might stay home.','If it rains, we might staying home.','If + hiện tại đơn'],['You must wash your hands.','You must to wash your hands.','You must washing your hands.','must + V']]]]});
+const X2=G8.ex({n:2,title:'Edward Jenner and the First Vaccine',
+ QA:[['What did smallpox cover the body with?','Red spots.'],['What was Jenner’s job?','A country doctor.'],['Who never got smallpox?','The milkmaids.'],['Where did Sarah have cowpox?','On her hand.'],['How old was James?','Eight.'],['When was the first test?','14 May 1796.'],['What does “vacca” mean?','Cow.'],['What did a newspaper draw?','People with cows’ heads.'],['When did smallpox disappear?','In 1980.']],
+ b:{type:'why',items:[['Why did Jenner watch the milkmaids?','They never got smallpox.','They were his friends.','They sold milk.','Cảnh 3–4.'],['Why couldn’t Jenner sleep?','The boy might die.','He was ill.','The cows were noisy.','Cảnh 8.'],['Why did people laugh at him?','They thought the idea was silly.','He told jokes.','He wore funny clothes.','Cảnh 10.'],['Why didn’t Jenner get rich?','He didn’t want money for it.','Nobody used it.','He lost his money.','Cảnh 11.']]},
+ gt:GT,gi:GI,h1:'Questions · Why? · Modals in conditionals · Review',
+ g:[['If you catch cowpox, you ______ get smallpox.','won’t','don’t','not','won’t + V.'],['If the farmers are right, I ______ save millions.','can','can to','could to','can + V.'],['If you feel ill, you ______ tell me.','must','musts','must to','must + V.'],['If the idea is wrong, the boy ______ die.','might','might to','mights','might + V.'],['If you ______ to stay healthy, you should have your vaccinations.','want','will want','wanted','Vế If: hiện tại đơn.']],
+ rt:'Review: Story 1',ri:'Ôn truyện 1.',rv:[['If we keep the wards clean, more men ______ live.','might','might to','will to','might + V.'],['The soldiers got a ______ diet.','well-balanced','well-balance','balance well','well-balanced.'],['Florence didn’t give ______.','up','in','down','give up.'],['Clean beds were a ______ for sick people.','priority','prior','priorities','priority = ưu tiên.']],
+ bonus:[['order',[['Edward Jenner','The milkmaids never got smallpox → Jenner tested James → James stayed healthy → Smallpox disappeared']]],['ch',[['If you have a fever, you should see a doctor.','If you have a fever, you should seeing a doctor.','If you will have a fever, you should see a doctor.','should + V'],['If it works, we can save lives.','If it will work, we can save lives.','If it works, we can saving lives.','If + hiện tại đơn'],['You mustn’t eat too much sugar.','You mustn’t to eat too much sugar.','You don’t must eat too much sugar.','mustn’t + V']]]]});
+const X3=G8.ex({n:3,title:'The Belly and the Members',
+ QA:[['Who was angry first?','The hands.'],['What did they think of the belly?','It was lazy.'],['What was their plan?','To stop working.'],['What did the mouth do?','It stayed closed.'],['What did the belly do when it was empty?','It rumbled.'],['How did the hands feel on day 2?','Weak.'],['What happened on day 3?','The whole body was ill.'],['What does the belly really do?','It gives strength to the body.'],['What meal did they choose?','A well-balanced meal.']],
+ b:{type:'tf',items:[['The belly did nothing at all.',0,'Sai. It gave strength to the body.'],['The feet refused to walk to the kitchen.',1,'Đúng.'],['On the second day, the hands felt strong.',0,'Sai. They felt weak.'],['They chose rice, vegetables, fish and fruit.',1,'Đúng.'],['At the end, they worked as a team.',1,'Đúng.']]},
+ gt:GT,gi:GI,h1:'Questions · True/False · Modals in conditionals · Review',
+ g:[['If we stop working, the belly ______ have to find its own food.','will','will to','wills','will + V.'],['If the belly is hungry, it ______ get up and cook!','can','can to','cans','can + V.'],['If you don’t feed me, we ______ all become ill.','may','may to','mays','may + V.'],['If the belly is weak, we ______ work either.','can’t','don’t can','can’t to','can’t + V.'],['If you ______ well, you will be strong.','eat','will eat','ate','Vế If: hiện tại đơn.']],
+ rt:'Review: Stories 1–2',ri:'Ôn truyện 1 và 2.',rv:[['If you feel ill, you ______ tell me. (Story 2)','must','must to','musting','must + V.'],['If you catch cowpox, you ______ get smallpox.','won’t','don’t','aren’t','won’t + V.'],['If you want to be a good nurse, you ______ learn to observe. (Story 1)','should','should to','shoulding','should + V.'],['Vaccination comes from “vacca”, the Latin word for ______.','cow','milk','doctor','vacca = cow.']],
+ bonus:[['unsc',[['belly','cái bụng'],['hands','đôi tay'],['mouth','cái miệng']]],['sent',['If we stop working the belly will be hungry.','Every part needs the others.','They worked together as a team.']]]});
+const g1=G8.gram({n:1,h:'Modals in conditional sentences',gh:'If + hiện tại đơn',gt:'điều kiện',gl:['<mark class="g">If you become a nurse</mark>, …','<mark class="g">If we keep the wards clean</mark>, …','<mark class="g">If a man is lonely</mark>, …'],wh:'will / can / must / should / might + V',wt:'kết quả',wl:['…, you <mark class="w">will shame</mark> the family.','…, more men <mark class="w">might live</mark>.','…, he <mark class="w">can’t get</mark> better.','…, you <mark class="w">should learn</mark> to observe.'],
+ extra:`<table class="ft"><tr><th>can</th><th>must</th><th>should</th><th>may / might</th></tr><tr><td>có thể</td><td>phải</td><td>nên</td><td>có lẽ</td></tr></table>`,
+ rule:'Sau động từ khuyết thiếu là V nguyên thể: <span class="bad">✗ you must to follow</span> <span class="good">✓ you must follow</span>. Vế If không dùng will: <span class="bad">✗ If you will stay</span>.',
+ recap:'“<b>If we keep the wards clean</b>, more men <b>might live</b>.”',recall:'Unit 2: <b>The cleaner</b> the ward, <b>the healthier</b> the men.'});
+const g2=G8.gram({n:2,h:'If… you must / should / can',gh:'Lời khuyên, bắt buộc',gt:'must / should',gl:['<mark class="g">If you feel ill</mark>, you <mark class="w">must tell</mark> me.','<mark class="g">If you want to stay healthy</mark>, you <mark class="w">should have</mark> your vaccinations.'],wh:'Khả năng',wt:'can / might / won’t',wl:['<mark class="g">If the farmers are right</mark>, I <mark class="w">can save</mark> millions.','<mark class="g">If you catch cowpox</mark>, you <mark class="w">won’t get</mark> smallpox.'],
+ rule:'<b>mustn’t</b> = cấm; <b>don’t have to</b> = không cần. You <b>mustn’t</b> eat too much sugar.',
+ recap:'“<b>If the idea is wrong</b>, the boy <b>might die</b>.”',recall:'Story 1: <b>If you stay</b>, you <b>must follow</b> our orders.'});
+const g3=G8.gram({n:3,h:'If… can’t / may / will have to',gh:'If + hiện tại đơn',gt:'',gl:['<mark class="g">If we stop working</mark>, …','<mark class="g">If you don’t feed me</mark>, …'],wh:'modal + V',wt:'',wl:['…, the belly <mark class="w">will have to</mark> find its own food.','…, we <mark class="w">may all</mark> become ill.','…, we <mark class="w">can’t work</mark> either.'],
+ rule:'<b>will have to</b> = sẽ phải (tương lai của must).',
+ recap:'“<b>If the belly is weak</b>, we <b>can’t work</b> either.”',recall:'Story 2: <b>If you feel ill</b>, you <b>must tell</b> me.'});
+const READ={title:'Healthy Living for Teens',
+ paras:[`Being a teenager is exciting, but it can also be hard. You have homework, exams, clubs and friends. Many teens feel ${S('stressed out')}, especially before a ${S('deadline')}. If you want to stay healthy, you should look after both your ${S('physical health')} and your ${S('mental health')}.`,
+ `First, eat a ${S('well-balanced')} diet with fruit, vegetables, rice and fish. If you eat too much fast food, you might feel tired. Drink plenty of water and don't skip breakfast.`,
+ `Second, sleep is very important. Teens need eight to ten hours a night. If you ${S('stay up late')} with your phone, you can't concentrate in class. Turn off your phone an hour before bed to avoid ${S('distractions')}.`,
+ `Finally, make a list of your ${S('priorities')} and do one thing at a time. If you feel sad or worried, you should talk to your parents, a friend or a school ${S('counsellor')}. Staying ${S('optimistic')} helps you ${S('accomplish')} your goals.`],
+ gloss:'<b>concentrate</b> tập trung · <b>skip</b> bỏ (bữa) · <b>goal</b> mục tiêu · <b>avoid</b> tránh',
+ fact:'Teens who sleep at least 8 hours usually do better at school.',
+ art:roomB('#e8f0e0','#a8b89a')+bedS(240,205,'#5ab8e8')+tableS(60,160,120)+[90,120,150].map((x,i)=>`<circle cx="${x}" cy="152" r="9" fill="${['#c0392b','#5ab84a','#ffb020'][i]}"/>`).join('')+moonS(330,60,22),
+ tf:[['Many teens feel stressed before a deadline.',1,'Đúng.'],['Teens need four hours of sleep.',0,'Sai. Eight to ten hours.'],['You should skip breakfast.',0,'Sai. Don’t skip breakfast.'],['You can talk to a school counsellor.',1,'Đúng.'],['Staying optimistic helps you reach your goals.',1,'Đúng.']],
+ q:[['What should a well-balanced diet have?','Fruit, vegetables, rice and fish.','Only fast food.','Only water.','Đoạn 2.'],['What happens if you stay up late with your phone?','You can’t concentrate in class.','You sleep better.','You eat less.','Đoạn 3.'],['When should you turn off your phone?','An hour before bed.','After midnight.','In the morning.','Đoạn 3.'],['Who can you talk to if you feel worried?','Parents, a friend or a counsellor.','Nobody.','Only teachers in other schools.','Đoạn 4.']]};
+const coverArt=`<rect width="400" height="280" fill="#e8f0e0"/><rect y="215" width="400" height="65" fill="#a8b89a"/>${lampS(80,200,1.2)}${G(110,262,1,flo())}${G(200,262,1,jenner())}${G(280,262,.8,cow())}${bellyC(350,200,.6)}`;
+const PLUS=[];
+PLUS.push({"title": "had better · It’s time", "ins": "Chọn đáp án đúng.", "gram": {"h": "had better · It’s time", "gh": "Lời khuyên mạnh", "gt": "had better (not) + V", "gl": ["You <mark class=\"g\">had better</mark> rest. (= You’d better rest.)", "You <mark class=\"g\">had better not</mark> go out in the rain."], "wh": "Đã đến lúc", "wt": "It’s time + to V / S + QKĐ", "wl": ["<mark class=\"w\">It’s time to</mark> go to bed.", "<mark class=\"w\">It’s time we went</mark> home."], "extra": "<table class=\"ft\"><tr><th>should</th><th>had better</th></tr><tr><td>lời khuyên chung</td><td>lời khuyên mạnh, nếu không sẽ có vấn đề</td></tr><tr><td>You should eat more fruit.</td><td>You’d better see a doctor now.</td></tr></table>", "rule": "<span class=\"bad\">✗ You had better to go.</span> <span class=\"good\">✓ You had better go.</span> · <span class=\"bad\">✗ It’s time we go.</span> <span class=\"good\">✓ It’s time we went.</span>", "recap": "Florence said: “You <b>had better</b> wash your hands.”", "recall": "Unit 3: If you…, you should…"}, "items": [["You ______ see a doctor. You look ill.", "had better", "had better to", "have better", "had better + V."], ["You had better ______ late again.", "not be", "not to be", "don’t be", "had better not + V."], ["It’s time we ______ home.", "went", "go", "will go", "It’s time + S + QKĐ."], ["It’s time ______ to bed.", "to go", "going", "go", "It’s time to V."], ["You’d ______ take an umbrella.", "better", "best", "good", "You’d better."], ["It’s late. It’s time the children ______ asleep.", "were", "are", "will be", "It’s time + S + QKĐ."]]});
+var BOOK=G8.unit({plus:PLUS,unit:3,
+ cover:coverPage(coverArt,'Healthy Living for Teens','Classic Tales · Lớp 9 · Unit 3 · 3 stories + reading',[['1 Florence Nightingale','#3a3a5a'],['2 Edward Jenner and the First Vaccine','#2a4a3a'],['3 The Belly and the Members','#c0392b']]),
+ legend:`<span class="lg">If you feel ill, (điều kiện)</span><span class="lw">you must tell me (modal + V)</span>`,
+ wordsSpec:{unit:3,topic:'Healthy living for teens',keys:[['g','If + hiện tại đơn','điều kiện','<mark class="g">If you feel ill</mark>, …'],['w','can / must / should / might + V','kết quả','…, you <mark class="w">must tell</mark> me.']],
+  voc:[['nurse','y tá','1'],['lamp','cây đèn','1'],['soap','xà phòng','1'],['chart','biểu đồ','1'],['cow','con bò','2'],['milkmaid','cô vắt sữa','2'],['vaccine','vắc-xin','2'],['spots','nốt (đỏ)','2'],['belly','cái bụng','3'],['hands','đôi tay','3'],['feet','đôi chân','3'],['mouth','cái miệng','3']],
+  again:'Unit 1: <b>what to do</b>, <b>give up</b>. Unit 2: <b>the cleaner…, the healthier…</b>',
+  sgk:[['well-balanced','cân bằng'],['physical health','sức khỏe thể chất'],['mental health','sức khỏe tinh thần'],['stressed out','căng thẳng'],['stay up late','thức khuya'],['priority','ưu tiên'],['deadline','hạn chót'],['distraction','sự xao nhãng'],['counsellor','chuyên viên tư vấn'],['optimistic','lạc quan'],['accomplish','hoàn thành']],
+  prev:'Unit 1: give up, take care of · Unit 2: stressful, hectic',
+  morals:[['Clean hands save lives.','Đôi tay sạch cứu được nhiều người.'],['Ask questions, and you may change the world.','Hãy đặt câu hỏi, có thể em sẽ thay đổi thế giới.'],['We are stronger when we work together.','Chúng ta mạnh hơn khi cùng nhau làm việc.']]},
+ stories:[
+  {title:'Florence Nightingale',T:ST1,A:A1,recall:'Unit 1: Florence knew <b>what to do</b>. She didn’t <b>give up</b>.',moral:'Clean hands save lives.',gram:g1,ex:X1},
+  {title:'Edward Jenner and the First Vaccine',T:ST2,A:A2,recall:'Story 1: <b>If you stay</b>, you <b>must follow</b> our orders.',moral:'Ask questions, and you may change the world.',gram:g2,ex:X2},
+  {title:'The Belly and the Members',T:ST3,A:A3,recall:'Story 2: <b>If you catch cowpox</b>, you <b>won’t get</b> smallpox.',moral:'We are stronger when we work together.',gram:g3,ex:X3}],
+ reading:READ,
+ chant:CHANT('If you want to stay healthy',[`<span class="g">If you’re tired,</span> <span class="w">you should rest!</span> <em>(ngáp)</em>`,`<span class="g">If you’re hungry,</span> <span class="w">eat the best!</span> <em>(xoa bụng)</em>`,`<span class="g">If you’re ill,</span> <span class="w">you must see a doctor!</span> <em>(ho)</em>`,`<span class="g">If you run,</span> <span class="w">you can go faster!</span> <em>(chạy tại chỗ)</em>`],['A: What should you do if you feel stressed?','B: If I feel stressed, I should …','A: How many hours do you sleep?','B: I sleep … If I stay up late, I …'],['Finish: If you want to be healthy, you should …','Finish: If I eat too much sugar, I might …','Give one tip for a well-balanced diet.','Who can you talk to if you are worried?']),
+ review:[['What did Florence want to be?','A nurse.',1],['What was under the beds?','Rats.',1],['What did the soldiers call her?','The Lady with the Lamp.',1],['What did she open in 1860?','A nursing school.',1],['Who never got smallpox?','Milkmaids.',2],['Who was James Phipps?','The gardener’s son.',2],['What does “vacca” mean?','Cow.',2],['When did smallpox disappear?','In 1980.',2],['Who did the others call lazy?','The belly.',3],['What did the mouth do?','It stayed closed.',3],['What happened on the third day?','The whole body was ill.',3],['How did they work at the end?','As a team.',3]],
+ order:[['Florence Nightingale','Her parents said no → She sailed to the war → She cleaned the hospital → She opened a nursing school'],['Edward Jenner','He watched the milkmaids → He tested James → People laughed at him → Vaccination spread everywhere'],['The Belly and the Members','The hands got angry → They stopped working → The body got ill → They worked together again']],
+ sessions:SESS(['Florence Nightingale (15 cảnh)','Edward Jenner (12)','The Belly and the Members (12)'],['modal trong câu điều kiện loại 1','must / should / can / might','will have to, may, can’t'],'Healthy Living for Teens','Cuối buổi: mỗi bạn nói 1 lời khuyên “If you…, you should…”. Đầu buổi sau: 5 câu modal. Sau 1 tuần: viết 4 lời khuyên sống khỏe. Sau 3–4 tuần: Review.'),
+ rotNote:'Unit này dùng Who said it, Why?, True/False. Từ SGK (well-balanced, mental/physical health, stressed out, priority) cài trong truyện và bài đọc. Edward Jenner: dừng ở cảnh 8 cho học sinh đoán James có bị bệnh không.'});
+
+/* ---------- render + navigation ---------- */
+(function(){
+let {P,NM,CL}=BOOK;
+if(window.MODE==='student'){const k=NM.indexOf('Giáo viên');if(k>=0){P=P.slice(0,k);NM=NM.slice(0,k);CL=CL.slice(0,k)}}
+const book=document.getElementById('book'),dots=document.getElementById('dots'),pg=document.getElementById('pg');
+book.innerHTML=P.map((h,i)=>`<section class="sheet far ${CL[i]}" aria-label="${NM[i]}"><div class="paper">${h}</div></section>`).join('');
+dots.innerHTML=P.map((_,i)=>`<button data-go="${i}" title="${NM[i]}" aria-label="${NM[i]}"></button>`).join('');
+let cur=0;
+function show(n){
+  cur=Math.max(0,Math.min(P.length-1,n));
+  [...book.children].forEach((s,j)=>{s.className='sheet '+(CL[j]||'')+' '+(j<cur?'past':j===cur?'cur':j===cur+1?'next':'far');s.setAttribute('aria-hidden',j===cur?'false':'true')});
+  [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===cur));
+  pg.textContent=(cur+1)+' / '+P.length+' · '+NM[cur];
+}
+window.show=show;show(0);
+document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('prev').onclick=()=>show(cur-1);
+dots.onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.go)};
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+let sx=0,sy=0,sOk=false;
+book.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;sOk=!e.target.closest('input,textarea,.ml,.tile')},{passive:true});
+
+document.getElementById('fs').onclick=()=>{try{const d=document,e=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement){const r=(d.exitFullscreen||d.webkitExitFullscreen).call(d);r&&r.catch&&r.catch(()=>{})}else{const r=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);r&&r.catch&&r.catch(()=>{})}}catch(_){}};
+})();
+/* ---------- exercise logic ---------- */
+function score(el){const ex=el.closest('.ex');if(!ex)return;const all=ex.querySelectorAll('.q,.build').length,done=ex.querySelectorAll('.q.done,.build.done').length;ex.querySelector('.sc').textContent=done+' / '+all}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.opts button');
+  if(b){const q=b.closest('.q');if(q.classList.contains('done')||b.classList.contains('no'))return;const fb=q.querySelector('.fb');
+    if(+b.dataset.k===+q.dataset.a){q.classList.add('done');b.classList.add('ok');fb.className='fb good';fb.textContent='✔ '+q.dataset.why}
+    else{b.classList.add('no');fb.className='fb bad';fb.textContent='✘ Chưa đúng, thử lại nhé!'}
+    score(q);return}
+  const t=e.target.closest('.tile');
+  if(t){const bd=t.closest('.build');if(bd.classList.contains('done'))return;
+    const slots=bd.querySelector('.slots'),pool=bd.querySelector('.pool'),fb=bd.querySelector('.fb');
+    if(t.parentNode===pool)slots.appendChild(t);else pool.appendChild(t);
+    if(!pool.children.length){const got=[...slots.children].map(x=>x.textContent).join(bd.dataset.join);
+      if(got===bd.dataset.ans){bd.classList.add('done');fb.className='fb good';fb.textContent='✔ '+bd.dataset.ans}
+      else{fb.className='fb bad';fb.textContent='✘ Chưa đúng, bấm vào ô để bỏ ra rồi xếp lại.'}}
+    else{fb.textContent='';fb.className='fb'}
+    score(bd)}
+});
+(function(){
+ const NS='http://www.w3.org/2000/svg';
+ const P=(el,box,side)=>{const r=el.getBoundingClientRect();return [(side==='r'?r.right:r.left)-box.left,r.top+r.height/2-box.top]};
+ const mk=(ex,x1,y1,x2,y2,cls)=>{const l=document.createElementNS(NS,'line');l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);l.setAttribute('class',cls);ex.querySelector('.lines').appendChild(l);return l};
+ function check(ex,a,b){
+  if(a.dataset.w===b.dataset.w){
+   const box=ex.querySelector('.mt').getBoundingClientRect();const [x1,y1]=P(a,box,'r'),[x2,y2]=P(b,box,'l');
+   mk(ex,x1,y1,x2,y2,'ln ok');a.classList.remove('sel');a.classList.add('ok');b.classList.add('ok');
+   const tot=ex.querySelectorAll('.mr').length,n=ex.querySelectorAll('.mr.ok').length;
+   ex.querySelector('.sc').textContent=n+' / '+tot;const fb=ex.querySelector('.fb');fb.className='fb good';fb.textContent=n===tot?'✔ Giỏi lắm! Nối đúng hết.':'';
+  }else{b.classList.add('no');a.classList.add('no');setTimeout(()=>{b.classList.remove('no');a.classList.remove('no')},450)}
+ }
+ let drag=null;
+ document.addEventListener('pointerdown',e=>{const a=e.target.closest('.ml');if(!a||a.classList.contains('ok'))return;const ex=a.closest('.mex');
+  ex.querySelectorAll('.ml.sel').forEach(x=>x.classList.remove('sel'));a.classList.add('sel');
+  const box=ex.querySelector('.mt').getBoundingClientRect();const [x1,y1]=P(a,box,'r');drag={ex,a,l:mk(ex,x1,y1,x1,y1,'ln tmp'),box,moved:false}});
+ document.addEventListener('pointermove',e=>{if(!drag)return;drag.moved=true;drag.l.setAttribute('x2',e.clientX-drag.box.left);drag.l.setAttribute('y2',e.clientY-drag.box.top)});
+ const end=(e,cancel)=>{if(!drag)return;const d=drag;drag=null;d.l.remove();if(cancel||!d.moved)return;
+  const t=document.elementFromPoint(e.clientX,e.clientY),b=t&&t.closest('.mr');if(b&&d.ex.contains(b)&&!b.classList.contains('ok'))check(d.ex,d.a,b)};
+ document.addEventListener('pointerup',e=>end(e,false));document.addEventListener('pointercancel',e=>end(e,true));
+ document.addEventListener('click',e=>{const b=e.target.closest('.mr');if(!b||b.classList.contains('ok'))return;const ex=b.closest('.mex'),a=ex&&ex.querySelector('.ml.sel');if(a)check(ex,a,b)});
+})();
+
+(()=>{if(window.__imm)return;window.__imm=1;
+const SEL='button,a,input,textarea,select,label,canvas,svg a,.ml,.mr,.tile,.build,.q,.ex,.mex,.opts,.card,.chip,.clr,.gb,.line,.match,.slot,.tb,.w,.yrow,.read,.reset,.pc,#sheet,#nav,nav';
+const st=document.createElement('style');st.textContent='body.imm #nav,body.imm nav.bar,body.imm #fs,body.imm #note{display:none!important}body.imm .paper{padding-bottom:16px!important}#immTip{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:300;background:#000b;color:#fff;font:600 14px system-ui,sans-serif;padding:8px 14px;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .3s}#immTip.on{opacity:1}';document.head.appendChild(st);
+const tip=document.createElement('div');tip.id='immTip';document.body.appendChild(tip);let tt;
+document.addEventListener('click',e=>{if(e.target.closest(SEL))return;const s=window.getSelection&&String(getSelection());if(s)return;
+const on=document.body.classList.toggle('imm');tip.textContent='Chạm 1 lần để hiện lại nút';tip.classList.toggle('on',on);clearTimeout(tt);tt=setTimeout(()=>tip.classList.remove('on'),1600);
+try{const d=document,de=d.documentElement,fe=d.fullscreenElement||d.webkitFullscreenElement;let r;if(on&&!fe){const f=de.requestFullscreen||de.webkitRequestFullscreen;r=f&&f.call(de)}else if(!on&&fe){const x=d.exitFullscreen||d.webkitExitFullscreen;r=x&&x.call(d)}r&&r.catch&&r.catch(()=>{})}catch(_){}});})();
+(()=>{const W=document.createTreeWalker(document.body,4);let n;while(n=W.nextNode()){const v=n.nodeValue;if(v.indexOf('Vuốt')<0)continue;n.nodeValue=v.replace('Vuốt sang trái hoặc bấm ▶ để lật trang','Bấm ▶ để lật trang · chạm 1 lần để ẩn nút').replace('Vuốt sang trái để lật trang.','Bấm › để lật trang, chạm 1 lần để ẩn nút.')}})();
+</script><a id="homeBtn" href="../index.html" aria-label="Mục lục">☰</a><style>#homeBtn{position:fixed;top:calc(8px + env(safe-area-inset-top));left:8px;z-index:250;width:40px;height:40px;border-radius:12px;background:#12163fcc;color:#fff;font:20px/40px system-ui;text-align:center;text-decoration:none}body.imm #homeBtn{display:none}</style></body></html>

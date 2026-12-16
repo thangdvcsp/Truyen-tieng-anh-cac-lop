@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lớp 9 · Unit 8 – Tourism (The Wonderful Adventures of Nils · Three Men in a Boat · Nellie Bly's Race Around the World)</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap"><style>:root{--ink:#2a2140;--paper:#fff8e8;--gold:#e9a820;--indigo:#232a63;--teal:#1f8a8a;--rose:#c75b8a;--hl:#ffe27a;--g:#ffd1e3;--w:#c8efe3}
+html,body{margin:0;height:100%;background:#12163f;overflow:hidden;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:'Baloo 2','Nunito',system-ui,sans-serif;margin:0;line-height:1.15}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#book{position:fixed;inset:0;perspective:2800px;background:#12163f}
+.sheet{position:absolute;inset:0;transform-origin:left center;backface-visibility:hidden;will-change:transform}
+.sheet.cur{transform:none;opacity:1;z-index:10;transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity 0s;box-shadow:0 0 40px #0008}
+.sheet.next{transform:none;opacity:1;z-index:5;pointer-events:none}
+.sheet.past{transform:rotateY(-112deg);opacity:0;z-index:30;pointer-events:none;transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .25s ease .65s;box-shadow:14px 0 50px #000a}
+.sheet.far{opacity:0;visibility:hidden;z-index:1;pointer-events:none}
+.paper{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:16px 20px calc(78px + env(safe-area-inset-bottom));background:var(--paper);background-image:linear-gradient(90deg,#0002 0,#0000 14px)}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:100;display:flex;align-items:center;gap:10px;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#12163fe6;backdrop-filter:blur(6px)}
+#nav button{background:#ffffff1f;color:#fff;border:0;border-radius:12px;min-width:48px;height:42px;font-size:20px}
+#nav button:active{background:#ffffff40}
+#dots{display:flex;gap:5px;align-items:center;flex-wrap:wrap;max-width:60vw;justify-content:center}
+#dots button{min-width:0;width:11px;height:11px;border-radius:50%;padding:0;background:#ffffff44}
+#dots button.on{background:var(--gold);transform:scale(1.35)}
+#pg{color:#fff;font-weight:800;font-size:14px;min-width:120px;text-align:center}
+@media (max-width:640px){#dots{display:none}}
+.ph{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ph h2{font-size:clamp(24px,3.4vw,38px);color:var(--indigo)}
+.ph .pn{font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--rose)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-weight:800;font-size:14px;margin:0 0 12px}
+.legend span{padding:3px 10px;border-radius:99px}
+.lg{background:var(--g)}.lw{background:var(--w)}
+.cover{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;margin:-16px -20px;padding:20px 20px 80px;background:radial-gradient(ellipse at 50% 30%,#3b4399,#171b4a 70%)}
+.cover svg{width:min(72vw,520px)}
+.cover h1{font-size:clamp(34px,6vw,64px);color:#ffd24a;text-shadow:0 3px 0 #0006}
+.cover .sub{font-size:clamp(16px,2.2vw,24px);margin-top:6px;opacity:.92}
+.cover .hint{margin-top:18px;font-size:15px;opacity:.75}
+.cover .tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.cover .tags b{padding:5px 14px;border-radius:99px;font-size:15px}
+.keys{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-bottom:16px}
+.key{border-radius:20px;padding:16px 18px;box-shadow:0 3px 12px #0002}
+.key.g{background:var(--g)}.key.w{background:var(--w)}
+.key .big{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:clamp(24px,3.6vw,40px);font-weight:800}
+.key .use{font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+.key .eg{font-size:clamp(16px,2vw,21px);margin-top:6px}
+.words{display:grid;gap:10px;grid-template-columns:repeat(6,1fr)}
+.word{background:#fff;border-radius:16px;padding:8px 6px 10px;text-align:center;box-shadow:0 2px 8px #0002}
+.word svg{width:64px;height:64px}
+.word b{display:block;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:clamp(16px,2vw,22px)}
+.word span{font-size:clamp(13px,1.5vw,16px);opacity:.8}
+.recall{margin-top:16px;background:#fff3c4;border:2px dashed var(--gold);border-radius:16px;padding:10px 14px;font-size:clamp(15px,1.8vw,19px)}
+@media (max-width:760px){.keys{grid-template-columns:1fr}.words{grid-template-columns:repeat(3,1fr)}}
+.story{display:grid;gap:14px;grid-template-columns:1fr}
+.scene{background:#fff;border-radius:18px;box-shadow:0 3px 14px #0002;overflow:hidden;display:flex;flex-direction:column}
+.scene svg{width:100%;display:block;background:#bfe6f5}
+.scene .tx{padding:6px 14px 12px}
+.scene p{margin:5px 0;font-size:clamp(15px,1.78vw,20px);line-height:1.42}
+.scene mark{padding:1px 4px;border-radius:6px;font-weight:800}
+mark.g{background:var(--g)}mark.w{background:var(--w)}
+mark.sg{background:transparent!important;color:#0b57b8;font-weight:800;border-bottom:3px solid #2f8cf0;border-radius:0;padding:0 1px}
+.scene .qq{font-size:clamp(14px,1.6vw,17px);background:#eef0ff;border-radius:12px;padding:6px 10px;font-weight:700;color:var(--indigo)}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--indigo);color:#fff;font-weight:800;font-size:15px;margin-right:6px}
+@media (orientation:landscape) and (min-width:820px){.story{grid-template-columns:repeat(3,1fr)}}
+@media (orientation:portrait) and (min-width:600px){.scene{flex-direction:row}.scene svg{width:46%;flex:none;height:auto}.scene .tx{flex:1;align-self:center}}
+.chant{background:linear-gradient(135deg,#fff,#fff3d6);border-radius:22px;padding:18px 22px;box-shadow:0 3px 14px #0002}
+.chant p{margin:8px 0;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:600;font-size:clamp(20px,3vw,32px)}
+.chant em{font-family:'Nunito',system-ui,sans-serif;font-style:normal;font-size:14px;opacity:.65;font-weight:700;margin-left:8px}
+.chant .g{color:var(--rose)}.chant .w{color:var(--teal)}
+.two{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-top:16px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 3px 12px #0002}
+.card ol{margin:6px 0 0;padding-left:24px;font-size:clamp(16px,1.9vw,20px);line-height:1.6}
+.gr{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media (max-width:760px){.gr{grid-template-columns:1fr}}
+.gc{border-radius:20px;padding:14px 18px;box-shadow:0 3px 12px #0002}
+.gc.g{background:var(--g)}.gc.w{background:var(--w)}
+.gc h3{font-size:clamp(22px,3vw,32px)}
+.gc .tg{font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.gc ul{margin:8px 0 0;padding-left:20px;font-size:clamp(15px,1.8vw,19px);line-height:1.55}
+.gc li{margin-bottom:6px}
+.rule{margin:14px 0;background:var(--indigo);color:#fff;border-radius:16px;padding:12px 18px;font-size:clamp(16px,2vw,21px);font-weight:700}
+.rule b{color:#ffd24a}
+table.ft{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px #0002;font-size:clamp(15px,1.8vw,19px)}
+table.ft th,table.ft td{padding:8px 12px;border-bottom:1px solid #eadfc3;text-align:left}
+table.ft th{background:#efe6cc}
+.bad{color:#b3261e}.good{color:#1c7a3d}
+.ex{background:#fff;border-radius:20px;padding:14px 18px 18px;margin-bottom:16px;box-shadow:0 3px 12px #0002}
+.ex h3{font-size:clamp(20px,2.6vw,28px);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 4px;border-radius:10px;background:var(--indigo);color:#fff;font-size:20px}
+.sc{margin-left:auto;font-family:'Nunito',system-ui,sans-serif;font-size:15px;font-weight:800;background:#eef0ff;border-radius:99px;padding:2px 12px;color:var(--indigo)}
+.ins{margin:4px 0 10px;opacity:.8;font-size:15px}
+.q{padding:10px 0;border-top:1px dashed #d8cdb0;font-size:clamp(16px,1.9vw,20px)}
+.q p{margin:0 0 8px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{border:2px solid #d9cfe9;background:#faf7ff;border-radius:12px;padding:8px 14px;color:var(--ink);font-weight:700;min-height:44px}
+.opts button.ok{background:#c8efd2;border-color:#2e9a54}
+.opts button.no{background:#ffd9d6;border-color:#d1493f;opacity:.6}
+.fb{min-height:20px;font-size:15px;font-weight:700;margin-top:6px}
+.fb.good{color:#1c7a3d}.fb.bad{color:#b3261e}
+.build{padding:10px 0;border-top:1px dashed #d8cdb0;display:grid;grid-template-columns:190px 1fr;column-gap:14px;align-items:center}
+.bh{grid-row:1/3}.build .slots,.build .pool,.build .fb{grid-column:2}
+@media (max-width:640px){.build{grid-template-columns:1fr}.bh{grid-row:auto}.build .slots,.build .pool,.build .fb{grid-column:1}}
+.bh{display:flex;align-items:center;gap:10px;font-weight:700}
+.bh svg{width:44px;height:44px}
+.slots,.pool{display:flex;gap:6px;flex-wrap:wrap;min-height:48px;align-items:center}
+.slots{border-bottom:3px solid var(--gold);margin-bottom:8px;padding-bottom:4px}
+.tile{border:0;background:var(--indigo);color:#fff;border-radius:10px;padding:8px 13px;font-weight:800;font-size:clamp(16px,2vw,21px);min-height:44px;min-width:40px;box-shadow:0 3px 0 #0005}
+.slots .tile{background:var(--teal)}
+.build.done .slots .tile{background:#2e9a54}
+.tc h3{margin:18px 0 6px;color:var(--indigo)}
+.tc{font-size:clamp(15px,1.8vw,19px);line-height:1.55}
+.tc table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #0002;margin:6px 0}
+.tc td,.tc th{padding:6px 10px;border-bottom:1px solid #eadfc3;text-align:left;vertical-align:top}
+.tc th{background:#efe6cc;white-space:nowrap}
+.vi{font-size:clamp(13px,1.5vw,16px);color:#6b6480;font-style:italic;margin:2px 0 8px;line-height:1.4}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:70px;position:relative}.mcol{display:grid;gap:7px;align-content:start}
+.mt button{border:2px solid #d9cfe9;background:#faf7ff;border-radius:12px;padding:8px 12px;color:var(--ink);font-weight:700;font-size:clamp(13px,1.55vw,17px);min-height:44px;text-align:left}
+.mt button.sel{border-color:#7a4fd0;background:#ece3ff}.mt button.ok{background:#c8efd2;border-color:#2e9a54}.mt button.no{background:#ffd9d6;border-color:#d1493f}
+.mt b{opacity:.6;margin-right:4px}
+.mt .lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.ln{stroke-width:5;stroke-linecap:round;fill:none}.ln.ok{stroke:#2e9a54;opacity:.85;stroke-dasharray:600;animation:dr .35s ease-out}.ln.tmp{stroke:#7a4fd0;opacity:.8}
+@keyframes dr{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+.mt .ml{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.mt .ml.s1{border-left:7px solid #1f8a8a}.mt .ml.s2{border-left:7px solid #c75b8a}.mt .ml.s3{border-left:7px solid #e9a820}
+.mt .ml.ok,.mt .mr.ok{background:#c8efd2;border-color:#2e9a54}
+.choose .opts{flex-direction:column;align-items:stretch}.choose .opts button{text-align:left}
+.recap{border:2px dashed #b9a7e0;background:#faf7ff;border-radius:14px;padding:8px 14px;margin:8px 0;font-size:clamp(14px,1.7vw,18px)}.recap b{color:#6a3fb5}
+.stg{display:block;font-size:11px;opacity:.7;font-style:normal;margin-top:2px}
+.bonus{border:2px solid #e9a820}.bonus .tag{background:#e9a820;color:#3a2b00}
+.moral{margin:10px 4px 2px;padding:10px 16px;border-radius:16px;background:#fff3c4;border:2px dashed #e0a800;font-weight:800;font-size:1.12em;text-align:center;color:#6b4a00;break-inside:avoid}
+.saying{margin:10px 4px 0;padding:10px 14px;border-radius:14px;background:#eaf6ff;border:2px solid #bfe0f7;font-size:.95em;line-height:1.6}.saying b{color:#1f6aa5}
+.sgk{margin:10px 4px 0;padding:10px 14px;border-radius:14px;background:#eef5ff;border:2px solid #bcd6fa;font-size:.95em;line-height:1.7}.sgk>b{color:#0b57b8}
+.read{background:#fff;border-radius:20px;padding:16px 22px;box-shadow:0 3px 12px #0002;margin-bottom:16px;display:grid;grid-template-columns:1fr 34%;gap:18px;align-items:start}
+.read p{font-size:clamp(16px,1.9vw,20px);line-height:1.65;margin:0 0 10px;text-indent:1.4em}
+.read svg{width:100%;border-radius:14px;background:#bfe6f5}
+.read .fact{background:#f2f7ff;border-radius:12px;padding:8px 12px;font-size:clamp(14px,1.6vw,17px);margin-top:10px}
+@media (max-width:760px){.read{grid-template-columns:1fr}}
+.gl{font-size:clamp(14px,1.6vw,17px);color:#4a4466;margin-top:6px}.gl b{color:#0b57b8}
+</style><style>@media print{
+ @page{size:A4;margin:10mm}
+ html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #nav{display:none!important}
+ #book{position:static!important;perspective:none!important;background:none!important}
+ .sheet{position:relative!important;inset:auto!important;opacity:1!important;visibility:visible!important;transform:none!important;box-shadow:none!important;transition:none!important;page-break-after:always;break-after:page;will-change:auto!important;backface-visibility:visible!important}
+ .sheet:last-child{page-break-after:auto!important}
+ .paper{height:auto!important;overflow:visible!important;padding:0!important;background:#fff!important}
+ .cover{margin:0!important;min-height:250mm;background:#fff8e8!important;color:#232a63!important;padding:10mm!important}
+ .cover svg{background:#232a63;border-radius:24px;padding:8px}
+ .cover h1{color:#c75b8a!important;text-shadow:none!important}
+ .scene,.ex,.card,.key,.gc,.word,.read{box-shadow:none!important;border:1.5px solid #cfc3a3}
+ .scene{break-inside:avoid}.q,.build{break-inside:avoid}
+ .opts button::before{content:"○ "}
+ .opts button{background:#fff!important;border:1.5px solid #888!important}
+ .tile{background:#fff!important;color:#222!important;border:1.5px solid #555!important;box-shadow:none!important}
+ .slots{min-height:42px!important;border-bottom:1.5px solid #555!important}
+ .sc{display:none!important}.fb{display:none!important}
+ .ph h2{font-size:28px}.ph{break-after:avoid;page-break-after:avoid}
+ .story{gap:5mm!important}
+ .scene{flex-direction:row!important}.scene svg{width:46%!important;flex:none}.scene .tx{flex:1;align-self:center}
+ .scene p{font-size:17px!important}.scene .qq{font-size:14px!important}
+ .story{grid-template-columns:1fr!important}
+ .ex{break-inside:avoid!important;margin-bottom:5mm;padding:8px 14px!important}
+ .words{gap:10px}.word svg{width:70px;height:70px}.word b{font-size:20px}.word span{font-size:14px}
+ .q{display:flex!important;flex-wrap:wrap;align-items:center;gap:2px 14px;padding:3px 0!important}
+ .q>p{flex:1 1 50%;margin:2px 0!important}.opts{flex:0 1 auto}
+ .opts button{min-height:28px!important;padding:2px 10px!important;font-size:15px}
+ .choose .q{display:block!important}.choose .opts{flex-direction:column;align-items:flex-start}
+ .mt .lines{display:none}.mt{gap:36px}.mt button{font-size:14px!important;min-height:28px!important;padding:2px 8px!important;background:#fff!important;border:1.5px solid #888!important}.mcol{gap:3px!important}
+ .mt .ml::after{content:"  ○";float:right}.mt .mr::before{content:"○  "}
+ .build{padding:2px 0!important}.slots{min-height:26px!important}.bh svg{width:34px!important;height:34px!important}
+ .bonus{break-inside:avoid}
+ .read{grid-template-columns:1fr 30%!important;box-shadow:none!important}.read p{font-size:16px!important}
+ .zx .paper{zoom:.78}.zs .paper{zoom:.9}
+}
+</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Classic Tales"><link rel="apple-touch-icon" href="../icon.png"></head><body>
+<div id="book"></div><nav id="nav"><button id="prev" aria-label="Trang trước">◀</button><div id="dots"></div><span id="pg"></span><button id="next" aria-label="Trang sau">▶</button><button id="fs" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></nav>
+<script>window.MODE="all";
+/* ===== Classic Tales lớp 8 – shared library (same engine as lớp 6–7) ===== */
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const G=(x,y,s,i,f)=>`<g transform="translate(${x} ${y}) scale(${f?-s:s} ${s})">${i}</g>`;
+const SH=`<ellipse rx="24" ry="5" fill="#0003"/>`;
+const spark=(x,y,r=7,c='#ffd24a')=>`<path d="M${x} ${y-r}L${x+r*.3} ${y-r*.3}L${x+r} ${y}L${x+r*.3} ${y+r*.3}L${x} ${y+r}L${x-r*.3} ${y+r*.3}L${x-r} ${y}L${x-r*.3} ${y-r*.3}Z" fill="${c}"/>`;
+const svg=(w,h,i)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${i}</svg>`;
+/* caption on picture (white box so it is readable on any background) */
+const cap=(t,c='#2a2140')=>{const f=t.length>34?13:t.length>26?15:17,w=Math.min(380,t.length*f*.52+24);return `<rect x="10" y="10" width="${w}" height="${f+14}" rx="9" fill="#fffffff0"/><text x="22" y="${f+17}" font-family="Nunito,sans-serif" font-size="${f}" font-weight="800" fill="${c}">${esc(t)}</text>`};
+const say=(x,y,t,c='#2a2140')=>{const w=t.length*7.4+20;return `<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-16" width="${w}" height="26" rx="13" fill="#fff" stroke="${c}" stroke-width="2"/><text y="3" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" font-weight="800" fill="${c}">${esc(t)}</text></g>`};
+/* ---------- people (origin = feet) ---------- */
+const SKIN='#e3a273';
+const man=(c,hat='',hair='#4a3a2a',skin=SKIN,legs='#4a3a2a')=>`${SH}<rect x="-13" y="-42" width="11" height="40" rx="5" fill="${legs}"/><rect x="2" y="-42" width="11" height="40" rx="5" fill="${legs}"/><rect x="-15" y="-5" width="14" height="7" rx="3.5" fill="#2b1f14"/><rect x="1" y="-5" width="14" height="7" rx="3.5" fill="#2b1f14"/><rect x="-18" y="-80" width="36" height="42" rx="12" fill="${c}"/><rect x="-29" y="-76" width="11" height="32" rx="5.5" fill="${skin}"/><rect x="18" y="-76" width="11" height="32" rx="5.5" fill="${skin}"/><circle cy="-94" r="17" fill="${skin}"/><path d="M-17 -96a17 17 0 0 1 34 0q-17 -9 -34 0z" fill="${hair}"/><circle cx="-6" cy="-95" r="2" fill="#2b1b17"/><circle cx="6" cy="-95" r="2" fill="#2b1b17"/><path d="M-6 -88q6 5 12 0" stroke="#7a3b1e" stroke-width="2" fill="none" stroke-linecap="round"/>${hat}`;
+const woman=(c,h,skin=SKIN)=>`${SH}<path d="M-22 -2L-15 -74h30L22 -2z" fill="${c}"/><path d="M-12 -2L-8 -52h16l4 50z" fill="#fff" opacity=".35"/><rect x="-27" y="-72" width="10" height="30" rx="5" fill="${skin}"/><rect x="17" y="-72" width="10" height="30" rx="5" fill="${skin}"/><circle cy="-90" r="16" fill="${skin}"/><path d="M-19 -90a19 19 0 0 1 38 0v8q-19 -14 -38 0z" fill="${h}"/><rect x="-20" y="-92" width="8" height="28" rx="4" fill="${h}"/><rect x="12" y="-92" width="8" height="28" rx="4" fill="${h}"/><circle cx="-5" cy="-88" r="2" fill="#2b1b17"/><circle cx="5" cy="-88" r="2" fill="#2b1b17"/><path d="M-6 -81q6 6 12 0" stroke="#7a3b1e" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+const beard=(c='#e4e4ea',l=26)=>`<path d="M-13 -88q13 ${l} 26 0q-13 7 -26 0z" fill="${c}"/>`;
+const kidB=(c,hair='#4a3a2a',hat='')=>`<g transform="scale(.74)">${man(c,hat,hair)}</g>`;
+const kidG=(c,hair='#6b3a1e')=>`<g transform="scale(.74)">${woman(c,hair)}</g>`;
+const crownStr='<path d="M-14 -106l4 -14l6 8l4 -10l4 10l6 -8l4 14z" fill="#ffd24a"/>';
+const tiara='<path d="M-10 -104l2 -12l6 7l2 -9l2 9l6 -7l2 12z" fill="#ffd24a"/>';
+const oldMan=(c='#7a6a5a',hat='')=>man(c,hat,'#dddddd')+beard();
+const oldWoman=(c='#8a5aa0')=>woman(c,'#e4e4ea');
+const king=(c='#7a2a8a')=>man(c,crownStr,'#cfcfcf')+beard('#cfcfcf',18);
+const emperor=(c='#b8322a')=>man(c,crownStr,'#2a2a2a');
+const queen=(c='#7a2a8a')=>woman(c,'#2a2a2a')+tiara;
+const prince=(c='#2a5db0')=>man(c,'<path d="M-12 -108l3 -11l5 7l4 -9l4 9l5 -7l3 11z" fill="#ffd24a"/>','#f0c24a');
+const princess=(c='#f2c14a',h='#e8a23a')=>woman(c,h)+tiara;
+const guard=(c='#c0392b')=>man(c,'<path d="M-18 -106h36l-4 -12h-28z" fill="#2a2a2a"/>','#2a2a2a');
+const capHat=(c)=>`<path d="M-18 -104h36l-4 -14h-28z" fill="${c}"/>`;
+const wizHat=(c)=>`<path d="M-16 -104l16 -40l16 40z" fill="${c}"/>`;
+const greek=(c='#f4f0e6',band='#c9a02a')=>man(c,`<rect x="-17" y="-106" width="34" height="5" rx="2.5" fill="${band}"/>`,'#3a2a1a','#d99a6a','#d99a6a');
+/* ---------- animals ---------- */
+const fox=()=>`${SH}<ellipse cx="-2" cy="-32" rx="34" ry="18" fill="#e8742a"/><rect x="-28" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="-8" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="14" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="26" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><path d="M-34 -38q-30 -10 -34 -34q20 4 36 24z" fill="#e8742a"/><path d="M-66 -70q8 6 6 14l-8 -6z" fill="#fff"/><circle cx="34" cy="-50" r="17" fill="#e8742a"/><path d="M22 -62l-2 -20l14 10zM40 -64l6 -18l8 16z" fill="#b8541a"/><path d="M42 -48l24 6q4 8 -4 10l-20 -2z" fill="#fff3e0"/><circle cx="68" cy="-42" r="3" fill="#222"/><circle cx="38" cy="-54" r="4" fill="#fff"/><circle cx="39" cy="-54" r="2" fill="#222"/>`;
+const cat=(c='#d98a3a')=>`${SH}<ellipse cx="0" cy="-30" rx="32" ry="28" fill="${c}"/><path d="M28 -14q34 -6 30 -40" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="-6" cy="-72" r="22" fill="${c}"/><path d="M-26 -84l2 -24l15 13zM14 -84l-2 -24l-15 13z" fill="${c}"/><circle cx="-14" cy="-74" r="3" fill="#222"/><circle cx="2" cy="-74" r="3" fill="#222"/><path d="M-10 -66q4 4 8 0" stroke="#7a3b1e" stroke-width="2" fill="none"/>`;
+const dog=(c='#8a5a2b')=>`${SH}<ellipse cx="0" cy="-34" rx="40" ry="22" fill="${c}"/><rect x="-30" y="-26" width="9" height="26" rx="4" fill="#6b4226"/><rect x="18" y="-26" width="9" height="26" rx="4" fill="#6b4226"/><path d="M-38 -44q-18 -10 -22 -28l14 4z" fill="${c}"/><circle cx="40" cy="-52" r="17" fill="${c}"/><ellipse cx="30" cy="-62" rx="7" ry="13" fill="#6b4226"/><path d="M48 -48l18 4q3 8 -4 9l-14 -2z" fill="#f2d9b0"/><circle cx="66" cy="-44" r="3" fill="#222"/><circle cx="44" cy="-56" r="3" fill="#222"/>`;
+const rabbit=(c='#f4f4f4',coat='')=>`${SH}<ellipse cx="0" cy="-26" rx="22" ry="24" fill="${coat||c}"/><ellipse cx="-8" cy="-86" rx="7" ry="22" fill="${c}"/><ellipse cx="9" cy="-86" rx="7" ry="22" fill="${c}"/><circle cy="-52" r="18" fill="${c}"/><circle cx="-7" cy="-55" r="2.6" fill="#222"/><circle cx="7" cy="-55" r="2.6" fill="#222"/><circle cy="-48" r="3" fill="#f27a9a"/>`;
+const bird=(c='#9a6a3a')=>`${SH}<ellipse cx="0" cy="-30" rx="22" ry="16" fill="${c}"/><circle cx="18" cy="-42" r="11" fill="${c}"/><path d="M27 -42l12 3l-12 4z" fill="#e8a23a"/><circle cx="21" cy="-45" r="2" fill="#222"/><path d="M-20 -32l-22 -6l6 14z" fill="${c}"/><path d="M-4 -30q-10 -14 6 -22" stroke="#00000033" stroke-width="5" fill="none"/>`;
+const robin=()=>bird('#8a5a3a')+`<ellipse cx="10" cy="-30" rx="10" ry="9" fill="#e8542a"/>`;
+const pigeon=(c='#9aa4b4')=>`<ellipse cx="0" cy="-26" rx="24" ry="15" fill="${c}"/><circle cx="20" cy="-40" r="10" fill="#7a8494"/><path d="M29 -40l9 3l-9 3z" fill="#e8a23a"/><circle cx="22" cy="-43" r="2" fill="#e86a2a"/><path d="M-22 -28l-20 -4l8 12z" fill="#7a8494"/><path d="M-6 -30q4 -22 22 -26q-4 18 -22 26z" fill="#c8ced8"/><path d="M-4 -12v10M6 -12v10" stroke="#e86a6a" stroke-width="3"/>`;
+const horse=(c='#8a5a2b',m='#3a2414')=>`${SH}<ellipse cx="0" cy="-44" rx="44" ry="20" fill="${c}"/><rect x="-34" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="-16" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="12" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="28" y="-34" width="9" height="34" rx="4" fill="${c}"/><path d="M30 -56l16 -34l20 8l-10 34z" fill="${c}"/><path d="M46 -90l26 6q6 10 -4 14l-18 -2z" fill="${c}"/><path d="M34 -60l10 -30" stroke="${m}" stroke-width="8"/><path d="M-44 -50q-16 8 -10 32" stroke="${m}" stroke-width="7" fill="none"/><circle cx="58" cy="-86" r="2.6" fill="#222"/>`;
+const fish=(c='#ffb020')=>`<path d="M-26 0q26 -24 50 0q-24 24 -50 0z" fill="${c}"/><path d="M-26 0l-16 -14v28z" fill="${c}"/><circle cx="12" cy="-4" r="3" fill="#222"/>${spark(20,-18,5)}`;
+const hummingbird=()=>`<ellipse cx="0" cy="0" rx="16" ry="8" fill="#2fae7a"/><circle cx="14" cy="-6" r="7" fill="#2fae7a"/><path d="M20 -6l20 2l-20 2z" fill="#333"/><path d="M-2 -4q-10 -26 10 -30q4 16 -10 30z" fill="#7fd9b8"/><path d="M-16 0l-12 6l2 -10z" fill="#1f7a5a"/><circle cx="16" cy="-8" r="1.6" fill="#222"/><ellipse cx="6" cy="2" rx="6" ry="4" fill="#e84a6a"/>`;
+const elephant=()=>`${SH}<ellipse cx="0" cy="-46" rx="46" ry="30" fill="#9aa0aa"/><rect x="-34" y="-30" width="14" height="30" rx="6" fill="#9aa0aa"/><rect x="18" y="-30" width="14" height="30" rx="6" fill="#9aa0aa"/><circle cx="44" cy="-62" r="22" fill="#9aa0aa"/><path d="M60 -56q14 20 4 40" stroke="#9aa0aa" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="34" cy="-62" rx="12" ry="16" fill="#878d97"/><circle cx="52" cy="-68" r="2.6" fill="#222"/>`;
+const deer=()=>`${SH}<ellipse cx="0" cy="-40" rx="32" ry="14" fill="#c08a4a"/><rect x="-24" y="-32" width="6" height="32" fill="#a8743a"/><rect x="18" y="-32" width="6" height="32" fill="#a8743a"/><path d="M24 -48l10 -24" stroke="#c08a4a" stroke-width="10"/><circle cx="36" cy="-76" r="9" fill="#c08a4a"/><path d="M32 -84l-6 -14M40 -84l6 -14" stroke="#7a5a2a" stroke-width="3"/>`;
+/* ---------- scenery ---------- */
+const sky=c=>`<rect width="400" height="260" fill="${c}"/>`;
+const ground=(c='#e5c487',y=205)=>`<rect y="${y}" width="400" height="${260-y}" fill="${c}"/>`;
+const sun=`<circle cx="340" cy="46" r="24" fill="#ffd24a"/>`;
+const tree=(c='#4fa05a')=>`<rect x="-4" y="-34" width="8" height="34" fill="#8a5a2b"/><circle cy="-48" r="22" fill="${c}"/><circle cx="-12" cy="-40" r="14" fill="${c}"/><circle cx="12" cy="-40" r="14" fill="${c}"/>`;
+const bigTree=(x,y,s=1.7,c='#2a6a3a')=>`<g transform="translate(${x} ${y}) scale(${s})">${tree(c)}</g>`;
+const cloudS=(x,y,s=1,c='#fff')=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><circle cx="0" cy="0" r="18"/><circle cx="22" cy="-6" r="22"/><circle cx="46" cy="2" r="16"/></g>`;
+const hillB=()=>sky('#bfe6f5')+sun+`<path d="M-20 205Q100 100 220 205z" fill="#8fc56f"/><path d="M180 205Q300 110 430 205z" fill="#7bb862"/>`+ground('#9ccf7a',205);
+const roadB=()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+`<path d="M-10 238q160 -34 420 -8" stroke="#d9c08a" stroke-width="30" fill="none"/>`;
+const nightB=(g='#3a4a3a')=>`<rect width="400" height="260" fill="#1f2a4a"/>${spark(60,40,4,'#fff')}${spark(150,70,3,'#fff')}${spark(300,36,4,'#fff')}${spark(350,90,3,'#fff')}<circle cx="320" cy="50" r="20" fill="#f5eeb8"/>`+ground(g,205);
+const forestB=()=>`<rect width="400" height="260" fill="#2f4a3a"/>`+[40,120,200,280,360].map((x,i)=>`<g transform="translate(${x} ${215-i%2*8}) scale(1.5)">${tree('#2a6a3a')}</g>`).join('')+`<rect y="215" width="400" height="45" fill="#3a5a3a"/>`;
+const gardenB=()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205);
+const roomB=(wall='#f6e3bc',floor='#b8844a')=>`<rect width="400" height="260" fill="${wall}"/><rect y="205" width="400" height="55" fill="${floor}"/>`;
+const winS=(x=36,y=46,c='#bfe6f5')=>`<rect x="${x}" y="${y}" width="76" height="70" fill="${c}" stroke="#8a5a2b" stroke-width="6"/><path d="M${x+38} ${y}v70M${x} ${y+35}h76" stroke="#8a5a2b" stroke-width="4"/>`;
+const tableS=(x,y,w=120)=>`<rect x="${x}" y="${y}" width="${w}" height="14" fill="#c9a77a"/><rect x="${x+10}" y="${y+14}" width="8" height="${205-y-14}" fill="#a8855a"/><rect x="${x+w-18}" y="${y+14}" width="8" height="${205-y-14}" fill="#a8855a"/>`;
+const bedS=(x,y,c='#d6372b',h=16)=>`<g transform="translate(${x} ${y})"><rect width="90" height="16" fill="#8a5a2b"/><rect x="3" y="-14" width="84" height="14" rx="5" fill="${c}"/><rect x="3" y="-20" width="26" height="8" rx="4" fill="#fff"/></g>`;
+const houseS=(x,y=100,w=110,c='#e8c88a',r='#8a5a2b')=>`<g transform="translate(${x} ${y})"><rect y="40" width="${w}" height="68" fill="${c}"/><path d="M-10 42L${w/2} -8L${w+10} 42z" fill="${r}"/><rect x="${w/2-11}" y="68" width="22" height="40" rx="11" fill="#5a3a1a"/><rect x="14" y="58" width="22" height="20" fill="#bfe6f5"/><rect x="${w-36}" y="58" width="22" height="20" fill="#bfe6f5"/></g>`;
+const hutS=(x,y=120,c='#c9a06a')=>`<g transform="translate(${x} ${y})"><rect y="30" width="90" height="56" fill="${c}"/><path d="M-12 32L45 -14L102 32z" fill="#a8843a"/><rect x="34" y="50" width="22" height="36" fill="#5a3a1a"/></g>`;
+const castleB=(sk='#e8d6f2')=>`<rect width="400" height="260" fill="${sk}"/><rect y="205" width="400" height="55" fill="#b89ad0"/><rect x="40" y="60" width="60" height="145" fill="#a88ac0"/><rect x="300" y="60" width="60" height="145" fill="#a88ac0"/><path d="M34 62l36 -40l36 40zM294 62l36 -40l36 40z" fill="#7a5a9a"/><rect x="100" y="110" width="200" height="95" fill="#c8aae0"/><rect x="175" y="140" width="50" height="65" rx="25" fill="#5a3a7a"/>`;
+const hallB=(w='#e8d6f2',f='#b89ad0')=>`<rect width="400" height="260" fill="${w}"/><rect y="205" width="400" height="55" fill="${f}"/><rect x="250" y="40" width="110" height="80" fill="#00000014"/><path d="M40 205V60M90 205V60" stroke="#ffffff88" stroke-width="10"/>`;
+const throne=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-30" y="-100" width="60" height="100" rx="8" fill="#c0392b"/><rect x="-36" y="-50" width="72" height="14" fill="#ffd24a"/><circle cy="-104" r="8" fill="#ffd24a"/></g>`;
+const seaB=()=>sky('#bfe6f5')+sun+`<rect y="170" width="400" height="90" fill="#4a98d8"/><path d="M0 182q20 -8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0" stroke="#bfe6f5" stroke-width="3" fill="none"/>`;
+const shipT=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-70 -20h140l-20 28h-100z" fill="#6a4a2a"/><rect x="-4" y="-90" width="6" height="72" fill="#5a3a1a"/><path d="M2 -88l50 36h-50z" fill="#fff"/><path d="M-4 -80l-40 28h40z" fill="#f4f4f4"/></g>`;
+const riverB=`<path d="M0 195Q100 180 200 197T400 192V260H0z" fill="#5aa8e0"/>`;
+const caveW=()=>`<rect width="400" height="260" fill="#6a5a4a"/><path d="M-10 205Q60 60 200 50Q340 60 410 205z" fill="#3a2a1a"/><rect y="205" width="400" height="55" fill="#5a4a3a"/>`;
+const townB=(sk='#bfe6f5')=>sky(sk)+`<rect x="20" y="110" width="70" height="95" fill="#d8b890"/><path d="M14 112l41 -34l41 34z" fill="#8a5a2b"/><rect x="110" y="96" width="60" height="109" fill="#c9b0a0"/><path d="M104 98l36 -30l36 30z" fill="#6a4a2b"/><rect x="290" y="100" width="80" height="105" fill="#c9a888"/><path d="M284 102l46 -38l46 38z" fill="#7a4a2b"/>`+[[40,130],[130,120],[150,150],[310,130],[345,130]].map(([x,y])=>`<rect x="${x}" y="${y}" width="14" height="16" fill="#bfe6f5"/>`).join('')+ground('#b8b0a0',205);
+const shopB=(w='#fbe3c8')=>`<rect width="400" height="260" fill="${w}"/><rect y="205" width="400" height="55" fill="#a8744a"/><rect x="20" y="70" width="360" height="10" fill="#8a5a2b"/><rect x="20" y="130" width="360" height="10" fill="#8a5a2b"/>`+[40,90,140,190,240,290,340].map((x,i)=>`<rect x="${x}" y="${48-i%2*6}" width="22" height="${22+i%2*6}" rx="3" fill="${['#d6372b','#4a8ad8','#e9a820','#4fa05a'][i%4]}"/><rect x="${x+4}" y="${108-i%3*4}" width="18" height="${22+i%3*4}" rx="3" fill="${['#c75b8a','#1f8a8a','#e8742a'][i%3]}"/>`).join('');
+const marketB=()=>sky('#bfe6f5')+sun+ground('#d8c8a0',205)+stallS(30,205,'#d6372b')+stallS(150,205,'#4a8ad8')+stallS(270,205,'#e9a820');
+const stallS=(x,y,c='#d6372b')=>`<g transform="translate(${x} ${y})"><rect x="0" y="-70" width="6" height="70" fill="#8a5a2b"/><rect x="94" y="-70" width="6" height="70" fill="#8a5a2b"/><path d="M-8 -70h116l-10 -22h-96z" fill="${c}"/><rect x="0" y="-30" width="100" height="30" fill="#c9a77a"/><circle cx="18" cy="-36" r="6" fill="#ff8a2a"/><circle cx="38" cy="-36" r="6" fill="#ffd24a"/><circle cx="58" cy="-36" r="6" fill="#d6372b"/><circle cx="78" cy="-36" r="6" fill="#4fa05a"/></g>`;
+const hrtS=(x,y,s=1,c="#ff5c8a")=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 8C-14 -2 -12 -14 -5 -14Q0 -14 0 -8Q0 -14 5 -14C12 -14 14 -2 0 8z" fill="${c}"/>`;
+const flower=(x,y,c='#ff7aa8',s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-2" y="-30" width="4" height="30" fill="#4fa05a"/>${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-42" rx="6" ry="10" fill="${c}" transform="rotate(${a} 0 -34)"/>`).join('')}<circle cy="-34" r="6" fill="#ffd24a"/></g>`;
+const coin=(x,y,r=9)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffd24a" stroke="#c9a23a" stroke-width="2"/>`;
+const coins=(x,y)=>coin(x,y)+coin(x+16,y+4)+coin(x+8,y-12);
+const bagS=(x,y,s=1,c='#c9a050')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-18 0q-6 -26 4 -34h28q10 8 4 34z" fill="${c}"/><rect x="-10" y="-38" width="20" height="8" fill="#8a6a2a"/></g>`;
+const fireS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-22 0q-8 -40 14 -60q-2 22 10 26q4 -26 18 -40q14 30 2 74z" fill="#ff7a1a"/><path d="M-10 0q-2 -22 10 -30q4 14 12 14q2 8 -4 16z" fill="#ffd24a"/></g>`;
+const smokeS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#8a8a8a" opacity=".75"><circle r="16"/><circle cx="18" cy="-16" r="20"/><circle cx="-6" cy="-36" r="18"/><circle cx="22" cy="-50" r="24"/></g>`;
+const moonS=(x,y,r=40)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f3efc2"/><circle cx="${x-r*.35}" cy="${y-r*.3}" r="${r*.18}" fill="#ddd8a5"/><circle cx="${x+r*.3}" cy="${y+r*.25}" r="${r*.22}" fill="#ddd8a5"/>`;
+const stars=()=>[[30,30],[90,60],[150,24],[210,70],[260,20],[330,64],[370,30],[60,110],[180,120]].map(([x,y])=>spark(x,y,4,'#fff')).join('');
+const spaceB=()=>`<rect width="400" height="260" fill="#0f1438"/>`+stars();
+const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}" font-family="Nunito,sans-serif">${t}</text>`;
+const arrowR=(x,y,c='#c0392b')=>`<path d="M${x} ${y}h40l-10 -10M${x+40} ${y}l-10 10" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+const w74=(f,s=.8,tx=40,ty=76)=>`<g transform="translate(${tx} ${ty}) scale(${s})">${f}</g>`;
+
+/* ---------- exercise widgets ---------- */
+const IC={};
+const icon=n=>svg(80,80,IC[n]||'');
+const Q=(n,p,o,a,why)=>`<div class="q" data-a="${a}" data-why="${esc(why||'')}"><p><b>${n}.</b> ${p}</p><div class="opts">${o.map((x,k)=>`<button data-k="${k}">${x}</button>`).join('')}</div><div class="fb"></div></div>`;
+let SEED=7;const rnd=()=>{SEED=(SEED*9301+49297)%233280;return SEED/233280};
+const shuf=(arr,orig)=>{let a=[...arr],t=0;do{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}t++}while(a.join('')===orig&&a.length>1&&t<20);return a};
+const B=(ans,join,hint)=>{const toks=shuf(ans.split(join),ans.split(join).join(''));return `<div class="build" data-ans="${esc(ans)}" data-join="${join}"><div class="bh">${hint}</div><div class="slots"></div><div class="pool">${toks.map(t=>`<button class="tile">${esc(t)}</button>`).join('')}</div><div class="fb"></div></div>`};
+const EX=(tag,title,ins,body,count)=>`<div class="ex"><h3><span class="tag">${tag}</span>${title}<span class="sc">0 / ${count}</span></h3><p class="ins">${ins}</p>${body}</div>`;
+const T2=['True','False'];
+const mkQ=(items)=>items.map(([p,o,a,w],i)=>Q(i+1,p,o,a,w)).join('');
+const ex=(tag,title,ins,items)=>EX(tag,title,ins,mkQ(items),items.length);
+const rot=(items)=>items.map(([p,o,a,w],i)=>{if(o===T2)return [p,o,a,w];const n=o.length,k=(i*2+1)%n;return [p,o.map((_,j)=>o[(j+k)%n]),(a-k+n)%n,w]});
+const exr=(t,ti,ins,items)=>ex(t,ti,ins,rot(items));
+const mc=(q,right,w1,w2,why)=>[q,[right,w1,w2],0,why];
+const tf=(q,ans,why)=>[q,T2,ans?0:1,why];
+const ch3=(a,b,c,why)=>['',[a,b,c],0,why];
+const ak=(items)=>items.map((r,i)=>(i+1)+' '+(r[1]===T2?T2[r[2]]:r[1][r[2]])).join(' · ');
+const kc=(items)=>rot(items).map((r,i)=>(i+1)+' '+'abc'[r[2]]).join(' · ');
+const pm=n=>{const k=[5,7,3,11].find(k=>{let g=(a,b)=>b?g(b,a%b):a;return g(k,n)===1});return [...Array(n)].map((_,j)=>(j*k+2)%n)};
+const keyOf=(perm)=>perm.map((_,i)=>(i+1)+' '+'abcdefghijkl'[perm.indexOf(i)]).join(' · ');
+const matchEx=(tag,title,qa,perm,ins)=>{
+ const L=qa.map((x,i)=>`<button class="ml s${x[2]||0}" data-w="${i}"><b>${i+1}.</b> ${x[0]}</button>`).join('');
+ const R=perm.map((k,j)=>`<button class="mr" data-w="${k}"><b>${'abcdefghijkl'[j]}.</b> ${qa[k][1]}</button>`).join('');
+ return `<div class="ex mex"><h3><span class="tag">${tag}</span>${title}<span class="sc">0 / ${qa.length}</span></h3><p class="ins">${ins||'Kéo từ câu hỏi bên trái sang câu trả lời đúng bên phải (hoặc bấm câu hỏi rồi bấm đáp án). Bản in: nối bằng bút chì.'}</p><div class="mt"><svg class="lines" aria-hidden="true"></svg><div class="mcol">${L}</div><div class="mcol">${R}</div></div><div class="fb"></div></div>`};
+const IV=(w,vi)=>`${icon(w)}<span>${vi}</span>`;
+const bonusWrap=s=>s.replace('class="ex"','class="ex bonus"');
+const unsc=(tag,items)=>bonusWrap(EX('⭐ '+tag,'Unscramble the word','Bấm các chữ cái theo đúng thứ tự để xếp thành từ.',items.map(([w,vi])=>B(w,'',IV(w,vi))).join(''),items.length));
+const mksent=(tag,sents)=>bonusWrap(EX('⭐ '+tag,'Make the sentence','Bấm các từ theo đúng thứ tự để xếp thành câu.',sents.map((s,i)=>B(s,' ',`<span>${i+1}. Sắp xếp thành câu</span>`)).join(''),sents.length));
+const choose=(tag,items)=>EX('⭐ '+tag,'Choose the correct sentence','Mỗi nhóm chỉ có 1 câu đúng. Chọn câu đúng.',mkQ(items),items.length).replace('class="ex"','class="ex bonus choose"');
+const orderB=(tag,lines)=>bonusWrap(EX('⭐ '+tag,'Put the events in order','Bấm các câu theo đúng thứ tự trong truyện.',lines.map(([t,s])=>B(s,' → ',`<span>${t}</span>`)).join(''),lines.length));
+const hd=(pn,t)=>`<div class="ph"><span class="pn">${pn}</span><h2>${t}</h2></div>`;
+const ep=(title,badge,T,SCs,recall,legend)=>`<div class="ph"><span class="pn">${badge}</span><h2>${title}</h2></div>
+${recall?`<div class="recap"><b>Remember:</b> ${recall}</div>`:''}${legend?`<div class="legend">${legend}</div>`:''}
+<div class="story">${T.map((t,i)=>`<div class="scene">${svg(400,260,SCs[i]())}<div class="tx"><p><span class="num">${t[2]}</span>${t[0]}</p><div class="qq">❓ ${t[1]}</div></div></div>`).join('')}</div>`;
+const epp=(title,badge,T,A,recall,legend,per=3)=>{if(T.length!==A.length)throw new Error(title+': text '+T.length+' vs art '+A.length);const n=Math.ceil(T.length/per),o=[];for(let k=0;k<n;k++){o.push(ep(title,badge+' · '+(k+1)+'/'+n,T.slice(k*per,k*per+per).map((t,j)=>[t[0],t[1],k*per+j+1]),A.slice(k*per,k*per+per),k?null:recall,legend))}return o};
+const coverPage=(art,title,sub,tags)=>`<div class="cover">${svg(400,280,art)}<h1>${title}</h1><div class="sub">${sub}</div><div class="tags">${tags.map(([t,c])=>`<b style="background:${c}">${t}</b>`).join('')}</div><div class="hint">Bấm ▶ để lật trang · chạm 1 lần để ẩn nút</div></div>`;
+
+/* ---------- G8 builder ---------- */
+const G8={};
+const S=w=>`<mark class="sg">${w}</mark>`;
+const IF=w=>`<mark class="g">${w}</mark>`;
+const WL=w=>`<mark class="w">${w}</mark>`;
+G8.ex=(s)=>{
+ const n=s.n,rows=[],mcs=a=>a.map(r=>mc(...r)),PM=pm(s.QA.length);
+ const A=matchEx('A',`Match: questions about ${s.title}`,s.QA,PM);rows.push([n+'A',keyOf(PM)]);
+ let Bx,bi;const b=s.b;
+ if(b.type==='tf'){bi=b.items.map(([q,v,w])=>tf(q,v,w));Bx=exr('B','True or False?','Đúng hay sai? Chọn True hoặc False.',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='who'){bi=mcs(b.items);Bx=exr('B','Who said it?','Ai nói / làm việc này? Chọn nhân vật.',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='odd'){Bx=ex('B','Odd one out','Chọn từ khác loại với ba từ còn lại.',b.items);rows.push([n+'B',b.items.map((r,i)=>(i+1)+' '+r[1][r[2]]).join(' · ')])}
+ else if(b.type==='vocab'){bi=mcs(b.items);Bx=exr('B','Words in a new context','Chọn từ đúng (từ trong truyện, câu mới).',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='why'){bi=mcs(b.items);Bx=exr('B','Why? Think about the story','Vì sao? Chọn lí do đúng.',bi);rows.push([n+'B',ak(bi)])}
+ const gi=mcs(s.g),C=exr('C',s.gt,s.gi,gi);rows.push([n+'C',ak(gi)]);
+ const rv=mcs(s.rv);let D='',E='';
+ if(s.g2){const g2=mcs(s.g2);D=exr('D',s.g2t||s.gt,s.g2i||'Chọn dạng đúng.',g2);rows.push([n+'D',ak(g2)]);E=exr('E',s.rt,s.ri,rv);rows.push([n+'E',ak(rv)])}
+ else{D=exr('D',s.rt,s.ri,rv);rows.push([n+'D',ak(rv)])}
+ const bon=s.bonus.map(([t,d],i)=>{const L='FGH'[i];
+  if(t==='unsc'){rows.push([n+' ⭐'+L,d.map(x=>x[0]).join(' · ')]);return unsc(L,d)}
+  if(t==='sent'){rows.push([n+' ⭐'+L,d.join(' · ')]);return mksent(L,d.map(x=>x.replace(/[.,!?]/g,'')))}
+  if(t==='order'){rows.push([n+' ⭐'+L,d.map(x=>x[1]).join(' / ')]);return orderB(L,d)}
+  const it=d.map(x=>ch3(...x));rows.push([n+' ⭐'+L,kc(it)]);return choose(L,rot(it))}).join('');
+ const t=s.title,N=s.n;
+ const pages=s.g2?[hd(`Story ${N} · ${t} · Exercises 1`,s.h1)+A+Bx,hd(`Story ${N} · ${t} · Exercises 2`,s.h2)+C+D+E,hd(`Story ${N} · ${t} · ⭐ Bonus`,'Làm một mình khi xong sớm')+bon]
+  :[hd(`Story ${N} · ${t} · Exercises`,s.h1)+A+Bx+C+D,hd(`Story ${N} · ${t} · ⭐ Bonus`,'Làm một mình khi xong sớm')+bon];
+ return {pages,rows};
+};
+G8.gram=(s)=>`<div class="ph"><span class="pn">Grammar · Story ${s.n}</span><h2>${s.h}</h2></div>
+<div class="gr"><div class="gc g"><div class="tg">${s.gh}</div><h3>${s.gt}</h3><ul>${s.gl.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div class="gc w"><div class="tg">${s.wh}</div><h3>${s.wt}</h3><ul>${s.wl.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+${s.extra||''}<div class="rule">${s.rule}</div>
+<div class="recap"><b>Look back at the story:</b> ${s.recap}</div>
+<div class="recall"><b>Again:</b> ${s.recall}</div>`;
+G8.reading=(r,unit)=>{
+ const tfI=r.tf.map(([q,v,w])=>tf(q,v,w)),qI=r.q.map(x=>mc(...x));
+ const page=hd(`Unit ${unit} · Reading`,r.title)+`<div class="read"><div>${r.paras.map(p=>`<p>${p}</p>`).join('')}<div class="gl"><b>Glossary:</b> ${r.gloss}</div></div><div>${svg(400,260,r.art)}<div class="fact">💡 ${r.fact}</div></div></div>`+
+  exr('R1','True or False?','Đọc bài rồi chọn True hoặc False.',tfI)+exr('R2','Read and choose','Chọn câu trả lời đúng theo bài đọc.',qI);
+ return {page,rows:[['Reading R1',ak(tfI)],['Reading R2',ak(rot(qI))]]};
+};
+G8.words=(s)=>`<div class="ph"><span class="pn">Unit ${s.unit} · Today</span><h2>Key sentences and new words</h2></div>
+<div class="keys">${s.keys.map(([c,use,big,eg])=>`<div class="key ${c}"><div class="use">${use}</div><div class="big">${big}</div><div class="eg">${eg}</div></div>`).join('')}</div>
+<div class="words">${s.voc.map(([w,v,st])=>`<div class="word">${icon(w)}<b>${w}</b><span>${v}</span><i class="stg">${st==='123'?'★ in all 3 stories':'Story '+st}</i></div>`).join('')}</div>
+<div class="recall"><b>Again:</b> ${s.again}</div>
+<div class="sgk"><b>Từ SGK Unit ${s.unit} – ${s.topic} (gạch chân xanh trong truyện):</b> ${s.sgk.map(([w,v])=>`<b>${w}</b> ${v}`).join(' · ')}<br><b>Ôn từ unit trước:</b> ${s.prev}</div>
+<div class="saying"><b>Bài học cuối mỗi truyện:</b> ${s.morals.map(([e,v])=>`<b>${e}</b> = ${v}`).join(' · ')}</div>`;
+G8.teacher=(rows,sess,rot)=>`<div class="ph"><span class="pn">Teacher only</span><h2>Trang giáo viên</h2></div><div class="tc"><h3>Đáp án</h3><table>${rows.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>
+<h3>Các buổi của unit (90 phút / buổi)</h3><table>${sess.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>
+<h3>Xoay tua và ghi chú</h3><p>${rot}</p></div>`;
+/* assemble a whole unit */
+G8.unit=(U)=>{
+ const P=[],NM=[],CL=[];const add=(h,nm,cl='')=>{P.push(h);NM.push(nm);CL.push(cl)};
+ add(U.cover,'Bìa');add(G8.words(U.wordsSpec),'Từ mới','zs');
+ const rows=[];
+ U.stories.forEach((st,k)=>{
+  const pages=epp(st.title,`Story ${k+1}`+(k?' · Short story':''),st.T,st.A,st.recall,U.legend);
+  pages.forEach((p,i)=>add(p+(i===pages.length-1?`<div class="moral">💡 ${st.moral}</div>`:''),`Truyện ${k+1} (${i+1}/${pages.length})`));
+  add(typeof st.gram==='string'?st.gram:G8.gram(st.gram),`Ngữ pháp ${k+1}`);
+  const X=st.ex.pages?st.ex:G8.ex(st.ex);X.pages.forEach((p,i)=>add(p,i===X.pages.length-1?`Bài ⭐ truyện ${k+1}`:`Bài tập truyện ${k+1}`,'zx'));rows.push(...X.rows);
+ });
+ const R=G8.reading(U.reading,U.unit);add(R.page,'Bài đọc thông tin','zx');rows.push(...R.rows);
+ if(U.plus)U.plus.forEach((q,i)=>{const it=q.items.map(r=>mc(...r));add(G8.gram(Object.assign({n:'+'},q.gram)).replace('Grammar · Story +','Grammar plus').replace('Look back at the story:','Example:'),'Ngữ pháp thêm');add(hd(`Unit ${U.unit} · Grammar plus`,q.title)+exr('P'+(i+1),q.title,q.ins,it),'Bài tập thêm','zx');rows.push(['Plus '+(i+1),ak(it)])});
+ add(U.chant,'Chant');
+ const QR=U.review,PMR=pm(QR.length);
+ add(hd(`Unit ${U.unit} · Review`,'All 3 stories')+matchEx('★','Match: all 3 stories',QR,PMR,'Kéo từ câu hỏi bên trái sang đáp án đúng bên phải. Màu viền = truyện 1, 2, 3.')+EX('★','Put the stories in order','Bấm các câu theo đúng thứ tự của truyện.',U.order.map(([t,s])=>B(s,' → ',`<span>${t}</span>`)).join(''),U.order.length),'Ôn cả unit','zx');
+ rows.push(['Review ★',keyOf(PMR)],['Order',U.order.map(x=>x[1]).join(' / ')]);
+ add(G8.teacher(rows,U.sessions,U.rotNote),'Giáo viên');
+ return {P,NM,CL};
+};
+
+/* lớp 9 shared helpers */
+const eye=(x,y,r=2.4)=>`<circle cx="${x}" cy="${y}" r="${r+1.2}" fill="#fff"/><circle cx="${x+.4}" cy="${y}" r="${r*.6}" fill="#1d1410"/>`;
+const P=(x,f,s=1,fl)=>G(x,246,s,f,fl);
+const ship2=(x,y,s=1,c='#6a4a2a')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-60 0h120l-18 26h-84z" fill="${c}"/><rect x="-4" y="-70" width="6" height="70" fill="#5a3a1a"/><path d="M2 -66l40 30h-40z" fill="#f4f0e6"/><path d="M-4 -60l-36 26h36z" fill="#e8e0d0"/></g>`;
+const rockS=(x,y,s=1,c='#6a6a6a')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M-40 0l14 -30l20 -10l22 14l24 26z" fill="${c}"/>`;
+const lighthouse=(x,y=60,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-16 0h32l10 140h-52z" fill="#f4f4f4"/><path d="M-13 40h26l3 30h-32zM-9 100h18" fill="#c0392b"/><rect x="-14" y="-24" width="28" height="24" fill="#ffd24a"/><path d="M-18 -24l18 -16l18 16z" fill="#2a2a2a"/></g>`;
+const stormS=()=>`<rect width="400" height="260" fill="#3a4258"/><rect y="170" width="400" height="90" fill="#2a4a6a"/>`+[0,60,120,180,240,300,360].map(x=>`<path d="M${x} 180q15 -16 30 0t30 0" stroke="#bcd" stroke-width="3" fill="none"/>`).join('')+[30,110,190,270,350].map(x=>`<path d="M${x} 20l-10 50" stroke="#9ab" stroke-width="2"/>`).join('');
+const leafS=(x,y,s=1,c='#4a8a3a')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0q14 -14 0 -30q-14 16 0 30z" fill="${c}"/>`;
+const wallIvy=(n)=>`<rect width="400" height="260" fill="#b8a48a"/>`+[...Array(8)].map((_,i)=>`<rect x="${i*50}" y="0" width="48" height="260" fill="none" stroke="#a08a70"/>`).join('')+`<path d="M200 260q-40 -80 10 -150q40 -60 -10 -100" stroke="#5a4a2a" stroke-width="4" fill="none"/>`+[[180,200],[225,170],[190,140],[220,110],[195,80],[215,50],[200,30]].slice(0,n).map(([x,y])=>leafS(x,y,1.1)).join('');
+const bookS=(x,y,c='#2a5db0',s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-14" y="-18" width="28" height="22" rx="2" fill="${c}"/><path d="M0 -18v22" stroke="#fff" stroke-width="2"/></g>`;
+const potS=(x,y,s=1,c='#b8642a')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M-12 0q-14 -18 -4 -34h32q10 16 -4 34z" fill="${c}"/>`;
+const bottleS=(x,y,s=1,c='#5aa86a')=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-8" y="-24" width="16" height="24" rx="4" fill="${c}"/><rect x="-3" y="-32" width="6" height="9" fill="${c}"/></g>`;
+const bulbS=(x,y,s=1,on=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cy="-14" r="14" fill="${on?'#ffe46a':'#ddd'}"/><rect x="-6" y="-2" width="12" height="10" fill="#888"/>${on?spark(0,-14,22,'#fff3a0'):''}</g>`;
+const phoneOld=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-14" y="-40" width="28" height="40" fill="#5a3a1a"/><circle cy="-30" r="7" fill="#222"/><rect x="-4" y="-56" width="8" height="18" fill="#222"/></g>`;
+const broomS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0v-70" stroke="#8a5a2b" stroke-width="5"/><path d="M-12 0l4 24h16l4 -24z" fill="#d8b04a"/></g>`;
+const bucketS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 -24h28l-4 24h-20z" fill="#8a8a9a"/><path d="M-14 -24q14 -16 28 0" stroke="#555" stroke-width="2" fill="none"/></g>`;
+const iceB=()=>`<rect width="400" height="260" fill="#cfe6f8"/><rect y="200" width="400" height="60" fill="#f4fbff"/>`+[[60,200,40],[150,200,30],[300,200,50]].map(([x,y,h])=>`<path d="M${x-30} ${y}l30 -${h*2}l30 ${h*2}z" fill="#e4f2fc"/>`).join('');
+const palaceIce=()=>iceB()+`<path d="M120 200v-90l20 -30l20 30v-20l40 -50l40 50v20l20 -30l20 30v90z" fill="#bfe0f6" stroke="#8ab8d8"/>`;
+const shellS=(x,y,s=1)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0l-16 -20q16 -14 32 0z" fill="#f4c0a0"/>`;
+const turtle=(s=1)=>`<g transform="scale(${s})"><ellipse rx="34" ry="20" cy="-20" fill="#4a8a5a"/><circle cx="36" cy="-24" r="10" fill="#6aaa6a"/>${eye(39,-26,1.6)}<ellipse cx="-24" cy="-4" rx="10" ry="5" fill="#6aaa6a"/><ellipse cx="22" cy="-4" rx="10" ry="5" fill="#6aaa6a"/></g>`;
+const boxS=(x,y,s=1,c='#8a5a2b')=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-26" y="-34" width="52" height="34" fill="${c}"/><rect x="-28" y="-40" width="56" height="10" fill="#6a3a1a"/><circle cy="-18" r="4" fill="#ffd24a"/></g>`;
+const mtB=(c='#8a9aa8')=>sky('#bfe6f5')+`<path d="M0 205l90 -130l70 80l80 -120l90 110l70 -60v120z" fill="${c}"/>`+ground('#9ccf7a',205);
+const volcB=()=>sky('#e8b080')+`<path d="M60 205l110 -130h60l110 130z" fill="#6a4a3a"/><path d="M170 75q30 -40 60 0" fill="#e8542a"/>`+smokeS(200,50,1)+ground('#8a6a4a',205);
+const caveIn=(c='#3a3030')=>`<rect width="400" height="260" fill="${c}"/><path d="M0 0h400v40q-200 40 -400 0z" fill="#2a2020"/>`+[[60,40],[140,50],[260,45],[340,38]].map(([x,h])=>`<path d="M${x-10} 30l10 ${h}l10 -${h}z" fill="#5a4a40"/>`).join('')+`<rect y="205" width="400" height="55" fill="#4a3a30"/>`;
+const ufall=()=>sky('#bfe6f5')+`<rect x="0" y="80" width="400" height="40" fill="#5aa8e0"/><rect x="0" y="120" width="400" height="140" fill="#cfe8f4"/>`+[...Array(12)].map((_,i)=>`<path d="M${i*34} 120v140" stroke="#9ad0ec" stroke-width="6"/>`).join('');
+const barrel=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-20" y="-44" width="40" height="44" rx="10" fill="#9a6a3a"/><path d="M-20 -32h40M-20 -12h40" stroke="#5a3a1a" stroke-width="3"/></g>`;
+const goose=(s=1,c='#f4f4f4')=>`<g transform="scale(${s})"><ellipse cy="-20" rx="26" ry="16" fill="${c}"/><path d="M18 -26q14 -30 4 -40" stroke="${c}" stroke-width="9" fill="none"/><circle cx="22" cy="-66" r="7" fill="${c}"/>${eye(24,-68,1.4)}<path d="M28 -66l10 3l-10 3z" fill="#e8a020"/></g>`;
+const boatS=(x,y,s=1,c='#8a5a2b')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-50 0h100l-14 18h-72z" fill="${c}"/></g>`;
+const trainS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-70" y="-40" width="60" height="40" fill="#2a2a3a"/><rect x="-10" y="-30" width="60" height="30" fill="#c0392b"/><rect x="50" y="-30" width="50" height="30" fill="#2a5db0"/><circle cx="-50" cy="4" r="8"/><circle cx="20" cy="4" r="8"/><circle cx="75" cy="4" r="8"/>${smokeS(-60,-50,.6)}</g>`;
+const globeS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle r="30" fill="#4a98d8"/><path d="M-20 -14q10 -8 18 0q4 10 -6 16q-12 0 -12 -16zM8 6q12 -6 16 6q-6 12 -16 6z" fill="#5ab84a"/></g>`;
+const dictS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-24" y="-40" width="48" height="40" fill="#7a2a2a"/><rect x="-20" y="-36" width="40" height="4" fill="#ffd24a"/><text y="-14" text-anchor="middle" font-size="9" fill="#ffd24a" font-weight="800">A–Z</text></g>`;
+const pumpS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-10" y="-60" width="20" height="60" fill="#5a5a6a"/><path d="M-10 -50h-24v8" stroke="#5a5a6a" stroke-width="6" fill="none"/><path d="M10 -56l24 -14" stroke="#5a5a6a" stroke-width="5"/></g>`;
+const subB=()=>`<rect width="400" height="260" fill="#0f3a5a"/>`+[...Array(14)].map((_,i)=>`<circle cx="${(i*67)%400}" cy="${(i*41)%240}" r="3" fill="#5a9ac8"/>`).join('')+`<path d="M0 230q60 -20 120 0t120 0t160 -10v40h-400z" fill="#c8b070"/>`;
+const nautilus=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="110" ry="24" fill="#4a5a6a"/><rect x="-20" y="-40" width="40" height="20" rx="6" fill="#4a5a6a"/>${[-60,-20,20,60].map(x=>`<circle cx="${x}" cy="0" r="7" fill="#ffe46a"/>`).join('')}<path d="M110 0l20 -14v28z" fill="#3a4a5a"/></g>`;
+const octo=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${[-30,-15,0,15,30].map(d=>`<path d="M${d} 0q${d/2} 30 ${d} 50" stroke="#a84a7a" stroke-width="8" fill="none"/>`).join('')}<ellipse cy="-14" rx="32" ry="28" fill="#c85a8a"/>${eye(-10,-16,3)}${eye(10,-16,3)}</g>`;
+const columns=()=>sky('#bfe6f5')+sun+ground('#e5d4a7',205)+[70,140,260,330].map(x=>`<rect x="${x-10}" y="90" width="20" height="115" fill="#f4f0e6"/>`).join('')+`<rect x="50" y="80" width="300" height="14" fill="#f4f0e6"/><path d="M50 80l150 -40l150 40z" fill="#e8e0d0"/>`;
+const desk=(x,y=205)=>`<rect x="${x}" y="${y-60}" width="120" height="10" fill="#8a5a2b"/><rect x="${x+8}" y="${y-50}" width="8" height="50" fill="#6a3a1a"/><rect x="${x+104}" y="${y-50}" width="8" height="50" fill="#6a3a1a"/>`;
+const feather=(x,y,s=1,c='#e8e0c0')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0q-10 -30 6 -60q10 30 -6 60z" fill="${c}"/>`;
+const lab=()=>roomB('#e4eaf0','#8a8a9a')+desk(130)+[150,180,210].map((x,i)=>bottleS(x,145,1,['#5aa86a','#5ab8e8','#c75b8a'][i])).join('');
+/* auto teacher sessions */
+const SESS=(t,gr,rd,say)=>[['Buổi 1',`${t[0]} → ${gr[0]} → bài tập.`],['Buổi 2',`Gọi nhớ truyện 1. ${t[1]} → ${gr[1]} → bài tập.`],['Buổi 3',`Gọi nhớ truyện 1–2. ${t[2]} → ${gr[2]} → bài tập.`],['Buổi 4',`Bài đọc ${rd} + R1, R2. Chant và hỏi đáp.`],['Buổi 5','Review cả unit.'],['90 phút','0–5 gọi nhớ · 5–45 đọc truyện · 45–80 bài tập · 80–90 ⭐.'],['Ôn giãn cách',say]];
+const CHANT=(title,lines,qa,think)=>`<div class="ph"><span class="pn">Chant</span><h2>${title}</h2></div><div class="chant">${lines.map(l=>`<p>${l}</p>`).join('')}</div><div class="two"><div class="card"><h3>🎭 Ask and answer</h3><ol>${qa.map(x=>`<li>${x}</li>`).join('')}</ol></div><div class="card"><h3>💬 Think and say</h3><ol>${think.map(x=>`<li>${x}</li>`).join('')}</ol></div></div>`;
+const rat=()=>`<ellipse rx="16" ry="3" fill="#0002"/><path d="M-18 -8q-20 0 -24 -14" stroke="#c88" stroke-width="2" fill="none"/><ellipse cy="-10" rx="20" ry="10" fill="#6a6a6a"/><circle cx="18" cy="-14" r="8" fill="#6a6a6a"/><circle cx="14" cy="-22" r="4" fill="#8a8a8a"/>${eye(21,-16,1.4)}`;
+const bowlS=(x,y)=>`<path d="M${x-14} ${y}h28q0 14 -14 14q-14 0 -14 -14z" fill="#d8d0c0"/>`;
+const lantern=(x,y)=>`<rect x="${x-8}" y="${y-18}" width="16" height="20" fill="#ffd24a" stroke="#555" stroke-width="2"/>`;
+const desert=()=>sky('#f8e0b0')+sun+`<path d="M0 205q100 -50 200 0t200 0v55h-400z" fill="#e8c070"/>`+ground('#e5c487',225);
+const camel=(s=1)=>`<g transform="scale(${s})"><ellipse cy="-50" rx="40" ry="18" fill="#c9a060"/><ellipse cx="-8" cy="-66" rx="16" ry="12" fill="#c9a060"/><path d="M36 -56q14 -30 20 -36" stroke="#c9a060" stroke-width="10"/><circle cx="58" cy="-94" r="8" fill="#c9a060"/>${[-28,-12,14,28].map(x=>`<rect x="${x}" y="-36" width="6" height="36" fill="#b8904a"/>`).join('')}</g>`;
+
+// TITLE: Lớp 9 · Unit 8 – Tourism (The Wonderful Adventures of Nils · Three Men in a Boat · Nellie Bly's Race Around the World)
+/* ===== art ===== */
+const nils=(s=1)=>`<g transform="scale(${s})">${kidB('#5a8ab8','#e0c060')}</g>`;
+const elf=()=>`<g transform="scale(.5)">${oldMan('#c0392b','<path d="M-18 -104l18 -40l18 40z" fill="#c0392b"/>')}</g>`;
+const farmSw=()=>sky('#bfe6f5')+houseS(230,90,140,'#c0392b','#5a3a2a')+ground('#9ccf7a',205);
+const gooseFly=(x,y,s=1,c='#f4f4f4')=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="26" ry="10" fill="${c}"/><path d="M-6 -4l-20 -26l30 18zM-6 4l-20 22l30 -14z" fill="${c==='#f4f4f4'?'#e0e0e0':'#7a6a5a'}"/><path d="M24 -2q14 -4 20 -2" stroke="${c}" stroke-width="7"/><circle cx="46" cy="-4" r="5" fill="${c}"/><path d="M50 -4l8 2l-8 2z" fill="#e8a020"/></g>`;
+const skyFly=()=>sky('#bfe6f5')+cloudS(80,60,1.2)+cloudS(300,90,1)+`<path d="M0 230q100 -20 200 0t200 0v30h-400z" fill="#9ccf7a"/>`+[60,140,250,330].map(x=>`<rect x="${x}" y="200" width="18" height="18" fill="#c0392b"/>`).join('');
+const lake=()=>sky('#bfe6f5')+`<rect y="150" width="400" height="110" fill="#5aa8e0"/>`+`<path d="M0 150q60 -30 120 0" fill="#3a8a3a"/>`;
+const foxS=(s=1)=>G(0,0,s,fox());
+const j=()=>man('#5a4a6a','<path d="M-20 -104h40l-6 -12h-28z" fill="#f4e8c0"/>','#5a3a2a');
+const george=()=>man('#3a6a3a','<path d="M-20 -104h40l-6 -12h-28z" fill="#f4e8c0"/>','#2a1a1a');
+const harris=()=>man('#8a3a3a','<path d="M-20 -104h40l-6 -12h-28z" fill="#f4e8c0"/>','#c9741a');
+const monty=()=>G(0,0,.7,dog('#f4f0e6'));
+const thames=()=>sky('#bfe6f5')+sun+`<rect y="150" width="400" height="110" fill="#5aa8e0"/><path d="M0 150h400" stroke="#3a8a3a" stroke-width="16"/>`+[40,120,300,370].map(x=>G(x,150,.5,tree())).join('');
+const rowboat=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-80 0h160l-20 22h-120z" fill="#8a5a2b"/><path d="M-60 6l-30 24M60 6l30 24" stroke="#c9a06a" stroke-width="4"/></g>`;
+const parlour=()=>roomB('#e8dcc8','#8a6a4a')+fireS(330,205,.5)+tableS(130,160,140);
+const tinS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-14" y="-28" width="28" height="28" fill="#c8c8d0"/><rect x="-14" y="-20" width="28" height="12" fill="#ffd24a"/></g>`;
+const hedge=()=>sky('#bfe6f5')+ground('#9ccf7a',205)+[[20,80,360,30],[20,80,30,125],[350,80,30,125],[80,140,200,30],[80,140,30,65],[160,80,30,60]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#2a6a3a"/>`).join('');
+const nellie=(c='#3a3a5a')=>woman(c,'#5a3a1a')+`<path d="M-18 -108h36l-6 -10h-24z" fill="#3a2a2a"/>`;
+const editor=()=>man('#2a2a2a','','#7a7a7a');
+const verne=()=>oldMan('#3a3a3a')+beard('#f4f4f4',34);
+const bagT=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-18" y="-22" width="36" height="22" rx="4" fill="#6a3a1a"/><path d="M-8 -22q8 -12 16 0" stroke="#3a2a1a" stroke-width="3" fill="none"/></g>`;
+const office=()=>roomB('#e8e0d0','#7a5a3a')+`<rect x="140" y="150" width="140" height="10" fill="#6a3a1a"/>`+winS(300,40);
+const steamer=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-80 0h160l-16 24h-128z" fill="#2a2a3a"/><rect x="-60" y="-30" width="110" height="30" fill="#f4f4f4"/><rect x="-10" y="-60" width="18" height="30" fill="#c0392b"/>${smokeS(0,-70,.6)}</g>`;
+const clockS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle r="24" fill="#fff" stroke="#2a2a2a" stroke-width="4"/><path d="M0 0v-16M0 0l12 6" stroke="#2a2a2a" stroke-width="3"/></g>`;
+/* Story 1 (15) */
+const A1=[
+ ()=>farmSw()+P(140,nils(),1)+G(260,246,.8,goose())+say(140,90,'Go away, silly goose!','#5a8ab8')+cap('Nils, a lazy, unkind boy.'),
+ ()=>roomB('#f2e6d0','#8a6a4a')+boxS(240,205,1.3)+G(240,170,1,elf())+P(130,nils(),1)+cap('An elf in the old chest.'),
+ ()=>roomB('#f2e6d0','#8a6a4a')+G(200,246,.35,nils())+G(260,246,1,elf())+spark(200,150,14)+cap('Nils becomes tiny!'),
+ ()=>farmSw()+G(150,246,.35,nils())+G(250,246,.8,goose())+[60,90,320].map(x=>G(x,246,.6,bird('#e8a020'))).join('')+cap('Now the animals can talk to him.'),
+ ()=>skyFly()+[100,160,220,280].map((x,i)=>gooseFly(x,60+i*12,.7,'#9a8a7a')).join('')+gooseFly(200,150,1)+cap('The white goose flies with the wild geese.'),
+ ()=>skyFly()+gooseFly(200,120,1.4)+G(195,108,.3,nils())+cap('Nils holds on to Morten.'),
+ ()=>lake()+[100,160,220].map((x,i)=>G(x,200,.6,goose(1,'#9a8a7a'))).join('')+G(300,200,.6,goose())+G(300,170,.25,nils())+say(100,110,'Humans are dangerous.','#7a6a5a')+cap('Akka, the old leader.'),
+ ()=>nightB('#2a3a4a')+lake().slice(0,0)+G(180,236,.8,goose(1,'#9a8a7a'))+G(300,246,1,fox(),true)+G(120,246,.35,nils())+moonS(340,40,18)+cap('Nils saves a goose from the fox.','#2a2140'),
+ ()=>skyFly()+[100,160,220,280,340].map((x,i)=>gooseFly(x,70+(i%2)*20,.6,'#9a8a7a')).join('')+gooseFly(200,150,1)+G(195,140,.3,nils())+cap('Across all of Sweden.'),
+ ()=>castleB('#d8e8f8')+G(200,246,.35,nils())+P(280,man('#3a3a3a','','#7a7a7a'),1,true)+cap('He sees castles, cities and mines.'),
+ ()=>lake()+G(160,200,.6,goose(1,'#9a8a7a'))+G(240,200,.35,nils())+hrtS(200,130,1)+cap('Nils learns to be kind.'),
+ ()=>skyFly()+gooseFly(200,120,1.4)+G(195,108,.3,nils())+cap('Back home in the autumn.'),
+ ()=>farmSw()+G(240,246,.8,goose())+P(320,man('#5a6a7a'),1,true)+G(150,246,.35,nils())+say(150,140,'Don’t hurt him!','#5a8ab8')+cap('His parents want to cook the goose!'),
+ ()=>farmSw()+P(140,nils(),1)+P(250,man('#5a6a7a'),1,true)+P(300,woman('#7a5a8a','#c9a050'),1,true)+spark(140,100,14)+cap('Nils is a boy again.'),
+ ()=>skyFly()+[120,180,240,300].map((x,i)=>gooseFly(x,80+(i%2)*20,.6,'#9a8a7a')).join('')+P(200,nils(),1)+cap('Goodbye, Akka!')
+];
+const ST1=[
+ [`Nils Holgersson was a fourteen-year-old boy ${IF('who')} lived on a small farm in Sweden. He was lazy and unkind. He liked to pull the cows' tails and chase the geese. His parents were worried about him.`,`What was Nils like?`],
+ [`One Sunday, his parents went to church and left Nils at home with his books. Nils saw a tiny elf ${IF('who')} was sitting on the edge of an old chest. Nils caught him in a net and laughed.`,`What did Nils see on the chest?`],
+ [`The angry elf used his magic. Suddenly Nils became as small as a thumb! Now the farm animals ${IF('that')} he was cruel to were much bigger than him. And he could understand everything they said.`,`How small did Nils become?`],
+ [`The animals were not friendly. "This is the boy ${IF('who')} pulled our tails!" said the cows. Then a flock of wild geese flew over the farm. Morten, the big white farm goose, wanted to go with them.`,`Who wanted to go with the wild geese?`],
+ [`Morten spread his wings and took off. Nils grabbed his neck to stop him, but the goose was too strong. Up they went into the sky! Nils held on tightly. Below him, the farm became a tiny square.`,`What did Nils grab?`],
+ [`The leader of the wild geese was Akka, a wise old goose ${IF('whose')} feathers were grey with age. "We don't want a human with us," she said. "Humans are dangerous." But Morten begged her to let them stay.`,`Who was the leader of the wild geese?`],
+ [`They flew north for days. Nils saw lakes, forests and mountains ${IF('which')} he only knew from his school books. It was the best ${S('sightseeing')} tour of his life, and he didn't need a ticket!`,`What did Nils see?`],
+ [`One night, Smirre the fox crept up on the sleeping geese. He caught one in his mouth. Nils woke up, ran after the fox and pulled his tail as hard as he could. The fox dropped the goose and ran away.`,`What did Nils do to the fox?`],
+ [`After that, Akka trusted him. Nils flew with the geese all over Sweden. Every place was a new ${S('destination')}: old castles, busy towns and deep mines ${IF('which')} produced iron. He was learning more than at school.`,`Who trusted Nils after that?`],
+ [`Everywhere they went, Nils met animals and people ${IF('who')} needed help. He rescued squirrels, warned birds about hunters and helped a lost boy find his way. Slowly, the lazy boy became brave and kind.`,`What kind of boy did Nils become?`],
+ [`Akka taught him many things. "A good traveller," she said, "is one ${IF('who')} respects every place and every creature." Nils listened carefully. He was sorry for the way ${IF('that')} he treated animals before.`,`What did Akka say about a good traveller?`],
+ [`In autumn, the geese flew south again. They passed over Nils's farm. Morten wanted to show his family to Nils's parents. Nils was nervous. "Will they recognise me? I'm so small," he thought.`,`When did the geese fly south?`],
+ [`At the farm, Nils's father caught Morten. "A fat goose for dinner!" he said. Nils ran out and shouted, "Don't hurt him!" To help a friend, he wasn't afraid to be seen.`,`What did Nils's father want to do with Morten?`],
+ [`At that moment, the elf's magic broke. Nils grew back to his normal size! His mother cried with joy and held him tightly. The elf's promise was true: when Nils had a good heart, he became a boy again.`,`What happened to Nils at that moment?`],
+ [`Nils said goodbye to Akka and the wild geese. He could no longer understand their language, but he waved until they disappeared. From then on, he was the kindest boy ${IF('who')} lived in the village.`,`What could Nils no longer understand?`]
+];
+/* Story 2 (12) */
+const A2=[
+ ()=>parlour()+P(110,j(),1)+P(200,george(),1)+P(290,harris(),1)+G(350,246,1,monty())+cap('Three friends feel ill and tired.'),
+ ()=>parlour()+P(110,j(),1)+P(200,george(),1)+P(290,harris(),1,true)+say(200,70,'Let’s take a boat trip!','#3a6a3a')+cap('A holiday on the River Thames.'),
+ ()=>parlour()+[90,150,210].map(x=>bagT(x,205,1.2)).join('')+P(280,j(),1,true)+qm(240,100,'?','#5a4a6a',36)+cap('Packing is a disaster.'),
+ ()=>thames()+rowboat(200,170,1.1)+[160,200,240].map((x,i)=>G(x,170,.5,[j(),george(),harris()][i])).join('')+G(280,170,.5,monty())+cap('They row up the river.'),
+ ()=>hedge()+P(200,harris(),1)+[90,130,270,310].map(x=>P(x,man(['#3a5a7a','#7a5a3a','#5a7a3a','#7a3a5a'][x%4]),.9,x>200)).join('')+say(200,60,'Follow me!','#8a3a3a')+cap('Harris in the Hampton Court maze.'),
+ ()=>hedge()+P(200,harris(),1)+qm(240,90,'?','#8a3a3a',40)+cap('They are all lost.'),
+ ()=>thames()+tinS(200,190,1.4)+[120,280].map((x,i)=>P(x,[george(),harris()][i],1,x>200)).join('')+cap('A tin of pineapple, but no tin opener.'),
+ ()=>thames()+tinS(200,195,1.2).replace('<rect x="-14" y="-28"','<rect x="-14" y="-18"')+[120,280].map((x,i)=>P(x,[george(),harris()][i],1,x>200)).join('')+`<path d="M260 150l-40 30" stroke="#888" stroke-width="5"/>`+cap('They hit it… and hit it.'),
+ ()=>thames()+G(200,246,1,monty())+G(280,246,.6,cat())+cap('Montmorency meets a cat.'),
+ ()=>`<rect width="400" height="260" fill="#6a7a8a"/>`+[...Array(20)].map((_,i)=>`<path d="M${i*21} ${(i*37)%120}l-6 20" stroke="#bcd" stroke-width="2"/>`).join('')+`<rect y="150" width="400" height="110" fill="#4a6a8a"/>`+rowboat(200,170,1.1)+cap('Then it rains for days.','#2a2140'),
+ ()=>sky('#8a9aa8')+trainS(200,200,1.2)+ground('#7a8a7a',205)+cap('They take the train back to London.'),
+ ()=>roomB('#f2d8b0','#8a5a2b')+tableS(110,160,180)+[150,200,250].map(x=>`<ellipse cx="${x}" cy="150" rx="16" ry="6" fill="#d8d0c0"/>`).join('')+[120,200,280].map((x,i)=>P(x,[j(),george(),harris()][i],1,x>200)).join('')+cap('A warm dinner in a London restaurant.')
+];
+const ST2=[
+ [`J, George and Harris were three friends ${IF('who')} lived in London. They also had a little dog called Montmorency ${IF('that')} loved fighting. One evening, all three friends felt tired and unwell. "We need a rest," said J.`,`What was the dog's name?`],
+ [`They talked about different holidays. A sea trip? Too much sickness. A ${S('package tour')}? Too boring. Then George had an idea: "Let's take a boat up the River Thames!" Everyone loved it. They planned their ${S('itinerary')} for two weeks.`,`Where did they decide to go?`],
+ [`J offered to do the packing. Harris and George watched and gave advice. J packed the bag, then remembered his toothbrush ${IF('which')} was at the bottom. Later they found the butter on Harris's shoe. Packing took all night.`,`Where did they find the butter?`],
+ [`The next morning they rented a small rowing boat. They rowed past green fields, pretty villages and old churches ${IF('which')} looked lovely in the sunshine. It was a ${S('fascinating')} trip, but rowing was harder than they thought.`,`What did they rent?`],
+ [`They stopped to visit the famous maze at Hampton Court. Harris was the kind of man ${IF('who')} always knew everything. "It's easy," he said. "Just keep turning right." Twenty tourists ${IF('who')} were lost decided to follow him.`,`What did Harris say about the maze?`],
+ [`They walked for an hour, but they always came back to the same place. Everyone was angry with Harris. In the end, they had to call the keeper, a young man ${IF('whose')} job was to help lost visitors. Even he got lost!`,`Who did they have to call?`],
+ [`One day, they wanted a tin of pineapple for lunch. They opened their bags. They had forks, cups and plates, but they forgot the one thing ${IF('that')} they really needed: a tin opener!`,`What did they forget?`],
+ [`They tried everything. Harris used a knife and cut his hand. George hit the tin with the mast. J threw it on the ground. Then they all hit it with a big stone. The tin was flat, but it never opened. They threw it into the river.`,`What happened to the tin in the end?`],
+ [`Montmorency had his own adventures. He chased every cat ${IF('that')} he saw. But one day he met a big, old cat ${IF('which')} just looked at him calmly. Montmorency turned around and went quietly back to the boat.`,`What did Montmorency like to chase?`],
+ [`Then the weather changed. It rained and rained. Their clothes were wet, their tent leaked, and their food was cold. They sat in the boat, sad and silent, ${S('looking forward to')} a warm bed.`,`What leaked?`],
+ [`On the third rainy evening, George had an idea. "There's a train to London at six. We could be in a restaurant by eight." The others stared at him, then they all smiled. They left the boat and the dog's basket and ran to the station.`,`What time was the train?`],
+ [`That night, they sat in a warm restaurant in London and ate a big dinner. "Well," said Harris, "it was a lovely holiday." They all laughed. It was the funniest trip ${IF('that')} they ever had.`,`Where did they eat dinner?`]
+];
+/* Story 3 (12) */
+const A3=[
+ ()=>office()+P(140,nellie(),1)+P(260,editor(),1,true)+bookS(200,140,'#7a2a2a',1.2)+cap('Nellie Bly, a brave journalist.'),
+ ()=>office()+P(140,nellie(),1)+P(260,editor(),1,true)+say(260,70,'Only a man can do it.','#2a2a2a')+cap('Her editor says no.'),
+ ()=>office()+P(150,nellie(),1)+bagT(230,205,1.4)+cap('She takes only one small bag.'),
+ ()=>seaB()+steamer(200,200,1.2)+G(200,166,.4,nellie())+cap('14 November 1889: she sails to England.'),
+ ()=>roomB('#f2e6d0','#8a6a4a')+P(140,nellie(),1)+P(260,verne(),1,true)+say(260,80,'You can do it!','#3a3a3a')+cap('She meets Jules Verne in France.'),
+ ()=>desert()+`<rect y="190" width="400" height="20" fill="#5aa8e0"/>`+steamer(200,200,1)+cap('Through the Suez Canal.'),
+ ()=>sky('#bfe6f5')+sun+[30,90,320].map(x=>G(x,205,.7,tree())).join('')+ground('#e5d4a7',205)+P(200,nellie(),1)+cap('Sri Lanka, Singapore, Hong Kong.'),
+ ()=>townB('#f8e8c8')+P(140,nellie(),1)+P(260,man('#3a3a5a'),1,true)+say(260,80,'You will lose!','#3a3a5a')+cap('Bad news: another woman is racing her.'),
+ ()=>stormS()+steamer(200,200,1)+cap('Storms on the Pacific.','#2a2140'),
+ ()=>sky('#e8eef4')+trainS(200,200,1.3)+ground('#f4f8fc',205)+cap('A special train across America.'),
+ ()=>townB()+P(200,nellie(),1)+[80,120,280,320].map(x=>P(x,man(['#3a5a7a','#7a5a3a'][x%2]),.9,x>200)).join('')+clockS(330,60)+cap('72 days, 6 hours, 11 minutes!'),
+ ()=>townB()+P(200,nellie(),1.1)+hrtS(200,70,1.4)+cap('A world record.')
+];
+const ST3=[
+ [`Nellie Bly was a young journalist ${IF('who')} worked for a newspaper in New York. She loved difficult stories. In 1889, she read Around the World in Eighty Days, a novel ${IF('which')} was very popular. She had an idea: "I can do it faster!"`,`What novel did Nellie read?`],
+ [`Her editor laughed. "It's impossible for a woman," he said. "You need a man ${IF('who')} can protect himself and carry lots of luggage." Nellie answered, "Then send a man, and I'll go for another newspaper and beat him." The editor agreed to send her.`,`What did her editor say at first?`],
+ [`Nellie had only two days to get ready. She took one small bag ${IF('which')} held everything: a coat, some underwear, paper, pens and a jar of face cream. She wore one dress for the whole trip.`,`How many bags did Nellie take?`],
+ [`On 14 November 1889, she sailed from New York to England on a big steamship. The sea was rough, and she was seasick at first. But she soon felt better and walked around the deck every day.`,`When did Nellie start her journey?`],
+ [`In France, she made a short trip to meet Jules Verne, the writer ${IF('whose')} book started her journey. He was old and kind. "If you do it in seventy-nine days, I will applaud with both hands," he said.`,`Who did she meet in France?`],
+ [`She travelled by train to Italy and by ship through the Suez Canal, a waterway ${IF('which')} connected Europe and Asia. The weather got hotter and hotter. She wrote articles about the people and places ${IF('that')} she saw.`,`What did the Suez Canal connect?`],
+ [`She visited Sri Lanka, Singapore and Hong Kong. Each place was a new ${S('destination')}. In Singapore, she bought a little monkey as a ${S('souvenir')}! She was a true ${S('backpacker')}, travelling light and fast.`,`What did she buy in Singapore?`],
+ [`In Hong Kong, she heard surprising news. Another journalist, Elizabeth Bisland, was racing around the world in the other direction! The man ${IF('who')} told her said, "You will lose!" Nellie was shocked, but she didn't give up.`,`Who was racing Nellie?`],
+ [`Crossing the Pacific Ocean to San Francisco was hard. There were big storms, and the ship was late. The sailors ${IF('who')} were worried blamed the monkey for the bad luck. Nellie refused to throw it into the sea.`,`Who did the sailors blame for the bad luck?`],
+ [`In America, the newspaper hired a special train for her. People ${IF('who')} heard about her race came to the stations to cheer. Snow covered the mountains, but the train raced on, day and night.`,`What did the newspaper hire for her?`],
+ [`On 25 January 1890, Nellie arrived back in New Jersey. Her time was 72 days, 6 hours and 11 minutes, a new world record! Elizabeth Bisland arrived four days later. Thousands of people were waiting for her.`,`How long did Nellie's trip take?`],
+ [`Nellie Bly became the most famous woman in America. Songs, games and even a train were named after her. She showed that a woman ${IF('who')} was brave and clever could do anything a man could do.`,`What did Nellie show the world?`]
+];
+Object.assign(IC,{
+ elf:w74(elf(),.8,40,76), goose:w74(goose(),.9,34,66), fox:w74(fox(),.6,40,72), wings:gooseFly(36,40,.9),
+ boat:rowboat(40,46,.42), maze:`<rect x="8" y="8" width="64" height="64" fill="none" stroke="#2a6a3a" stroke-width="6"/><path d="M8 28h44M28 48h44M28 28v20" stroke="#2a6a3a" stroke-width="6"/>`, tin:tinS(40,64,1.4), 'tin opener':`<path d="M14 60l40 -30" stroke="#888" stroke-width="6"/><circle cx="58" cy="26" r="8" fill="#888"/>`,
+ journalist:w74(nellie(),.45,40,76), bag:bagT(40,60,1.4), steamship:steamer(40,46,.34), monkey:`<circle cx="40" cy="40" r="16" fill="#8a5a2b"/><circle cx="40" cy="44" r="10" fill="#d8b890"/>${eye(35,38,2)}${eye(45,38,2)}<circle cx="22" cy="36" r="6" fill="#8a5a2b"/><circle cx="58" cy="36" r="6" fill="#8a5a2b"/>`
+});
+const GT='Đại từ quan hệ who, which, that, whose',GI='who: thay cho người · which: thay cho vật, con vật · that: thay cho người hoặc vật · whose: của người/vật đó. a boy <b>who</b> lived on a farm · a book <b>which</b> was popular · a goose <b>whose</b> feathers were grey.';
+const X1=G8.ex({n:1,title:'The Wonderful Adventures of Nils',
+ QA:[['Where did Nils live?','On a farm in Sweden.'],['What was he like at first?','Lazy and unkind.'],['Who made him tiny?','An elf.'],['Who flew away with him?','Morten, the white goose.'],['Who was the leader of the geese?','Akka.'],['Who was Smirre?','A fox.'],['What did Nils do to the fox?','He pulled its tail.'],['When did the geese fly south?','In autumn.'],['What made Nils big again?','His good heart.']],
+ b:{type:'who',items:[['“This is the boy who pulled our tails!”','The cows','Akka','The elf','Những con bò nói.'],['“Humans are dangerous.”','Akka','Morten','Smirre','Akka nói.'],['“A good traveller respects every place.”','Akka','Nils’s father','The elf','Akka nói.'],['“Don’t hurt him!”','Nils','His mother','Akka','Nils nói.']]},
+ gt:GT,gi:GI,h1:'Questions · Who said it · Relative pronouns · Review',
+ g:[['Nils was a boy ______ lived on a farm.','who','which','whose','Người → who.'],['He saw lakes ______ he only knew from books.','which','who','whose','Vật → which.'],['Akka was a goose ______ feathers were grey.','whose','who','which','của nó → whose.'],['He met people ______ needed help.','who','which','whose','Người → who.'],['The mines ______ produced iron were deep.','which','who','whose','Vật → which.']],
+ rt:'Review: Unit 6–7',ri:'Ôn Unit 6–7.',rv:[['Nils enjoyed ______ over Sweden. (Unit 6)','flying','to fly','fly','enjoy + V-ing.'],['Morten refused ______ the geese.','to leave','leaving','leave','refuse + to V.'],['Nils asked if he ______ go home. (Unit 7)','could','can','would can','can → could.'],['Akka asked whether Nils ______ dangerous.','was','is','be','is → was.']],
+ bonus:[['unsc',[['elf','chú lùn'],['goose','con ngỗng'],['fox','con cáo']]],['sent',['Nils was a boy who lived on a farm.','Akka was a goose whose feathers were grey.','He saw lakes which he knew from books.']],['ch',[['This is the girl who won the prize.','This is the girl which won the prize.','This is the girl whose won the prize.','Người → who'],['I like books which have pictures.','I like books who have pictures.','I like books whose have pictures.','Vật → which'],['He is the man whose car is red.','He is the man who car is red.','He is the man which car is red.','whose + N']]]]});
+const X2=G8.ex({n:2,title:'Three Men in a Boat',
+ QA:[['Where did the friends live?','In London.'],['What was the dog called?','Montmorency.'],['Where did they go?','Up the River Thames.'],['Where was the butter?','On Harris’s shoe.'],['Who led people in the maze?','Harris.'],['What did they forget?','A tin opener.'],['What did they do with the tin?','Threw it into the river.'],['What happened to the weather?','It rained for days.'],['How did they get back?','By train.']],
+ b:{type:'why',items:[['Why did they want a holiday?','They felt tired and unwell.','They were rich.','Their dog was ill.','Cảnh 1.'],['Why did everyone get lost in the maze?','Harris kept turning right.','The maze was dark.','The keeper was asleep.','Cảnh 5–6.'],['Why couldn’t they eat the pineapple?','They had no tin opener.','It was bad.','The dog ate it.','Cảnh 7.'],['Why did they take the train home?','It kept raining.','The boat sank.','They were lost.','Cảnh 10–11.']]},
+ gt:GT,gi:GI,h1:'Questions · Why? · Relative pronouns · Review',
+ g:[['They had a little dog ______ loved fighting.','that','who','whose','that: vật/con vật.'],['They rowed past churches ______ looked lovely.','which','who','whose','Vật → which.'],['Harris was a man ______ always knew everything.','who','which','whose','Người → who.'],['The keeper was a man ______ job was to help visitors.','whose','who','which','whose + N.'],['They forgot the thing ______ they needed.','that','who','whose','that sau “the thing”.']],
+ rt:'Review: Story 1',ri:'Ôn truyện 1.',rv:[['Nils was a boy ______ lived on a farm.','who','which','whose','who.'],['Akka was a goose ______ feathers were grey.','whose','which','who','whose.'],['He saw mines ______ produced iron.','which','who','whose','which.'],['He met animals ______ needed help.','that','whose','what','that.']],
+ bonus:[['order',[['Three Men in a Boat','They planned a boat trip → Harris got lost in the maze → They couldn’t open the tin → They took the train home']]],['ch',[['The dog that I have is small.','The dog who I have is small.','The dog whose I have is small.','that / which'],['Harris is the friend who got lost.','Harris is the friend which got lost.','Harris is the friend whose got lost.','Người → who'],['It was a trip which I will never forget.','It was a trip who I will never forget.','It was a trip whose I will never forget.','Vật → which']]]]});
+const X3=G8.ex({n:3,title:'Nellie Bly’s Race Around the World',
+ QA:[['What was Nellie’s job?','A journalist.'],['What novel gave her the idea?','Around the World in Eighty Days.'],['What did the editor say first?','It’s impossible for a woman.'],['How many bags did she take?','One small bag.'],['Who did she meet in France?','Jules Verne.'],['What did she buy in Singapore?','A monkey.'],['Who was racing her?','Elizabeth Bisland.'],['What did the newspaper hire?','A special train.'],['How long did it take?','72 days.']],
+ b:{type:'tf',items:[['Nellie wore many different dresses.',0,'Sai. She wore one dress.'],['Jules Verne was kind to her.',1,'Đúng.'],['The sailors loved the monkey.',0,'Sai. They blamed it.'],['Elizabeth Bisland arrived first.',0,'Sai. Four days later.'],['Nellie set a world record.',1,'Đúng.']]},
+ gt:GT,gi:GI,h1:'Questions · True/False · Relative pronouns · Review',
+ g:[['Nellie was a journalist ______ worked in New York.','who','which','whose','who.'],['She read a novel ______ was very popular.','which','who','whose','which.'],['She met the writer ______ book started her journey.','whose','who','which','whose + N.'],['She took one bag ______ held everything.','which','who','whose','which.'],['People ______ heard about her came to cheer.','who','which','whose','who.']],
+ rt:'Review: Stories 1–2',ri:'Ôn truyện 1 và 2.',rv:[['They had a dog ______ loved fighting. (Story 2)','that','who','whose','that.'],['The keeper was a man ______ job was to help.','whose','who','which','whose.'],['Akka was a goose ______ feathers were grey. (Story 1)','whose','which','who','whose.'],['Harris was a man ______ knew everything.','who','which','whose','who.']],
+ bonus:[['unsc',[['journalist','nhà báo'],['bag','cái túi'],['monkey','con khỉ']]],['sent',['Nellie was a journalist who loved travelling.','She took one bag which held everything.','She met a writer whose book was famous.']]]});
+const g1=G8.gram({n:1,h:'Relative pronouns',gh:'who · that',gt:'thay cho người',gl:['a boy <mark class="g">who</mark> lived on a farm','people <mark class="g">who</mark> needed help','an elf <mark class="g">who</mark> was sitting on a chest'],wh:'which · whose',wt:'vật · sở hữu',wl:['lakes <mark class="w">which</mark> he knew from books','mines <mark class="w">which</mark> produced iron','a goose <mark class="w">whose</mark> feathers were grey'],
+ extra:`<table class="ft"><tr><th>who</th><th>which</th><th>that</th><th>whose</th></tr><tr><td>người</td><td>vật, con vật</td><td>người hoặc vật</td><td>của (+ danh từ)</td></tr></table>`,
+ rule:'<span class="bad">✗ a boy which lived</span> <span class="good">✓ a boy who lived</span> · <span class="bad">✗ a goose who feathers</span> <span class="good">✓ a goose whose feathers</span>',
+ recap:'“Nils was a boy <b>who</b> lived on a small farm in Sweden.”',recall:'Unit 7: Nils <b>asked if</b> he could go home.'});
+const g2=G8.gram({n:2,h:'that',gh:'that = who / which',gt:'',gl:['a dog <mark class="g">that</mark> loved fighting','the one thing <mark class="g">that</mark> they needed'],wh:'whose + N',wt:'',wl:['a young man <mark class="w">whose</mark> job was to help'],
+ rule:'Sau <b>the only, the first, the best, everything, the thing</b> hay dùng <b>that</b>: the funniest trip <b>that</b> they ever had.',
+ recap:'“They forgot the one thing <b>that</b> they really needed.”',recall:'Story 1: Akka was a goose <b>whose</b> feathers were grey.'});
+const g3=G8.gram({n:3,h:'who, which or whose?',gh:'who / which',gt:'',gl:['a journalist <mark class="g">who</mark> worked in New York','a novel <mark class="g">which</mark> was popular'],wh:'whose',wt:'',wl:['the writer <mark class="w">whose</mark> book started her journey'],
+ rule:'Hỏi: danh từ trước là người hay vật? Sau chỗ trống có danh từ không? Có → whose.',
+ recap:'“She met Jules Verne, the writer <b>whose</b> book started her journey.”',recall:'Story 2: Harris was a man <b>who</b> always knew everything.'});
+const READ={title:'Ecotourism in Viet Nam',
+ paras:[`${S('Tourism')} is growing fast in Viet Nam. Every year, millions of visitors come to see places which are famous for their beauty, like Ha Long Bay, Hoi An and Sa Pa. Many people choose a ${S('package tour')}, which includes transport, ${S('accommodation')} and a ${S('tour guide')}.`,
+ `But more and more travellers want something different. They choose ${S('ecotourism')}: travelling in a way that protects nature and helps local people. In Sa Pa, for example, visitors can stay with families who live in the mountains.`,
+ `Ecotourists walk through rice terraces, learn to cook local food and buy handmade ${S('souvenirs')}. The money that they spend goes directly to the village. This is better than staying in big hotels which are owned by companies far away.`,
+ `If you go on an eco-tour, remember the rules: take only photos, leave only footprints, and respect the people whose homes you visit. A good tourist is someone who leaves a place as beautiful as they found it.`],
+ gloss:'<b>include</b> bao gồm · <b>rice terraces</b> ruộng bậc thang · <b>owned by</b> thuộc sở hữu của · <b>footprint</b> dấu chân',
+ fact:'Ecotourism is one of the fastest-growing kinds of tourism in the world.',
+ art:mtB('#7a9a6a')+[150,170,190,210].map((y,i)=>`<path d="M0 ${y}q200 -20 400 0" stroke="#9ccf5a" stroke-width="8" fill="none"/>`).join('')+P(150,woman('#2a2a6a','#1a1a1a'),.9)+P(220,man('#c0392b','','#c9a050'),.9,true)+bagT(260,205),
+ tf:[['A package tour includes accommodation.',1,'Đúng.'],['Ecotourism harms nature.',0,'Sai. It protects nature.'],['In Sa Pa, visitors can stay with local families.',1,'Đúng.'],['Money from ecotourism goes to far-away companies.',0,'Sai. It goes to the village.'],['Ecotourists should take only photos.',1,'Đúng.']],
+ q:[['What does a package tour include?','Transport, accommodation and a tour guide.','Only food.','Only tickets.','Đoạn 1.'],['What is ecotourism?','Travelling in a way that protects nature.','Travelling by plane.','Staying in big hotels.','Đoạn 2.'],['What can ecotourists buy?','Handmade souvenirs.','Cars.','Phones.','Đoạn 3.'],['What is a good tourist?','Someone who leaves a place as beautiful as before.','Someone who buys a lot.','Someone who travels fast.','Đoạn 4.']]};
+const coverArt=`<rect width="400" height="280" fill="#bfe6f5"/><rect y="215" width="400" height="65" fill="#5aa8e0"/>${gooseFly(90,70,1)}${G(85,60,.3,nils())}${rowboat(200,230,.8)}${G(170,230,.4,j())}${G(210,230,.4,george())}${G(250,230,.4,harris())}${G(340,262,1,nellie())}`;
+const PLUS=[];
+PLUS.push({"title": "where · when · why · whom", "ins": "Chọn đáp án đúng.", "gram": {"h": "who · whom · where · when · why", "gh": "Đại từ quan hệ", "gt": "who · whom · which · that · whose", "gl": ["the man <mark class=\"g\">who</mark> helped us", "the girl <mark class=\"g\">whom</mark> we met (tân ngữ, trang trọng)", "the boat <mark class=\"g\">which</mark> they used · the boy <mark class=\"g\">whose</mark> goose flew"], "wh": "Trạng từ quan hệ", "wt": "where · when · why", "wl": ["the town <mark class=\"w\">where</mark> Nils lived", "the day <mark class=\"w\">when</mark> he became small", "the reason <mark class=\"w\">why</mark> he left"], "extra": "<table class=\"ft\"><tr><th>Thay cho</th><th>Dùng</th></tr><tr><td>người – chủ ngữ</td><td>who / that</td></tr><tr><td>người – tân ngữ</td><td>whom / who / that</td></tr><tr><td>vật</td><td>which / that</td></tr><tr><td>sở hữu</td><td>whose</td></tr><tr><td>nơi chốn</td><td>where (= in / at which)</td></tr><tr><td>thời gian</td><td>when (= on / in which)</td></tr><tr><td>lý do (the reason)</td><td>why</td></tr></table>", "rule": "<span class=\"bad\">✗ the house where I bought</span> (bought cần tân ngữ → which) <span class=\"good\">✓ the house which I bought · the house where I live</span>", "recap": "Nils flew to the places <b>where</b> the geese rested.", "recall": "Unit 8: who / which / that / whose"}, "items": [["This is the village ______ I was born.", "where", "which", "when", "Nơi chốn → where."], ["I remember the day ______ we first met.", "when", "where", "which", "Thời gian → when."], ["Do you know the reason ______ she cried?", "why", "which", "where", "the reason → why."], ["The man ______ you saw is my uncle.", "whom", "whose", "which", "Người – tân ngữ."], ["This is the hotel ______ we stayed at.", "which", "where", "when", "Có giới từ at ở cuối → which."], ["The boy ______ bike was stolen is sad.", "whose", "who", "whom", "Sở hữu → whose."]]});
+var BOOK=G8.unit({plus:PLUS,unit:8,
+ cover:coverPage(coverArt,'Tourism','Classic Tales · Lớp 9 · Unit 8 · 3 stories + reading',[['1 The Wonderful Adventures of Nils','#5a8ab8'],['2 Three Men in a Boat','#8a3a3a'],['3 Nellie Bly’s Race Around the World','#3a3a5a']]),
+ legend:`<span class="lg">who / which / that</span><span class="lw">whose</span>`,
+ wordsSpec:{unit:8,topic:'Tourism',keys:[['g','who / which / that','người · vật','a boy <mark class="g">who</mark> lived on a farm'],['w','whose + N','của người/vật đó','a goose <mark class="w">whose</mark> feathers were grey']],
+  voc:[['elf','chú lùn','1'],['goose','con ngỗng','1'],['fox','con cáo','1'],['wings','đôi cánh','1'],['boat','con thuyền','2'],['maze','mê cung','2'],['tin','hộp thiếc','2'],['tin opener','cái mở hộp','2'],['journalist','nhà báo','3'],['bag','cái túi','3'],['steamship','tàu hơi nước','3'],['monkey','con khỉ','3']],
+  again:'Unit 6: <b>enjoy flying, refuse to leave</b> · Unit 7: <b>asked if…</b>',
+  sgk:[['tourism','du lịch'],['tour guide','hướng dẫn viên'],['package tour','tour trọn gói'],['ecotourism','du lịch sinh thái'],['souvenir','quà lưu niệm'],['itinerary','lịch trình'],['destination','điểm đến'],['accommodation','chỗ ở'],['backpacker','khách du lịch ba lô'],['sightseeing','tham quan'],['fascinating','hấp dẫn'],['look forward to','mong đợi']],
+  prev:'Unit 7: wonder, landscape, explore · Unit 5: journey, memorable',
+  morals:[['Travel opens your eyes and your heart.','Du lịch mở rộng tầm mắt và trái tim.'],['Plans go wrong, but friends make it fun.','Kế hoạch có thể hỏng, nhưng bạn bè làm chuyến đi vui.'],['Never let anyone say you can’t.','Đừng để ai nói rằng em không làm được.']]},
+ stories:[
+  {title:'The Wonderful Adventures of Nils',T:ST1,A:A1,recall:'Unit 7: Nils <b>asked if</b> he could go home.',moral:'Travel opens your eyes and your heart.',gram:g1,ex:X1},
+  {title:'Three Men in a Boat',T:ST2,A:A2,recall:'Story 1: Nils was a boy <b>who</b> lived on a farm.',moral:'Plans go wrong, but friends make it fun.',gram:g2,ex:X2},
+  {title:'Nellie Bly’s Race Around the World',T:ST3,A:A3,recall:'Story 2: They forgot the one thing <b>that</b> they needed.',moral:'Never let anyone say you can’t.',gram:g3,ex:X3}],
+ reading:READ,
+ chant:CHANT('Who, which, whose?',[`A tourist <span class="g">who</span> travels, a bag <span class="w">which</span> is light! <em>(xách túi)</em>`,`A goose <span class="w">whose</span> wings are big and white! <em>(dang cánh)</em>`,`A guide <span class="g">who</span> knows, a map <span class="w">which</span> shows, <em>(chỉ bản đồ)</em>`,`A boat <span class="w">that</span> floats, and away it goes! <em>(chèo thuyền)</em>`],['A: What is a place which you want to visit?','B: I want to visit …','A: Who is a person who loves travelling?','B: My … is someone who …'],['Finish: A tour guide is a person who …','Finish: A souvenir is something which …','Name a place whose food is famous.','Package tour or ecotourism? Why?']),
+ review:[['Who made Nils tiny?','An elf.',1],['Who was Akka?','The leader of the geese.',1],['Who did Nils save from the fox?','A goose.',1],['What made him big again?','His good heart.',1],['Where did the three men go?','Up the Thames.',2],['Who got lost in the maze?','Harris and everyone.',2],['What did they forget?','A tin opener.',2],['How did they go home?','By train.',2],['What was Nellie’s job?','Journalist.',3],['Who did she meet in France?','Jules Verne.',3],['What souvenir did she buy?','A monkey.',3],['How many days did it take?','72.',3]],
+ order:[['Nils','The elf made Nils tiny → He flew with the geese → He saved a goose → He became a boy again'],['Three Men in a Boat','They planned a trip → They got lost in the maze → They couldn’t open the tin → They took the train home'],['Nellie Bly','Her editor said no → She met Jules Verne → She heard about a rival → She broke the record']],
+ sessions:SESS(['Nils (15 cảnh)','Three Men in a Boat (12)','Nellie Bly (12)'],['who / which / that / whose','that sau the only, the thing','who, which hay whose?'],'Ecotourism in Viet Nam','Cuối buổi: mỗi bạn định nghĩa 1 từ: “A tourist is someone who…”. Đầu buổi sau: 5 câu who/which/whose. Sau 1 tuần: viết 4 câu về một điểm đến. Sau 3–4 tuần: Review.'),
+ rotNote:'Unit này dùng Who said it, Why?, True/False. Three Men in a Boat là truyện vui: cho học sinh diễn lại cảnh mở hộp dứa.'});
+
+/* ---------- render + navigation ---------- */
+(function(){
+let {P,NM,CL}=BOOK;
+if(window.MODE==='student'){const k=NM.indexOf('Giáo viên');if(k>=0){P=P.slice(0,k);NM=NM.slice(0,k);CL=CL.slice(0,k)}}
+const book=document.getElementById('book'),dots=document.getElementById('dots'),pg=document.getElementById('pg');
+book.innerHTML=P.map((h,i)=>`<section class="sheet far ${CL[i]}" aria-label="${NM[i]}"><div class="paper">${h}</div></section>`).join('');
+dots.innerHTML=P.map((_,i)=>`<button data-go="${i}" title="${NM[i]}" aria-label="${NM[i]}"></button>`).join('');
+let cur=0;
+function show(n){
+  cur=Math.max(0,Math.min(P.length-1,n));
+  [...book.children].forEach((s,j)=>{s.className='sheet '+(CL[j]||'')+' '+(j<cur?'past':j===cur?'cur':j===cur+1?'next':'far');s.setAttribute('aria-hidden',j===cur?'false':'true')});
+  [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===cur));
+  pg.textContent=(cur+1)+' / '+P.length+' · '+NM[cur];
+}
+window.show=show;show(0);
+document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('prev').onclick=()=>show(cur-1);
+dots.onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.go)};
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+let sx=0,sy=0,sOk=false;
+book.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;sOk=!e.target.closest('input,textarea,.ml,.tile')},{passive:true});
+
+document.getElementById('fs').onclick=()=>{try{const d=document,e=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement){const r=(d.exitFullscreen||d.webkitExitFullscreen).call(d);r&&r.catch&&r.catch(()=>{})}else{const r=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);r&&r.catch&&r.catch(()=>{})}}catch(_){}};
+})();
+/* ---------- exercise logic ---------- */
+function score(el){const ex=el.closest('.ex');if(!ex)return;const all=ex.querySelectorAll('.q,.build').length,done=ex.querySelectorAll('.q.done,.build.done').length;ex.querySelector('.sc').textContent=done+' / '+all}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.opts button');
+  if(b){const q=b.closest('.q');if(q.classList.contains('done')||b.classList.contains('no'))return;const fb=q.querySelector('.fb');
+    if(+b.dataset.k===+q.dataset.a){q.classList.add('done');b.classList.add('ok');fb.className='fb good';fb.textContent='✔ '+q.dataset.why}
+    else{b.classList.add('no');fb.className='fb bad';fb.textContent='✘ Chưa đúng, thử lại nhé!'}
+    score(q);return}
+  const t=e.target.closest('.tile');
+  if(t){const bd=t.closest('.build');if(bd.classList.contains('done'))return;
+    const slots=bd.querySelector('.slots'),pool=bd.querySelector('.pool'),fb=bd.querySelector('.fb');
+    if(t.parentNode===pool)slots.appendChild(t);else pool.appendChild(t);
+    if(!pool.children.length){const got=[...slots.children].map(x=>x.textContent).join(bd.dataset.join);
+      if(got===bd.dataset.ans){bd.classList.add('done');fb.className='fb good';fb.textContent='✔ '+bd.dataset.ans}
+      else{fb.className='fb bad';fb.textContent='✘ Chưa đúng, bấm vào ô để bỏ ra rồi xếp lại.'}}
+    else{fb.textContent='';fb.className='fb'}
+    score(bd)}
+});
+(function(){
+ const NS='http://www.w3.org/2000/svg';
+ const P=(el,box,side)=>{const r=el.getBoundingClientRect();return [(side==='r'?r.right:r.left)-box.left,r.top+r.height/2-box.top]};
+ const mk=(ex,x1,y1,x2,y2,cls)=>{const l=document.createElementNS(NS,'line');l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);l.setAttribute('class',cls);ex.querySelector('.lines').appendChild(l);return l};
+ function check(ex,a,b){
+  if(a.dataset.w===b.dataset.w){
+   const box=ex.querySelector('.mt').getBoundingClientRect();const [x1,y1]=P(a,box,'r'),[x2,y2]=P(b,box,'l');
+   mk(ex,x1,y1,x2,y2,'ln ok');a.classList.remove('sel');a.classList.add('ok');b.classList.add('ok');
+   const tot=ex.querySelectorAll('.mr').length,n=ex.querySelectorAll('.mr.ok').length;
+   ex.querySelector('.sc').textContent=n+' / '+tot;const fb=ex.querySelector('.fb');fb.className='fb good';fb.textContent=n===tot?'✔ Giỏi lắm! Nối đúng hết.':'';
+  }else{b.classList.add('no');a.classList.add('no');setTimeout(()=>{b.classList.remove('no');a.classList.remove('no')},450)}
+ }
+ let drag=null;
+ document.addEventListener('pointerdown',e=>{const a=e.target.closest('.ml');if(!a||a.classList.contains('ok'))return;const ex=a.closest('.mex');
+  ex.querySelectorAll('.ml.sel').forEach(x=>x.classList.remove('sel'));a.classList.add('sel');
+  const box=ex.querySelector('.mt').getBoundingClientRect();const [x1,y1]=P(a,box,'r');drag={ex,a,l:mk(ex,x1,y1,x1,y1,'ln tmp'),box,moved:false}});
+ document.addEventListener('pointermove',e=>{if(!drag)return;drag.moved=true;drag.l.setAttribute('x2',e.clientX-drag.box.left);drag.l.setAttribute('y2',e.clientY-drag.box.top)});
+ const end=(e,cancel)=>{if(!drag)return;const d=drag;drag=null;d.l.remove();if(cancel||!d.moved)return;
+  const t=document.elementFromPoint(e.clientX,e.clientY),b=t&&t.closest('.mr');if(b&&d.ex.contains(b)&&!b.classList.contains('ok'))check(d.ex,d.a,b)};
+ document.addEventListener('pointerup',e=>end(e,false));document.addEventListener('pointercancel',e=>end(e,true));
+ document.addEventListener('click',e=>{const b=e.target.closest('.mr');if(!b||b.classList.contains('ok'))return;const ex=b.closest('.mex'),a=ex&&ex.querySelector('.ml.sel');if(a)check(ex,a,b)});
+})();
+
+(()=>{if(window.__imm)return;window.__imm=1;
+const SEL='button,a,input,textarea,select,label,canvas,svg a,.ml,.mr,.tile,.build,.q,.ex,.mex,.opts,.card,.chip,.clr,.gb,.line,.match,.slot,.tb,.w,.yrow,.read,.reset,.pc,#sheet,#nav,nav';
+const st=document.createElement('style');st.textContent='body.imm #nav,body.imm nav.bar,body.imm #fs,body.imm #note{display:none!important}body.imm .paper{padding-bottom:16px!important}#immTip{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:300;background:#000b;color:#fff;font:600 14px system-ui,sans-serif;padding:8px 14px;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .3s}#immTip.on{opacity:1}';document.head.appendChild(st);
+const tip=document.createElement('div');tip.id='immTip';document.body.appendChild(tip);let tt;
+document.addEventListener('click',e=>{if(e.target.closest(SEL))return;const s=window.getSelection&&String(getSelection());if(s)return;
+const on=document.body.classList.toggle('imm');tip.textContent='Chạm 1 lần để hiện lại nút';tip.classList.toggle('on',on);clearTimeout(tt);tt=setTimeout(()=>tip.classList.remove('on'),1600);
+try{const d=document,de=d.documentElement,fe=d.fullscreenElement||d.webkitFullscreenElement;let r;if(on&&!fe){const f=de.requestFullscreen||de.webkitRequestFullscreen;r=f&&f.call(de)}else if(!on&&fe){const x=d.exitFullscreen||d.webkitExitFullscreen;r=x&&x.call(d)}r&&r.catch&&r.catch(()=>{})}catch(_){}});})();
+(()=>{const W=document.createTreeWalker(document.body,4);let n;while(n=W.nextNode()){const v=n.nodeValue;if(v.indexOf('Vuốt')<0)continue;n.nodeValue=v.replace('Vuốt sang trái hoặc bấm ▶ để lật trang','Bấm ▶ để lật trang · chạm 1 lần để ẩn nút').replace('Vuốt sang trái để lật trang.','Bấm › để lật trang, chạm 1 lần để ẩn nút.')}})();
+</script><a id="homeBtn" href="../index.html" aria-label="Mục lục">☰</a><style>#homeBtn{position:fixed;top:calc(8px + env(safe-area-inset-top));left:8px;z-index:250;width:40px;height:40px;border-radius:12px;background:#12163fcc;color:#fff;font:20px/40px system-ui;text-align:center;text-decoration:none}body.imm #homeBtn{display:none}</style></body></html>

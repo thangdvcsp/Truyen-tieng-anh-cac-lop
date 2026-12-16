@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lớp 9 · Unit 6 – Vietnamese Lifestyle: Then and Now (Anne of Green Gables · Bánh Chưng and Bánh Giầy · Mai An Tiêm)</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap"><style>:root{--ink:#2a2140;--paper:#fff8e8;--gold:#e9a820;--indigo:#232a63;--teal:#1f8a8a;--rose:#c75b8a;--hl:#ffe27a;--g:#ffd1e3;--w:#c8efe3}
+html,body{margin:0;height:100%;background:#12163f;overflow:hidden;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:'Baloo 2','Nunito',system-ui,sans-serif;margin:0;line-height:1.15}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#book{position:fixed;inset:0;perspective:2800px;background:#12163f}
+.sheet{position:absolute;inset:0;transform-origin:left center;backface-visibility:hidden;will-change:transform}
+.sheet.cur{transform:none;opacity:1;z-index:10;transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity 0s;box-shadow:0 0 40px #0008}
+.sheet.next{transform:none;opacity:1;z-index:5;pointer-events:none}
+.sheet.past{transform:rotateY(-112deg);opacity:0;z-index:30;pointer-events:none;transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .25s ease .65s;box-shadow:14px 0 50px #000a}
+.sheet.far{opacity:0;visibility:hidden;z-index:1;pointer-events:none}
+.paper{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:16px 20px calc(78px + env(safe-area-inset-bottom));background:var(--paper);background-image:linear-gradient(90deg,#0002 0,#0000 14px)}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:100;display:flex;align-items:center;gap:10px;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#12163fe6;backdrop-filter:blur(6px)}
+#nav button{background:#ffffff1f;color:#fff;border:0;border-radius:12px;min-width:48px;height:42px;font-size:20px}
+#nav button:active{background:#ffffff40}
+#dots{display:flex;gap:5px;align-items:center;flex-wrap:wrap;max-width:60vw;justify-content:center}
+#dots button{min-width:0;width:11px;height:11px;border-radius:50%;padding:0;background:#ffffff44}
+#dots button.on{background:var(--gold);transform:scale(1.35)}
+#pg{color:#fff;font-weight:800;font-size:14px;min-width:120px;text-align:center}
+@media (max-width:640px){#dots{display:none}}
+.ph{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ph h2{font-size:clamp(24px,3.4vw,38px);color:var(--indigo)}
+.ph .pn{font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--rose)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-weight:800;font-size:14px;margin:0 0 12px}
+.legend span{padding:3px 10px;border-radius:99px}
+.lg{background:var(--g)}.lw{background:var(--w)}
+.cover{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;margin:-16px -20px;padding:20px 20px 80px;background:radial-gradient(ellipse at 50% 30%,#3b4399,#171b4a 70%)}
+.cover svg{width:min(72vw,520px)}
+.cover h1{font-size:clamp(34px,6vw,64px);color:#ffd24a;text-shadow:0 3px 0 #0006}
+.cover .sub{font-size:clamp(16px,2.2vw,24px);margin-top:6px;opacity:.92}
+.cover .hint{margin-top:18px;font-size:15px;opacity:.75}
+.cover .tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.cover .tags b{padding:5px 14px;border-radius:99px;font-size:15px}
+.keys{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-bottom:16px}
+.key{border-radius:20px;padding:16px 18px;box-shadow:0 3px 12px #0002}
+.key.g{background:var(--g)}.key.w{background:var(--w)}
+.key .big{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:clamp(24px,3.6vw,40px);font-weight:800}
+.key .use{font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+.key .eg{font-size:clamp(16px,2vw,21px);margin-top:6px}
+.words{display:grid;gap:10px;grid-template-columns:repeat(6,1fr)}
+.word{background:#fff;border-radius:16px;padding:8px 6px 10px;text-align:center;box-shadow:0 2px 8px #0002}
+.word svg{width:64px;height:64px}
+.word b{display:block;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:clamp(16px,2vw,22px)}
+.word span{font-size:clamp(13px,1.5vw,16px);opacity:.8}
+.recall{margin-top:16px;background:#fff3c4;border:2px dashed var(--gold);border-radius:16px;padding:10px 14px;font-size:clamp(15px,1.8vw,19px)}
+@media (max-width:760px){.keys{grid-template-columns:1fr}.words{grid-template-columns:repeat(3,1fr)}}
+.story{display:grid;gap:14px;grid-template-columns:1fr}
+.scene{background:#fff;border-radius:18px;box-shadow:0 3px 14px #0002;overflow:hidden;display:flex;flex-direction:column}
+.scene svg{width:100%;display:block;background:#bfe6f5}
+.scene .tx{padding:6px 14px 12px}
+.scene p{margin:5px 0;font-size:clamp(15px,1.78vw,20px);line-height:1.42}
+.scene mark{padding:1px 4px;border-radius:6px;font-weight:800}
+mark.g{background:var(--g)}mark.w{background:var(--w)}
+mark.sg{background:transparent!important;color:#0b57b8;font-weight:800;border-bottom:3px solid #2f8cf0;border-radius:0;padding:0 1px}
+.scene .qq{font-size:clamp(14px,1.6vw,17px);background:#eef0ff;border-radius:12px;padding:6px 10px;font-weight:700;color:var(--indigo)}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--indigo);color:#fff;font-weight:800;font-size:15px;margin-right:6px}
+@media (orientation:landscape) and (min-width:820px){.story{grid-template-columns:repeat(3,1fr)}}
+@media (orientation:portrait) and (min-width:600px){.scene{flex-direction:row}.scene svg{width:46%;flex:none;height:auto}.scene .tx{flex:1;align-self:center}}
+.chant{background:linear-gradient(135deg,#fff,#fff3d6);border-radius:22px;padding:18px 22px;box-shadow:0 3px 14px #0002}
+.chant p{margin:8px 0;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:600;font-size:clamp(20px,3vw,32px)}
+.chant em{font-family:'Nunito',system-ui,sans-serif;font-style:normal;font-size:14px;opacity:.65;font-weight:700;margin-left:8px}
+.chant .g{color:var(--rose)}.chant .w{color:var(--teal)}
+.two{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-top:16px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 3px 12px #0002}
+.card ol{margin:6px 0 0;padding-left:24px;font-size:clamp(16px,1.9vw,20px);line-height:1.6}
+.gr{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media (max-width:760px){.gr{grid-template-columns:1fr}}
+.gc{border-radius:20px;padding:14px 18px;box-shadow:0 3px 12px #0002}
+.gc.g{background:var(--g)}.gc.w{background:var(--w)}
+.gc h3{font-size:clamp(22px,3vw,32px)}
+.gc .tg{font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.gc ul{margin:8px 0 0;padding-left:20px;font-size:clamp(15px,1.8vw,19px);line-height:1.55}
+.gc li{margin-bottom:6px}
+.rule{margin:14px 0;background:var(--indigo);color:#fff;border-radius:16px;padding:12px 18px;font-size:clamp(16px,2vw,21px);font-weight:700}
+.rule b{color:#ffd24a}
+table.ft{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px #0002;font-size:clamp(15px,1.8vw,19px)}
+table.ft th,table.ft td{padding:8px 12px;border-bottom:1px solid #eadfc3;text-align:left}
+table.ft th{background:#efe6cc}
+.bad{color:#b3261e}.good{color:#1c7a3d}
+.ex{background:#fff;border-radius:20px;padding:14px 18px 18px;margin-bottom:16px;box-shadow:0 3px 12px #0002}
+.ex h3{font-size:clamp(20px,2.6vw,28px);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 4px;border-radius:10px;background:var(--indigo);color:#fff;font-size:20px}
+.sc{margin-left:auto;font-family:'Nunito',system-ui,sans-serif;font-size:15px;font-weight:800;background:#eef0ff;border-radius:99px;padding:2px 12px;color:var(--indigo)}
+.ins{margin:4px 0 10px;opacity:.8;font-size:15px}
+.q{padding:10px 0;border-top:1px dashed #d8cdb0;font-size:clamp(16px,1.9vw,20px)}
+.q p{margin:0 0 8px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{border:2px solid #d9cfe9;background:#faf7ff;border-radius:12px;padding:8px 14px;color:var(--ink);font-weight:700;min-height:44px}
+.opts button.ok{background:#c8efd2;border-color:#2e9a54}
+.opts button.no{background:#ffd9d6;border-color:#d1493f;opacity:.6}
+.fb{min-height:20px;font-size:15px;font-weight:700;margin-top:6px}
+.fb.good{color:#1c7a3d}.fb.bad{color:#b3261e}
+.build{padding:10px 0;border-top:1px dashed #d8cdb0;display:grid;grid-template-columns:190px 1fr;column-gap:14px;align-items:center}
+.bh{grid-row:1/3}.build .slots,.build .pool,.build .fb{grid-column:2}
+@media (max-width:640px){.build{grid-template-columns:1fr}.bh{grid-row:auto}.build .slots,.build .pool,.build .fb{grid-column:1}}
+.bh{display:flex;align-items:center;gap:10px;font-weight:700}
+.bh svg{width:44px;height:44px}
+.slots,.pool{display:flex;gap:6px;flex-wrap:wrap;min-height:48px;align-items:center}
+.slots{border-bottom:3px solid var(--gold);margin-bottom:8px;padding-bottom:4px}
+.tile{border:0;background:var(--indigo);color:#fff;border-radius:10px;padding:8px 13px;font-weight:800;font-size:clamp(16px,2vw,21px);min-height:44px;min-width:40px;box-shadow:0 3px 0 #0005}
+.slots .tile{background:var(--teal)}
+.build.done .slots .tile{background:#2e9a54}
+.tc h3{margin:18px 0 6px;color:var(--indigo)}
+.tc{font-size:clamp(15px,1.8vw,19px);line-height:1.55}
+.tc table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #0002;margin:6px 0}
+.tc td,.tc th{padding:6px 10px;border-bottom:1px solid #eadfc3;text-align:left;vertical-align:top}
+.tc th{background:#efe6cc;white-space:nowrap}
+.vi{font-size:clamp(13px,1.5vw,16px);color:#6b6480;font-style:italic;margin:2px 0 8px;line-height:1.4}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:70px;position:relative}.mcol{display:grid;gap:7px;align-content:start}
+.mt button{border:2px solid #d9cfe9;background:#faf7ff;border-radius:12px;padding:8px 12px;color:var(--ink);font-weight:700;font-size:clamp(13px,1.55vw,17px);min-height:44px;text-align:left}
+.mt button.sel{border-color:#7a4fd0;background:#ece3ff}.mt button.ok{background:#c8efd2;border-color:#2e9a54}.mt button.no{background:#ffd9d6;border-color:#d1493f}
+.mt b{opacity:.6;margin-right:4px}
+.mt .lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.ln{stroke-width:5;stroke-linecap:round;fill:none}.ln.ok{stroke:#2e9a54;opacity:.85;stroke-dasharray:600;animation:dr .35s ease-out}.ln.tmp{stroke:#7a4fd0;opacity:.8}
+@keyframes dr{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+.mt .ml{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.mt .ml.s1{border-left:7px solid #1f8a8a}.mt .ml.s2{border-left:7px solid #c75b8a}.mt .ml.s3{border-left:7px solid #e9a820}
+.mt .ml.ok,.mt .mr.ok{background:#c8efd2;border-color:#2e9a54}
+.choose .opts{flex-direction:column;align-items:stretch}.choose .opts button{text-align:left}
+.recap{border:2px dashed #b9a7e0;background:#faf7ff;border-radius:14px;padding:8px 14px;margin:8px 0;font-size:clamp(14px,1.7vw,18px)}.recap b{color:#6a3fb5}
+.stg{display:block;font-size:11px;opacity:.7;font-style:normal;margin-top:2px}
+.bonus{border:2px solid #e9a820}.bonus .tag{background:#e9a820;color:#3a2b00}
+.moral{margin:10px 4px 2px;padding:10px 16px;border-radius:16px;background:#fff3c4;border:2px dashed #e0a800;font-weight:800;font-size:1.12em;text-align:center;color:#6b4a00;break-inside:avoid}
+.saying{margin:10px 4px 0;padding:10px 14px;border-radius:14px;background:#eaf6ff;border:2px solid #bfe0f7;font-size:.95em;line-height:1.6}.saying b{color:#1f6aa5}
+.sgk{margin:10px 4px 0;padding:10px 14px;border-radius:14px;background:#eef5ff;border:2px solid #bcd6fa;font-size:.95em;line-height:1.7}.sgk>b{color:#0b57b8}
+.read{background:#fff;border-radius:20px;padding:16px 22px;box-shadow:0 3px 12px #0002;margin-bottom:16px;display:grid;grid-template-columns:1fr 34%;gap:18px;align-items:start}
+.read p{font-size:clamp(16px,1.9vw,20px);line-height:1.65;margin:0 0 10px;text-indent:1.4em}
+.read svg{width:100%;border-radius:14px;background:#bfe6f5}
+.read .fact{background:#f2f7ff;border-radius:12px;padding:8px 12px;font-size:clamp(14px,1.6vw,17px);margin-top:10px}
+@media (max-width:760px){.read{grid-template-columns:1fr}}
+.gl{font-size:clamp(14px,1.6vw,17px);color:#4a4466;margin-top:6px}.gl b{color:#0b57b8}
+</style><style>@media print{
+ @page{size:A4;margin:10mm}
+ html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #nav{display:none!important}
+ #book{position:static!important;perspective:none!important;background:none!important}
+ .sheet{position:relative!important;inset:auto!important;opacity:1!important;visibility:visible!important;transform:none!important;box-shadow:none!important;transition:none!important;page-break-after:always;break-after:page;will-change:auto!important;backface-visibility:visible!important}
+ .sheet:last-child{page-break-after:auto!important}
+ .paper{height:auto!important;overflow:visible!important;padding:0!important;background:#fff!important}
+ .cover{margin:0!important;min-height:250mm;background:#fff8e8!important;color:#232a63!important;padding:10mm!important}
+ .cover svg{background:#232a63;border-radius:24px;padding:8px}
+ .cover h1{color:#c75b8a!important;text-shadow:none!important}
+ .scene,.ex,.card,.key,.gc,.word,.read{box-shadow:none!important;border:1.5px solid #cfc3a3}
+ .scene{break-inside:avoid}.q,.build{break-inside:avoid}
+ .opts button::before{content:"○ "}
+ .opts button{background:#fff!important;border:1.5px solid #888!important}
+ .tile{background:#fff!important;color:#222!important;border:1.5px solid #555!important;box-shadow:none!important}
+ .slots{min-height:42px!important;border-bottom:1.5px solid #555!important}
+ .sc{display:none!important}.fb{display:none!important}
+ .ph h2{font-size:28px}.ph{break-after:avoid;page-break-after:avoid}
+ .story{gap:5mm!important}
+ .scene{flex-direction:row!important}.scene svg{width:46%!important;flex:none}.scene .tx{flex:1;align-self:center}
+ .scene p{font-size:17px!important}.scene .qq{font-size:14px!important}
+ .story{grid-template-columns:1fr!important}
+ .ex{break-inside:avoid!important;margin-bottom:5mm;padding:8px 14px!important}
+ .words{gap:10px}.word svg{width:70px;height:70px}.word b{font-size:20px}.word span{font-size:14px}
+ .q{display:flex!important;flex-wrap:wrap;align-items:center;gap:2px 14px;padding:3px 0!important}
+ .q>p{flex:1 1 50%;margin:2px 0!important}.opts{flex:0 1 auto}
+ .opts button{min-height:28px!important;padding:2px 10px!important;font-size:15px}
+ .choose .q{display:block!important}.choose .opts{flex-direction:column;align-items:flex-start}
+ .mt .lines{display:none}.mt{gap:36px}.mt button{font-size:14px!important;min-height:28px!important;padding:2px 8px!important;background:#fff!important;border:1.5px solid #888!important}.mcol{gap:3px!important}
+ .mt .ml::after{content:"  ○";float:right}.mt .mr::before{content:"○  "}
+ .build{padding:2px 0!important}.slots{min-height:26px!important}.bh svg{width:34px!important;height:34px!important}
+ .bonus{break-inside:avoid}
+ .read{grid-template-columns:1fr 30%!important;box-shadow:none!important}.read p{font-size:16px!important}
+ .zx .paper{zoom:.78}.zs .paper{zoom:.9}
+}
+</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Classic Tales"><link rel="apple-touch-icon" href="../icon.png"></head><body>
+<div id="book"></div><nav id="nav"><button id="prev" aria-label="Trang trước">◀</button><div id="dots"></div><span id="pg"></span><button id="next" aria-label="Trang sau">▶</button><button id="fs" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></nav>
+<script>window.MODE="all";
+/* ===== Classic Tales lớp 8 – shared library (same engine as lớp 6–7) ===== */
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const G=(x,y,s,i,f)=>`<g transform="translate(${x} ${y}) scale(${f?-s:s} ${s})">${i}</g>`;
+const SH=`<ellipse rx="24" ry="5" fill="#0003"/>`;
+const spark=(x,y,r=7,c='#ffd24a')=>`<path d="M${x} ${y-r}L${x+r*.3} ${y-r*.3}L${x+r} ${y}L${x+r*.3} ${y+r*.3}L${x} ${y+r}L${x-r*.3} ${y+r*.3}L${x-r} ${y}L${x-r*.3} ${y-r*.3}Z" fill="${c}"/>`;
+const svg=(w,h,i)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${i}</svg>`;
+/* caption on picture (white box so it is readable on any background) */
+const cap=(t,c='#2a2140')=>{const f=t.length>34?13:t.length>26?15:17,w=Math.min(380,t.length*f*.52+24);return `<rect x="10" y="10" width="${w}" height="${f+14}" rx="9" fill="#fffffff0"/><text x="22" y="${f+17}" font-family="Nunito,sans-serif" font-size="${f}" font-weight="800" fill="${c}">${esc(t)}</text>`};
+const say=(x,y,t,c='#2a2140')=>{const w=t.length*7.4+20;return `<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-16" width="${w}" height="26" rx="13" fill="#fff" stroke="${c}" stroke-width="2"/><text y="3" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" font-weight="800" fill="${c}">${esc(t)}</text></g>`};
+/* ---------- people (origin = feet) ---------- */
+const SKIN='#e3a273';
+const man=(c,hat='',hair='#4a3a2a',skin=SKIN,legs='#4a3a2a')=>`${SH}<rect x="-13" y="-42" width="11" height="40" rx="5" fill="${legs}"/><rect x="2" y="-42" width="11" height="40" rx="5" fill="${legs}"/><rect x="-15" y="-5" width="14" height="7" rx="3.5" fill="#2b1f14"/><rect x="1" y="-5" width="14" height="7" rx="3.5" fill="#2b1f14"/><rect x="-18" y="-80" width="36" height="42" rx="12" fill="${c}"/><rect x="-29" y="-76" width="11" height="32" rx="5.5" fill="${skin}"/><rect x="18" y="-76" width="11" height="32" rx="5.5" fill="${skin}"/><circle cy="-94" r="17" fill="${skin}"/><path d="M-17 -96a17 17 0 0 1 34 0q-17 -9 -34 0z" fill="${hair}"/><circle cx="-6" cy="-95" r="2" fill="#2b1b17"/><circle cx="6" cy="-95" r="2" fill="#2b1b17"/><path d="M-6 -88q6 5 12 0" stroke="#7a3b1e" stroke-width="2" fill="none" stroke-linecap="round"/>${hat}`;
+const woman=(c,h,skin=SKIN)=>`${SH}<path d="M-22 -2L-15 -74h30L22 -2z" fill="${c}"/><path d="M-12 -2L-8 -52h16l4 50z" fill="#fff" opacity=".35"/><rect x="-27" y="-72" width="10" height="30" rx="5" fill="${skin}"/><rect x="17" y="-72" width="10" height="30" rx="5" fill="${skin}"/><circle cy="-90" r="16" fill="${skin}"/><path d="M-19 -90a19 19 0 0 1 38 0v8q-19 -14 -38 0z" fill="${h}"/><rect x="-20" y="-92" width="8" height="28" rx="4" fill="${h}"/><rect x="12" y="-92" width="8" height="28" rx="4" fill="${h}"/><circle cx="-5" cy="-88" r="2" fill="#2b1b17"/><circle cx="5" cy="-88" r="2" fill="#2b1b17"/><path d="M-6 -81q6 6 12 0" stroke="#7a3b1e" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+const beard=(c='#e4e4ea',l=26)=>`<path d="M-13 -88q13 ${l} 26 0q-13 7 -26 0z" fill="${c}"/>`;
+const kidB=(c,hair='#4a3a2a',hat='')=>`<g transform="scale(.74)">${man(c,hat,hair)}</g>`;
+const kidG=(c,hair='#6b3a1e')=>`<g transform="scale(.74)">${woman(c,hair)}</g>`;
+const crownStr='<path d="M-14 -106l4 -14l6 8l4 -10l4 10l6 -8l4 14z" fill="#ffd24a"/>';
+const tiara='<path d="M-10 -104l2 -12l6 7l2 -9l2 9l6 -7l2 12z" fill="#ffd24a"/>';
+const oldMan=(c='#7a6a5a',hat='')=>man(c,hat,'#dddddd')+beard();
+const oldWoman=(c='#8a5aa0')=>woman(c,'#e4e4ea');
+const king=(c='#7a2a8a')=>man(c,crownStr,'#cfcfcf')+beard('#cfcfcf',18);
+const emperor=(c='#b8322a')=>man(c,crownStr,'#2a2a2a');
+const queen=(c='#7a2a8a')=>woman(c,'#2a2a2a')+tiara;
+const prince=(c='#2a5db0')=>man(c,'<path d="M-12 -108l3 -11l5 7l4 -9l4 9l5 -7l3 11z" fill="#ffd24a"/>','#f0c24a');
+const princess=(c='#f2c14a',h='#e8a23a')=>woman(c,h)+tiara;
+const guard=(c='#c0392b')=>man(c,'<path d="M-18 -106h36l-4 -12h-28z" fill="#2a2a2a"/>','#2a2a2a');
+const capHat=(c)=>`<path d="M-18 -104h36l-4 -14h-28z" fill="${c}"/>`;
+const wizHat=(c)=>`<path d="M-16 -104l16 -40l16 40z" fill="${c}"/>`;
+const greek=(c='#f4f0e6',band='#c9a02a')=>man(c,`<rect x="-17" y="-106" width="34" height="5" rx="2.5" fill="${band}"/>`,'#3a2a1a','#d99a6a','#d99a6a');
+/* ---------- animals ---------- */
+const fox=()=>`${SH}<ellipse cx="-2" cy="-32" rx="34" ry="18" fill="#e8742a"/><rect x="-28" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="-8" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="14" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="26" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><path d="M-34 -38q-30 -10 -34 -34q20 4 36 24z" fill="#e8742a"/><path d="M-66 -70q8 6 6 14l-8 -6z" fill="#fff"/><circle cx="34" cy="-50" r="17" fill="#e8742a"/><path d="M22 -62l-2 -20l14 10zM40 -64l6 -18l8 16z" fill="#b8541a"/><path d="M42 -48l24 6q4 8 -4 10l-20 -2z" fill="#fff3e0"/><circle cx="68" cy="-42" r="3" fill="#222"/><circle cx="38" cy="-54" r="4" fill="#fff"/><circle cx="39" cy="-54" r="2" fill="#222"/>`;
+const cat=(c='#d98a3a')=>`${SH}<ellipse cx="0" cy="-30" rx="32" ry="28" fill="${c}"/><path d="M28 -14q34 -6 30 -40" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="-6" cy="-72" r="22" fill="${c}"/><path d="M-26 -84l2 -24l15 13zM14 -84l-2 -24l-15 13z" fill="${c}"/><circle cx="-14" cy="-74" r="3" fill="#222"/><circle cx="2" cy="-74" r="3" fill="#222"/><path d="M-10 -66q4 4 8 0" stroke="#7a3b1e" stroke-width="2" fill="none"/>`;
+const dog=(c='#8a5a2b')=>`${SH}<ellipse cx="0" cy="-34" rx="40" ry="22" fill="${c}"/><rect x="-30" y="-26" width="9" height="26" rx="4" fill="#6b4226"/><rect x="18" y="-26" width="9" height="26" rx="4" fill="#6b4226"/><path d="M-38 -44q-18 -10 -22 -28l14 4z" fill="${c}"/><circle cx="40" cy="-52" r="17" fill="${c}"/><ellipse cx="30" cy="-62" rx="7" ry="13" fill="#6b4226"/><path d="M48 -48l18 4q3 8 -4 9l-14 -2z" fill="#f2d9b0"/><circle cx="66" cy="-44" r="3" fill="#222"/><circle cx="44" cy="-56" r="3" fill="#222"/>`;
+const rabbit=(c='#f4f4f4',coat='')=>`${SH}<ellipse cx="0" cy="-26" rx="22" ry="24" fill="${coat||c}"/><ellipse cx="-8" cy="-86" rx="7" ry="22" fill="${c}"/><ellipse cx="9" cy="-86" rx="7" ry="22" fill="${c}"/><circle cy="-52" r="18" fill="${c}"/><circle cx="-7" cy="-55" r="2.6" fill="#222"/><circle cx="7" cy="-55" r="2.6" fill="#222"/><circle cy="-48" r="3" fill="#f27a9a"/>`;
+const bird=(c='#9a6a3a')=>`${SH}<ellipse cx="0" cy="-30" rx="22" ry="16" fill="${c}"/><circle cx="18" cy="-42" r="11" fill="${c}"/><path d="M27 -42l12 3l-12 4z" fill="#e8a23a"/><circle cx="21" cy="-45" r="2" fill="#222"/><path d="M-20 -32l-22 -6l6 14z" fill="${c}"/><path d="M-4 -30q-10 -14 6 -22" stroke="#00000033" stroke-width="5" fill="none"/>`;
+const robin=()=>bird('#8a5a3a')+`<ellipse cx="10" cy="-30" rx="10" ry="9" fill="#e8542a"/>`;
+const pigeon=(c='#9aa4b4')=>`<ellipse cx="0" cy="-26" rx="24" ry="15" fill="${c}"/><circle cx="20" cy="-40" r="10" fill="#7a8494"/><path d="M29 -40l9 3l-9 3z" fill="#e8a23a"/><circle cx="22" cy="-43" r="2" fill="#e86a2a"/><path d="M-22 -28l-20 -4l8 12z" fill="#7a8494"/><path d="M-6 -30q4 -22 22 -26q-4 18 -22 26z" fill="#c8ced8"/><path d="M-4 -12v10M6 -12v10" stroke="#e86a6a" stroke-width="3"/>`;
+const horse=(c='#8a5a2b',m='#3a2414')=>`${SH}<ellipse cx="0" cy="-44" rx="44" ry="20" fill="${c}"/><rect x="-34" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="-16" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="12" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="28" y="-34" width="9" height="34" rx="4" fill="${c}"/><path d="M30 -56l16 -34l20 8l-10 34z" fill="${c}"/><path d="M46 -90l26 6q6 10 -4 14l-18 -2z" fill="${c}"/><path d="M34 -60l10 -30" stroke="${m}" stroke-width="8"/><path d="M-44 -50q-16 8 -10 32" stroke="${m}" stroke-width="7" fill="none"/><circle cx="58" cy="-86" r="2.6" fill="#222"/>`;
+const fish=(c='#ffb020')=>`<path d="M-26 0q26 -24 50 0q-24 24 -50 0z" fill="${c}"/><path d="M-26 0l-16 -14v28z" fill="${c}"/><circle cx="12" cy="-4" r="3" fill="#222"/>${spark(20,-18,5)}`;
+const hummingbird=()=>`<ellipse cx="0" cy="0" rx="16" ry="8" fill="#2fae7a"/><circle cx="14" cy="-6" r="7" fill="#2fae7a"/><path d="M20 -6l20 2l-20 2z" fill="#333"/><path d="M-2 -4q-10 -26 10 -30q4 16 -10 30z" fill="#7fd9b8"/><path d="M-16 0l-12 6l2 -10z" fill="#1f7a5a"/><circle cx="16" cy="-8" r="1.6" fill="#222"/><ellipse cx="6" cy="2" rx="6" ry="4" fill="#e84a6a"/>`;
+const elephant=()=>`${SH}<ellipse cx="0" cy="-46" rx="46" ry="30" fill="#9aa0aa"/><rect x="-34" y="-30" width="14" height="30" rx="6" fill="#9aa0aa"/><rect x="18" y="-30" width="14" height="30" rx="6" fill="#9aa0aa"/><circle cx="44" cy="-62" r="22" fill="#9aa0aa"/><path d="M60 -56q14 20 4 40" stroke="#9aa0aa" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="34" cy="-62" rx="12" ry="16" fill="#878d97"/><circle cx="52" cy="-68" r="2.6" fill="#222"/>`;
+const deer=()=>`${SH}<ellipse cx="0" cy="-40" rx="32" ry="14" fill="#c08a4a"/><rect x="-24" y="-32" width="6" height="32" fill="#a8743a"/><rect x="18" y="-32" width="6" height="32" fill="#a8743a"/><path d="M24 -48l10 -24" stroke="#c08a4a" stroke-width="10"/><circle cx="36" cy="-76" r="9" fill="#c08a4a"/><path d="M32 -84l-6 -14M40 -84l6 -14" stroke="#7a5a2a" stroke-width="3"/>`;
+/* ---------- scenery ---------- */
+const sky=c=>`<rect width="400" height="260" fill="${c}"/>`;
+const ground=(c='#e5c487',y=205)=>`<rect y="${y}" width="400" height="${260-y}" fill="${c}"/>`;
+const sun=`<circle cx="340" cy="46" r="24" fill="#ffd24a"/>`;
+const tree=(c='#4fa05a')=>`<rect x="-4" y="-34" width="8" height="34" fill="#8a5a2b"/><circle cy="-48" r="22" fill="${c}"/><circle cx="-12" cy="-40" r="14" fill="${c}"/><circle cx="12" cy="-40" r="14" fill="${c}"/>`;
+const bigTree=(x,y,s=1.7,c='#2a6a3a')=>`<g transform="translate(${x} ${y}) scale(${s})">${tree(c)}</g>`;
+const cloudS=(x,y,s=1,c='#fff')=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><circle cx="0" cy="0" r="18"/><circle cx="22" cy="-6" r="22"/><circle cx="46" cy="2" r="16"/></g>`;
+const hillB=()=>sky('#bfe6f5')+sun+`<path d="M-20 205Q100 100 220 205z" fill="#8fc56f"/><path d="M180 205Q300 110 430 205z" fill="#7bb862"/>`+ground('#9ccf7a',205);
+const roadB=()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+`<path d="M-10 238q160 -34 420 -8" stroke="#d9c08a" stroke-width="30" fill="none"/>`;
+const nightB=(g='#3a4a3a')=>`<rect width="400" height="260" fill="#1f2a4a"/>${spark(60,40,4,'#fff')}${spark(150,70,3,'#fff')}${spark(300,36,4,'#fff')}${spark(350,90,3,'#fff')}<circle cx="320" cy="50" r="20" fill="#f5eeb8"/>`+ground(g,205);
+const forestB=()=>`<rect width="400" height="260" fill="#2f4a3a"/>`+[40,120,200,280,360].map((x,i)=>`<g transform="translate(${x} ${215-i%2*8}) scale(1.5)">${tree('#2a6a3a')}</g>`).join('')+`<rect y="215" width="400" height="45" fill="#3a5a3a"/>`;
+const gardenB=()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205);
+const roomB=(wall='#f6e3bc',floor='#b8844a')=>`<rect width="400" height="260" fill="${wall}"/><rect y="205" width="400" height="55" fill="${floor}"/>`;
+const winS=(x=36,y=46,c='#bfe6f5')=>`<rect x="${x}" y="${y}" width="76" height="70" fill="${c}" stroke="#8a5a2b" stroke-width="6"/><path d="M${x+38} ${y}v70M${x} ${y+35}h76" stroke="#8a5a2b" stroke-width="4"/>`;
+const tableS=(x,y,w=120)=>`<rect x="${x}" y="${y}" width="${w}" height="14" fill="#c9a77a"/><rect x="${x+10}" y="${y+14}" width="8" height="${205-y-14}" fill="#a8855a"/><rect x="${x+w-18}" y="${y+14}" width="8" height="${205-y-14}" fill="#a8855a"/>`;
+const bedS=(x,y,c='#d6372b',h=16)=>`<g transform="translate(${x} ${y})"><rect width="90" height="16" fill="#8a5a2b"/><rect x="3" y="-14" width="84" height="14" rx="5" fill="${c}"/><rect x="3" y="-20" width="26" height="8" rx="4" fill="#fff"/></g>`;
+const houseS=(x,y=100,w=110,c='#e8c88a',r='#8a5a2b')=>`<g transform="translate(${x} ${y})"><rect y="40" width="${w}" height="68" fill="${c}"/><path d="M-10 42L${w/2} -8L${w+10} 42z" fill="${r}"/><rect x="${w/2-11}" y="68" width="22" height="40" rx="11" fill="#5a3a1a"/><rect x="14" y="58" width="22" height="20" fill="#bfe6f5"/><rect x="${w-36}" y="58" width="22" height="20" fill="#bfe6f5"/></g>`;
+const hutS=(x,y=120,c='#c9a06a')=>`<g transform="translate(${x} ${y})"><rect y="30" width="90" height="56" fill="${c}"/><path d="M-12 32L45 -14L102 32z" fill="#a8843a"/><rect x="34" y="50" width="22" height="36" fill="#5a3a1a"/></g>`;
+const castleB=(sk='#e8d6f2')=>`<rect width="400" height="260" fill="${sk}"/><rect y="205" width="400" height="55" fill="#b89ad0"/><rect x="40" y="60" width="60" height="145" fill="#a88ac0"/><rect x="300" y="60" width="60" height="145" fill="#a88ac0"/><path d="M34 62l36 -40l36 40zM294 62l36 -40l36 40z" fill="#7a5a9a"/><rect x="100" y="110" width="200" height="95" fill="#c8aae0"/><rect x="175" y="140" width="50" height="65" rx="25" fill="#5a3a7a"/>`;
+const hallB=(w='#e8d6f2',f='#b89ad0')=>`<rect width="400" height="260" fill="${w}"/><rect y="205" width="400" height="55" fill="${f}"/><rect x="250" y="40" width="110" height="80" fill="#00000014"/><path d="M40 205V60M90 205V60" stroke="#ffffff88" stroke-width="10"/>`;
+const throne=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-30" y="-100" width="60" height="100" rx="8" fill="#c0392b"/><rect x="-36" y="-50" width="72" height="14" fill="#ffd24a"/><circle cy="-104" r="8" fill="#ffd24a"/></g>`;
+const seaB=()=>sky('#bfe6f5')+sun+`<rect y="170" width="400" height="90" fill="#4a98d8"/><path d="M0 182q20 -8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0" stroke="#bfe6f5" stroke-width="3" fill="none"/>`;
+const shipT=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-70 -20h140l-20 28h-100z" fill="#6a4a2a"/><rect x="-4" y="-90" width="6" height="72" fill="#5a3a1a"/><path d="M2 -88l50 36h-50z" fill="#fff"/><path d="M-4 -80l-40 28h40z" fill="#f4f4f4"/></g>`;
+const riverB=`<path d="M0 195Q100 180 200 197T400 192V260H0z" fill="#5aa8e0"/>`;
+const caveW=()=>`<rect width="400" height="260" fill="#6a5a4a"/><path d="M-10 205Q60 60 200 50Q340 60 410 205z" fill="#3a2a1a"/><rect y="205" width="400" height="55" fill="#5a4a3a"/>`;
+const townB=(sk='#bfe6f5')=>sky(sk)+`<rect x="20" y="110" width="70" height="95" fill="#d8b890"/><path d="M14 112l41 -34l41 34z" fill="#8a5a2b"/><rect x="110" y="96" width="60" height="109" fill="#c9b0a0"/><path d="M104 98l36 -30l36 30z" fill="#6a4a2b"/><rect x="290" y="100" width="80" height="105" fill="#c9a888"/><path d="M284 102l46 -38l46 38z" fill="#7a4a2b"/>`+[[40,130],[130,120],[150,150],[310,130],[345,130]].map(([x,y])=>`<rect x="${x}" y="${y}" width="14" height="16" fill="#bfe6f5"/>`).join('')+ground('#b8b0a0',205);
+const shopB=(w='#fbe3c8')=>`<rect width="400" height="260" fill="${w}"/><rect y="205" width="400" height="55" fill="#a8744a"/><rect x="20" y="70" width="360" height="10" fill="#8a5a2b"/><rect x="20" y="130" width="360" height="10" fill="#8a5a2b"/>`+[40,90,140,190,240,290,340].map((x,i)=>`<rect x="${x}" y="${48-i%2*6}" width="22" height="${22+i%2*6}" rx="3" fill="${['#d6372b','#4a8ad8','#e9a820','#4fa05a'][i%4]}"/><rect x="${x+4}" y="${108-i%3*4}" width="18" height="${22+i%3*4}" rx="3" fill="${['#c75b8a','#1f8a8a','#e8742a'][i%3]}"/>`).join('');
+const marketB=()=>sky('#bfe6f5')+sun+ground('#d8c8a0',205)+stallS(30,205,'#d6372b')+stallS(150,205,'#4a8ad8')+stallS(270,205,'#e9a820');
+const stallS=(x,y,c='#d6372b')=>`<g transform="translate(${x} ${y})"><rect x="0" y="-70" width="6" height="70" fill="#8a5a2b"/><rect x="94" y="-70" width="6" height="70" fill="#8a5a2b"/><path d="M-8 -70h116l-10 -22h-96z" fill="${c}"/><rect x="0" y="-30" width="100" height="30" fill="#c9a77a"/><circle cx="18" cy="-36" r="6" fill="#ff8a2a"/><circle cx="38" cy="-36" r="6" fill="#ffd24a"/><circle cx="58" cy="-36" r="6" fill="#d6372b"/><circle cx="78" cy="-36" r="6" fill="#4fa05a"/></g>`;
+const hrtS=(x,y,s=1,c="#ff5c8a")=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 8C-14 -2 -12 -14 -5 -14Q0 -14 0 -8Q0 -14 5 -14C12 -14 14 -2 0 8z" fill="${c}"/>`;
+const flower=(x,y,c='#ff7aa8',s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-2" y="-30" width="4" height="30" fill="#4fa05a"/>${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-42" rx="6" ry="10" fill="${c}" transform="rotate(${a} 0 -34)"/>`).join('')}<circle cy="-34" r="6" fill="#ffd24a"/></g>`;
+const coin=(x,y,r=9)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffd24a" stroke="#c9a23a" stroke-width="2"/>`;
+const coins=(x,y)=>coin(x,y)+coin(x+16,y+4)+coin(x+8,y-12);
+const bagS=(x,y,s=1,c='#c9a050')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-18 0q-6 -26 4 -34h28q10 8 4 34z" fill="${c}"/><rect x="-10" y="-38" width="20" height="8" fill="#8a6a2a"/></g>`;
+const fireS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-22 0q-8 -40 14 -60q-2 22 10 26q4 -26 18 -40q14 30 2 74z" fill="#ff7a1a"/><path d="M-10 0q-2 -22 10 -30q4 14 12 14q2 8 -4 16z" fill="#ffd24a"/></g>`;
+const smokeS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#8a8a8a" opacity=".75"><circle r="16"/><circle cx="18" cy="-16" r="20"/><circle cx="-6" cy="-36" r="18"/><circle cx="22" cy="-50" r="24"/></g>`;
+const moonS=(x,y,r=40)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f3efc2"/><circle cx="${x-r*.35}" cy="${y-r*.3}" r="${r*.18}" fill="#ddd8a5"/><circle cx="${x+r*.3}" cy="${y+r*.25}" r="${r*.22}" fill="#ddd8a5"/>`;
+const stars=()=>[[30,30],[90,60],[150,24],[210,70],[260,20],[330,64],[370,30],[60,110],[180,120]].map(([x,y])=>spark(x,y,4,'#fff')).join('');
+const spaceB=()=>`<rect width="400" height="260" fill="#0f1438"/>`+stars();
+const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}" font-family="Nunito,sans-serif">${t}</text>`;
+const arrowR=(x,y,c='#c0392b')=>`<path d="M${x} ${y}h40l-10 -10M${x+40} ${y}l-10 10" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+const w74=(f,s=.8,tx=40,ty=76)=>`<g transform="translate(${tx} ${ty}) scale(${s})">${f}</g>`;
+
+/* ---------- exercise widgets ---------- */
+const IC={};
+const icon=n=>svg(80,80,IC[n]||'');
+const Q=(n,p,o,a,why)=>`<div class="q" data-a="${a}" data-why="${esc(why||'')}"><p><b>${n}.</b> ${p}</p><div class="opts">${o.map((x,k)=>`<button data-k="${k}">${x}</button>`).join('')}</div><div class="fb"></div></div>`;
+let SEED=7;const rnd=()=>{SEED=(SEED*9301+49297)%233280;return SEED/233280};
+const shuf=(arr,orig)=>{let a=[...arr],t=0;do{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}t++}while(a.join('')===orig&&a.length>1&&t<20);return a};
+const B=(ans,join,hint)=>{const toks=shuf(ans.split(join),ans.split(join).join(''));return `<div class="build" data-ans="${esc(ans)}" data-join="${join}"><div class="bh">${hint}</div><div class="slots"></div><div class="pool">${toks.map(t=>`<button class="tile">${esc(t)}</button>`).join('')}</div><div class="fb"></div></div>`};
+const EX=(tag,title,ins,body,count)=>`<div class="ex"><h3><span class="tag">${tag}</span>${title}<span class="sc">0 / ${count}</span></h3><p class="ins">${ins}</p>${body}</div>`;
+const T2=['True','False'];
+const mkQ=(items)=>items.map(([p,o,a,w],i)=>Q(i+1,p,o,a,w)).join('');
+const ex=(tag,title,ins,items)=>EX(tag,title,ins,mkQ(items),items.length);
+const rot=(items)=>items.map(([p,o,a,w],i)=>{if(o===T2)return [p,o,a,w];const n=o.length,k=(i*2+1)%n;return [p,o.map((_,j)=>o[(j+k)%n]),(a-k+n)%n,w]});
+const exr=(t,ti,ins,items)=>ex(t,ti,ins,rot(items));
+const mc=(q,right,w1,w2,why)=>[q,[right,w1,w2],0,why];
+const tf=(q,ans,why)=>[q,T2,ans?0:1,why];
+const ch3=(a,b,c,why)=>['',[a,b,c],0,why];
+const ak=(items)=>items.map((r,i)=>(i+1)+' '+(r[1]===T2?T2[r[2]]:r[1][r[2]])).join(' · ');
+const kc=(items)=>rot(items).map((r,i)=>(i+1)+' '+'abc'[r[2]]).join(' · ');
+const pm=n=>{const k=[5,7,3,11].find(k=>{let g=(a,b)=>b?g(b,a%b):a;return g(k,n)===1});return [...Array(n)].map((_,j)=>(j*k+2)%n)};
+const keyOf=(perm)=>perm.map((_,i)=>(i+1)+' '+'abcdefghijkl'[perm.indexOf(i)]).join(' · ');
+const matchEx=(tag,title,qa,perm,ins)=>{
+ const L=qa.map((x,i)=>`<button class="ml s${x[2]||0}" data-w="${i}"><b>${i+1}.</b> ${x[0]}</button>`).join('');
+ const R=perm.map((k,j)=>`<button class="mr" data-w="${k}"><b>${'abcdefghijkl'[j]}.</b> ${qa[k][1]}</button>`).join('');
+ return `<div class="ex mex"><h3><span class="tag">${tag}</span>${title}<span class="sc">0 / ${qa.length}</span></h3><p class="ins">${ins||'Kéo từ câu hỏi bên trái sang câu trả lời đúng bên phải (hoặc bấm câu hỏi rồi bấm đáp án). Bản in: nối bằng bút chì.'}</p><div class="mt"><svg class="lines" aria-hidden="true"></svg><div class="mcol">${L}</div><div class="mcol">${R}</div></div><div class="fb"></div></div>`};
+const IV=(w,vi)=>`${icon(w)}<span>${vi}</span>`;
+const bonusWrap=s=>s.replace('class="ex"','class="ex bonus"');
+const unsc=(tag,items)=>bonusWrap(EX('⭐ '+tag,'Unscramble the word','Bấm các chữ cái theo đúng thứ tự để xếp thành từ.',items.map(([w,vi])=>B(w,'',IV(w,vi))).join(''),items.length));
+const mksent=(tag,sents)=>bonusWrap(EX('⭐ '+tag,'Make the sentence','Bấm các từ theo đúng thứ tự để xếp thành câu.',sents.map((s,i)=>B(s,' ',`<span>${i+1}. Sắp xếp thành câu</span>`)).join(''),sents.length));
+const choose=(tag,items)=>EX('⭐ '+tag,'Choose the correct sentence','Mỗi nhóm chỉ có 1 câu đúng. Chọn câu đúng.',mkQ(items),items.length).replace('class="ex"','class="ex bonus choose"');
+const orderB=(tag,lines)=>bonusWrap(EX('⭐ '+tag,'Put the events in order','Bấm các câu theo đúng thứ tự trong truyện.',lines.map(([t,s])=>B(s,' → ',`<span>${t}</span>`)).join(''),lines.length));
+const hd=(pn,t)=>`<div class="ph"><span class="pn">${pn}</span><h2>${t}</h2></div>`;
+const ep=(title,badge,T,SCs,recall,legend)=>`<div class="ph"><span class="pn">${badge}</span><h2>${title}</h2></div>
+${recall?`<div class="recap"><b>Remember:</b> ${recall}</div>`:''}${legend?`<div class="legend">${legend}</div>`:''}
+<div class="story">${T.map((t,i)=>`<div class="scene">${svg(400,260,SCs[i]())}<div class="tx"><p><span class="num">${t[2]}</span>${t[0]}</p><div class="qq">❓ ${t[1]}</div></div></div>`).join('')}</div>`;
+const epp=(title,badge,T,A,recall,legend,per=3)=>{if(T.length!==A.length)throw new Error(title+': text '+T.length+' vs art '+A.length);const n=Math.ceil(T.length/per),o=[];for(let k=0;k<n;k++){o.push(ep(title,badge+' · '+(k+1)+'/'+n,T.slice(k*per,k*per+per).map((t,j)=>[t[0],t[1],k*per+j+1]),A.slice(k*per,k*per+per),k?null:recall,legend))}return o};
+const coverPage=(art,title,sub,tags)=>`<div class="cover">${svg(400,280,art)}<h1>${title}</h1><div class="sub">${sub}</div><div class="tags">${tags.map(([t,c])=>`<b style="background:${c}">${t}</b>`).join('')}</div><div class="hint">Bấm ▶ để lật trang · chạm 1 lần để ẩn nút</div></div>`;
+
+/* ---------- G8 builder ---------- */
+const G8={};
+const S=w=>`<mark class="sg">${w}</mark>`;
+const IF=w=>`<mark class="g">${w}</mark>`;
+const WL=w=>`<mark class="w">${w}</mark>`;
+G8.ex=(s)=>{
+ const n=s.n,rows=[],mcs=a=>a.map(r=>mc(...r)),PM=pm(s.QA.length);
+ const A=matchEx('A',`Match: questions about ${s.title}`,s.QA,PM);rows.push([n+'A',keyOf(PM)]);
+ let Bx,bi;const b=s.b;
+ if(b.type==='tf'){bi=b.items.map(([q,v,w])=>tf(q,v,w));Bx=exr('B','True or False?','Đúng hay sai? Chọn True hoặc False.',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='who'){bi=mcs(b.items);Bx=exr('B','Who said it?','Ai nói / làm việc này? Chọn nhân vật.',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='odd'){Bx=ex('B','Odd one out','Chọn từ khác loại với ba từ còn lại.',b.items);rows.push([n+'B',b.items.map((r,i)=>(i+1)+' '+r[1][r[2]]).join(' · ')])}
+ else if(b.type==='vocab'){bi=mcs(b.items);Bx=exr('B','Words in a new context','Chọn từ đúng (từ trong truyện, câu mới).',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='why'){bi=mcs(b.items);Bx=exr('B','Why? Think about the story','Vì sao? Chọn lí do đúng.',bi);rows.push([n+'B',ak(bi)])}
+ const gi=mcs(s.g),C=exr('C',s.gt,s.gi,gi);rows.push([n+'C',ak(gi)]);
+ const rv=mcs(s.rv);let D='',E='';
+ if(s.g2){const g2=mcs(s.g2);D=exr('D',s.g2t||s.gt,s.g2i||'Chọn dạng đúng.',g2);rows.push([n+'D',ak(g2)]);E=exr('E',s.rt,s.ri,rv);rows.push([n+'E',ak(rv)])}
+ else{D=exr('D',s.rt,s.ri,rv);rows.push([n+'D',ak(rv)])}
+ const bon=s.bonus.map(([t,d],i)=>{const L='FGH'[i];
+  if(t==='unsc'){rows.push([n+' ⭐'+L,d.map(x=>x[0]).join(' · ')]);return unsc(L,d)}
+  if(t==='sent'){rows.push([n+' ⭐'+L,d.join(' · ')]);return mksent(L,d.map(x=>x.replace(/[.,!?]/g,'')))}
+  if(t==='order'){rows.push([n+' ⭐'+L,d.map(x=>x[1]).join(' / ')]);return orderB(L,d)}
+  const it=d.map(x=>ch3(...x));rows.push([n+' ⭐'+L,kc(it)]);return choose(L,rot(it))}).join('');
+ const t=s.title,N=s.n;
+ const pages=s.g2?[hd(`Story ${N} · ${t} · Exercises 1`,s.h1)+A+Bx,hd(`Story ${N} · ${t} · Exercises 2`,s.h2)+C+D+E,hd(`Story ${N} · ${t} · ⭐ Bonus`,'Làm một mình khi xong sớm')+bon]
+  :[hd(`Story ${N} · ${t} · Exercises`,s.h1)+A+Bx+C+D,hd(`Story ${N} · ${t} · ⭐ Bonus`,'Làm một mình khi xong sớm')+bon];
+ return {pages,rows};
+};
+G8.gram=(s)=>`<div class="ph"><span class="pn">Grammar · Story ${s.n}</span><h2>${s.h}</h2></div>
+<div class="gr"><div class="gc g"><div class="tg">${s.gh}</div><h3>${s.gt}</h3><ul>${s.gl.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div class="gc w"><div class="tg">${s.wh}</div><h3>${s.wt}</h3><ul>${s.wl.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+${s.extra||''}<div class="rule">${s.rule}</div>
+<div class="recap"><b>Look back at the story:</b> ${s.recap}</div>
+<div class="recall"><b>Again:</b> ${s.recall}</div>`;
+G8.reading=(r,unit)=>{
+ const tfI=r.tf.map(([q,v,w])=>tf(q,v,w)),qI=r.q.map(x=>mc(...x));
+ const page=hd(`Unit ${unit} · Reading`,r.title)+`<div class="read"><div>${r.paras.map(p=>`<p>${p}</p>`).join('')}<div class="gl"><b>Glossary:</b> ${r.gloss}</div></div><div>${svg(400,260,r.art)}<div class="fact">💡 ${r.fact}</div></div></div>`+
+  exr('R1','True or False?','Đọc bài rồi chọn True hoặc False.',tfI)+exr('R2','Read and choose','Chọn câu trả lời đúng theo bài đọc.',qI);
+ return {page,rows:[['Reading R1',ak(tfI)],['Reading R2',ak(rot(qI))]]};
+};
+G8.words=(s)=>`<div class="ph"><span class="pn">Unit ${s.unit} · Today</span><h2>Key sentences and new words</h2></div>
+<div class="keys">${s.keys.map(([c,use,big,eg])=>`<div class="key ${c}"><div class="use">${use}</div><div class="big">${big}</div><div class="eg">${eg}</div></div>`).join('')}</div>
+<div class="words">${s.voc.map(([w,v,st])=>`<div class="word">${icon(w)}<b>${w}</b><span>${v}</span><i class="stg">${st==='123'?'★ in all 3 stories':'Story '+st}</i></div>`).join('')}</div>
+<div class="recall"><b>Again:</b> ${s.again}</div>
+<div class="sgk"><b>Từ SGK Unit ${s.unit} – ${s.topic} (gạch chân xanh trong truyện):</b> ${s.sgk.map(([w,v])=>`<b>${w}</b> ${v}`).join(' · ')}<br><b>Ôn từ unit trước:</b> ${s.prev}</div>
+<div class="saying"><b>Bài học cuối mỗi truyện:</b> ${s.morals.map(([e,v])=>`<b>${e}</b> = ${v}`).join(' · ')}</div>`;
+G8.teacher=(rows,sess,rot)=>`<div class="ph"><span class="pn">Teacher only</span><h2>Trang giáo viên</h2></div><div class="tc"><h3>Đáp án</h3><table>${rows.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>
+<h3>Các buổi của unit (90 phút / buổi)</h3><table>${sess.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>
+<h3>Xoay tua và ghi chú</h3><p>${rot}</p></div>`;
+/* assemble a whole unit */
+G8.unit=(U)=>{
+ const P=[],NM=[],CL=[];const add=(h,nm,cl='')=>{P.push(h);NM.push(nm);CL.push(cl)};
+ add(U.cover,'Bìa');add(G8.words(U.wordsSpec),'Từ mới','zs');
+ const rows=[];
+ U.stories.forEach((st,k)=>{
+  const pages=epp(st.title,`Story ${k+1}`+(k?' · Short story':''),st.T,st.A,st.recall,U.legend);
+  pages.forEach((p,i)=>add(p+(i===pages.length-1?`<div class="moral">💡 ${st.moral}</div>`:''),`Truyện ${k+1} (${i+1}/${pages.length})`));
+  add(typeof st.gram==='string'?st.gram:G8.gram(st.gram),`Ngữ pháp ${k+1}`);
+  const X=st.ex.pages?st.ex:G8.ex(st.ex);X.pages.forEach((p,i)=>add(p,i===X.pages.length-1?`Bài ⭐ truyện ${k+1}`:`Bài tập truyện ${k+1}`,'zx'));rows.push(...X.rows);
+ });
+ const R=G8.reading(U.reading,U.unit);add(R.page,'Bài đọc thông tin','zx');rows.push(...R.rows);
+ if(U.plus)U.plus.forEach((q,i)=>{const it=q.items.map(r=>mc(...r));add(G8.gram(Object.assign({n:'+'},q.gram)).replace('Grammar · Story +','Grammar plus').replace('Look back at the story:','Example:'),'Ngữ pháp thêm');add(hd(`Unit ${U.unit} · Grammar plus`,q.title)+exr('P'+(i+1),q.title,q.ins,it),'Bài tập thêm','zx');rows.push(['Plus '+(i+1),ak(it)])});
+ add(U.chant,'Chant');
+ const QR=U.review,PMR=pm(QR.length);
+ add(hd(`Unit ${U.unit} · Review`,'All 3 stories')+matchEx('★','Match: all 3 stories',QR,PMR,'Kéo từ câu hỏi bên trái sang đáp án đúng bên phải. Màu viền = truyện 1, 2, 3.')+EX('★','Put the stories in order','Bấm các câu theo đúng thứ tự của truyện.',U.order.map(([t,s])=>B(s,' → ',`<span>${t}</span>`)).join(''),U.order.length),'Ôn cả unit','zx');
+ rows.push(['Review ★',keyOf(PMR)],['Order',U.order.map(x=>x[1]).join(' / ')]);
+ add(G8.teacher(rows,U.sessions,U.rotNote),'Giáo viên');
+ return {P,NM,CL};
+};
+
+/* lớp 9 shared helpers */
+const eye=(x,y,r=2.4)=>`<circle cx="${x}" cy="${y}" r="${r+1.2}" fill="#fff"/><circle cx="${x+.4}" cy="${y}" r="${r*.6}" fill="#1d1410"/>`;
+const P=(x,f,s=1,fl)=>G(x,246,s,f,fl);
+const ship2=(x,y,s=1,c='#6a4a2a')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-60 0h120l-18 26h-84z" fill="${c}"/><rect x="-4" y="-70" width="6" height="70" fill="#5a3a1a"/><path d="M2 -66l40 30h-40z" fill="#f4f0e6"/><path d="M-4 -60l-36 26h36z" fill="#e8e0d0"/></g>`;
+const rockS=(x,y,s=1,c='#6a6a6a')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M-40 0l14 -30l20 -10l22 14l24 26z" fill="${c}"/>`;
+const lighthouse=(x,y=60,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-16 0h32l10 140h-52z" fill="#f4f4f4"/><path d="M-13 40h26l3 30h-32zM-9 100h18" fill="#c0392b"/><rect x="-14" y="-24" width="28" height="24" fill="#ffd24a"/><path d="M-18 -24l18 -16l18 16z" fill="#2a2a2a"/></g>`;
+const stormS=()=>`<rect width="400" height="260" fill="#3a4258"/><rect y="170" width="400" height="90" fill="#2a4a6a"/>`+[0,60,120,180,240,300,360].map(x=>`<path d="M${x} 180q15 -16 30 0t30 0" stroke="#bcd" stroke-width="3" fill="none"/>`).join('')+[30,110,190,270,350].map(x=>`<path d="M${x} 20l-10 50" stroke="#9ab" stroke-width="2"/>`).join('');
+const leafS=(x,y,s=1,c='#4a8a3a')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0q14 -14 0 -30q-14 16 0 30z" fill="${c}"/>`;
+const wallIvy=(n)=>`<rect width="400" height="260" fill="#b8a48a"/>`+[...Array(8)].map((_,i)=>`<rect x="${i*50}" y="0" width="48" height="260" fill="none" stroke="#a08a70"/>`).join('')+`<path d="M200 260q-40 -80 10 -150q40 -60 -10 -100" stroke="#5a4a2a" stroke-width="4" fill="none"/>`+[[180,200],[225,170],[190,140],[220,110],[195,80],[215,50],[200,30]].slice(0,n).map(([x,y])=>leafS(x,y,1.1)).join('');
+const bookS=(x,y,c='#2a5db0',s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-14" y="-18" width="28" height="22" rx="2" fill="${c}"/><path d="M0 -18v22" stroke="#fff" stroke-width="2"/></g>`;
+const potS=(x,y,s=1,c='#b8642a')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M-12 0q-14 -18 -4 -34h32q10 16 -4 34z" fill="${c}"/>`;
+const bottleS=(x,y,s=1,c='#5aa86a')=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-8" y="-24" width="16" height="24" rx="4" fill="${c}"/><rect x="-3" y="-32" width="6" height="9" fill="${c}"/></g>`;
+const bulbS=(x,y,s=1,on=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cy="-14" r="14" fill="${on?'#ffe46a':'#ddd'}"/><rect x="-6" y="-2" width="12" height="10" fill="#888"/>${on?spark(0,-14,22,'#fff3a0'):''}</g>`;
+const phoneOld=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-14" y="-40" width="28" height="40" fill="#5a3a1a"/><circle cy="-30" r="7" fill="#222"/><rect x="-4" y="-56" width="8" height="18" fill="#222"/></g>`;
+const broomS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0v-70" stroke="#8a5a2b" stroke-width="5"/><path d="M-12 0l4 24h16l4 -24z" fill="#d8b04a"/></g>`;
+const bucketS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 -24h28l-4 24h-20z" fill="#8a8a9a"/><path d="M-14 -24q14 -16 28 0" stroke="#555" stroke-width="2" fill="none"/></g>`;
+const iceB=()=>`<rect width="400" height="260" fill="#cfe6f8"/><rect y="200" width="400" height="60" fill="#f4fbff"/>`+[[60,200,40],[150,200,30],[300,200,50]].map(([x,y,h])=>`<path d="M${x-30} ${y}l30 -${h*2}l30 ${h*2}z" fill="#e4f2fc"/>`).join('');
+const palaceIce=()=>iceB()+`<path d="M120 200v-90l20 -30l20 30v-20l40 -50l40 50v20l20 -30l20 30v90z" fill="#bfe0f6" stroke="#8ab8d8"/>`;
+const shellS=(x,y,s=1)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0l-16 -20q16 -14 32 0z" fill="#f4c0a0"/>`;
+const turtle=(s=1)=>`<g transform="scale(${s})"><ellipse rx="34" ry="20" cy="-20" fill="#4a8a5a"/><circle cx="36" cy="-24" r="10" fill="#6aaa6a"/>${eye(39,-26,1.6)}<ellipse cx="-24" cy="-4" rx="10" ry="5" fill="#6aaa6a"/><ellipse cx="22" cy="-4" rx="10" ry="5" fill="#6aaa6a"/></g>`;
+const boxS=(x,y,s=1,c='#8a5a2b')=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-26" y="-34" width="52" height="34" fill="${c}"/><rect x="-28" y="-40" width="56" height="10" fill="#6a3a1a"/><circle cy="-18" r="4" fill="#ffd24a"/></g>`;
+const mtB=(c='#8a9aa8')=>sky('#bfe6f5')+`<path d="M0 205l90 -130l70 80l80 -120l90 110l70 -60v120z" fill="${c}"/>`+ground('#9ccf7a',205);
+const volcB=()=>sky('#e8b080')+`<path d="M60 205l110 -130h60l110 130z" fill="#6a4a3a"/><path d="M170 75q30 -40 60 0" fill="#e8542a"/>`+smokeS(200,50,1)+ground('#8a6a4a',205);
+const caveIn=(c='#3a3030')=>`<rect width="400" height="260" fill="${c}"/><path d="M0 0h400v40q-200 40 -400 0z" fill="#2a2020"/>`+[[60,40],[140,50],[260,45],[340,38]].map(([x,h])=>`<path d="M${x-10} 30l10 ${h}l10 -${h}z" fill="#5a4a40"/>`).join('')+`<rect y="205" width="400" height="55" fill="#4a3a30"/>`;
+const ufall=()=>sky('#bfe6f5')+`<rect x="0" y="80" width="400" height="40" fill="#5aa8e0"/><rect x="0" y="120" width="400" height="140" fill="#cfe8f4"/>`+[...Array(12)].map((_,i)=>`<path d="M${i*34} 120v140" stroke="#9ad0ec" stroke-width="6"/>`).join('');
+const barrel=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-20" y="-44" width="40" height="44" rx="10" fill="#9a6a3a"/><path d="M-20 -32h40M-20 -12h40" stroke="#5a3a1a" stroke-width="3"/></g>`;
+const goose=(s=1,c='#f4f4f4')=>`<g transform="scale(${s})"><ellipse cy="-20" rx="26" ry="16" fill="${c}"/><path d="M18 -26q14 -30 4 -40" stroke="${c}" stroke-width="9" fill="none"/><circle cx="22" cy="-66" r="7" fill="${c}"/>${eye(24,-68,1.4)}<path d="M28 -66l10 3l-10 3z" fill="#e8a020"/></g>`;
+const boatS=(x,y,s=1,c='#8a5a2b')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-50 0h100l-14 18h-72z" fill="${c}"/></g>`;
+const trainS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-70" y="-40" width="60" height="40" fill="#2a2a3a"/><rect x="-10" y="-30" width="60" height="30" fill="#c0392b"/><rect x="50" y="-30" width="50" height="30" fill="#2a5db0"/><circle cx="-50" cy="4" r="8"/><circle cx="20" cy="4" r="8"/><circle cx="75" cy="4" r="8"/>${smokeS(-60,-50,.6)}</g>`;
+const globeS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle r="30" fill="#4a98d8"/><path d="M-20 -14q10 -8 18 0q4 10 -6 16q-12 0 -12 -16zM8 6q12 -6 16 6q-6 12 -16 6z" fill="#5ab84a"/></g>`;
+const dictS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-24" y="-40" width="48" height="40" fill="#7a2a2a"/><rect x="-20" y="-36" width="40" height="4" fill="#ffd24a"/><text y="-14" text-anchor="middle" font-size="9" fill="#ffd24a" font-weight="800">A–Z</text></g>`;
+const pumpS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-10" y="-60" width="20" height="60" fill="#5a5a6a"/><path d="M-10 -50h-24v8" stroke="#5a5a6a" stroke-width="6" fill="none"/><path d="M10 -56l24 -14" stroke="#5a5a6a" stroke-width="5"/></g>`;
+const subB=()=>`<rect width="400" height="260" fill="#0f3a5a"/>`+[...Array(14)].map((_,i)=>`<circle cx="${(i*67)%400}" cy="${(i*41)%240}" r="3" fill="#5a9ac8"/>`).join('')+`<path d="M0 230q60 -20 120 0t120 0t160 -10v40h-400z" fill="#c8b070"/>`;
+const nautilus=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="110" ry="24" fill="#4a5a6a"/><rect x="-20" y="-40" width="40" height="20" rx="6" fill="#4a5a6a"/>${[-60,-20,20,60].map(x=>`<circle cx="${x}" cy="0" r="7" fill="#ffe46a"/>`).join('')}<path d="M110 0l20 -14v28z" fill="#3a4a5a"/></g>`;
+const octo=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${[-30,-15,0,15,30].map(d=>`<path d="M${d} 0q${d/2} 30 ${d} 50" stroke="#a84a7a" stroke-width="8" fill="none"/>`).join('')}<ellipse cy="-14" rx="32" ry="28" fill="#c85a8a"/>${eye(-10,-16,3)}${eye(10,-16,3)}</g>`;
+const columns=()=>sky('#bfe6f5')+sun+ground('#e5d4a7',205)+[70,140,260,330].map(x=>`<rect x="${x-10}" y="90" width="20" height="115" fill="#f4f0e6"/>`).join('')+`<rect x="50" y="80" width="300" height="14" fill="#f4f0e6"/><path d="M50 80l150 -40l150 40z" fill="#e8e0d0"/>`;
+const desk=(x,y=205)=>`<rect x="${x}" y="${y-60}" width="120" height="10" fill="#8a5a2b"/><rect x="${x+8}" y="${y-50}" width="8" height="50" fill="#6a3a1a"/><rect x="${x+104}" y="${y-50}" width="8" height="50" fill="#6a3a1a"/>`;
+const feather=(x,y,s=1,c='#e8e0c0')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0q-10 -30 6 -60q10 30 -6 60z" fill="${c}"/>`;
+const lab=()=>roomB('#e4eaf0','#8a8a9a')+desk(130)+[150,180,210].map((x,i)=>bottleS(x,145,1,['#5aa86a','#5ab8e8','#c75b8a'][i])).join('');
+/* auto teacher sessions */
+const SESS=(t,gr,rd,say)=>[['Buổi 1',`${t[0]} → ${gr[0]} → bài tập.`],['Buổi 2',`Gọi nhớ truyện 1. ${t[1]} → ${gr[1]} → bài tập.`],['Buổi 3',`Gọi nhớ truyện 1–2. ${t[2]} → ${gr[2]} → bài tập.`],['Buổi 4',`Bài đọc ${rd} + R1, R2. Chant và hỏi đáp.`],['Buổi 5','Review cả unit.'],['90 phút','0–5 gọi nhớ · 5–45 đọc truyện · 45–80 bài tập · 80–90 ⭐.'],['Ôn giãn cách',say]];
+const CHANT=(title,lines,qa,think)=>`<div class="ph"><span class="pn">Chant</span><h2>${title}</h2></div><div class="chant">${lines.map(l=>`<p>${l}</p>`).join('')}</div><div class="two"><div class="card"><h3>🎭 Ask and answer</h3><ol>${qa.map(x=>`<li>${x}</li>`).join('')}</ol></div><div class="card"><h3>💬 Think and say</h3><ol>${think.map(x=>`<li>${x}</li>`).join('')}</ol></div></div>`;
+const rat=()=>`<ellipse rx="16" ry="3" fill="#0002"/><path d="M-18 -8q-20 0 -24 -14" stroke="#c88" stroke-width="2" fill="none"/><ellipse cy="-10" rx="20" ry="10" fill="#6a6a6a"/><circle cx="18" cy="-14" r="8" fill="#6a6a6a"/><circle cx="14" cy="-22" r="4" fill="#8a8a8a"/>${eye(21,-16,1.4)}`;
+const bowlS=(x,y)=>`<path d="M${x-14} ${y}h28q0 14 -14 14q-14 0 -14 -14z" fill="#d8d0c0"/>`;
+const lantern=(x,y)=>`<rect x="${x-8}" y="${y-18}" width="16" height="20" fill="#ffd24a" stroke="#555" stroke-width="2"/>`;
+const desert=()=>sky('#f8e0b0')+sun+`<path d="M0 205q100 -50 200 0t200 0v55h-400z" fill="#e8c070"/>`+ground('#e5c487',225);
+const camel=(s=1)=>`<g transform="scale(${s})"><ellipse cy="-50" rx="40" ry="18" fill="#c9a060"/><ellipse cx="-8" cy="-66" rx="16" ry="12" fill="#c9a060"/><path d="M36 -56q14 -30 20 -36" stroke="#c9a060" stroke-width="10"/><circle cx="58" cy="-94" r="8" fill="#c9a060"/>${[-28,-12,14,28].map(x=>`<rect x="${x}" y="-36" width="6" height="36" fill="#b8904a"/>`).join('')}</g>`;
+
+// TITLE: Lớp 9 · Unit 6 – Vietnamese Lifestyle: Then and Now (Anne of Green Gables · Bánh Chưng and Bánh Giầy · Mai An Tiêm)
+/* ===== art ===== */
+const anne=(c='#c8a878')=>kidG(c,'#d8542a');
+const matthew=()=>oldMan('#4a5a3a','<path d="M-22 -104h44l-8 -12h-28z" fill="#3a3a2a"/>');
+const marilla=()=>woman('#4a3a4a','#6a5a5a');
+const diana=()=>kidG('#5a7ab8','#1a1a1a');
+const gilbert=()=>kidB('#3a5a3a','#5a3a1a');
+const lynde=()=>woman('#8a5a3a','#7a7a7a');
+const farmH=()=>sky('#bfe6f5')+houseS(220,80,150,'#f4f0e6','#3a8a3a')+ground('#9ccf7a',205)+bigTree(80,205,1.2,'#3a8a3a');
+const station=()=>sky('#bfe6f5')+`<rect x="40" y="110" width="160" height="95" fill="#c8a070"/><path d="M30 110h180l-20 -26h-140z" fill="#7a4a2a"/>`+ground('#c8b080',205)+`<path d="M0 220h400" stroke="#555" stroke-width="4"/>`;
+const school=()=>roomB('#f2e6d0','#a8744a')+`<rect x="120" y="40" width="160" height="80" fill="#2a4a3a" stroke="#8a5a2b" stroke-width="6"/>`;
+const slate=(x,y,broke)=>`<rect x="${x-14}" y="${y-18}" width="28" height="20" fill="#3a3a44" stroke="#8a5a2b" stroke-width="3"/>${broke?`<path d="M${x-8} ${y-18}l6 10l-4 10" stroke="#ddd" stroke-width="2"/>`:''}`;
+const hung=()=>king('#c0392b');
+const prince2=(c)=>man(c,'<path d="M-16 -104h32l-4 -10h-24z" fill="#ffd24a"/>','#1a1a1a');
+const langLieu=()=>man('#7a6a4a','','#1a1a1a');
+const vnHall=()=>hallB('#f8e0a0','#c0392b')+throne(200,205,1);
+const ricefield=()=>sky('#bfe6f5')+sun+`<rect y="150" width="400" height="110" fill="#8ac85a"/>`+[...Array(9)].map((_,i)=>`<path d="M${i*46} 150v110" stroke="#6aa84a" stroke-width="2"/>`).join('')+[[60,180],[150,210],[260,190],[340,220]].map(([x,y])=>`<path d="M${x} ${y}v-16M${x-4} ${y-10}l4 -8l4 8" stroke="#3a8a2a" stroke-width="3" fill="none"/>`).join('');
+const chung=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-22" y="-44" width="44" height="44" fill="#3a8a3a"/><path d="M-22 -22h44M0 -44v44" stroke="#c9e0a0" stroke-width="3"/></g>`;
+const giay=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="-12" rx="24" ry="12" fill="#f4f4f0" stroke="#ddd"/></g>`;
+const feast=(x,y)=>`<rect x="${x-60}" y="${y}" width="120" height="10" fill="#8a5a2b"/>`+[[-40,'#e8402a'],[-10,'#ffb020'],[20,'#5a3a2a'],[44,'#f4c0a0']].map(([d,c])=>`<ellipse cx="${x+d}" cy="${y-6}" rx="12" ry="7" fill="${c}"/>`).join('');
+const godS=()=>`<g>${SH}<path d="M-26 -2L-20 -100h40l6 98z" fill="#f4f0e6"/><circle cy="-114" r="14" fill="#f1c9a5"/>${beard('#f4f4f4',30)}<circle cy="-114" r="22" fill="none" stroke="#ffd24a" stroke-width="3"/></g>`;
+const anTiem=()=>man('#5a7a5a','','#1a1a1a');
+const wife=()=>woman('#c75b8a','#1a1a1a');
+const sandIsle=()=>seaB()+`<ellipse cx="200" cy="215" rx="190" ry="40" fill="#e8d498"/>`;
+const melon=(x,y,s=1,cut)=>`<g transform="translate(${x} ${y}) scale(${s})">${cut?`<path d="M-20 0a20 20 0 0 1 40 0z" fill="#e8402a" stroke="#3a8a3a" stroke-width="4"/>${[-10,0,10].map(d=>`<circle cx="${d}" cy="-8" r="1.8" fill="#1a1a1a"/>`).join('')}`:`<ellipse cy="-14" rx="22" ry="16" fill="#3a8a3a"/><path d="M-14 -24q14 10 28 0M-18 -12q18 10 36 0" stroke="#2a6a2a" stroke-width="3" fill="none"/>`}</g>`;
+const bird2=(x,y)=>G(x,y,.8,bird('#2a2a2a'));
+/* Story 1 (15) */
+const A1=[
+ ()=>farmH()+P(140,matthew(),1)+P(240,marilla(),1,true)+say(190,80,'We need a boy.','#4a3a4a')+cap('Green Gables farm.'),
+ ()=>station()+P(160,anne(),1)+P(290,matthew(),1,true)+`<rect x="130" y="190" width="24" height="18" fill="#8a5a2b"/>`+cap('A girl is waiting at the station.'),
+ ()=>sky('#f4d8e8')+[60,120,180,240,300,360].map(x=>flower(x,150,'#f8c0d8',2.5)).join('')+ground('#9ccf7a',205)+`<rect x="120" y="190" width="160" height="16" fill="#8a5a2b"/>`+P(170,anne(),.9)+P(230,matthew(),.9)+cap('Anne never stops talking.'),
+ ()=>roomB('#f4ecd8')+P(130,anne(),1)+P(260,marilla(),1,true)+say(260,80,'We wanted a boy!','#4a3a4a')+cap('“There’s been a mistake.”'),
+ ()=>roomB('#f4ecd8')+P(130,anne(),1)+P(230,marilla(),1,true)+P(300,matthew(),1,true)+hrtS(200,90,1.2)+cap('They decide to keep her.'),
+ ()=>roomB('#f4ecd8')+P(130,anne(),1)+P(260,lynde(),1,true)+say(260,80,'Red hair like carrots!','#8a5a3a')+cap('Mrs Lynde says something rude.'),
+ ()=>gardenB()+P(160,anne(),1)+P(240,diana(),1,true)+hrtS(200,90,1.3)+cap('A best friend: Diana.'),
+ ()=>school()+P(130,anne(),1)+P(260,gilbert(),1,true)+slate(160,170,1)+say(260,80,'Carrots!','#3a5a3a')+cap('Anne breaks her slate on Gilbert’s head.'),
+ ()=>roomB('#f4ecd8')+P(170,kidG('#c8a878','#3aa86a'),1)+P(280,marilla(),1,true)+qm(200,100,'!','#3aa86a',40)+cap('Her hair turns green!'),
+ ()=>nightB('#3a4a5a')+houseS(220,100,140,'#e8e0d0')+P(130,anne(),1)+moonS(330,50,20)+cap('Anne saves Diana’s little sister.','#2a2140'),
+ ()=>school()+P(130,anne(),1)+P(260,gilbert(),1,true)+bookS(200,180,'#2a5db0',1.2)+cap('Anne and Gilbert study hard.'),
+ ()=>townB()+P(150,anne(),1)+`<rect x="220" y="120" width="100" height="70" fill="#f4ecd8" stroke="#888"/><text x="270" y="160" text-anchor="middle" font-size="16" font-weight="800">1st</text>`+cap('Anne wins a scholarship.'),
+ ()=>farmH()+P(170,anne(),1)+P(250,marilla(),1,true)+cap('Sad news at Green Gables.'),
+ ()=>farmH()+P(150,anne(),1)+P(250,marilla(),1,true)+say(150,80,'I’ll stay with you.','#d8542a')+cap('Anne decides to stay.'),
+ ()=>school()+P(130,anne(),1.1)+P(260,gilbert(),1,true)+hrtS(195,80,1.2)+cap('Friends at last.')
+];
+const ST1=[
+ [`Matthew and Marilla Cuthbert were an old brother and sister. They lived on a farm called Green Gables on a quiet island in Canada. Matthew was getting old, so they ${IF('decided')} ${WL('to adopt')} a boy to help on the farm.`,`Why did Matthew and Marilla want a boy?`],
+ [`Matthew drove his horse and cart to the station. But there was no boy, only a thin girl with red hair and a big hat. "Are you Mr Cuthbert?" she asked. "I've been waiting for hours!" Matthew was too shy to say no, so he took her home.`,`Who was waiting at the station?`],
+ [`On the way, the girl ${IF('kept')} ${WL('talking')}. She talked about the trees, the flowers and the sky. Her name was Anne, "with an E", she said. Matthew usually ${IF('avoided')} ${WL('talking')} to people, but he ${IF('enjoyed')} ${WL('listening')} to Anne.`,`What was the girl's name?`],
+ [`Marilla was shocked. "We wanted a boy! You can't stay here." Anne started to cry. "Nobody has ever ${IF('wanted')} ${WL('to keep')} me," she said. "I'll work hard, I promise." Marilla didn't know what to do.`,`What did Anne promise?`],
+ [`Matthew said quietly, "Perhaps we should keep her. We might be some good to her." At last Marilla ${IF('agreed')} ${WL('to try')}. Anne was so happy. For the first time in her life, she had a real home.`,`What did Marilla agree to do?`],
+ [`Mrs Lynde, a neighbour, came to look at the new girl. "She's very thin, and her hair is as red as carrots," she said. Anne was furious. "I hate you!" she shouted. Later, Marilla made her ${IF('apologise')}. Anne ${IF('promised')} ${WL('to control')} her temper.`,`What did Mrs Lynde say about Anne's hair?`],
+ [`Anne soon met Diana, the girl who lived nearby. They ${IF('loved')} ${WL('walking')} in the woods and gave romantic names to every place. They promised to be best friends forever. Anne was never lonely again.`,`Who became Anne's best friend?`],
+ [`At school, a handsome boy called Gilbert pulled Anne's hair and called her "Carrots!" Anne broke her slate on his head. Gilbert ${IF('tried')} ${WL('to say')} sorry many times, but Anne ${IF('refused')} ${WL('to speak')} to him for years.`,`What did Gilbert call Anne?`],
+ [`Anne hated her red hair. One day a salesman sold her some hair dye. "It will make your hair black," he said. But when she washed it, her hair turned green! Marilla had to cut it short. Anne ${IF('stopped')} ${WL('wishing')} for black hair.`,`What colour did Anne's hair turn?`],
+ [`One night Diana's little sister became very ill and couldn't breathe. The parents were away. Anne knew what to do, because she ${IF('remembered')} ${WL('looking')} after small children before. She saved the little girl's life.`,`Whose life did Anne save?`],
+ [`Anne and Gilbert were the best students in the class. They both ${IF('wanted')} ${WL('to win')}. Anne ${IF('spent')} hours ${WL('studying')} every night. Their teacher said, "Your hard work will open many doors."`,`Who were the best students in the class?`],
+ [`At sixteen, Anne went to college in town. She won a scholarship to study at university. Matthew was very proud. "I'm glad we kept you, Anne," he said. "You're better than a dozen boys."`,`What did Anne win?`],
+ [`But then sad news came. Matthew died suddenly of a heart attack. Marilla was alone, and her eyes were getting worse. She ${IF('planned')} ${WL('to sell')} Green Gables because she couldn't look after the farm.`,`What did Marilla plan to do?`],
+ [`Anne made a hard choice. She ${IF('decided')} ${WL('to give up')} her scholarship and stay at Green Gables. "I'll teach at a school nearby," she said. "We'll be fine together." Marilla cried with happiness.`,`What did Anne give up?`],
+ [`Gilbert heard the news. He was going to teach at the Avonlea school, but he gave the job to Anne so she could stay near Marilla. Anne thanked him. They <b>used to be</b> enemies, but now they finally became friends.`,`What did Gilbert give to Anne?`]
+];
+/* Story 2 (12) */
+const A2=[
+ ()=>vnHall()+P(200,hung(),1)+cap('King Hùng is getting old.'),
+ ()=>vnHall()+P(200,hung(),1)+[90,140,260,310].map((x,i)=>P(x,prince2(['#2a5db0','#5a3a8a','#c9a02a','#3a8a5a'][i]),.9,x>200)).join('')+say(200,60,'Bring me a special dish!','#c0392b')+cap('A competition for his sons.'),
+ ()=>seaB()+ship2(160,200,1)+mtB().slice(0,0)+P(300,prince2('#2a5db0'),.9)+cap('The princes look for rare food.'),
+ ()=>ricefield()+hutS(250,110)+P(140,langLieu(),1)+cap('Lang Liêu is poor. He grows rice.'),
+ ()=>nightB('#2a3a4a')+hutS(250,110)+P(130,langLieu(),.9)+G(230,200,1,godS())+moonS(340,40,18)+cap('A god comes in a dream.','#2a2140'),
+ ()=>ricefield()+P(130,langLieu(),1)+`<ellipse cx="240" cy="200" rx="40" ry="14" fill="#f4f4f0"/>`+cap('“Rice is the most precious thing.”'),
+ ()=>roomB('#e8dcc0','#8a6a3a')+chung(200,200,1.3)+P(110,langLieu(),1)+P(300,woman('#7a6a4a','#1a1a1a'),1,true)+cap('A square cake for the Earth.'),
+ ()=>roomB('#e8dcc0','#8a6a3a')+giay(200,200,1.4)+chung(270,205,.9)+P(110,langLieu(),1)+cap('A round cake for the sky.'),
+ ()=>vnHall()+P(200,hung(),1)+feast(110,200)+chung(310,205,.8)+giay(350,205,.8)+cap('The king tastes all the dishes.'),
+ ()=>vnHall()+P(200,hung(),1)+P(300,langLieu(),1,true)+say(200,60,'This is the best!','#c0392b')+cap('The plain cakes win!'),
+ ()=>vnHall()+P(200,langLieu(),1)+`<path d="M180 120l4 -12l6 8l4 -12l4 12l6 -8l4 12z" fill="#ffd24a"/>`+cap('Lang Liêu becomes king.'),
+ ()=>roomB('#f8e8c8','#c0392b')+chung(200,200,1.2)+giay(270,205,1)+[100,320].map(x=>P(x,kidG('#e8402a','#1a1a1a'),.9,x>200)).join('')+cap('Every Tết, we make bánh chưng.')
+];
+const ST2=[
+ [`Long ago, King Hùng the Sixth ruled Văn Lang. He had twenty-two sons. The king was getting old, and he ${IF('wanted')} ${WL('to choose')} the next king. But which son was the best? He thought of a test.`,`How many sons did the king have?`],
+ [`He called all his sons. "Before the New Year, bring me a special dish to offer to our ancestors," he said. "The son with the best dish will become the next king." The princes ${IF('hurried')} away, each one ${IF('hoping')} ${WL('to win')}.`,`What did the king ask his sons to bring?`],
+ [`The rich princes ${IF('started')} ${WL('looking')} for rare food. They sent servants across the mountains and over the sea. They found bird's nests, rare mushrooms and strange fruits. Each prince ${IF('tried')} ${WL('to find')} something more expensive than the others.`,`What did the rich princes look for?`],
+ [`The eighteenth son, Lang Liêu, was different. His mother died when he was small, and he was poor. He lived in the countryside and ${IF('spent')} his days ${WL('growing')} rice. He had no money to buy rare food.`,`What did Lang Liêu grow?`],
+ [`Lang Liêu was very worried. He couldn't stop ${WL('thinking')} about the test. One night, a god came to him in a dream. "Don't worry," said the god. "In heaven and on Earth, nothing is more precious than rice."`,`Who came to Lang Liêu in a dream?`],
+ [`"Rice feeds the people every day," the god said. "Use sticky rice to make two cakes: one square like the Earth and one round like the sky." Lang Liêu woke up and ${IF('decided')} ${WL('to follow')} the god's advice.`,`What should the two cakes look like?`],
+ [`He chose the whitest sticky rice and washed it carefully. He filled it with green beans and pork and wrapped it in green dong leaves. He made it square, like the Earth, and cooked it for a whole day and night. He called it bánh chưng.`,`What did he wrap the square cake in?`],
+ [`Then he cooked more sticky rice and pounded it until it was soft and smooth. He shaped it into round, white cakes like the sky. He called them bánh giầy. They looked very simple beside the princes' dishes.`,`What shape were the bánh giầy?`],
+ [`On New Year's Day, the princes ${IF('brought')} their dishes to the palace. The tables were full of rare and expensive food. The king tasted each one. They were delicious, but he didn't say a word.`,`Where did the princes bring their dishes?`],
+ [`Then he came to Lang Liêu's cakes. They looked plain, but the king ${IF('enjoyed')} ${WL('eating')} them very much. Lang Liêu explained their meaning: the rice, the Earth and the sky, and the love of parents for their children.`,`What did the cakes mean?`],
+ [`The king was moved. "These cakes are made from what our people grow with their own hands. They show respect for our ancestors." He ${IF('chose')} Lang Liêu ${WL('to be')} the next king.`,`Who did the king choose to be the next king?`],
+ [`Since then, Vietnamese families have made bánh chưng and bánh giầy every Tết. People <b>used to make</b> them at home. Today, many city families buy them, but many still ${IF('like')} ${WL('making')} them together. It is a ${S('tradition')} that brings ${S('generations')} together.`,`When do Vietnamese families make bánh chưng?`]
+];
+/* Story 3 (12) */
+const A3=[
+ ()=>vnHall()+P(200,hung(),1)+P(300,anTiem(),1,true)+cap('Mai An Tiêm, the king’s adopted son.'),
+ ()=>vnHall()+P(200,hung(),1)+P(300,anTiem(),1,true)+say(300,80,'I owe it to my own work.','#5a7a5a')+cap('He says something proud.'),
+ ()=>vnHall()+P(200,hung(),1)+say(200,60,'Go away!','#c0392b')+cap('The king is furious.'),
+ ()=>sandIsle()+boatS(330,226,.8)+P(150,anTiem(),1)+P(220,wife(),1,true)+cap('Left alone on an island.'),
+ ()=>sandIsle()+hutS(240,120,'#c9a06a')+P(130,anTiem(),1)+P(190,wife(),1)+cap('They build a hut.'),
+ ()=>sandIsle()+bird2(200,90)+bird2(250,110)+[180,220,240].map(x=>`<circle cx="${x}" cy="200" r="3" fill="#1a1a1a"/>`).join('')+P(110,anTiem(),1)+cap('Birds drop black seeds.'),
+ ()=>sandIsle()+[150,200,250,300].map(x=>`<path d="M${x} 214q10 -14 20 0" stroke="#3a8a3a" stroke-width="4" fill="none"/>`).join('')+P(90,anTiem(),1)+cap('He plants the seeds.'),
+ ()=>sandIsle()+[150,210,270,330].map(x=>melon(x,226,.9)).join('')+P(90,anTiem(),1)+cap('Green fruits grow everywhere.'),
+ ()=>sandIsle()+melon(200,226,1.4,1)+P(110,anTiem(),1)+P(290,wife(),1,true)+cap('Sweet, red and juicy!'),
+ ()=>sandIsle()+melon(160,226,1)+melon(200,226,1)+P(100,anTiem(),1)+`<path d="M220 200l160 -10" stroke="#888" stroke-width="2"/>`+melon(330,190,.6)+cap('He sends melons out to sea.'),
+ ()=>seaB()+ship2(200,200,1.2)+melon(200,160,.8)+P(300,man('#3a5a7a'),.9)+cap('Traders find the melons.'),
+ ()=>vnHall()+P(200,hung(),1)+P(290,anTiem(),1,true)+melon(130,205,1.1,1)+hrtS(245,90,1.2)+cap('The king welcomes him home.')
+];
+const ST3=[
+ [`King Hùng had an adopted son called Mai An Tiêm. He was clever and hard-working, and the king liked him very much. The king gave him a nice house, rich food and many gifts.`,`Who was Mai An Tiêm?`],
+ [`One day at a feast, people said, "The king has given you so much!" An Tiêm smiled. "Thank you. But everything I have comes from my own work." He didn't ${IF('mean')} ${WL('to be')} rude, but the king heard him.`,`What did An Tiêm say?`],
+ [`The king was very angry. "So you don't need my gifts? Then you can live without them!" He ${IF('ordered')} his soldiers ${WL('to take')} An Tiêm, his wife and their child to a lonely island far out at sea.`,`Where did the king send An Tiêm?`],
+ [`The soldiers left them on the sandy island with only a little food. There were no trees, no water and no people. His wife began ${WL('to cry')}. "How can we live here?" But An Tiêm ${IF('refused')} ${WL('to give up')}.`,`What did the island have?`],
+ [`An Tiêm <b>used to live</b> in a fine house. Now he ${IF('started')} ${WL('building')} a small hut. He caught fish and collected rainwater. Every day he ${IF('kept')} ${WL('looking')} for something to plant. "Our hands can feed us," he said.`,`What did An Tiêm build?`],
+ [`One morning, a flock of birds flew over the island. They were eating some fruit and dropped small black seeds on the sand. An Tiêm picked them up. "If birds can eat this fruit, so can we," he thought.`,`What did the birds drop?`],
+ [`He ${IF('decided')} ${WL('to plant')} the seeds. He dug the sand, carried water and looked after the young plants every day. His wife helped him. Soon long green vines covered the sand.`,`What covered the sand?`],
+ [`After a few months, big round green fruits appeared. An Tiêm cut one open. Inside, it was bright red with black seeds. He tasted it carefully. It was sweet, cool and full of juice!`,`What colour was the fruit inside?`],
+ [`"We will never be hungry or thirsty again," said his wife happily. They ${IF('enjoyed')} ${WL('eating')} the fruit on the hot island. An Tiêm called it "dưa hấu", the watermelon. They planted more and more.`,`What did An Tiêm call the fruit?`],
+ [`An Tiêm wanted to tell people about the fruit. He carved his name on some watermelons and pushed them into the sea. The waves carried them away. "Someone will find them one day," he said.`,`What did he carve on the watermelons?`],
+ [`Some traders on a ship found the floating melons. They tasted them and loved them. They sailed to the island and ${IF('offered')} ${WL('to trade')} rice, cloth and tools for watermelons. Soon An Tiêm's island was busy and rich.`,`What did the traders offer?`],
+ [`News of the clever man and his sweet fruit reached the king. He ${IF('regretted')} ${WL('sending')} An Tiêm away and invited him home. Since then, Vietnamese families have put watermelons on the altar at Tết, hoping for a sweet, red year.`,`What do Vietnamese families put on the altar at Tết?`]
+];
+Object.assign(IC,{
+ station:`<rect x="10" y="30" width="60" height="40" fill="#c8a070"/><path d="M4 32h72l-10 -14h-52z" fill="#7a4a2a"/>`, slate:slate(40,56), dye:bottleS(40,66,1.6,'#3aa86a'), scholarship:`<rect x="12" y="18" width="56" height="44" fill="#f4ecd8" stroke="#888"/><circle cx="40" cy="58" r="10" fill="#c0392b"/>`,
+ rice:`<ellipse cx="40" cy="50" rx="28" ry="12" fill="#f4f4f0" stroke="#ddd"/>`, 'square cake':chung(40,66,.9), 'round cake':giay(40,56,1.2), leaves:leafS(30,60,1.4,'#3a8a3a')+leafS(50,60,1.4,'#3a8a3a'),
+ island:`<ellipse cx="40" cy="56" rx="32" ry="12" fill="#e8d498"/><rect x="0" y="62" width="80" height="14" fill="#4a98d8"/>`, seeds:[28,40,52].map(x=>`<ellipse cx="${x}" cy="44" rx="4" ry="6" fill="#1a1a1a"/>`).join(''), watermelon:melon(40,62,1.2,1), hut:`<g transform="scale(.5)">${hutS(20,40,'#c9a06a')}</g>`
+});
+const GT='Động từ + to V / Động từ + V-ing',GI='Sau decide, want, agree, promise, refuse, try, hope, plan + <b>to V</b>. Sau enjoy, keep, avoid, stop, finish, spend time + <b>V-ing</b>. Một số động từ đi được cả hai: start, begin, like, love.';
+const X1=G8.ex({n:1,title:'Anne of Green Gables',
+ QA:[['Who lived at Green Gables?','Matthew and Marilla.'],['What did they want?','A boy.'],['What colour was Anne’s hair?','Red.'],['What did Mrs Lynde say?','Her hair was as red as carrots.'],['Who was Anne’s best friend?','Diana.'],['What did Gilbert call her?','Carrots.'],['What colour did the dye make her hair?','Green.'],['What did Anne win?','A scholarship.'],['What did Anne give up?','Her scholarship.']],
+ b:{type:'who',items:[['“I’ve been waiting for hours!”','Anne','Diana','Marilla','Anne nói.'],['“We wanted a boy!”','Marilla','Matthew','Mrs Lynde','Marilla nói.'],['“You’re better than a dozen boys.”','Matthew','Gilbert','Mrs Lynde','Matthew nói.'],['“I’ll teach at a school nearby.”','Anne','Gilbert','Diana','Anne nói.']]},
+ gt:GT,gi:GI,h1:'Questions · Who said it · to V / V-ing · Review',
+ g:[['They decided ______ a boy.','to adopt','adopting','adopt','decide + to V.'],['Anne kept ______ all the way home.','talking','to talk','talk','keep + V-ing.'],['Matthew enjoyed ______ to Anne.','listening','to listen','listen','enjoy + V-ing.'],['Anne refused ______ to Gilbert.','to speak','speaking','speak','refuse + to V.'],['She spent hours ______ every night.','studying','to study','study','spend + time + V-ing.']],
+ rt:'Review: Unit 4–5',ri:'Ôn Unit 4–5.',rv:[['Anne has ______ wanted a real home. (Unit 5)','always','ever','yet','has always + V3.'],['I wish I ______ black hair. (Unit 4)','had','have','will have','wish + QKĐ.'],['While Anne ______, Matthew listened.','was talking','talked','talks','QKTD.'],['Have you ever ______ a girl like Anne?','met','meet','meeting','have + V3.']],
+ bonus:[['unsc',[['station','nhà ga'],['slate','bảng đá'],['scholarship','học bổng']]],['sent',['They decided to adopt a boy.','Anne kept talking all the way.','She refused to speak to him.']],['ch',[['I enjoy reading stories.','I enjoy to read stories.','I enjoy read stories.','enjoy + V-ing'],['She promised to work hard.','She promised working hard.','She promised work hard.','promise + to V'],['He stopped wishing for black hair.','He stopped to wishing for black hair.','He stopped wish for black hair.','stop + V-ing (thôi làm)']]]]});
+const X2=G8.ex({n:2,title:'Bánh Chưng and Bánh Giầy',
+ QA:[['Who was the king?','King Hùng the Sixth.'],['How many sons did he have?','Twenty-two.'],['What did he ask for?','A special dish.'],['Who was poor?','Lang Liêu.'],['Who came in a dream?','A god.'],['What is most precious?','Rice.'],['What shape is bánh chưng?','Square.'],['What shape is bánh giầy?','Round.'],['Who became king?','Lang Liêu.']],
+ b:{type:'why',items:[['Why couldn’t Lang Liêu buy rare food?','He was poor.','He was lazy.','He forgot.','Cảnh 4.'],['Why is bánh chưng square?','It is like the Earth.','It is easy to cut.','The king liked squares.','Cảnh 6–7.'],['Why did the king choose Lang Liêu’s cakes?','They showed respect and meaning.','They were the most expensive.','They were very big.','Cảnh 10–11.'],['Why do families make bánh chưng today?','It is a Tết tradition.','It is cheap.','The shops are closed.','Cảnh 12.']]},
+ gt:GT,gi:GI,h1:'Questions · Why? · to V / V-ing · Review',
+ g:[['The king wanted ______ the next king.','to choose','choosing','choose','want + to V.'],['Each prince hoped ______.','to win','winning','win','hope + to V.'],['Lang Liêu spent his days ______ rice.','growing','to grow','grow','spend + V-ing.'],['He couldn’t stop ______ about the test.','thinking','to think','think','stop + V-ing.'],['He decided ______ the god’s advice.','to follow','following','follow','decide + to V.']],
+ rt:'Review: Story 1',ri:'Ôn truyện 1.',rv:[['Anne kept ______.','talking','to talk','talked','keep + V-ing.'],['Marilla agreed ______.','to try','trying','try','agree + to V.'],['Anne promised ______ her temper.','to control','controlling','control','promise + to V.'],['They loved ______ in the woods.','walking','to walking','walk','love + V-ing.']],
+ bonus:[['order',[['Bánh Chưng and Bánh Giầy','The king set a test → A god came in a dream → Lang Liêu made two cakes → He became king']]],['ch',[['We like making bánh chưng.','We like make bánh chưng.','We like made bánh chưng.','like + V-ing'],['They tried to find rare food.','They tried find rare food.','They tried found rare food.','try + to V'],['He avoided spending money.','He avoided to spend money.','He avoided spend money.','avoid + V-ing']]]]});
+const X3=G8.ex({n:3,title:'Mai An Tiêm and the Watermelon',
+ QA:[['Who was An Tiêm?','The king’s adopted son.'],['What did he say at the feast?','Everything comes from my own work.'],['Where was he sent?','To a lonely island.'],['What did he build?','A small hut.'],['What did the birds drop?','Black seeds.'],['What colour was the fruit inside?','Red.'],['What did he carve on the melons?','His name.'],['Who found the melons?','Some traders.'],['What did the king regret?','Sending An Tiêm away.']],
+ b:{type:'tf',items:[['An Tiêm wanted to be rude.',0,'Sai. He didn’t mean to be rude.'],['The island had many trees.',0,'Sai. There were no trees.'],['Birds dropped the seeds.',1,'Đúng.'],['The traders offered rice, cloth and tools.',1,'Đúng.'],['The king never forgave him.',0,'Sai. He invited him home.']]},
+ gt:GT,gi:GI,h1:'Questions · True/False · to V / V-ing · Review',
+ g:[['He didn’t mean ______ rude.','to be','being','be','mean + to V (có ý).'],['He refused ______ up.','to give','giving','give','refuse + to V.'],['He kept ______ for something to plant.','looking','to look','look','keep + V-ing.'],['They enjoyed ______ the fruit.','eating','to eat','eat','enjoy + V-ing.'],['The king regretted ______ him away.','sending','to send','send','regret + V-ing (hối hận đã làm).']],
+ rt:'Review: Stories 1–2',ri:'Ôn truyện 1 và 2.',rv:[['The king wanted ______ the next king. (Story 2)','to choose','choosing','chose','want + to V.'],['He couldn’t stop ______.','thinking','to think','think','stop + V-ing.'],['Anne decided ______ up her scholarship. (Story 1)','to give','giving','give','decide + to V.'],['Gilbert tried ______ sorry.','to say','saying','say','try + to V.']],
+ bonus:[['unsc',[['island','hòn đảo'],['seeds','hạt giống'],['watermelon','dưa hấu']]],['sent',['He refused to give up.','They enjoyed eating watermelon.','The king regretted sending him away.']]]});
+const g1=G8.gram({n:1,h:'Verb + to V / Verb + V-ing',gh:'+ to V',gt:'decide, want, agree, refuse…',gl:['They <mark class="g">decided</mark> <mark class="w">to adopt</mark> a boy.','Marilla <mark class="g">agreed</mark> <mark class="w">to try</mark>.','Anne <mark class="g">refused</mark> <mark class="w">to speak</mark> to him.'],wh:'+ V-ing',wt:'enjoy, keep, avoid, stop…',wl:['The girl <mark class="g">kept</mark> <mark class="w">talking</mark>.','Matthew <mark class="g">enjoyed</mark> <mark class="w">listening</mark> to Anne.','She <mark class="g">spent</mark> hours <mark class="w">studying</mark>.'],
+ extra:`<table class="ft"><tr><th>+ to V</th><th>+ V-ing</th><th>cả hai</th></tr><tr><td>decide, want, agree, promise, refuse, try, hope, plan, mean</td><td>enjoy, keep, avoid, stop, finish, mind, spend time, regret</td><td>like, love, hate, start, begin</td></tr></table>`,
+ rule:'<span class="bad">✗ I enjoy to read.</span> <span class="good">✓ I enjoy reading.</span> <span class="bad">✗ She decided going.</span> <span class="good">✓ She decided to go.</span>',
+ recap:'“The girl <b>kept talking</b>.” · They <b>decided to adopt</b> a boy.',recall:'Unit 5: Nobody <b>has ever wanted</b> to keep me.'});
+const g2=G8.gram({n:2,h:'to V or V-ing? (2)',gh:'+ to V',gt:'',gl:['The king <mark class="g">wanted</mark> <mark class="w">to choose</mark> the next king.','He <mark class="g">decided</mark> <mark class="w">to follow</mark> the advice.'],wh:'+ V-ing',wt:'',wl:['He <mark class="g">spent</mark> his days <mark class="w">growing</mark> rice.','He couldn’t <mark class="g">stop</mark> <mark class="w">thinking</mark>.','Many families <mark class="g">like</mark> <mark class="w">making</mark> them.'],
+ rule:'<b>stop + V-ing</b> = thôi làm · <b>stop + to V</b> = dừng lại để làm.',
+ recap:'“The king <b>enjoyed eating</b> them very much.”',recall:'Story 1: Anne <b>kept talking</b>.'});
+const g3=G8.gram({n:3,h:'Verb + object + to V',gh:'order / ask / tell + O + to V',gt:'',gl:['He <mark class="g">ordered</mark> his soldiers <mark class="w">to take</mark> An Tiêm.','The king <mark class="g">chose</mark> Lang Liêu <mark class="w">to be</mark> king.'],wh:'regret / keep + V-ing',wt:'',wl:['He <mark class="g">regretted</mark> <mark class="w">sending</mark> him away.','He <mark class="g">kept</mark> <mark class="w">looking</mark>.'],
+ rule:'<b>regret + V-ing</b> = hối hận vì đã làm.',
+ recap:'“An Tiêm <b>refused to give up</b>.”',recall:'Story 2: He <b>decided to follow</b> the god’s advice.'});
+const READ={title:'Vietnamese Lifestyle: Then and Now',
+ paras:[`Fifty years ago, most Vietnamese people <b>used to live</b> in ${S('rural')} areas and work in the rice fields. Many lived in ${S('extended families')}, with three ${S('generations')} in one house. Children <b>used to help</b> their parents on the farm after school.`,
+ `Today, more and more people move to the cities. Many young couples prefer living in ${S('nuclear families')}, with just parents and children. People spend more time working in offices and less time farming.`,
+ `Our ${S('lifestyle')} has changed in many other ways too. Teenagers enjoy chatting online, and many families like eating out at weekends. Some older people worry that young people are forgetting our ${S('traditions')} and ${S('customs')}.`,
+ `However, many traditions ${S('remain')}. Families still try to get together at Tết, make bánh chưng and visit their grandparents. Keeping these customs helps us remember who we are.`],
+ gloss:'<b>couple</b> cặp vợ chồng · <b>prefer</b> thích hơn · <b>forget</b> quên · <b>get together</b> sum họp',
+ fact:'About 40% of Vietnamese people now live in towns and cities.',
+ art:ricefield()+hutS(40,110,'#c9a06a')+`<rect x="280" y="60" width="50" height="90" fill="#8a9aa8"/><rect x="340" y="80" width="40" height="70" fill="#9aa8b8"/>`+P(180,oldWoman(),.9)+P(220,kidG('#e8402a','#1a1a1a'),.9),
+ tf:[['Fifty years ago, most people lived in rural areas.',1,'Đúng.'],['Today, fewer people move to the cities.',0,'Sai. More and more people move.'],['A nuclear family has three generations.',0,'Sai. Just parents and children.'],['Many families like eating out at weekends.',1,'Đúng.'],['Families still get together at Tết.',1,'Đúng.']],
+ q:[['Who lived in one house in the past?','Three generations.','Only children.','Only parents.','Đoạn 1.'],['What do many young couples prefer?','Living in nuclear families.','Living on farms.','Living alone.','Đoạn 2.'],['What do some older people worry about?','Young people forgetting traditions.','Too much rice.','Too many farms.','Đoạn 3.'],['What helps us remember who we are?','Keeping our customs.','Moving to the city.','Eating out.','Đoạn 4.']]};
+const coverArt=`<rect width="400" height="280" fill="#f8e8c8"/><rect y="215" width="400" height="65" fill="#8ac85a"/>${G(60,262,1,anne())}${G(120,262,1,matthew())}${chung(200,262,1.1)}${giay(250,262,1)}${G(310,262,1,anTiem())}${melon(360,262,1,1)}`;
+const PLUS=[{title:'used to',ins:'Chọn dạng đúng. used to + V: thói quen / trạng thái trong quá khứ, bây giờ không còn.',
+ gram:{h:'used to + V',gh:'Khẳng định',gt:'used to + V (ngày xưa thường…)',gl:['People <mark class="g">used to make</mark> bánh chưng at home.','Most people <mark class="g">used to live</mark> in rural areas.','Anne and Gilbert <mark class="g">used to be</mark> enemies.'],wh:'Phủ định · câu hỏi',wt:'didn’t use to · Did … use to…?',wl:['I <mark class="w">didn’t use to like</mark> vegetables.','<mark class="w">Did</mark> you <mark class="w">use to walk</mark> to school?'],
+ extra:`<table class="ft"><tr><th>Ngày xưa</th><th>Bây giờ</th></tr><tr><td>We <b>used to live</b> in the country.</td><td>Now we live in the city.</td></tr><tr><td>He <b>used to have</b> long hair.</td><td>Now his hair is short.</td></tr></table>`,
+ rule:'Sau <b>didn’t / Did</b> viết <b>use to</b> (không có d). <span class="bad">✗ I didn’t used to</span> <span class="good">✓ I didn’t use to</span>',recap:'“People <b>used to make</b> them at home.”',recall:'Unit 6: They <b>decided to adopt</b> a boy.'},
+ items:[['Fifty years ago, people ______ in big families.','used to live','use to live','used to living','used to + V.'],['I ______ like vegetables, but now I love them.','didn’t use to','didn’t used to','not used to','didn’t use to + V.'],['______ you use to walk to school?','Did','Do','Were','Did … use to…?'],['My grandparents used to ______ rice.','grow','growing','grew','used to + V nguyên mẫu.'],['Anne and Gilbert ______ enemies, but later they became friends.','used to be','use to be','were used to','used to be.'],['There ______ be a cinema here. Now it’s a shop.','used to','use to','uses to','There used to be…']]}];
+PLUS.push({"title": "remember / stop / try", "ins": "Chọn đáp án đúng.", "gram": {"h": "remember / stop / try + to V or V-ing", "gh": "Đổi nghĩa", "gt": "to V (việc sau) · V-ing (việc trước)", "gl": ["<mark class=\"g\">Remember to buy</mark> rice. (nhớ để làm)", "I <mark class=\"g\">remember meeting</mark> him. (nhớ đã làm)", "He <mark class=\"g\">stopped to rest</mark>. (dừng lại để nghỉ)", "He <mark class=\"g\">stopped eating</mark> meat. (thôi không ăn)"], "wh": "Thêm", "wt": "try · forget · regret", "wl": ["<mark class=\"w\">Try to open</mark> it. (cố gắng)", "<mark class=\"w\">Try adding</mark> salt. (thử xem)", "I’ll never <mark class=\"w\">forget seeing</mark> the sea.", "Don’t <mark class=\"w\">forget to lock</mark> the door."], "extra": "<table class=\"ft\"><tr><th>Động từ</th><th>+ to V</th><th>+ V-ing</th></tr><tr><td>remember / forget</td><td>nhớ / quên phải làm</td><td>nhớ / quên đã làm</td></tr><tr><td>stop</td><td>dừng lại để làm</td><td>thôi làm</td></tr><tr><td>try</td><td>cố gắng</td><td>thử</td></tr><tr><td>regret</td><td>lấy làm tiếc phải báo</td><td>hối hận đã làm</td></tr></table>", "rule": "Mẹo: <b>to V</b> nhìn về phía trước, <b>V-ing</b> nhìn lại phía sau.", "recap": "Anne <b>remembered meeting</b> Gilbert on her first day.", "recall": "Unit 6: decide to, enjoy V-ing"}, "items": [["Remember ______ the door when you go out.", "to lock", "locking", "lock", "Việc chưa làm → to V."], ["I remember ______ her at the party last year.", "meeting", "to meet", "meet", "Việc đã làm → V-ing."], ["He stopped ______ a rest because he was tired.", "to have", "having", "have", "Dừng lại để làm."], ["She stopped ______ sweets to stay healthy.", "eating", "to eat", "eat", "Thôi làm."], ["Try ______ more water. It may help.", "drinking", "to drinking", "drink to", "Thử làm."], ["I regret ______ so rude to him.", "being", "to be", "be", "Hối hận đã làm."]]});
+PLUS.push({"title": "make / let · be used to", "ins": "Chọn đáp án đúng.", "gram": {"h": "make / let / help · be used to · get used to", "gh": "Bắt / cho phép", "gt": "make / let + O + V (không to)", "gl": ["Mum <mark class=\"g\">made me tidy</mark> my room.", "Marilla <mark class=\"g\">let Anne stay</mark>.", "He <mark class=\"g\">helped me (to) carry</mark> the bag."], "wh": "Đã quen / dần quen", "wt": "be used to · get used to + V-ing", "wl": ["I <mark class=\"w\">am used to getting</mark> up early. (đã quen)", "Anne <mark class=\"w\">got used to living</mark> on a farm. (dần quen)", "So sánh: I <b>used to</b> live there. (ngày xưa)"], "extra": "<table class=\"ft\"><tr><th>Cấu trúc</th><th>Nghĩa</th><th>Sau là</th></tr><tr><td>used to</td><td>ngày xưa thường</td><td>V</td></tr><tr><td>be used to</td><td>đã quen</td><td>V-ing / N</td></tr><tr><td>get used to</td><td>dần quen</td><td>V-ing / N</td></tr><tr><td>make / let</td><td>bắt / cho</td><td>O + V</td></tr></table>", "rule": "<span class=\"bad\">✗ She made me to tidy.</span> <span class=\"good\">✓ She made me tidy.</span> · <span class=\"bad\">✗ I am used to get up.</span> <span class=\"good\">✓ I am used to getting up.</span>", "recap": "Marilla <b>let</b> Anne <b>stay</b> at Green Gables.", "recall": "Unit 6: used to"}, "items": [["My parents don’t let me ______ out late.", "go", "to go", "going", "let + O + V."], ["The teacher made us ______ the poem.", "learn", "to learn", "learning", "make + O + V."], ["I’m used to ______ up early.", "getting", "get", "got", "be used to + V-ing."], ["She soon got used to ______ in the city.", "living", "live", "lived", "get used to + V-ing."], ["I ______ play football, but now I don’t.", "used to", "am used to", "get used to", "Ngày xưa → used to."], ["Can you help me ______ this box?", "carry", "carrying", "carried", "help + O + (to) V."]]});
+var BOOK=G8.unit({plus:PLUS,unit:6,
+ cover:coverPage(coverArt,'Vietnamese Lifestyle: Then and Now','Classic Tales · Lớp 9 · Unit 6 · 3 stories + reading',[['1 Anne of Green Gables','#d8542a'],['2 Bánh Chưng and Bánh Giầy','#3a8a3a'],['3 Mai An Tiêm and the Watermelon','#c0392b']]),
+ legend:`<span class="lg">decided / kept (động từ)</span><span class="lw">to adopt / talking (to V · V-ing)</span>`,
+ wordsSpec:{unit:6,topic:'Vietnamese lifestyle: then and now',keys:[['g','decide / want / refuse','+ to V','They decided <mark class="w">to adopt</mark> a boy.'],['w','enjoy / keep / stop','+ V-ing','Anne kept <mark class="w">talking</mark>.']],
+  voc:[['station','nhà ga','1'],['slate','bảng đá','1'],['dye','thuốc nhuộm','1'],['scholarship','học bổng','1'],['rice','gạo','2'],['square cake','bánh chưng','2'],['round cake','bánh giầy','2'],['leaves','lá','2'],['island','hòn đảo','3'],['seeds','hạt giống','3'],['watermelon','dưa hấu','3'],['hut','túp lều','3']],
+  again:'Unit 4: <b>I wish I had…</b> · Unit 5: <b>Nobody has ever wanted…</b>',
+  sgk:[['lifestyle','lối sống'],['tradition','truyền thống'],['custom','phong tục'],['generation','thế hệ'],['extended family','gia đình nhiều thế hệ'],['nuclear family','gia đình hạt nhân'],['rural','nông thôn'],['remain','vẫn còn']],
+  prev:'Unit 4: heritage, preserve, communal house · Unit 5: memorable',
+  morals:[['Home is where you are loved.','Nhà là nơi em được yêu thương.'],['Simple things can be the most precious.','Những điều giản dị có thể quý giá nhất.'],['Hard work never lets you down.','Chăm chỉ không bao giờ phụ lòng em.']]},
+ stories:[
+  {title:'Anne of Green Gables',T:ST1,A:A1,recall:'Unit 5: “Nobody <b>has ever wanted</b> to keep me.”',moral:'Home is where you are loved.',gram:g1,ex:X1},
+  {title:'Bánh Chưng and Bánh Giầy',T:ST2,A:A2,recall:'Story 1: Anne <b>kept talking</b>.',moral:'Simple things can be the most precious.',gram:g2,ex:X2},
+  {title:'Mai An Tiêm and the Watermelon',T:ST3,A:A3,recall:'Story 2: He <b>decided to follow</b> the god’s advice.',moral:'Hard work never lets you down.',gram:g3,ex:X3}],
+ reading:READ,
+ chant:CHANT('Keep going!',[`<span class="g">I decided</span> <span class="w">to try,</span> <span class="g">I decided</span> <span class="w">to grow!</span> <em>(giơ tay)</em>`,`<span class="g">I enjoy</span> <span class="w">reading,</span> <span class="g">I enjoy</span> <span class="w">going slow!</span> <em>(đọc sách)</em>`,`<span class="g">Don’t stop</span> <span class="w">trying,</span> <span class="g">keep</span> <span class="w">looking</span> for the sun! <em>(nhìn xa)</em>`,`<span class="g">I want</span> <span class="w">to make</span> bánh chưng for everyone! <em>(gói bánh)</em>`],['A: What do you enjoy doing at Tết?','B: I enjoy …','A: What do you want to do this summer?','B: I want to …'],['Finish: My grandparents enjoy …','Finish: Next year I hope to …','Is your family extended or nuclear?','Name one tradition you want to keep.']),
+ review:[['What did the Cuthberts want?','A boy.',1],['What colour was Anne’s hair?','Red.',1],['Who called her Carrots?','Gilbert.',1],['What did Anne give up?','Her scholarship.',1],['What did the king ask for?','A special dish.',2],['Who made the cakes?','Lang Liêu.',2],['What does the square cake mean?','The Earth.',2],['What does the round cake mean?','The sky.',2],['Where was An Tiêm sent?','To an island.',3],['What did the birds drop?','Seeds.',3],['What fruit grew?','Watermelon.',3],['Who found the melons?','Traders.',3]],
+ order:[['Anne of Green Gables','Matthew met Anne at the station → They decided to keep her → Anne won a scholarship → She stayed with Marilla'],['Bánh Chưng and Bánh Giầy','The king set a test → A god came in a dream → Lang Liêu made two cakes → He became king'],['Mai An Tiêm','He spoke proudly → He was sent to an island → He grew watermelons → The king invited him home']],
+ sessions:SESS(['Anne of Green Gables (15 cảnh)','Bánh Chưng and Bánh Giầy (12)','Mai An Tiêm (12)'],['V + to V / V + V-ing','stop / spend / like + V-ing','order sb to V, regret V-ing'],'Vietnamese Lifestyle: Then and Now','Cuối buổi: mỗi bạn nói 1 câu “I enjoy…”. Đầu buổi sau: 6 động từ, chia hai nhóm to V / V-ing. Sau 1 tuần: viết 4 câu về Tết nhà em. Sau 3–4 tuần: Review.'),
+ rotNote:'Unit này dùng Who said it, Why?, True/False. Theo khung, unit này dùng 2 truyện Việt vì chủ đề là lối sống Việt Nam. Hai truyện Việt có thể dạy gần Tết.'});
+
+/* ---------- render + navigation ---------- */
+(function(){
+let {P,NM,CL}=BOOK;
+if(window.MODE==='student'){const k=NM.indexOf('Giáo viên');if(k>=0){P=P.slice(0,k);NM=NM.slice(0,k);CL=CL.slice(0,k)}}
+const book=document.getElementById('book'),dots=document.getElementById('dots'),pg=document.getElementById('pg');
+book.innerHTML=P.map((h,i)=>`<section class="sheet far ${CL[i]}" aria-label="${NM[i]}"><div class="paper">${h}</div></section>`).join('');
+dots.innerHTML=P.map((_,i)=>`<button data-go="${i}" title="${NM[i]}" aria-label="${NM[i]}"></button>`).join('');
+let cur=0;
+function show(n){
+  cur=Math.max(0,Math.min(P.length-1,n));
+  [...book.children].forEach((s,j)=>{s.className='sheet '+(CL[j]||'')+' '+(j<cur?'past':j===cur?'cur':j===cur+1?'next':'far');s.setAttribute('aria-hidden',j===cur?'false':'true')});
+  [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===cur));
+  pg.textContent=(cur+1)+' / '+P.length+' · '+NM[cur];
+}
+window.show=show;show(0);
+document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('prev').onclick=()=>show(cur-1);
+dots.onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.go)};
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+let sx=0,sy=0,sOk=false;
+book.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;sOk=!e.target.closest('input,textarea,.ml,.tile')},{passive:true});
+
+document.getElementById('fs').onclick=()=>{try{const d=document,e=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement){const r=(d.exitFullscreen||d.webkitExitFullscreen).call(d);r&&r.catch&&r.catch(()=>{})}else{const r=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);r&&r.catch&&r.catch(()=>{})}}catch(_){}};
+})();
+/* ---------- exercise logic ---------- */
+function score(el){const ex=el.closest('.ex');if(!ex)return;const all=ex.querySelectorAll('.q,.build').length,done=ex.querySelectorAll('.q.done,.build.done').length;ex.querySelector('.sc').textContent=done+' / '+all}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.opts button');
+  if(b){const q=b.closest('.q');if(q.classList.contains('done')||b.classList.contains('no'))return;const fb=q.querySelector('.fb');
+    if(+b.dataset.k===+q.dataset.a){q.classList.add('done');b.classList.add('ok');fb.className='fb good';fb.textContent='✔ '+q.dataset.why}
+    else{b.classList.add('no');fb.className='fb bad';fb.textContent='✘ Chưa đúng, thử lại nhé!'}
+    score(q);return}
+  const t=e.target.closest('.tile');
+  if(t){const bd=t.closest('.build');if(bd.classList.contains('done'))return;
+    const slots=bd.querySelector('.slots'),pool=bd.querySelector('.pool'),fb=bd.querySelector('.fb');
+    if(t.parentNode===pool)slots.appendChild(t);else pool.appendChild(t);
+    if(!pool.children.length){const got=[...slots.children].map(x=>x.textContent).join(bd.dataset.join);
+      if(got===bd.dataset.ans){bd.classList.add('done');fb.className='fb good';fb.textContent='✔ '+bd.dataset.ans}
+      else{fb.className='fb bad';fb.textContent='✘ Chưa đúng, bấm vào ô để bỏ ra rồi xếp lại.'}}
+    else{fb.textContent='';fb.className='fb'}
+    score(bd)}
+});
+(function(){
+ const NS='http://www.w3.org/2000/svg';
+ const P=(el,box,side)=>{const r=el.getBoundingClientRect();return [(side==='r'?r.right:r.left)-box.left,r.top+r.height/2-box.top]};
+ const mk=(ex,x1,y1,x2,y2,cls)=>{const l=document.createElementNS(NS,'line');l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);l.setAttribute('class',cls);ex.querySelector('.lines').appendChild(l);return l};
+ function check(ex,a,b){
+  if(a.dataset.w===b.dataset.w){
+   const box=ex.querySelector('.mt').getBoundingClientRect();const [x1,y1]=P(a,box,'r'),[x2,y2]=P(b,box,'l');
+   mk(ex,x1,y1,x2,y2,'ln ok');a.classList.remove('sel');a.classList.add('ok');b.classList.add('ok');
+   const tot=ex.querySelectorAll('.mr').length,n=ex.querySelectorAll('.mr.ok').length;
+   ex.querySelector('.sc').textContent=n+' / '+tot;const fb=ex.querySelector('.fb');fb.className='fb good';fb.textContent=n===tot?'✔ Giỏi lắm! Nối đúng hết.':'';
+  }else{b.classList.add('no');a.classList.add('no');setTimeout(()=>{b.classList.remove('no');a.classList.remove('no')},450)}
+ }
+ let drag=null;
+ document.addEventListener('pointerdown',e=>{const a=e.target.closest('.ml');if(!a||a.classList.contains('ok'))return;const ex=a.closest('.mex');
+  ex.querySelectorAll('.ml.sel').forEach(x=>x.classList.remove('sel'));a.classList.add('sel');
+  const box=ex.querySelector('.mt').getBoundingClientRect();const [x1,y1]=P(a,box,'r');drag={ex,a,l:mk(ex,x1,y1,x1,y1,'ln tmp'),box,moved:false}});
+ document.addEventListener('pointermove',e=>{if(!drag)return;drag.moved=true;drag.l.setAttribute('x2',e.clientX-drag.box.left);drag.l.setAttribute('y2',e.clientY-drag.box.top)});
+ const end=(e,cancel)=>{if(!drag)return;const d=drag;drag=null;d.l.remove();if(cancel||!d.moved)return;
+  const t=document.elementFromPoint(e.clientX,e.clientY),b=t&&t.closest('.mr');if(b&&d.ex.contains(b)&&!b.classList.contains('ok'))check(d.ex,d.a,b)};
+ document.addEventListener('pointerup',e=>end(e,false));document.addEventListener('pointercancel',e=>end(e,true));
+ document.addEventListener('click',e=>{const b=e.target.closest('.mr');if(!b||b.classList.contains('ok'))return;const ex=b.closest('.mex'),a=ex&&ex.querySelector('.ml.sel');if(a)check(ex,a,b)});
+})();
+
+(()=>{if(window.__imm)return;window.__imm=1;
+const SEL='button,a,input,textarea,select,label,canvas,svg a,.ml,.mr,.tile,.build,.q,.ex,.mex,.opts,.card,.chip,.clr,.gb,.line,.match,.slot,.tb,.w,.yrow,.read,.reset,.pc,#sheet,#nav,nav';
+const st=document.createElement('style');st.textContent='body.imm #nav,body.imm nav.bar,body.imm #fs,body.imm #note{display:none!important}body.imm .paper{padding-bottom:16px!important}#immTip{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:300;background:#000b;color:#fff;font:600 14px system-ui,sans-serif;padding:8px 14px;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .3s}#immTip.on{opacity:1}';document.head.appendChild(st);
+const tip=document.createElement('div');tip.id='immTip';document.body.appendChild(tip);let tt;
+document.addEventListener('click',e=>{if(e.target.closest(SEL))return;const s=window.getSelection&&String(getSelection());if(s)return;
+const on=document.body.classList.toggle('imm');tip.textContent='Chạm 1 lần để hiện lại nút';tip.classList.toggle('on',on);clearTimeout(tt);tt=setTimeout(()=>tip.classList.remove('on'),1600);
+try{const d=document,de=d.documentElement,fe=d.fullscreenElement||d.webkitFullscreenElement;let r;if(on&&!fe){const f=de.requestFullscreen||de.webkitRequestFullscreen;r=f&&f.call(de)}else if(!on&&fe){const x=d.exitFullscreen||d.webkitExitFullscreen;r=x&&x.call(d)}r&&r.catch&&r.catch(()=>{})}catch(_){}});})();
+(()=>{const W=document.createTreeWalker(document.body,4);let n;while(n=W.nextNode()){const v=n.nodeValue;if(v.indexOf('Vuốt')<0)continue;n.nodeValue=v.replace('Vuốt sang trái hoặc bấm ▶ để lật trang','Bấm ▶ để lật trang · chạm 1 lần để ẩn nút').replace('Vuốt sang trái để lật trang.','Bấm › để lật trang, chạm 1 lần để ẩn nút.')}})();
+</script><a id="homeBtn" href="../index.html" aria-label="Mục lục">☰</a><style>#homeBtn{position:fixed;top:calc(8px + env(safe-area-inset-top));left:8px;z-index:250;width:40px;height:40px;border-radius:12px;background:#12163fcc;color:#fff;font:20px/40px system-ui;text-align:center;text-decoration:none}body.imm #homeBtn{display:none}</style></body></html>

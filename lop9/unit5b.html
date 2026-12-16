@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lớp 9 · Unit 5B – The Passive (Sadako and the Paper Cranes · Tutankhamun’s Tomb · The Returned Sword)</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap"><style>:root{--ink:#2a2140;--paper:#fff8e8;--gold:#e9a820;--indigo:#232a63;--teal:#1f8a8a;--rose:#c75b8a;--hl:#ffe27a;--g:#ffd1e3;--w:#c8efe3}
+html,body{margin:0;height:100%;background:#12163f;overflow:hidden;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:'Baloo 2','Nunito',system-ui,sans-serif;margin:0;line-height:1.15}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#book{position:fixed;inset:0;perspective:2800px;background:#12163f}
+.sheet{position:absolute;inset:0;transform-origin:left center;backface-visibility:hidden;will-change:transform}
+.sheet.cur{transform:none;opacity:1;z-index:10;transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity 0s;box-shadow:0 0 40px #0008}
+.sheet.next{transform:none;opacity:1;z-index:5;pointer-events:none}
+.sheet.past{transform:rotateY(-112deg);opacity:0;z-index:30;pointer-events:none;transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .25s ease .65s;box-shadow:14px 0 50px #000a}
+.sheet.far{opacity:0;visibility:hidden;z-index:1;pointer-events:none}
+.paper{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:16px 20px calc(78px + env(safe-area-inset-bottom));background:var(--paper);background-image:linear-gradient(90deg,#0002 0,#0000 14px)}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:100;display:flex;align-items:center;gap:10px;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#12163fe6;backdrop-filter:blur(6px)}
+#nav button{background:#ffffff1f;color:#fff;border:0;border-radius:12px;min-width:48px;height:42px;font-size:20px}
+#nav button:active{background:#ffffff40}
+#dots{display:flex;gap:5px;align-items:center;flex-wrap:wrap;max-width:60vw;justify-content:center}
+#dots button{min-width:0;width:11px;height:11px;border-radius:50%;padding:0;background:#ffffff44}
+#dots button.on{background:var(--gold);transform:scale(1.35)}
+#pg{color:#fff;font-weight:800;font-size:14px;min-width:120px;text-align:center}
+@media (max-width:640px){#dots{display:none}}
+.ph{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ph h2{font-size:clamp(24px,3.4vw,38px);color:var(--indigo)}
+.ph .pn{font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--rose)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-weight:800;font-size:14px;margin:0 0 12px}
+.legend span{padding:3px 10px;border-radius:99px}
+.lg{background:var(--g)}.lw{background:var(--w)}
+.cover{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;margin:-16px -20px;padding:20px 20px 80px;background:radial-gradient(ellipse at 50% 30%,#3b4399,#171b4a 70%)}
+.cover svg{width:min(72vw,520px)}
+.cover h1{font-size:clamp(34px,6vw,64px);color:#ffd24a;text-shadow:0 3px 0 #0006}
+.cover .sub{font-size:clamp(16px,2.2vw,24px);margin-top:6px;opacity:.92}
+.cover .hint{margin-top:18px;font-size:15px;opacity:.75}
+.cover .tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.cover .tags b{padding:5px 14px;border-radius:99px;font-size:15px}
+.keys{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-bottom:16px}
+.key{border-radius:20px;padding:16px 18px;box-shadow:0 3px 12px #0002}
+.key.g{background:var(--g)}.key.w{background:var(--w)}
+.key .big{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:clamp(24px,3.6vw,40px);font-weight:800}
+.key .use{font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+.key .eg{font-size:clamp(16px,2vw,21px);margin-top:6px}
+.words{display:grid;gap:10px;grid-template-columns:repeat(6,1fr)}
+.word{background:#fff;border-radius:16px;padding:8px 6px 10px;text-align:center;box-shadow:0 2px 8px #0002}
+.word svg{width:64px;height:64px}
+.word b{display:block;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:clamp(16px,2vw,22px)}
+.word span{font-size:clamp(13px,1.5vw,16px);opacity:.8}
+.recall{margin-top:16px;background:#fff3c4;border:2px dashed var(--gold);border-radius:16px;padding:10px 14px;font-size:clamp(15px,1.8vw,19px)}
+@media (max-width:760px){.keys{grid-template-columns:1fr}.words{grid-template-columns:repeat(3,1fr)}}
+.story{display:grid;gap:14px;grid-template-columns:1fr}
+.scene{background:#fff;border-radius:18px;box-shadow:0 3px 14px #0002;overflow:hidden;display:flex;flex-direction:column}
+.scene svg{width:100%;display:block;background:#bfe6f5}
+.scene .tx{padding:6px 14px 12px}
+.scene p{margin:5px 0;font-size:clamp(15px,1.78vw,20px);line-height:1.42}
+.scene mark{padding:1px 4px;border-radius:6px;font-weight:800}
+mark.g{background:var(--g)}mark.w{background:var(--w)}
+mark.sg{background:transparent!important;color:#0b57b8;font-weight:800;border-bottom:3px solid #2f8cf0;border-radius:0;padding:0 1px}
+.scene .qq{font-size:clamp(14px,1.6vw,17px);background:#eef0ff;border-radius:12px;padding:6px 10px;font-weight:700;color:var(--indigo)}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--indigo);color:#fff;font-weight:800;font-size:15px;margin-right:6px}
+@media (orientation:landscape) and (min-width:820px){.story{grid-template-columns:repeat(3,1fr)}}
+@media (orientation:portrait) and (min-width:600px){.scene{flex-direction:row}.scene svg{width:46%;flex:none;height:auto}.scene .tx{flex:1;align-self:center}}
+.chant{background:linear-gradient(135deg,#fff,#fff3d6);border-radius:22px;padding:18px 22px;box-shadow:0 3px 14px #0002}
+.chant p{margin:8px 0;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:600;font-size:clamp(20px,3vw,32px)}
+.chant em{font-family:'Nunito',system-ui,sans-serif;font-style:normal;font-size:14px;opacity:.65;font-weight:700;margin-left:8px}
+.chant .g{color:var(--rose)}.chant .w{color:var(--teal)}
+.two{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-top:16px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 3px 12px #0002}
+.card ol{margin:6px 0 0;padding-left:24px;font-size:clamp(16px,1.9vw,20px);line-height:1.6}
+.gr{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media (max-width:760px){.gr{grid-template-columns:1fr}}
+.gc{border-radius:20px;padding:14px 18px;box-shadow:0 3px 12px #0002}
+.gc.g{background:var(--g)}.gc.w{background:var(--w)}
+.gc h3{font-size:clamp(22px,3vw,32px)}
+.gc .tg{font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.gc ul{margin:8px 0 0;padding-left:20px;font-size:clamp(15px,1.8vw,19px);line-height:1.55}
+.gc li{margin-bottom:6px}
+.rule{margin:14px 0;background:var(--indigo);color:#fff;border-radius:16px;padding:12px 18px;font-size:clamp(16px,2vw,21px);font-weight:700}
+.rule b{color:#ffd24a}
+table.ft{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px #0002;font-size:clamp(15px,1.8vw,19px)}
+table.ft th,table.ft td{padding:8px 12px;border-bottom:1px solid #eadfc3;text-align:left}
+table.ft th{background:#efe6cc}
+.bad{color:#b3261e}.good{color:#1c7a3d}
+.ex{background:#fff;border-radius:20px;padding:14px 18px 18px;margin-bottom:16px;box-shadow:0 3px 12px #0002}
+.ex h3{font-size:clamp(20px,2.6vw,28px);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 4px;border-radius:10px;background:var(--indigo);color:#fff;font-size:20px}
+.sc{margin-left:auto;font-family:'Nunito',system-ui,sans-serif;font-size:15px;font-weight:800;background:#eef0ff;border-radius:99px;padding:2px 12px;color:var(--indigo)}
+.ins{margin:4px 0 10px;opacity:.8;font-size:15px}
+.q{padding:10px 0;border-top:1px dashed #d8cdb0;font-size:clamp(16px,1.9vw,20px)}
+.q p{margin:0 0 8px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{border:2px solid #d9cfe9;background:#faf7ff;border-radius:12px;padding:8px 14px;color:var(--ink);font-weight:700;min-height:44px}
+.opts button.ok{background:#c8efd2;border-color:#2e9a54}
+.opts button.no{background:#ffd9d6;border-color:#d1493f;opacity:.6}
+.fb{min-height:20px;font-size:15px;font-weight:700;margin-top:6px}
+.fb.good{color:#1c7a3d}.fb.bad{color:#b3261e}
+.build{padding:10px 0;border-top:1px dashed #d8cdb0;display:grid;grid-template-columns:190px 1fr;column-gap:14px;align-items:center}
+.bh{grid-row:1/3}.build .slots,.build .pool,.build .fb{grid-column:2}
+@media (max-width:640px){.build{grid-template-columns:1fr}.bh{grid-row:auto}.build .slots,.build .pool,.build .fb{grid-column:1}}
+.bh{display:flex;align-items:center;gap:10px;font-weight:700}
+.bh svg{width:44px;height:44px}
+.slots,.pool{display:flex;gap:6px;flex-wrap:wrap;min-height:48px;align-items:center}
+.slots{border-bottom:3px solid var(--gold);margin-bottom:8px;padding-bottom:4px}
+.tile{border:0;background:var(--indigo);color:#fff;border-radius:10px;padding:8px 13px;font-weight:800;font-size:clamp(16px,2vw,21px);min-height:44px;min-width:40px;box-shadow:0 3px 0 #0005}
+.slots .tile{background:var(--teal)}
+.build.done .slots .tile{background:#2e9a54}
+.tc h3{margin:18px 0 6px;color:var(--indigo)}
+.tc{font-size:clamp(15px,1.8vw,19px);line-height:1.55}
+.tc table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #0002;margin:6px 0}
+.tc td,.tc th{padding:6px 10px;border-bottom:1px solid #eadfc3;text-align:left;vertical-align:top}
+.tc th{background:#efe6cc;white-space:nowrap}
+.vi{font-size:clamp(13px,1.5vw,16px);color:#6b6480;font-style:italic;margin:2px 0 8px;line-height:1.4}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:70px;position:relative}.mcol{display:grid;gap:7px;align-content:start}
+.mt button{border:2px solid #d9cfe9;background:#faf7ff;border-radius:12px;padding:8px 12px;color:var(--ink);font-weight:700;font-size:clamp(13px,1.55vw,17px);min-height:44px;text-align:left}
+.mt button.sel{border-color:#7a4fd0;background:#ece3ff}.mt button.ok{background:#c8efd2;border-color:#2e9a54}.mt button.no{background:#ffd9d6;border-color:#d1493f}
+.mt b{opacity:.6;margin-right:4px}
+.mt .lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.ln{stroke-width:5;stroke-linecap:round;fill:none}.ln.ok{stroke:#2e9a54;opacity:.85;stroke-dasharray:600;animation:dr .35s ease-out}.ln.tmp{stroke:#7a4fd0;opacity:.8}
+@keyframes dr{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+.mt .ml{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.mt .ml.s1{border-left:7px solid #1f8a8a}.mt .ml.s2{border-left:7px solid #c75b8a}.mt .ml.s3{border-left:7px solid #e9a820}
+.mt .ml.ok,.mt .mr.ok{background:#c8efd2;border-color:#2e9a54}
+.choose .opts{flex-direction:column;align-items:stretch}.choose .opts button{text-align:left}
+.recap{border:2px dashed #b9a7e0;background:#faf7ff;border-radius:14px;padding:8px 14px;margin:8px 0;font-size:clamp(14px,1.7vw,18px)}.recap b{color:#6a3fb5}
+.stg{display:block;font-size:11px;opacity:.7;font-style:normal;margin-top:2px}
+.bonus{border:2px solid #e9a820}.bonus .tag{background:#e9a820;color:#3a2b00}
+.moral{margin:10px 4px 2px;padding:10px 16px;border-radius:16px;background:#fff3c4;border:2px dashed #e0a800;font-weight:800;font-size:1.12em;text-align:center;color:#6b4a00;break-inside:avoid}
+.saying{margin:10px 4px 0;padding:10px 14px;border-radius:14px;background:#eaf6ff;border:2px solid #bfe0f7;font-size:.95em;line-height:1.6}.saying b{color:#1f6aa5}
+.sgk{margin:10px 4px 0;padding:10px 14px;border-radius:14px;background:#eef5ff;border:2px solid #bcd6fa;font-size:.95em;line-height:1.7}.sgk>b{color:#0b57b8}
+.read{background:#fff;border-radius:20px;padding:16px 22px;box-shadow:0 3px 12px #0002;margin-bottom:16px;display:grid;grid-template-columns:1fr 34%;gap:18px;align-items:start}
+.read p{font-size:clamp(16px,1.9vw,20px);line-height:1.65;margin:0 0 10px;text-indent:1.4em}
+.read svg{width:100%;border-radius:14px;background:#bfe6f5}
+.read .fact{background:#f2f7ff;border-radius:12px;padding:8px 12px;font-size:clamp(14px,1.6vw,17px);margin-top:10px}
+@media (max-width:760px){.read{grid-template-columns:1fr}}
+.gl{font-size:clamp(14px,1.6vw,17px);color:#4a4466;margin-top:6px}.gl b{color:#0b57b8}
+</style><style>@media print{
+ @page{size:A4;margin:10mm}
+ html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #nav{display:none!important}
+ #book{position:static!important;perspective:none!important;background:none!important}
+ .sheet{position:relative!important;inset:auto!important;opacity:1!important;visibility:visible!important;transform:none!important;box-shadow:none!important;transition:none!important;page-break-after:always;break-after:page;will-change:auto!important;backface-visibility:visible!important}
+ .sheet:last-child{page-break-after:auto!important}
+ .paper{height:auto!important;overflow:visible!important;padding:0!important;background:#fff!important}
+ .cover{margin:0!important;min-height:250mm;background:#fff8e8!important;color:#232a63!important;padding:10mm!important}
+ .cover svg{background:#232a63;border-radius:24px;padding:8px}
+ .cover h1{color:#c75b8a!important;text-shadow:none!important}
+ .scene,.ex,.card,.key,.gc,.word,.read{box-shadow:none!important;border:1.5px solid #cfc3a3}
+ .scene{break-inside:avoid}.q,.build{break-inside:avoid}
+ .opts button::before{content:"○ "}
+ .opts button{background:#fff!important;border:1.5px solid #888!important}
+ .tile{background:#fff!important;color:#222!important;border:1.5px solid #555!important;box-shadow:none!important}
+ .slots{min-height:42px!important;border-bottom:1.5px solid #555!important}
+ .sc{display:none!important}.fb{display:none!important}
+ .ph h2{font-size:28px}.ph{break-after:avoid;page-break-after:avoid}
+ .story{gap:5mm!important}
+ .scene{flex-direction:row!important}.scene svg{width:46%!important;flex:none}.scene .tx{flex:1;align-self:center}
+ .scene p{font-size:17px!important}.scene .qq{font-size:14px!important}
+ .story{grid-template-columns:1fr!important}
+ .ex{break-inside:avoid!important;margin-bottom:5mm;padding:8px 14px!important}
+ .words{gap:10px}.word svg{width:70px;height:70px}.word b{font-size:20px}.word span{font-size:14px}
+ .q{display:flex!important;flex-wrap:wrap;align-items:center;gap:2px 14px;padding:3px 0!important}
+ .q>p{flex:1 1 50%;margin:2px 0!important}.opts{flex:0 1 auto}
+ .opts button{min-height:28px!important;padding:2px 10px!important;font-size:15px}
+ .choose .q{display:block!important}.choose .opts{flex-direction:column;align-items:flex-start}
+ .mt .lines{display:none}.mt{gap:36px}.mt button{font-size:14px!important;min-height:28px!important;padding:2px 8px!important;background:#fff!important;border:1.5px solid #888!important}.mcol{gap:3px!important}
+ .mt .ml::after{content:"  ○";float:right}.mt .mr::before{content:"○  "}
+ .build{padding:2px 0!important}.slots{min-height:26px!important}.bh svg{width:34px!important;height:34px!important}
+ .bonus{break-inside:avoid}
+ .read{grid-template-columns:1fr 30%!important;box-shadow:none!important}.read p{font-size:16px!important}
+ .zx .paper{zoom:.78}.zs .paper{zoom:.9}
+}
+</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Classic Tales"><link rel="apple-touch-icon" href="../icon.png"></head><body>
+<div id="book"></div><nav id="nav"><button id="prev" aria-label="Trang trước">◀</button><div id="dots"></div><span id="pg"></span><button id="next" aria-label="Trang sau">▶</button><button id="fs" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></nav>
+<script>window.MODE="all";
+/* ===== Classic Tales lớp 8 – shared library (same engine as lớp 6–7) ===== */
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const G=(x,y,s,i,f)=>`<g transform="translate(${x} ${y}) scale(${f?-s:s} ${s})">${i}</g>`;
+const SH=`<ellipse rx="24" ry="5" fill="#0003"/>`;
+const spark=(x,y,r=7,c='#ffd24a')=>`<path d="M${x} ${y-r}L${x+r*.3} ${y-r*.3}L${x+r} ${y}L${x+r*.3} ${y+r*.3}L${x} ${y+r}L${x-r*.3} ${y+r*.3}L${x-r} ${y}L${x-r*.3} ${y-r*.3}Z" fill="${c}"/>`;
+const svg=(w,h,i)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${i}</svg>`;
+/* caption on picture (white box so it is readable on any background) */
+const cap=(t,c='#2a2140')=>{const f=t.length>34?13:t.length>26?15:17,w=Math.min(380,t.length*f*.52+24);return `<rect x="10" y="10" width="${w}" height="${f+14}" rx="9" fill="#fffffff0"/><text x="22" y="${f+17}" font-family="Nunito,sans-serif" font-size="${f}" font-weight="800" fill="${c}">${esc(t)}</text>`};
+const say=(x,y,t,c='#2a2140')=>{const w=t.length*7.4+20;return `<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-16" width="${w}" height="26" rx="13" fill="#fff" stroke="${c}" stroke-width="2"/><text y="3" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" font-weight="800" fill="${c}">${esc(t)}</text></g>`};
+/* ---------- people (origin = feet) ---------- */
+const SKIN='#e3a273';
+const man=(c,hat='',hair='#4a3a2a',skin=SKIN,legs='#4a3a2a')=>`${SH}<rect x="-13" y="-42" width="11" height="40" rx="5" fill="${legs}"/><rect x="2" y="-42" width="11" height="40" rx="5" fill="${legs}"/><rect x="-15" y="-5" width="14" height="7" rx="3.5" fill="#2b1f14"/><rect x="1" y="-5" width="14" height="7" rx="3.5" fill="#2b1f14"/><rect x="-18" y="-80" width="36" height="42" rx="12" fill="${c}"/><rect x="-29" y="-76" width="11" height="32" rx="5.5" fill="${skin}"/><rect x="18" y="-76" width="11" height="32" rx="5.5" fill="${skin}"/><circle cy="-94" r="17" fill="${skin}"/><path d="M-17 -96a17 17 0 0 1 34 0q-17 -9 -34 0z" fill="${hair}"/><circle cx="-6" cy="-95" r="2" fill="#2b1b17"/><circle cx="6" cy="-95" r="2" fill="#2b1b17"/><path d="M-6 -88q6 5 12 0" stroke="#7a3b1e" stroke-width="2" fill="none" stroke-linecap="round"/>${hat}`;
+const woman=(c,h,skin=SKIN)=>`${SH}<path d="M-22 -2L-15 -74h30L22 -2z" fill="${c}"/><path d="M-12 -2L-8 -52h16l4 50z" fill="#fff" opacity=".35"/><rect x="-27" y="-72" width="10" height="30" rx="5" fill="${skin}"/><rect x="17" y="-72" width="10" height="30" rx="5" fill="${skin}"/><circle cy="-90" r="16" fill="${skin}"/><path d="M-19 -90a19 19 0 0 1 38 0v8q-19 -14 -38 0z" fill="${h}"/><rect x="-20" y="-92" width="8" height="28" rx="4" fill="${h}"/><rect x="12" y="-92" width="8" height="28" rx="4" fill="${h}"/><circle cx="-5" cy="-88" r="2" fill="#2b1b17"/><circle cx="5" cy="-88" r="2" fill="#2b1b17"/><path d="M-6 -81q6 6 12 0" stroke="#7a3b1e" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+const beard=(c='#e4e4ea',l=26)=>`<path d="M-13 -88q13 ${l} 26 0q-13 7 -26 0z" fill="${c}"/>`;
+const kidB=(c,hair='#4a3a2a',hat='')=>`<g transform="scale(.74)">${man(c,hat,hair)}</g>`;
+const kidG=(c,hair='#6b3a1e')=>`<g transform="scale(.74)">${woman(c,hair)}</g>`;
+const crownStr='<path d="M-14 -106l4 -14l6 8l4 -10l4 10l6 -8l4 14z" fill="#ffd24a"/>';
+const tiara='<path d="M-10 -104l2 -12l6 7l2 -9l2 9l6 -7l2 12z" fill="#ffd24a"/>';
+const oldMan=(c='#7a6a5a',hat='')=>man(c,hat,'#dddddd')+beard();
+const oldWoman=(c='#8a5aa0')=>woman(c,'#e4e4ea');
+const king=(c='#7a2a8a')=>man(c,crownStr,'#cfcfcf')+beard('#cfcfcf',18);
+const emperor=(c='#b8322a')=>man(c,crownStr,'#2a2a2a');
+const queen=(c='#7a2a8a')=>woman(c,'#2a2a2a')+tiara;
+const prince=(c='#2a5db0')=>man(c,'<path d="M-12 -108l3 -11l5 7l4 -9l4 9l5 -7l3 11z" fill="#ffd24a"/>','#f0c24a');
+const princess=(c='#f2c14a',h='#e8a23a')=>woman(c,h)+tiara;
+const guard=(c='#c0392b')=>man(c,'<path d="M-18 -106h36l-4 -12h-28z" fill="#2a2a2a"/>','#2a2a2a');
+const capHat=(c)=>`<path d="M-18 -104h36l-4 -14h-28z" fill="${c}"/>`;
+const wizHat=(c)=>`<path d="M-16 -104l16 -40l16 40z" fill="${c}"/>`;
+const greek=(c='#f4f0e6',band='#c9a02a')=>man(c,`<rect x="-17" y="-106" width="34" height="5" rx="2.5" fill="${band}"/>`,'#3a2a1a','#d99a6a','#d99a6a');
+/* ---------- animals ---------- */
+const fox=()=>`${SH}<ellipse cx="-2" cy="-32" rx="34" ry="18" fill="#e8742a"/><rect x="-28" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="-8" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="14" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="26" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><path d="M-34 -38q-30 -10 -34 -34q20 4 36 24z" fill="#e8742a"/><path d="M-66 -70q8 6 6 14l-8 -6z" fill="#fff"/><circle cx="34" cy="-50" r="17" fill="#e8742a"/><path d="M22 -62l-2 -20l14 10zM40 -64l6 -18l8 16z" fill="#b8541a"/><path d="M42 -48l24 6q4 8 -4 10l-20 -2z" fill="#fff3e0"/><circle cx="68" cy="-42" r="3" fill="#222"/><circle cx="38" cy="-54" r="4" fill="#fff"/><circle cx="39" cy="-54" r="2" fill="#222"/>`;
+const cat=(c='#d98a3a')=>`${SH}<ellipse cx="0" cy="-30" rx="32" ry="28" fill="${c}"/><path d="M28 -14q34 -6 30 -40" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="-6" cy="-72" r="22" fill="${c}"/><path d="M-26 -84l2 -24l15 13zM14 -84l-2 -24l-15 13z" fill="${c}"/><circle cx="-14" cy="-74" r="3" fill="#222"/><circle cx="2" cy="-74" r="3" fill="#222"/><path d="M-10 -66q4 4 8 0" stroke="#7a3b1e" stroke-width="2" fill="none"/>`;
+const dog=(c='#8a5a2b')=>`${SH}<ellipse cx="0" cy="-34" rx="40" ry="22" fill="${c}"/><rect x="-30" y="-26" width="9" height="26" rx="4" fill="#6b4226"/><rect x="18" y="-26" width="9" height="26" rx="4" fill="#6b4226"/><path d="M-38 -44q-18 -10 -22 -28l14 4z" fill="${c}"/><circle cx="40" cy="-52" r="17" fill="${c}"/><ellipse cx="30" cy="-62" rx="7" ry="13" fill="#6b4226"/><path d="M48 -48l18 4q3 8 -4 9l-14 -2z" fill="#f2d9b0"/><circle cx="66" cy="-44" r="3" fill="#222"/><circle cx="44" cy="-56" r="3" fill="#222"/>`;
+const rabbit=(c='#f4f4f4',coat='')=>`${SH}<ellipse cx="0" cy="-26" rx="22" ry="24" fill="${coat||c}"/><ellipse cx="-8" cy="-86" rx="7" ry="22" fill="${c}"/><ellipse cx="9" cy="-86" rx="7" ry="22" fill="${c}"/><circle cy="-52" r="18" fill="${c}"/><circle cx="-7" cy="-55" r="2.6" fill="#222"/><circle cx="7" cy="-55" r="2.6" fill="#222"/><circle cy="-48" r="3" fill="#f27a9a"/>`;
+const bird=(c='#9a6a3a')=>`${SH}<ellipse cx="0" cy="-30" rx="22" ry="16" fill="${c}"/><circle cx="18" cy="-42" r="11" fill="${c}"/><path d="M27 -42l12 3l-12 4z" fill="#e8a23a"/><circle cx="21" cy="-45" r="2" fill="#222"/><path d="M-20 -32l-22 -6l6 14z" fill="${c}"/><path d="M-4 -30q-10 -14 6 -22" stroke="#00000033" stroke-width="5" fill="none"/>`;
+const robin=()=>bird('#8a5a3a')+`<ellipse cx="10" cy="-30" rx="10" ry="9" fill="#e8542a"/>`;
+const pigeon=(c='#9aa4b4')=>`<ellipse cx="0" cy="-26" rx="24" ry="15" fill="${c}"/><circle cx="20" cy="-40" r="10" fill="#7a8494"/><path d="M29 -40l9 3l-9 3z" fill="#e8a23a"/><circle cx="22" cy="-43" r="2" fill="#e86a2a"/><path d="M-22 -28l-20 -4l8 12z" fill="#7a8494"/><path d="M-6 -30q4 -22 22 -26q-4 18 -22 26z" fill="#c8ced8"/><path d="M-4 -12v10M6 -12v10" stroke="#e86a6a" stroke-width="3"/>`;
+const horse=(c='#8a5a2b',m='#3a2414')=>`${SH}<ellipse cx="0" cy="-44" rx="44" ry="20" fill="${c}"/><rect x="-34" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="-16" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="12" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="28" y="-34" width="9" height="34" rx="4" fill="${c}"/><path d="M30 -56l16 -34l20 8l-10 34z" fill="${c}"/><path d="M46 -90l26 6q6 10 -4 14l-18 -2z" fill="${c}"/><path d="M34 -60l10 -30" stroke="${m}" stroke-width="8"/><path d="M-44 -50q-16 8 -10 32" stroke="${m}" stroke-width="7" fill="none"/><circle cx="58" cy="-86" r="2.6" fill="#222"/>`;
+const fish=(c='#ffb020')=>`<path d="M-26 0q26 -24 50 0q-24 24 -50 0z" fill="${c}"/><path d="M-26 0l-16 -14v28z" fill="${c}"/><circle cx="12" cy="-4" r="3" fill="#222"/>${spark(20,-18,5)}`;
+const hummingbird=()=>`<ellipse cx="0" cy="0" rx="16" ry="8" fill="#2fae7a"/><circle cx="14" cy="-6" r="7" fill="#2fae7a"/><path d="M20 -6l20 2l-20 2z" fill="#333"/><path d="M-2 -4q-10 -26 10 -30q4 16 -10 30z" fill="#7fd9b8"/><path d="M-16 0l-12 6l2 -10z" fill="#1f7a5a"/><circle cx="16" cy="-8" r="1.6" fill="#222"/><ellipse cx="6" cy="2" rx="6" ry="4" fill="#e84a6a"/>`;
+const elephant=()=>`${SH}<ellipse cx="0" cy="-46" rx="46" ry="30" fill="#9aa0aa"/><rect x="-34" y="-30" width="14" height="30" rx="6" fill="#9aa0aa"/><rect x="18" y="-30" width="14" height="30" rx="6" fill="#9aa0aa"/><circle cx="44" cy="-62" r="22" fill="#9aa0aa"/><path d="M60 -56q14 20 4 40" stroke="#9aa0aa" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="34" cy="-62" rx="12" ry="16" fill="#878d97"/><circle cx="52" cy="-68" r="2.6" fill="#222"/>`;
+const deer=()=>`${SH}<ellipse cx="0" cy="-40" rx="32" ry="14" fill="#c08a4a"/><rect x="-24" y="-32" width="6" height="32" fill="#a8743a"/><rect x="18" y="-32" width="6" height="32" fill="#a8743a"/><path d="M24 -48l10 -24" stroke="#c08a4a" stroke-width="10"/><circle cx="36" cy="-76" r="9" fill="#c08a4a"/><path d="M32 -84l-6 -14M40 -84l6 -14" stroke="#7a5a2a" stroke-width="3"/>`;
+/* ---------- scenery ---------- */
+const sky=c=>`<rect width="400" height="260" fill="${c}"/>`;
+const ground=(c='#e5c487',y=205)=>`<rect y="${y}" width="400" height="${260-y}" fill="${c}"/>`;
+const sun=`<circle cx="340" cy="46" r="24" fill="#ffd24a"/>`;
+const tree=(c='#4fa05a')=>`<rect x="-4" y="-34" width="8" height="34" fill="#8a5a2b"/><circle cy="-48" r="22" fill="${c}"/><circle cx="-12" cy="-40" r="14" fill="${c}"/><circle cx="12" cy="-40" r="14" fill="${c}"/>`;
+const bigTree=(x,y,s=1.7,c='#2a6a3a')=>`<g transform="translate(${x} ${y}) scale(${s})">${tree(c)}</g>`;
+const cloudS=(x,y,s=1,c='#fff')=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><circle cx="0" cy="0" r="18"/><circle cx="22" cy="-6" r="22"/><circle cx="46" cy="2" r="16"/></g>`;
+const hillB=()=>sky('#bfe6f5')+sun+`<path d="M-20 205Q100 100 220 205z" fill="#8fc56f"/><path d="M180 205Q300 110 430 205z" fill="#7bb862"/>`+ground('#9ccf7a',205);
+const roadB=()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+`<path d="M-10 238q160 -34 420 -8" stroke="#d9c08a" stroke-width="30" fill="none"/>`;
+const nightB=(g='#3a4a3a')=>`<rect width="400" height="260" fill="#1f2a4a"/>${spark(60,40,4,'#fff')}${spark(150,70,3,'#fff')}${spark(300,36,4,'#fff')}${spark(350,90,3,'#fff')}<circle cx="320" cy="50" r="20" fill="#f5eeb8"/>`+ground(g,205);
+const forestB=()=>`<rect width="400" height="260" fill="#2f4a3a"/>`+[40,120,200,280,360].map((x,i)=>`<g transform="translate(${x} ${215-i%2*8}) scale(1.5)">${tree('#2a6a3a')}</g>`).join('')+`<rect y="215" width="400" height="45" fill="#3a5a3a"/>`;
+const gardenB=()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205);
+const roomB=(wall='#f6e3bc',floor='#b8844a')=>`<rect width="400" height="260" fill="${wall}"/><rect y="205" width="400" height="55" fill="${floor}"/>`;
+const winS=(x=36,y=46,c='#bfe6f5')=>`<rect x="${x}" y="${y}" width="76" height="70" fill="${c}" stroke="#8a5a2b" stroke-width="6"/><path d="M${x+38} ${y}v70M${x} ${y+35}h76" stroke="#8a5a2b" stroke-width="4"/>`;
+const tableS=(x,y,w=120)=>`<rect x="${x}" y="${y}" width="${w}" height="14" fill="#c9a77a"/><rect x="${x+10}" y="${y+14}" width="8" height="${205-y-14}" fill="#a8855a"/><rect x="${x+w-18}" y="${y+14}" width="8" height="${205-y-14}" fill="#a8855a"/>`;
+const bedS=(x,y,c='#d6372b',h=16)=>`<g transform="translate(${x} ${y})"><rect width="90" height="16" fill="#8a5a2b"/><rect x="3" y="-14" width="84" height="14" rx="5" fill="${c}"/><rect x="3" y="-20" width="26" height="8" rx="4" fill="#fff"/></g>`;
+const houseS=(x,y=100,w=110,c='#e8c88a',r='#8a5a2b')=>`<g transform="translate(${x} ${y})"><rect y="40" width="${w}" height="68" fill="${c}"/><path d="M-10 42L${w/2} -8L${w+10} 42z" fill="${r}"/><rect x="${w/2-11}" y="68" width="22" height="40" rx="11" fill="#5a3a1a"/><rect x="14" y="58" width="22" height="20" fill="#bfe6f5"/><rect x="${w-36}" y="58" width="22" height="20" fill="#bfe6f5"/></g>`;
+const hutS=(x,y=120,c='#c9a06a')=>`<g transform="translate(${x} ${y})"><rect y="30" width="90" height="56" fill="${c}"/><path d="M-12 32L45 -14L102 32z" fill="#a8843a"/><rect x="34" y="50" width="22" height="36" fill="#5a3a1a"/></g>`;
+const castleB=(sk='#e8d6f2')=>`<rect width="400" height="260" fill="${sk}"/><rect y="205" width="400" height="55" fill="#b89ad0"/><rect x="40" y="60" width="60" height="145" fill="#a88ac0"/><rect x="300" y="60" width="60" height="145" fill="#a88ac0"/><path d="M34 62l36 -40l36 40zM294 62l36 -40l36 40z" fill="#7a5a9a"/><rect x="100" y="110" width="200" height="95" fill="#c8aae0"/><rect x="175" y="140" width="50" height="65" rx="25" fill="#5a3a7a"/>`;
+const hallB=(w='#e8d6f2',f='#b89ad0')=>`<rect width="400" height="260" fill="${w}"/><rect y="205" width="400" height="55" fill="${f}"/><rect x="250" y="40" width="110" height="80" fill="#00000014"/><path d="M40 205V60M90 205V60" stroke="#ffffff88" stroke-width="10"/>`;
+const throne=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-30" y="-100" width="60" height="100" rx="8" fill="#c0392b"/><rect x="-36" y="-50" width="72" height="14" fill="#ffd24a"/><circle cy="-104" r="8" fill="#ffd24a"/></g>`;
+const seaB=()=>sky('#bfe6f5')+sun+`<rect y="170" width="400" height="90" fill="#4a98d8"/><path d="M0 182q20 -8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0" stroke="#bfe6f5" stroke-width="3" fill="none"/>`;
+const shipT=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-70 -20h140l-20 28h-100z" fill="#6a4a2a"/><rect x="-4" y="-90" width="6" height="72" fill="#5a3a1a"/><path d="M2 -88l50 36h-50z" fill="#fff"/><path d="M-4 -80l-40 28h40z" fill="#f4f4f4"/></g>`;
+const riverB=`<path d="M0 195Q100 180 200 197T400 192V260H0z" fill="#5aa8e0"/>`;
+const caveW=()=>`<rect width="400" height="260" fill="#6a5a4a"/><path d="M-10 205Q60 60 200 50Q340 60 410 205z" fill="#3a2a1a"/><rect y="205" width="400" height="55" fill="#5a4a3a"/>`;
+const townB=(sk='#bfe6f5')=>sky(sk)+`<rect x="20" y="110" width="70" height="95" fill="#d8b890"/><path d="M14 112l41 -34l41 34z" fill="#8a5a2b"/><rect x="110" y="96" width="60" height="109" fill="#c9b0a0"/><path d="M104 98l36 -30l36 30z" fill="#6a4a2b"/><rect x="290" y="100" width="80" height="105" fill="#c9a888"/><path d="M284 102l46 -38l46 38z" fill="#7a4a2b"/>`+[[40,130],[130,120],[150,150],[310,130],[345,130]].map(([x,y])=>`<rect x="${x}" y="${y}" width="14" height="16" fill="#bfe6f5"/>`).join('')+ground('#b8b0a0',205);
+const shopB=(w='#fbe3c8')=>`<rect width="400" height="260" fill="${w}"/><rect y="205" width="400" height="55" fill="#a8744a"/><rect x="20" y="70" width="360" height="10" fill="#8a5a2b"/><rect x="20" y="130" width="360" height="10" fill="#8a5a2b"/>`+[40,90,140,190,240,290,340].map((x,i)=>`<rect x="${x}" y="${48-i%2*6}" width="22" height="${22+i%2*6}" rx="3" fill="${['#d6372b','#4a8ad8','#e9a820','#4fa05a'][i%4]}"/><rect x="${x+4}" y="${108-i%3*4}" width="18" height="${22+i%3*4}" rx="3" fill="${['#c75b8a','#1f8a8a','#e8742a'][i%3]}"/>`).join('');
+const marketB=()=>sky('#bfe6f5')+sun+ground('#d8c8a0',205)+stallS(30,205,'#d6372b')+stallS(150,205,'#4a8ad8')+stallS(270,205,'#e9a820');
+const stallS=(x,y,c='#d6372b')=>`<g transform="translate(${x} ${y})"><rect x="0" y="-70" width="6" height="70" fill="#8a5a2b"/><rect x="94" y="-70" width="6" height="70" fill="#8a5a2b"/><path d="M-8 -70h116l-10 -22h-96z" fill="${c}"/><rect x="0" y="-30" width="100" height="30" fill="#c9a77a"/><circle cx="18" cy="-36" r="6" fill="#ff8a2a"/><circle cx="38" cy="-36" r="6" fill="#ffd24a"/><circle cx="58" cy="-36" r="6" fill="#d6372b"/><circle cx="78" cy="-36" r="6" fill="#4fa05a"/></g>`;
+const hrtS=(x,y,s=1,c="#ff5c8a")=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 8C-14 -2 -12 -14 -5 -14Q0 -14 0 -8Q0 -14 5 -14C12 -14 14 -2 0 8z" fill="${c}"/>`;
+const flower=(x,y,c='#ff7aa8',s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-2" y="-30" width="4" height="30" fill="#4fa05a"/>${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-42" rx="6" ry="10" fill="${c}" transform="rotate(${a} 0 -34)"/>`).join('')}<circle cy="-34" r="6" fill="#ffd24a"/></g>`;
+const coin=(x,y,r=9)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffd24a" stroke="#c9a23a" stroke-width="2"/>`;
+const coins=(x,y)=>coin(x,y)+coin(x+16,y+4)+coin(x+8,y-12);
+const bagS=(x,y,s=1,c='#c9a050')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-18 0q-6 -26 4 -34h28q10 8 4 34z" fill="${c}"/><rect x="-10" y="-38" width="20" height="8" fill="#8a6a2a"/></g>`;
+const fireS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-22 0q-8 -40 14 -60q-2 22 10 26q4 -26 18 -40q14 30 2 74z" fill="#ff7a1a"/><path d="M-10 0q-2 -22 10 -30q4 14 12 14q2 8 -4 16z" fill="#ffd24a"/></g>`;
+const smokeS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#8a8a8a" opacity=".75"><circle r="16"/><circle cx="18" cy="-16" r="20"/><circle cx="-6" cy="-36" r="18"/><circle cx="22" cy="-50" r="24"/></g>`;
+const moonS=(x,y,r=40)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f3efc2"/><circle cx="${x-r*.35}" cy="${y-r*.3}" r="${r*.18}" fill="#ddd8a5"/><circle cx="${x+r*.3}" cy="${y+r*.25}" r="${r*.22}" fill="#ddd8a5"/>`;
+const stars=()=>[[30,30],[90,60],[150,24],[210,70],[260,20],[330,64],[370,30],[60,110],[180,120]].map(([x,y])=>spark(x,y,4,'#fff')).join('');
+const spaceB=()=>`<rect width="400" height="260" fill="#0f1438"/>`+stars();
+const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}" font-family="Nunito,sans-serif">${t}</text>`;
+const arrowR=(x,y,c='#c0392b')=>`<path d="M${x} ${y}h40l-10 -10M${x+40} ${y}l-10 10" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+const w74=(f,s=.8,tx=40,ty=76)=>`<g transform="translate(${tx} ${ty}) scale(${s})">${f}</g>`;
+
+/* ---------- exercise widgets ---------- */
+const IC={};
+const icon=n=>svg(80,80,IC[n]||'');
+const Q=(n,p,o,a,why)=>`<div class="q" data-a="${a}" data-why="${esc(why||'')}"><p><b>${n}.</b> ${p}</p><div class="opts">${o.map((x,k)=>`<button data-k="${k}">${x}</button>`).join('')}</div><div class="fb"></div></div>`;
+let SEED=7;const rnd=()=>{SEED=(SEED*9301+49297)%233280;return SEED/233280};
+const shuf=(arr,orig)=>{let a=[...arr],t=0;do{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}t++}while(a.join('')===orig&&a.length>1&&t<20);return a};
+const B=(ans,join,hint)=>{const toks=shuf(ans.split(join),ans.split(join).join(''));return `<div class="build" data-ans="${esc(ans)}" data-join="${join}"><div class="bh">${hint}</div><div class="slots"></div><div class="pool">${toks.map(t=>`<button class="tile">${esc(t)}</button>`).join('')}</div><div class="fb"></div></div>`};
+const EX=(tag,title,ins,body,count)=>`<div class="ex"><h3><span class="tag">${tag}</span>${title}<span class="sc">0 / ${count}</span></h3><p class="ins">${ins}</p>${body}</div>`;
+const T2=['True','False'];
+const mkQ=(items)=>items.map(([p,o,a,w],i)=>Q(i+1,p,o,a,w)).join('');
+const ex=(tag,title,ins,items)=>EX(tag,title,ins,mkQ(items),items.length);
+const rot=(items)=>items.map(([p,o,a,w],i)=>{if(o===T2)return [p,o,a,w];const n=o.length,k=(i*2+1)%n;return [p,o.map((_,j)=>o[(j+k)%n]),(a-k+n)%n,w]});
+const exr=(t,ti,ins,items)=>ex(t,ti,ins,rot(items));
+const mc=(q,right,w1,w2,why)=>[q,[right,w1,w2],0,why];
+const tf=(q,ans,why)=>[q,T2,ans?0:1,why];
+const ch3=(a,b,c,why)=>['',[a,b,c],0,why];
+const ak=(items)=>items.map((r,i)=>(i+1)+' '+(r[1]===T2?T2[r[2]]:r[1][r[2]])).join(' · ');
+const kc=(items)=>rot(items).map((r,i)=>(i+1)+' '+'abc'[r[2]]).join(' · ');
+const pm=n=>{const k=[5,7,3,11].find(k=>{let g=(a,b)=>b?g(b,a%b):a;return g(k,n)===1});return [...Array(n)].map((_,j)=>(j*k+2)%n)};
+const keyOf=(perm)=>perm.map((_,i)=>(i+1)+' '+'abcdefghijkl'[perm.indexOf(i)]).join(' · ');
+const matchEx=(tag,title,qa,perm,ins)=>{
+ const L=qa.map((x,i)=>`<button class="ml s${x[2]||0}" data-w="${i}"><b>${i+1}.</b> ${x[0]}</button>`).join('');
+ const R=perm.map((k,j)=>`<button class="mr" data-w="${k}"><b>${'abcdefghijkl'[j]}.</b> ${qa[k][1]}</button>`).join('');
+ return `<div class="ex mex"><h3><span class="tag">${tag}</span>${title}<span class="sc">0 / ${qa.length}</span></h3><p class="ins">${ins||'Kéo từ câu hỏi bên trái sang câu trả lời đúng bên phải (hoặc bấm câu hỏi rồi bấm đáp án). Bản in: nối bằng bút chì.'}</p><div class="mt"><svg class="lines" aria-hidden="true"></svg><div class="mcol">${L}</div><div class="mcol">${R}</div></div><div class="fb"></div></div>`};
+const IV=(w,vi)=>`${icon(w)}<span>${vi}</span>`;
+const bonusWrap=s=>s.replace('class="ex"','class="ex bonus"');
+const unsc=(tag,items)=>bonusWrap(EX('⭐ '+tag,'Unscramble the word','Bấm các chữ cái theo đúng thứ tự để xếp thành từ.',items.map(([w,vi])=>B(w,'',IV(w,vi))).join(''),items.length));
+const mksent=(tag,sents)=>bonusWrap(EX('⭐ '+tag,'Make the sentence','Bấm các từ theo đúng thứ tự để xếp thành câu.',sents.map((s,i)=>B(s,' ',`<span>${i+1}. Sắp xếp thành câu</span>`)).join(''),sents.length));
+const choose=(tag,items)=>EX('⭐ '+tag,'Choose the correct sentence','Mỗi nhóm chỉ có 1 câu đúng. Chọn câu đúng.',mkQ(items),items.length).replace('class="ex"','class="ex bonus choose"');
+const orderB=(tag,lines)=>bonusWrap(EX('⭐ '+tag,'Put the events in order','Bấm các câu theo đúng thứ tự trong truyện.',lines.map(([t,s])=>B(s,' → ',`<span>${t}</span>`)).join(''),lines.length));
+const hd=(pn,t)=>`<div class="ph"><span class="pn">${pn}</span><h2>${t}</h2></div>`;
+const ep=(title,badge,T,SCs,recall,legend)=>`<div class="ph"><span class="pn">${badge}</span><h2>${title}</h2></div>
+${recall?`<div class="recap"><b>Remember:</b> ${recall}</div>`:''}${legend?`<div class="legend">${legend}</div>`:''}
+<div class="story">${T.map((t,i)=>`<div class="scene">${svg(400,260,SCs[i]())}<div class="tx"><p><span class="num">${t[2]}</span>${t[0]}</p><div class="qq">❓ ${t[1]}</div></div></div>`).join('')}</div>`;
+const epp=(title,badge,T,A,recall,legend,per=3)=>{if(T.length!==A.length)throw new Error(title+': text '+T.length+' vs art '+A.length);const n=Math.ceil(T.length/per),o=[];for(let k=0;k<n;k++){o.push(ep(title,badge+' · '+(k+1)+'/'+n,T.slice(k*per,k*per+per).map((t,j)=>[t[0],t[1],k*per+j+1]),A.slice(k*per,k*per+per),k?null:recall,legend))}return o};
+const coverPage=(art,title,sub,tags)=>`<div class="cover">${svg(400,280,art)}<h1>${title}</h1><div class="sub">${sub}</div><div class="tags">${tags.map(([t,c])=>`<b style="background:${c}">${t}</b>`).join('')}</div><div class="hint">Bấm ▶ để lật trang · chạm 1 lần để ẩn nút</div></div>`;
+
+/* ---------- G8 builder ---------- */
+const G8={};
+const S=w=>`<mark class="sg">${w}</mark>`;
+const IF=w=>`<mark class="g">${w}</mark>`;
+const WL=w=>`<mark class="w">${w}</mark>`;
+G8.ex=(s)=>{
+ const n=s.n,rows=[],mcs=a=>a.map(r=>mc(...r)),PM=pm(s.QA.length);
+ const A=matchEx('A',`Match: questions about ${s.title}`,s.QA,PM);rows.push([n+'A',keyOf(PM)]);
+ let Bx,bi;const b=s.b;
+ if(b.type==='tf'){bi=b.items.map(([q,v,w])=>tf(q,v,w));Bx=exr('B','True or False?','Đúng hay sai? Chọn True hoặc False.',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='who'){bi=mcs(b.items);Bx=exr('B','Who said it?','Ai nói / làm việc này? Chọn nhân vật.',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='odd'){Bx=ex('B','Odd one out','Chọn từ khác loại với ba từ còn lại.',b.items);rows.push([n+'B',b.items.map((r,i)=>(i+1)+' '+r[1][r[2]]).join(' · ')])}
+ else if(b.type==='vocab'){bi=mcs(b.items);Bx=exr('B','Words in a new context','Chọn từ đúng (từ trong truyện, câu mới).',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='why'){bi=mcs(b.items);Bx=exr('B','Why? Think about the story','Vì sao? Chọn lí do đúng.',bi);rows.push([n+'B',ak(bi)])}
+ const gi=mcs(s.g),C=exr('C',s.gt,s.gi,gi);rows.push([n+'C',ak(gi)]);
+ const rv=mcs(s.rv);let D='',E='';
+ if(s.g2){const g2=mcs(s.g2);D=exr('D',s.g2t||s.gt,s.g2i||'Chọn dạng đúng.',g2);rows.push([n+'D',ak(g2)]);E=exr('E',s.rt,s.ri,rv);rows.push([n+'E',ak(rv)])}
+ else{D=exr('D',s.rt,s.ri,rv);rows.push([n+'D',ak(rv)])}
+ const bon=s.bonus.map(([t,d],i)=>{const L='FGH'[i];
+  if(t==='unsc'){rows.push([n+' ⭐'+L,d.map(x=>x[0]).join(' · ')]);return unsc(L,d)}
+  if(t==='sent'){rows.push([n+' ⭐'+L,d.join(' · ')]);return mksent(L,d.map(x=>x.replace(/[.,!?]/g,'')))}
+  if(t==='order'){rows.push([n+' ⭐'+L,d.map(x=>x[1]).join(' / ')]);return orderB(L,d)}
+  const it=d.map(x=>ch3(...x));rows.push([n+' ⭐'+L,kc(it)]);return choose(L,rot(it))}).join('');
+ const t=s.title,N=s.n;
+ const pages=s.g2?[hd(`Story ${N} · ${t} · Exercises 1`,s.h1)+A+Bx,hd(`Story ${N} · ${t} · Exercises 2`,s.h2)+C+D+E,hd(`Story ${N} · ${t} · ⭐ Bonus`,'Làm một mình khi xong sớm')+bon]
+  :[hd(`Story ${N} · ${t} · Exercises`,s.h1)+A+Bx+C+D,hd(`Story ${N} · ${t} · ⭐ Bonus`,'Làm một mình khi xong sớm')+bon];
+ return {pages,rows};
+};
+G8.gram=(s)=>`<div class="ph"><span class="pn">Grammar · Story ${s.n}</span><h2>${s.h}</h2></div>
+<div class="gr"><div class="gc g"><div class="tg">${s.gh}</div><h3>${s.gt}</h3><ul>${s.gl.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div class="gc w"><div class="tg">${s.wh}</div><h3>${s.wt}</h3><ul>${s.wl.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+${s.extra||''}<div class="rule">${s.rule}</div>
+<div class="recap"><b>Look back at the story:</b> ${s.recap}</div>
+<div class="recall"><b>Again:</b> ${s.recall}</div>`;
+G8.reading=(r,unit)=>{
+ const tfI=r.tf.map(([q,v,w])=>tf(q,v,w)),qI=r.q.map(x=>mc(...x));
+ const page=hd(`Unit ${unit} · Reading`,r.title)+`<div class="read"><div>${r.paras.map(p=>`<p>${p}</p>`).join('')}<div class="gl"><b>Glossary:</b> ${r.gloss}</div></div><div>${svg(400,260,r.art)}<div class="fact">💡 ${r.fact}</div></div></div>`+
+  exr('R1','True or False?','Đọc bài rồi chọn True hoặc False.',tfI)+exr('R2','Read and choose','Chọn câu trả lời đúng theo bài đọc.',qI);
+ return {page,rows:[['Reading R1',ak(tfI)],['Reading R2',ak(rot(qI))]]};
+};
+G8.words=(s)=>`<div class="ph"><span class="pn">Unit ${s.unit} · Today</span><h2>Key sentences and new words</h2></div>
+<div class="keys">${s.keys.map(([c,use,big,eg])=>`<div class="key ${c}"><div class="use">${use}</div><div class="big">${big}</div><div class="eg">${eg}</div></div>`).join('')}</div>
+<div class="words">${s.voc.map(([w,v,st])=>`<div class="word">${icon(w)}<b>${w}</b><span>${v}</span><i class="stg">${st==='123'?'★ in all 3 stories':'Story '+st}</i></div>`).join('')}</div>
+<div class="recall"><b>Again:</b> ${s.again}</div>
+<div class="sgk"><b>Từ SGK Unit ${s.unit} – ${s.topic} (gạch chân xanh trong truyện):</b> ${s.sgk.map(([w,v])=>`<b>${w}</b> ${v}`).join(' · ')}<br><b>Ôn từ unit trước:</b> ${s.prev}</div>
+<div class="saying"><b>Bài học cuối mỗi truyện:</b> ${s.morals.map(([e,v])=>`<b>${e}</b> = ${v}`).join(' · ')}</div>`;
+G8.teacher=(rows,sess,rot)=>`<div class="ph"><span class="pn">Teacher only</span><h2>Trang giáo viên</h2></div><div class="tc"><h3>Đáp án</h3><table>${rows.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>
+<h3>Các buổi của unit (90 phút / buổi)</h3><table>${sess.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>
+<h3>Xoay tua và ghi chú</h3><p>${rot}</p></div>`;
+/* assemble a whole unit */
+G8.unit=(U)=>{
+ const P=[],NM=[],CL=[];const add=(h,nm,cl='')=>{P.push(h);NM.push(nm);CL.push(cl)};
+ add(U.cover,'Bìa');add(G8.words(U.wordsSpec),'Từ mới','zs');
+ const rows=[];
+ U.stories.forEach((st,k)=>{
+  const pages=epp(st.title,`Story ${k+1}`+(k?' · Short story':''),st.T,st.A,st.recall,U.legend);
+  pages.forEach((p,i)=>add(p+(i===pages.length-1?`<div class="moral">💡 ${st.moral}</div>`:''),`Truyện ${k+1} (${i+1}/${pages.length})`));
+  add(typeof st.gram==='string'?st.gram:G8.gram(st.gram),`Ngữ pháp ${k+1}`);
+  const X=st.ex.pages?st.ex:G8.ex(st.ex);X.pages.forEach((p,i)=>add(p,i===X.pages.length-1?`Bài ⭐ truyện ${k+1}`:`Bài tập truyện ${k+1}`,'zx'));rows.push(...X.rows);
+ });
+ const R=G8.reading(U.reading,U.unit);add(R.page,'Bài đọc thông tin','zx');rows.push(...R.rows);
+ if(U.plus)U.plus.forEach((q,i)=>{const it=q.items.map(r=>mc(...r));add(G8.gram(Object.assign({n:'+'},q.gram)).replace('Grammar · Story +','Grammar plus').replace('Look back at the story:','Example:'),'Ngữ pháp thêm');add(hd(`Unit ${U.unit} · Grammar plus`,q.title)+exr('P'+(i+1),q.title,q.ins,it),'Bài tập thêm','zx');rows.push(['Plus '+(i+1),ak(it)])});
+ add(U.chant,'Chant');
+ const QR=U.review,PMR=pm(QR.length);
+ add(hd(`Unit ${U.unit} · Review`,'All 3 stories')+matchEx('★','Match: all 3 stories',QR,PMR,'Kéo từ câu hỏi bên trái sang đáp án đúng bên phải. Màu viền = truyện 1, 2, 3.')+EX('★','Put the stories in order','Bấm các câu theo đúng thứ tự của truyện.',U.order.map(([t,s])=>B(s,' → ',`<span>${t}</span>`)).join(''),U.order.length),'Ôn cả unit','zx');
+ rows.push(['Review ★',keyOf(PMR)],['Order',U.order.map(x=>x[1]).join(' / ')]);
+ add(G8.teacher(rows,U.sessions,U.rotNote),'Giáo viên');
+ return {P,NM,CL};
+};
+
+/* lớp 9 shared helpers */
+const eye=(x,y,r=2.4)=>`<circle cx="${x}" cy="${y}" r="${r+1.2}" fill="#fff"/><circle cx="${x+.4}" cy="${y}" r="${r*.6}" fill="#1d1410"/>`;
+const P=(x,f,s=1,fl)=>G(x,246,s,f,fl);
+const ship2=(x,y,s=1,c='#6a4a2a')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-60 0h120l-18 26h-84z" fill="${c}"/><rect x="-4" y="-70" width="6" height="70" fill="#5a3a1a"/><path d="M2 -66l40 30h-40z" fill="#f4f0e6"/><path d="M-4 -60l-36 26h36z" fill="#e8e0d0"/></g>`;
+const rockS=(x,y,s=1,c='#6a6a6a')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M-40 0l14 -30l20 -10l22 14l24 26z" fill="${c}"/>`;
+const lighthouse=(x,y=60,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-16 0h32l10 140h-52z" fill="#f4f4f4"/><path d="M-13 40h26l3 30h-32zM-9 100h18" fill="#c0392b"/><rect x="-14" y="-24" width="28" height="24" fill="#ffd24a"/><path d="M-18 -24l18 -16l18 16z" fill="#2a2a2a"/></g>`;
+const stormS=()=>`<rect width="400" height="260" fill="#3a4258"/><rect y="170" width="400" height="90" fill="#2a4a6a"/>`+[0,60,120,180,240,300,360].map(x=>`<path d="M${x} 180q15 -16 30 0t30 0" stroke="#bcd" stroke-width="3" fill="none"/>`).join('')+[30,110,190,270,350].map(x=>`<path d="M${x} 20l-10 50" stroke="#9ab" stroke-width="2"/>`).join('');
+const leafS=(x,y,s=1,c='#4a8a3a')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0q14 -14 0 -30q-14 16 0 30z" fill="${c}"/>`;
+const wallIvy=(n)=>`<rect width="400" height="260" fill="#b8a48a"/>`+[...Array(8)].map((_,i)=>`<rect x="${i*50}" y="0" width="48" height="260" fill="none" stroke="#a08a70"/>`).join('')+`<path d="M200 260q-40 -80 10 -150q40 -60 -10 -100" stroke="#5a4a2a" stroke-width="4" fill="none"/>`+[[180,200],[225,170],[190,140],[220,110],[195,80],[215,50],[200,30]].slice(0,n).map(([x,y])=>leafS(x,y,1.1)).join('');
+const bookS=(x,y,c='#2a5db0',s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-14" y="-18" width="28" height="22" rx="2" fill="${c}"/><path d="M0 -18v22" stroke="#fff" stroke-width="2"/></g>`;
+const potS=(x,y,s=1,c='#b8642a')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M-12 0q-14 -18 -4 -34h32q10 16 -4 34z" fill="${c}"/>`;
+const bottleS=(x,y,s=1,c='#5aa86a')=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-8" y="-24" width="16" height="24" rx="4" fill="${c}"/><rect x="-3" y="-32" width="6" height="9" fill="${c}"/></g>`;
+const bulbS=(x,y,s=1,on=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cy="-14" r="14" fill="${on?'#ffe46a':'#ddd'}"/><rect x="-6" y="-2" width="12" height="10" fill="#888"/>${on?spark(0,-14,22,'#fff3a0'):''}</g>`;
+const phoneOld=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-14" y="-40" width="28" height="40" fill="#5a3a1a"/><circle cy="-30" r="7" fill="#222"/><rect x="-4" y="-56" width="8" height="18" fill="#222"/></g>`;
+const broomS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0v-70" stroke="#8a5a2b" stroke-width="5"/><path d="M-12 0l4 24h16l4 -24z" fill="#d8b04a"/></g>`;
+const bucketS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 -24h28l-4 24h-20z" fill="#8a8a9a"/><path d="M-14 -24q14 -16 28 0" stroke="#555" stroke-width="2" fill="none"/></g>`;
+const iceB=()=>`<rect width="400" height="260" fill="#cfe6f8"/><rect y="200" width="400" height="60" fill="#f4fbff"/>`+[[60,200,40],[150,200,30],[300,200,50]].map(([x,y,h])=>`<path d="M${x-30} ${y}l30 -${h*2}l30 ${h*2}z" fill="#e4f2fc"/>`).join('');
+const palaceIce=()=>iceB()+`<path d="M120 200v-90l20 -30l20 30v-20l40 -50l40 50v20l20 -30l20 30v90z" fill="#bfe0f6" stroke="#8ab8d8"/>`;
+const shellS=(x,y,s=1)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0l-16 -20q16 -14 32 0z" fill="#f4c0a0"/>`;
+const turtle=(s=1)=>`<g transform="scale(${s})"><ellipse rx="34" ry="20" cy="-20" fill="#4a8a5a"/><circle cx="36" cy="-24" r="10" fill="#6aaa6a"/>${eye(39,-26,1.6)}<ellipse cx="-24" cy="-4" rx="10" ry="5" fill="#6aaa6a"/><ellipse cx="22" cy="-4" rx="10" ry="5" fill="#6aaa6a"/></g>`;
+const boxS=(x,y,s=1,c='#8a5a2b')=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-26" y="-34" width="52" height="34" fill="${c}"/><rect x="-28" y="-40" width="56" height="10" fill="#6a3a1a"/><circle cy="-18" r="4" fill="#ffd24a"/></g>`;
+const mtB=(c='#8a9aa8')=>sky('#bfe6f5')+`<path d="M0 205l90 -130l70 80l80 -120l90 110l70 -60v120z" fill="${c}"/>`+ground('#9ccf7a',205);
+const volcB=()=>sky('#e8b080')+`<path d="M60 205l110 -130h60l110 130z" fill="#6a4a3a"/><path d="M170 75q30 -40 60 0" fill="#e8542a"/>`+smokeS(200,50,1)+ground('#8a6a4a',205);
+const caveIn=(c='#3a3030')=>`<rect width="400" height="260" fill="${c}"/><path d="M0 0h400v40q-200 40 -400 0z" fill="#2a2020"/>`+[[60,40],[140,50],[260,45],[340,38]].map(([x,h])=>`<path d="M${x-10} 30l10 ${h}l10 -${h}z" fill="#5a4a40"/>`).join('')+`<rect y="205" width="400" height="55" fill="#4a3a30"/>`;
+const ufall=()=>sky('#bfe6f5')+`<rect x="0" y="80" width="400" height="40" fill="#5aa8e0"/><rect x="0" y="120" width="400" height="140" fill="#cfe8f4"/>`+[...Array(12)].map((_,i)=>`<path d="M${i*34} 120v140" stroke="#9ad0ec" stroke-width="6"/>`).join('');
+const barrel=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-20" y="-44" width="40" height="44" rx="10" fill="#9a6a3a"/><path d="M-20 -32h40M-20 -12h40" stroke="#5a3a1a" stroke-width="3"/></g>`;
+const goose=(s=1,c='#f4f4f4')=>`<g transform="scale(${s})"><ellipse cy="-20" rx="26" ry="16" fill="${c}"/><path d="M18 -26q14 -30 4 -40" stroke="${c}" stroke-width="9" fill="none"/><circle cx="22" cy="-66" r="7" fill="${c}"/>${eye(24,-68,1.4)}<path d="M28 -66l10 3l-10 3z" fill="#e8a020"/></g>`;
+const boatS=(x,y,s=1,c='#8a5a2b')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-50 0h100l-14 18h-72z" fill="${c}"/></g>`;
+const trainS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-70" y="-40" width="60" height="40" fill="#2a2a3a"/><rect x="-10" y="-30" width="60" height="30" fill="#c0392b"/><rect x="50" y="-30" width="50" height="30" fill="#2a5db0"/><circle cx="-50" cy="4" r="8"/><circle cx="20" cy="4" r="8"/><circle cx="75" cy="4" r="8"/>${smokeS(-60,-50,.6)}</g>`;
+const globeS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle r="30" fill="#4a98d8"/><path d="M-20 -14q10 -8 18 0q4 10 -6 16q-12 0 -12 -16zM8 6q12 -6 16 6q-6 12 -16 6z" fill="#5ab84a"/></g>`;
+const dictS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-24" y="-40" width="48" height="40" fill="#7a2a2a"/><rect x="-20" y="-36" width="40" height="4" fill="#ffd24a"/><text y="-14" text-anchor="middle" font-size="9" fill="#ffd24a" font-weight="800">A–Z</text></g>`;
+const pumpS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-10" y="-60" width="20" height="60" fill="#5a5a6a"/><path d="M-10 -50h-24v8" stroke="#5a5a6a" stroke-width="6" fill="none"/><path d="M10 -56l24 -14" stroke="#5a5a6a" stroke-width="5"/></g>`;
+const subB=()=>`<rect width="400" height="260" fill="#0f3a5a"/>`+[...Array(14)].map((_,i)=>`<circle cx="${(i*67)%400}" cy="${(i*41)%240}" r="3" fill="#5a9ac8"/>`).join('')+`<path d="M0 230q60 -20 120 0t120 0t160 -10v40h-400z" fill="#c8b070"/>`;
+const nautilus=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="110" ry="24" fill="#4a5a6a"/><rect x="-20" y="-40" width="40" height="20" rx="6" fill="#4a5a6a"/>${[-60,-20,20,60].map(x=>`<circle cx="${x}" cy="0" r="7" fill="#ffe46a"/>`).join('')}<path d="M110 0l20 -14v28z" fill="#3a4a5a"/></g>`;
+const octo=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${[-30,-15,0,15,30].map(d=>`<path d="M${d} 0q${d/2} 30 ${d} 50" stroke="#a84a7a" stroke-width="8" fill="none"/>`).join('')}<ellipse cy="-14" rx="32" ry="28" fill="#c85a8a"/>${eye(-10,-16,3)}${eye(10,-16,3)}</g>`;
+const columns=()=>sky('#bfe6f5')+sun+ground('#e5d4a7',205)+[70,140,260,330].map(x=>`<rect x="${x-10}" y="90" width="20" height="115" fill="#f4f0e6"/>`).join('')+`<rect x="50" y="80" width="300" height="14" fill="#f4f0e6"/><path d="M50 80l150 -40l150 40z" fill="#e8e0d0"/>`;
+const desk=(x,y=205)=>`<rect x="${x}" y="${y-60}" width="120" height="10" fill="#8a5a2b"/><rect x="${x+8}" y="${y-50}" width="8" height="50" fill="#6a3a1a"/><rect x="${x+104}" y="${y-50}" width="8" height="50" fill="#6a3a1a"/>`;
+const feather=(x,y,s=1,c='#e8e0c0')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0q-10 -30 6 -60q10 30 -6 60z" fill="${c}"/>`;
+const lab=()=>roomB('#e4eaf0','#8a8a9a')+desk(130)+[150,180,210].map((x,i)=>bottleS(x,145,1,['#5aa86a','#5ab8e8','#c75b8a'][i])).join('');
+/* auto teacher sessions */
+const SESS=(t,gr,rd,say)=>[['Buổi 1',`${t[0]} → ${gr[0]} → bài tập.`],['Buổi 2',`Gọi nhớ truyện 1. ${t[1]} → ${gr[1]} → bài tập.`],['Buổi 3',`Gọi nhớ truyện 1–2. ${t[2]} → ${gr[2]} → bài tập.`],['Buổi 4',`Bài đọc ${rd} + R1, R2. Chant và hỏi đáp.`],['Buổi 5','Review cả unit.'],['90 phút','0–5 gọi nhớ · 5–45 đọc truyện · 45–80 bài tập · 80–90 ⭐.'],['Ôn giãn cách',say]];
+const CHANT=(title,lines,qa,think)=>`<div class="ph"><span class="pn">Chant</span><h2>${title}</h2></div><div class="chant">${lines.map(l=>`<p>${l}</p>`).join('')}</div><div class="two"><div class="card"><h3>🎭 Ask and answer</h3><ol>${qa.map(x=>`<li>${x}</li>`).join('')}</ol></div><div class="card"><h3>💬 Think and say</h3><ol>${think.map(x=>`<li>${x}</li>`).join('')}</ol></div></div>`;
+const rat=()=>`<ellipse rx="16" ry="3" fill="#0002"/><path d="M-18 -8q-20 0 -24 -14" stroke="#c88" stroke-width="2" fill="none"/><ellipse cy="-10" rx="20" ry="10" fill="#6a6a6a"/><circle cx="18" cy="-14" r="8" fill="#6a6a6a"/><circle cx="14" cy="-22" r="4" fill="#8a8a8a"/>${eye(21,-16,1.4)}`;
+const bowlS=(x,y)=>`<path d="M${x-14} ${y}h28q0 14 -14 14q-14 0 -14 -14z" fill="#d8d0c0"/>`;
+const lantern=(x,y)=>`<rect x="${x-8}" y="${y-18}" width="16" height="20" fill="#ffd24a" stroke="#555" stroke-width="2"/>`;
+const desert=()=>sky('#f8e0b0')+sun+`<path d="M0 205q100 -50 200 0t200 0v55h-400z" fill="#e8c070"/>`+ground('#e5c487',225);
+const camel=(s=1)=>`<g transform="scale(${s})"><ellipse cy="-50" rx="40" ry="18" fill="#c9a060"/><ellipse cx="-8" cy="-66" rx="16" ry="12" fill="#c9a060"/><path d="M36 -56q14 -30 20 -36" stroke="#c9a060" stroke-width="10"/><circle cx="58" cy="-94" r="8" fill="#c9a060"/>${[-28,-12,14,28].map(x=>`<rect x="${x}" y="-36" width="6" height="36" fill="#b8904a"/>`).join('')}</g>`;
+
+// TITLE: Lớp 9 · Unit 5B – The Passive (Sadako and the Paper Cranes · Tutankhamun’s Tomb · The Returned Sword)
+/* ===== art ===== */
+const sadako=(c='#e86a8a')=>kidG(c,'#1a1a1a');
+const sMom=()=>woman('#6a7a9a','#1a1a1a');
+const chizuko=()=>kidG('#ffb020','#1a1a1a');
+const crane=(x,y,s=1,c='#ffd24a')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-24 -2l16 -4l8 -20l8 20l16 4l-16 6h-16z" fill="${c}" stroke="#0003"/><path d="M8 -4l14 -16l2 6" fill="${c}" stroke="#0003"/><path d="M-8 -4l-14 -12" stroke="#0003" fill="none"/></g>`;
+const cranesHang=(n=6,y0=0)=>[...Array(n)].map((_,i)=>{const x=30+i*(340/(n-1||1)),h=30+((i*37)%50);return `<path d="M${x} ${y0}v${h}" stroke="#888" stroke-width="1.5"/>`+crane(x,y0+h+10,.8,['#ffd24a','#e8402a','#3a8ad8','#3ab84a','#c04ad8','#ff8a2a'][i%6])}).join('');
+const dome=()=>sky('#d8c8b8')+ground('#a89888',205)+`<rect x="140" y="120" width="120" height="85" fill="#b8a898"/>`+[155,185,215,240].map(x=>`<rect x="${x}" y="140" width="14" height="22" fill="#6a5a4a"/>`).join('')+`<path d="M170 120q30 -56 60 0" fill="none" stroke="#5a4a3a" stroke-width="5"/>`+[180,200,220].map(x=>`<path d="M${x} 120q${(200-x)/3} -40 ${200-x} -54" stroke="#5a4a3a" stroke-width="3" fill="none"/>`).join('');
+const ruinCity=()=>sky('#c8a888')+`<circle cx="200" cy="70" r="60" fill="#e8d0b0" opacity=".7"/>`+ground('#8a7a6a',205)+[[30,40],[90,70],[260,30],[320,60]].map(([x,h])=>`<path d="M${x} 205v-${h}l20 10l14 -6v${h-4}z" fill="#5a4a4a"/>`).join('');
+const school=()=>sky('#bfe6f5')+ground('#c8b080',205)+`<rect x="60" y="80" width="280" height="125" fill="#f0e0c0"/><path d="M50 80l150 -40l150 40z" fill="#8a3a2a"/>`+[90,160,230,290].map(x=>`<rect x="${x}" y="110" width="30" height="30" fill="#bfe6f5" stroke="#8a5a2b" stroke-width="3"/>`).join('');
+const track=()=>sky('#bfe6f5')+`<rect y="170" width="400" height="90" fill="#c8643a"/>`+[190,215,240].map(y=>`<path d="M0 ${y}h400" stroke="#fff" stroke-width="2"/>`).join('');
+const ward=()=>roomB('#eef4f6','#c8d0d4')+winS(300,40,'#cfe8f5')+bedS(110,205,'#f4f4f4');
+const peaceStatue=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-50" y="-10" width="100" height="10" fill="#8a8a8a"/><path d="M-36 -10v-90q36 -50 72 0v90h-12v-86q-24 -34 -48 0v86z" fill="#9aa0a8"/><g transform="translate(0 -140) scale(.7)">${woman('#c9a02a','#c9a02a','#c9a02a')}</g>${crane(0,-215,1.2,'#ffd24a')}</g>`;
+const parkB=()=>sky('#bfe6f5')+ground('#9ccf7a',205)+[40,360].map(x=>G(x,205,1,tree())).join('');
+const carter=()=>man('#e8dcc0','<path d="M-24 -104h48l-10 -14h-28z" fill="#8a6a3a"/>','#3a2a1a')+`<path d="M-8 -86q8 4 16 0" stroke="#3a2a1a" stroke-width="3" fill="none"/>`;
+const lord=()=>man('#3a3a4a','<path d="M-14 -104h28v-22h-28z" fill="#1a1a1a"/><rect x="-20" y="-106" width="40" height="4" fill="#1a1a1a"/>','#8a7a6a');
+const lady=()=>woman('#6a8aa8','#a87a4a');
+const boyE=()=>kidB('#f4f0e6','#1a1a1a');
+const workerE=()=>man('#f4f0e6','<path d="M-18 -104q18 -12 36 0z" fill="#f4f4f4"/>','#1a1a1a');
+const valley=()=>sky('#f8e0b0')+`<path d="M0 120l80 -40l60 30l70 -50l90 40l100 -20v125h-400z" fill="#d8a868"/>`+ground('#e5c487',205)+[[90,150],[250,140]].map(([x,y])=>`<rect x="${x}" y="${y}" width="22" height="30" fill="#3a2a1a"/>`).join('');
+const hut=()=>`<rect x="290" y="150" width="80" height="55" fill="#c9a06a"/><path d="M284 150h92l-10 -16h-72z" fill="#8a6a3a"/>`;
+const stairsD=()=>`<path d="M130 205h140l-20 50h-100z" fill="#7a5a3a"/>`+[0,1,2,3].map(i=>`<path d="M${136+i*5} ${212+i*11}h${128-i*10}" stroke="#4a3a2a" stroke-width="3"/>`).join('');
+const sealDoor=()=>caveIn('#8a6a4a')+`<rect x="130" y="50" width="140" height="155" fill="#c8a878"/>`+[[170,100],[230,100],[200,150]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="16" ry="12" fill="#a8483a"/>`).join('');
+const candleS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-4" y="-24" width="8" height="24" fill="#f4f0d0"/><path d="M0 -24q-6 -10 0 -20q6 10 0 20z" fill="#ffb020"/><circle cy="-32" r="16" fill="#ffd24a" opacity=".3"/></g>`;
+const goldRoom=()=>caveIn('#4a3a2a')+[[60,200],[120,190],[280,195],[340,200]].map(([x,y])=>`<rect x="${x-20}" y="${y-40}" width="40" height="40" fill="#e8b83a" stroke="#a87a1a" stroke-width="3"/>`).join('')+`<path d="M180 205v-60h50v60" fill="none" stroke="#e8b83a" stroke-width="6"/>`+spark(150,120)+spark(250,110)+spark(320,140);
+const maskS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-40 -60q0 -40 40 -40q40 0 40 40v40q-10 30 -40 40q-30 -10 -40 -40z" fill="#e8b83a"/>${[-50,-38,-26].map(y=>`<path d="M-40 ${y}h-12M40 ${y}h12" stroke="#2a5db0" stroke-width="6"/>`).join('')}<path d="M-50 -64v60M50 -64v60" stroke="#e8b83a" stroke-width="14"/>${[-56,-44,-32,-20].map(y=>`<path d="M-50 ${y}h-8M50 ${y}h8" stroke="#2a5db0" stroke-width="5"/>`).join('')}<ellipse cx="-16" cy="-50" rx="9" ry="5" fill="#fff"/><ellipse cx="16" cy="-50" rx="9" ry="5" fill="#fff"/><circle cx="-16" cy="-50" r="3.5" fill="#1d1410"/><circle cx="16" cy="-50" r="3.5" fill="#1d1410"/><path d="M-10 0q10 -6 20 0" stroke="#a87a1a" stroke-width="3" fill="none"/><rect x="-6" y="16" width="12" height="18" fill="#2a5db0"/></g>`;
+const museumB=()=>roomB('#f2ece0','#c8b8a0')+`<rect x="140" y="120" width="120" height="85" fill="none" stroke="#9ab" stroke-width="4"/>`+maskS(200,190,.8);
+const newsP=(x,y,s=1,t='CURSE!')=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-44" y="-56" width="88" height="70" fill="#f4f0e6" stroke="#888"/><text x="0" y="-34" font-size="15" font-weight="800" text-anchor="middle" fill="#1a1a1a">${t}</text>${[-18,-8,2].map(y=>`<path d="M-34 ${y}h68" stroke="#aaa" stroke-width="3"/>`).join('')}</g>`;
+const leLoi=(c='#8a2a1a')=>man(c,'<path d="M-20 -104h40l-6 -10h-28z" fill="#1a1a1a"/>','#1a1a1a')+beard('#1a1a1a',12);
+const kingLL=()=>emperor('#c9a02a');
+const fisher=()=>man('#5a6a7a','<path d="M-30 -102l30 -20l30 20z" fill="#e8d08a"/>','#1a1a1a');
+const soldierV=(c='#7a3a2a')=>man(c,'<path d="M-18 -104q18 -14 36 0z" fill="#3a2a1a"/>','#1a1a1a');
+const enemyS=()=>man('#3a4a6a','<path d="M-18 -104q18 -20 36 0z" fill="#c0392b"/>','#1a1a1a');
+const swordS=(x,y,s=1,r=0,hilt=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M-3 -10v-70l3 -8l3 8v70z" fill="#d8e0e8" stroke="#8a9aa8"/>${hilt?`<rect x="-14" y="-12" width="28" height="6" fill="#c9a02a"/><rect x="-3" y="-6" width="6" height="22" fill="#7a3a1a"/><circle cy="18" r="4" fill="#c0392b"/>`:''}</g>`;
+const riverN=(night)=>(night?sky('#2a3150')+moonS(330,50,22):sky('#bfe6f5'))+`<rect y="170" width="400" height="90" fill="${night?'#2a4a6a':'#4a98d8'}"/>`+`<path d="M0 170q100 -14 200 0t200 0" fill="#3a7a3a"/>`;
+const netS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-36 0q36 34 72 0" fill="#c8b08a55" stroke="#8a6a3a" stroke-width="2"/>${[-24,-12,0,12,24].map(x=>`<path d="M${x} 0l${x/3} 22" stroke="#8a6a3a"/>`).join('')}</g>`;
+const banyan=()=>forestB()+`<rect x="160" y="60" width="80" height="145" fill="#6a4a2a"/>`+[170,190,210,230].map(x=>`<path d="M${x} 90v115" stroke="#5a3a1a" stroke-width="3"/>`).join('')+`<circle cx="200" cy="50" r="90" fill="#2a6a3a"/>`;
+const lakeB=()=>sky('#d8eef8')+`<rect y="150" width="400" height="110" fill="#5a9a8a"/>`+[30,370].map(x=>G(x,150,1.2,tree('#3a8a4a'))).join('')+`<rect x="290" y="110" width="30" height="40" fill="#b8a888"/><path d="M286 110h38l-19 -16z" fill="#8a6a4a"/><rect x="296" y="120" width="8" height="10" fill="#5a4a3a"/>`;
+const goldTurtle=(x,y,s=1)=>G(x,y,s,`<g transform="scale(1.6)">${turtle(1).replace(/#4a8a5a/g,'#c9a02a').replace(/#6aaa6a/g,'#e8c84a')}</g>`);
+const pyramid=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-80 0l80 -90l80 90z" fill="#e0b870"/><path d="M0 -90l80 90h-30z" fill="#c89850"/></g>`;
+/* Story 1 (15) */
+const A1=[
+ ()=>sky('#f8e8d0')+ground('#c8b080',205)+houseS(270,110)+P(130,sMom(),1)+P(180,sadako(),.7)+cap('Hiroshima, Japan.'),
+ ()=>ruinCity()+cap('6 August 1945.','#2a2140'),
+ ()=>ruinCity()+P(170,sMom(),1)+G(195,190,.5,sadako())+cap('Sadako was not hurt.'),
+ ()=>track()+P(120,sadako(),1)+P(200,kidG('#3a8ad8','#1a1a1a'),1)+P(280,kidB('#3ab84a','#1a1a1a'),1)+cap('She was chosen for the relay team.'),
+ ()=>track()+P(170,sadako(),1)+qm(200,110,'?','#c0392b',34)+cap('Sometimes she felt dizzy.'),
+ ()=>ward()+G(155,195,.55,`<g transform="rotate(-90)">${sadako()}</g>`)+P(290,man('#f4f4f4','','#1a1a1a'),1,true)+cap('She was taken to hospital.'),
+ ()=>ward()+G(150,190,.8,sadako())+P(270,chizuko(),1,true)+crane(230,120,1.4)+cap('A crane of gold paper.'),
+ ()=>ward()+G(150,190,.8,sadako())+[...Array(5)].map((_,i)=>crane(220+i*28,150-(i%2)*20,.7,['#e8402a','#3a8ad8','#3ab84a','#c04ad8','#ff8a2a'][i])).join('')+cap('Cranes from any paper.'),
+ ()=>ward()+cranesHang(8)+G(150,190,.8,sadako())+cap('More cranes every day.'),
+ ()=>ward()+G(150,190,.8,sadako())+crane(260,130,1.3,'#f4f4f4')+say(260,70,'Peace','#3a8ad8')+cap('A crane with “Peace” on its wings.'),
+ ()=>ward()+cranesHang(10)+G(150,190,.8,sadako())+P(290,sMom(),1,true)+say(290,80,'Why so many?','#6a7a9a')+cap('“Every crane is a little hope.”'),
+ ()=>ward()+cranesHang(12)+cap('More than a thousand cranes.','#2a2140'),
+ ()=>school()+[110,170,230,290].map((x,i)=>P(x,i%2?kidB(['#3a8ad8','#3ab84a'][i%2],'#1a1a1a'):kidG(['#ffb020','#c04ad8'][i%2],'#1a1a1a'),.9)).join('')+coins(200,215)+cap('Money was collected.'),
+ ()=>parkB()+peaceStatue(200,215,1)+cap('The Children’s Peace Statue, 1958.'),
+ ()=>parkB()+peaceStatue(200,215,1)+[60,100,300,340].map(x=>crane(x,195,.8,['#e8402a','#3a8ad8','#3ab84a','#ffd24a'][x%4])).join('')+P(110,kidB('#3a8ad8'),.8)+P(300,kidG('#ff8a2a'),.8,true)+cap('Paper cranes from all over the world.')
+];
+const ST1=[
+ [`Sadako Sasaki ${IF('was born')} in Hiroshima, Japan, in 1943. She was a happy, cheerful girl, and she loved running more than anything. Her family called her “the girl with wings on her feet”.`,`Where was Sadako born?`],
+ [`On 6 August 1945, when Sadako was two, an atomic bomb ${IF('was dropped')} on Hiroshima. Most of the city ${IF('was destroyed')} in a few seconds. Tens of thousands of people ${IF('were killed')} that day.`,`What happened on 6 August 1945?`],
+ [`Sadako’s house was about two kilometres away. She ${IF('was thrown')} out of the house by the blast. Her mother ran to find her. Amazingly, Sadako ${IF('was not hurt')}. Her mother carried her away from the fires.`,`Was Sadako hurt?`],
+ [`Ten years passed. The city ${IF('was rebuilt')}, and Sadako grew up. At twelve, she was the fastest runner in her class, so she ${IF('was chosen')} for the school relay team. “We’re going to win!” she told her friends.`,`What was Sadako chosen for?`],
+ [`They won the race! But during training, Sadako sometimes felt dizzy. She didn’t tell anyone. “It’s nothing,” she thought. “I’m just tired.” She wanted to run in an even bigger race next year.`,`How did Sadako sometimes feel?`],
+ [`One day in February 1955, she fell down at school and couldn’t get up. She ${IF('was taken')} to hospital. The doctors looked worried. Sadako had leukaemia, a serious blood illness. The illness ${IF('was caused')} by the bomb.`,`What caused Sadako’s illness?`],
+ [`Her best friend Chizuko came to visit. She folded a piece of gold paper into a crane. “There is an old story,” she said. “A wish ${IF('is given')} to anyone who folds a thousand paper cranes.”`,`What did Chizuko make for Sadako?`],
+ [`Sadako’s wish was simple: “I want to get better and run again.” She started folding at once. Her cranes ${IF('were made')} from any paper she could find: medicine papers, gift papers, even old letters.`,`What were her cranes made from?`],
+ [`Every day, more cranes ${IF('were hung')} from the ceiling on strings. They moved gently when the window was open. “Three hundred… four hundred…” she counted. Each one ${IF('was folded')} slowly and carefully.`,`Where were the cranes hung?`],
+ [`A little boy called Kenji was in the hospital too. He was only nine. One morning his bed was empty, and Sadako cried. Then she folded a crane and wrote “Peace” on its wings.`,`What did Sadako write on the crane’s wings?`],
+ [`Sadako got weaker, but she never stopped folding. “Why are you working so hard?” asked her mother. “Every crane is a little hope,” Sadako answered. Her fingers were tired, but her heart was strong.`,`What did Sadako say every crane was?`],
+ [`In the end, Sadako folded more than a thousand cranes. But she did not get better. On 25 October 1955, she died with her family beside her. She was only twelve years old.`,`How old was Sadako when she died?`],
+ [`Her classmates wanted to do something for her. They wrote letters to schools across Japan, and money ${IF('was collected')} from thousands of children. “Let’s build a statue for Sadako and for all the children of the bomb,” they said.`,`Who was money collected from?`],
+ [`In 1958, a statue ${IF('was built')} in the Peace Park in Hiroshima. On the top, a girl holds up a golden crane. Under it, these words ${IF('are written')}: “This is our cry. This is our prayer. Peace in the world.”`,`Where was the statue built?`],
+ [`Today, the statue ${IF('is visited')} by thousands of children every year. Millions of paper cranes ${IF('are sent')} to it from all over the world. Sadako’s wish for herself didn’t come true, but her wish for peace lives on.`,`What is sent to the statue every year?`]
+];
+/* Story 2 (12) */
+const A2=[
+ ()=>valley()+cap('The Valley of the Kings, Egypt.'),
+ ()=>valley()+P(140,carter(),1)+P(250,lord(),1,true)+cap('Howard Carter and Lord Carnarvon.'),
+ ()=>valley()+P(110,carter(),1)+P(200,workerE(),.9)+P(280,lord(),1,true)+say(280,70,'Nothing has been found.','#3a3a4a')+cap('Five years, nothing.'),
+ ()=>roomB('#e8e0d0')+P(140,carter(),1)+P(270,lord(),1,true)+say(140,70,'One more year, please!','#8a6a3a')+cap('“One last year.”'),
+ ()=>valley()+hut()+P(200,boyE(),1)+`<rect x="230" y="200" width="30" height="8" fill="#a87a4a"/>`+cap('A step under the sand!'),
+ ()=>sealDoor()+P(130,carter(),1)+say(150,70,'The seals haven’t been broken!','#8a6a3a')+cap('A sealed door.'),
+ ()=>valley()+stairsD()+P(90,workerE(),1)+P(320,workerE(),1,true)+newsP(200,110,.8,'COME!')+cap('The tomb is being guarded.'),
+ ()=>sealDoor()+`<rect x="185" y="70" width="30" height="24" fill="#1a1414"/>`+P(120,carter(),1)+candleS(160,150)+P(280,lord(),1,true)+P(330,lady(),1,true)+cap('A small hole in the door.'),
+ ()=>goldRoom()+P(90,carter(),1)+candleS(130,150)+say(90,70,'Wonderful things!','#8a6a3a')+cap('Gold everywhere.'),
+ ()=>caveIn('#4a3a2a')+maskS(200,180,1.1)+P(80,carter(),1)+cap('The young king’s gold mask.'),
+ ()=>roomB('#e8e0d0')+newsP(200,150,1.6,'CURSE!')+cap('“The Curse of the Pharaoh!”'),
+ ()=>museumB()+P(80,kidB('#3a8ad8'),.9)+P(330,kidG('#e86a8a'),.9,true)+cap('Seen by millions of people.')
+];
+const ST2=[
+ [`Long ago, the kings of Egypt ${IF('were buried')} in the Valley of the Kings with gold and treasures. But almost all of their tombs ${IF('were robbed')} thousands of years ago. Nearly everything ${IF('was taken')}.`,`Where were the kings of Egypt buried?`],
+ [`In 1917, a British archaeologist called Howard Carter began to ${S('explore')} the valley. He wanted to find the tomb of a young king, Tutankhamun. His work ${IF('was paid for')} by a rich man, Lord Carnarvon.`,`Who paid for Carter’s work?`],
+ [`Carter and his workers dug for five long years. They found nothing. “Every corner of this valley ${IF('has been searched')},” said Lord Carnarvon. “Nothing ${IF('has been found')}. I’m sorry, Howard. We must stop.”`,`How long did they dig without finding anything?`],
+ [`“Please give me one more year,” said Carter. “I’ll pay for it myself if I must.” Lord Carnarvon thought for a long time. “All right,” he said at last. “One last year.”`,`What did Carter ask for?`],
+ [`In November 1922, a water boy was playing in the sand near some old huts. Suddenly his stick hit a stone. He ran to Carter. “Sir! There’s a step under the sand!” Soon, sixteen steps ${IF('were found')}, going down.`,`What did the water boy find?`],
+ [`At the bottom of the steps was a door. Carter looked at the seals on it, and his heart jumped. “The seals ${IF('haven’t been broken')}!” he said. “This tomb ${IF('hasn’t been opened')} for more than three thousand years!”`,`Why was Carter so excited?`],
+ [`But Carter didn’t open it. He covered the steps again and sent a message to Lord Carnarvon in England: “Wonderful discovery. The tomb ${IF('is being guarded')} day and night. Come quickly.” Then he waited for three weeks.`,`Who did Carter send a message to?`],
+ [`Lord Carnarvon and his daughter arrived. The steps ${IF('were cleared')} again, and a small hole ${IF('was made')} in the door. Carter held up a candle and looked inside. For a long moment, he said nothing.`,`What did Carter hold up?`],
+ [`“Can you see anything?” asked Lord Carnarvon. “Yes,” Carter whispered. “Wonderful things!” There was gold everywhere: gold chairs, gold animals, gold boxes. Everything ${IF('was covered')} in dust, but it shone in the candlelight.`,`What did Carter see?`],
+ [`Later, in the last room, the young king ${IF('was found')} in three coffins, one inside another. A beautiful gold mask ${IF('was placed')} on his face. Tutankhamun was only about nineteen when he died. It was an ${S('unforgettable')} moment.`,`How many coffins was the king found in?`],
+ [`A few months later, Lord Carnarvon died after an insect bite. The newspapers wrote: “He ${IF('was killed')} by the Curse of the Pharaoh!” But Carter lived for another sixteen years. “There is no curse,” he said.`,`What did the newspapers say killed Lord Carnarvon?`],
+ [`Today, the treasures ${IF('are kept')} in a museum in Egypt, and they ${IF('have been seen')} by millions of people. The tomb ${IF('is still being studied')} by scientists. And it all started with one small step in the sand.`,`Where are the treasures kept today?`]
+];
+/* Story 3 (12) */
+const A3=[
+ ()=>sky('#d8c8b8')+ground('#9ccf7a',205)+houseS(300,120,90,'#c9a06a')+P(100,enemyS(),1)+P(160,enemyS(),1)+P(270,fisher(),1,true)+cap('Six hundred years ago.'),
+ ()=>riverN(true)+boatS(200,190,1.4)+G(200,186,.8,fisher())+netS(260,195,1)+cap('Something shines in the net.','#2a2140'),
+ ()=>riverN(true)+boatS(200,190,1.4)+G(200,186,.8,fisher())+swordS(260,150,1,-70,0)+say(200,60,'This is strange.','#5a6a7a')+cap('“Thuan Thien” – “Heaven’s will”.','#2a2140'),
+ ()=>roomB('#e8d4b0','#8a5a2b')+P(120,fisher(),1)+P(270,leLoi(),1,true)+swordS(200,150,.9,-90,0)+spark(200,110)+cap('The blade shines in the dark.'),
+ ()=>banyan()+P(90,leLoi(),1)+swordS(200,140,.6,0)+spark(200,110)+cap('A handle in a banyan tree.'),
+ ()=>sky('#bfe6f5')+ground('#9ccf7a',205)+P(200,leLoi(),1)+swordS(240,120,1.1,20)+[90,140,300].map(x=>P(x,soldierV(),.9,x>200)).join('')+cap('They fit perfectly!'),
+ ()=>sky('#bfe6f5')+ground('#9ccf7a',205)+P(200,leLoi(),1.1)+swordS(230,90,1.2,0)+say(200,50,'Our land must be freed!','#8a2a1a')+[70,120,280,330].map(x=>P(x,soldierV(),.85,x>200)).join('')+cap('“Our land must be freed!”'),
+ ()=>sky('#e8d8b8')+ground('#c8b080',205)+[220,270,320].map(x=>P(x,enemyS(),.9,true)).join('')+[60,110,160].map(x=>P(x,soldierV(),.9)).join('')+cap('Ten long years.'),
+ ()=>lakeB()+boatS(160,190,1.6,'#c0392b')+G(160,186,.8,kingLL())+cap('A spring day on the lake.'),
+ ()=>lakeB()+boatS(140,190,1.6,'#c0392b')+G(140,186,.8,kingLL())+goldTurtle(280,200,1)+say(280,90,'The sword must be returned.','#a8802a')+cap('A golden turtle!'),
+ ()=>lakeB()+boatS(140,190,1.6,'#c0392b')+G(140,186,.8,kingLL())+goldTurtle(280,200,1)+swordS(300,150,.8,80)+spark(320,140)+cap('The turtle takes the sword.'),
+ ()=>lakeB()+ground('#9ccf7a',215)+P(150,kidB('#3a8ad8','#1a1a1a'),.9)+P(220,kidG('#e86a8a','#1a1a1a'),.9)+cap('Ho Hoan Kiem – the Lake of the Returned Sword.')
+];
+const ST3=[
+ [`Six hundred years ago, Viet Nam ${IF('was ruled')} by the Ming army from the north. The people ${IF('were treated')} very badly. In Lam Son, a brave man called Le Loi started to fight back, but his army was small and weak.`,`Who was Viet Nam ruled by?`],
+ [`One night, a fisherman called Le Than threw his net into the river. When he pulled it up, something shone inside. It was a long piece of metal: the blade of a sword. He threw it back into the water.`,`What did Le Than find in his net?`],
+ [`But the blade ${IF('was caught')} in his net again, and then a third time. “This is strange,” he thought. He held it up to the light. Two old words ${IF('were written')} on it: “Thuan Thien” – “Heaven’s will”.`,`What words were written on the blade?`],
+ [`Le Than joined Le Loi’s army. One evening, Le Loi visited his house. In a dark corner, the old blade began to shine. Le Loi picked it up. “Thuan Thien,” he read. “What does it mean?” Nobody knew.`,`What happened in the dark corner?`],
+ [`Some time later, Le Loi was running from the enemy through the forest. Suddenly he saw a light in a banyan tree. A sword handle ${IF('was hidden')} there, covered with jewels. He took it home.`,`Where was the sword handle hidden?`],
+ [`The handle and the blade ${IF('were put')} together. They fitted perfectly! “This sword ${IF('was sent')} by Heaven,” said the soldiers. “With it, the enemy ${IF('can be beaten')}!” They gave the sword to Le Loi.`,`What did the soldiers say about the sword?`],
+ [`Le Loi held the sword high. “Our land ${IF('must be freed')},” he said. “Our people ${IF('must be protected')}.” From that day, his soldiers fought bravely, and people from every village came to join them.`,`What did Le Loi say must be freed?`],
+ [`The war was long and hard. It lasted ten years. But slowly, the enemy ${IF('was pushed')} back. At last, in 1428, the Ming army ${IF('was defeated')}, and Le Loi became king. The country ${IF('was named')} Dai Viet again.`,`How long did the war last?`],
+ [`One spring day, King Le Loi went out in a boat on a lake in Thang Long, the old name of Ha Noi. The sword was at his side. Suddenly the water moved, and a huge golden turtle came up.`,`What came up out of the lake?`],
+ [`“King Le Loi,” said the turtle, “the sword ${IF('was lent')} to you by the Dragon King. Now there is peace, so the sword ${IF('must be returned')}.” At that moment, the sword flew from the king’s side.`,`Who was the sword lent by?`],
+ [`The turtle caught the sword in its mouth and dived under the water. A light shone for a moment, and then the lake was calm again. Le Loi understood. “Peace ${IF('should be kept')} without swords,” he said.`,`What did the turtle do with the sword?`],
+ [`From then on, the lake ${IF('was called')} Ho Hoan Kiem – the Lake of the Returned Sword. Today, it ${IF('is visited')} by millions of people. ${IF('It is said that')} the golden turtle still guards the lake.`,`What is said about the golden turtle?`]
+];
+Object.assign(IC,{
+ bomb:`<circle cx="40" cy="44" r="22" fill="#3a3a3a"/><path d="M52 26l10 -12" stroke="#8a5a2b" stroke-width="4"/>${spark(64,12,6,'#ff8a2a')}`, crane:crane(40,50,1.4), hospital:`<rect x="10" y="20" width="60" height="50" fill="#f4f4f4" stroke="#aaa" stroke-width="2"/><path d="M40 30v24M28 42h24" stroke="#e8402a" stroke-width="8"/>`, statue:peaceStatue(40,74,.3),
+ tomb:`<path d="M6 70l34 -50l34 50z" fill="#e0b870"/><rect x="32" y="48" width="16" height="22" fill="#3a2a1a"/>`, step:`<path d="M8 70h64v-14h-16v-14h-16v-14h-16v-14h-16z" fill="#a87a4a"/>`, candle:candleS(40,70,1.3), mask:maskS(40,64,.5),
+ fisherman:w74(fisher(),.5,40,76), net:netS(40,36,1), sword:swordS(40,68,.65,0), turtle:w74(turtle(1),1,40,56),
+ pyramid:pyramid(40,70,.42), block:`<rect x="14" y="26" width="52" height="36" fill="#d8b070" stroke="#a87a3a" stroke-width="3"/>`
+});
+const GT='Câu bị động (The passive)',GI='Bị động = be + V3. Dùng khi việc xảy ra quan trọng hơn ai làm. Thì nằm ở động từ be: is / was / has been / is being / will be / must be + V3. Người làm (nếu cần) đứng sau by.';
+const X1=G8.ex({n:1,title:'Sadako and the Paper Cranes',
+ QA:[['Where was Sadako born?','In Hiroshima.'],['When was the bomb dropped?','On 6 August 1945.'],['What was she chosen for?','The relay team.'],['Where was she taken?','To hospital.'],['Who made the first crane?','Chizuko.'],['What were the cranes made from?','Any paper she could find.'],['What did she write on a crane?','Peace.'],['When was the statue built?','In 1958.'],['What is sent to the statue?','Paper cranes.']],
+ b:{type:'tf',items:[['Sadako was badly hurt by the bomb.',0,'Sai. She was not hurt.'],['She was chosen for the relay team.',1,'Đúng.'],['Her cranes were made only from gold paper.',0,'Sai. From any paper.'],['Money was collected by her classmates.',1,'Đúng.'],['The statue is visited by thousands of children.',1,'Đúng.']]},
+ gt:GT,gi:GI,h1:'Questions · True/False · Passive · Review',
+ g:[['A bomb ______ on Hiroshima in 1945.','was dropped','dropped','is dropped','QKĐ bị động: was + V3.'],['Sadako ______ for the relay team.','was chosen','chose','was choose','was + V3.'],['Her cranes were ______ from old paper.','made','make','making','be + V3.'],['Millions of cranes ______ to the statue every year.','are sent','is sent','send','Số nhiều, HTĐ: are + V3.'],['The statue ______ in 1958.','was built','built','is built','Có 1958 nên dùng was + V3.']],
+ rt:'Review: Unit 4–5',ri:'Ôn Unit 4–5.',rv:[['I’ve never ______ to Japan. (Unit 5)','been','was','be','have been.'],['She has folded cranes ______ this morning. (Unit 5)','since','for','ago','since + mốc.'],['While she ______, she felt dizzy. (Unit 4)','was running','ran','runs','QKTD.'],['Have you ever ______ a paper crane? (Unit 5)','folded','fold','folding','have + V3.']],
+ bonus:[['unsc',[['crane','con hạc'],['statue','bức tượng'],['hospital','bệnh viện']]],['sent',['The statue was built in 1958.','Paper cranes are made by children.','She was taken to hospital.']],['ch',[['This bridge was built in 1902.','This bridge built in 1902.','This bridge is built in 1902.','They built it in 1902 → was built'],['Rice is grown in the Mekong Delta.','Rice grows by farmers in the Mekong Delta.','Rice is grow in the Mekong Delta.','is + V3'],['Our classroom was cleaned yesterday.','Our classroom is cleaned yesterday.','Our classroom cleaned yesterday.','yesterday → was + V3']]]]});
+const X2=G8.ex({n:2,title:'Tutankhamun’s Tomb',
+ QA:[['Where were the kings buried?','In the Valley of the Kings.'],['Who paid for the work?','Lord Carnarvon.'],['How long did they find nothing?','Five years.'],['Who found the first step?','A water boy.'],['How many steps were found?','Sixteen.'],['What did Carter see through the hole?','Wonderful things.'],['What was on the king’s face?','A gold mask.'],['How did Lord Carnarvon die?','After an insect bite.'],['Where are the treasures now?','In a museum in Egypt.']],
+ b:{type:'why',items:[['Why did Lord Carnarvon want to stop?','Nothing was found in five years.','He was ill.','Carter was lazy.','Cảnh 3.'],['Why was Carter excited about the seals?','They were not broken.','They were made of gold.','The door was open.','Cảnh 6.'],['Why did Carter cover the steps again?','To wait for Lord Carnarvon.','He was afraid.','It was raining.','Cảnh 7.'],['Why did newspapers talk about a curse?','Lord Carnarvon died soon after.','Carter died.','The gold disappeared.','Cảnh 11.']]},
+ gt:GT,gi:GI,h1:'Questions · Why? · Passive · Review',
+ g:[['Every corner of the valley has ______ searched.','been','be','being','has been + V3.'],['Nothing ______ been found.','has','have','is','Nothing + has.'],['The seals haven’t ______ broken!','been','be','being','haven’t been + V3.'],['The tomb is ______ guarded day and night.','being','been','be','is being + V3 (đang được).'],['The treasures ______ by millions of people.','have been seen','have seen','has been seen','Số nhiều: have been + V3.']],
+ rt:'Review: Story 1',ri:'Ôn truyện 1.',rv:[['Sadako ______ in Hiroshima.','was born','born','is born','was born.'],['A wish ______ to anyone who folds 1,000 cranes.','is given','gives','is give','is + V3.'],['The city ______ in a few seconds.','was destroyed','destroyed','is destroyed','was + V3.'],['Thousands of cranes ______ every year.','are sent','is sent','send','are + V3.']],
+ bonus:[['order',[['Tutankhamun’s Tomb','They dug for five years → A boy found a step → Carter saw “wonderful things” → The gold mask was found']]],['ch',[['The tomb has been opened.','The tomb has been open.','The tomb have been opened.','has been + V3'],['The road is being repaired now.','The road is repaired now.','The road is being repair now.','now → is being + V3'],['The museum has been visited by many tourists.','The museum has visited by many tourists.','The museum have been visited by many tourists.','HTHT bị động: has been + V3']]]]});
+const X3=G8.ex({n:3,title:'The Legend of the Returned Sword',
+ QA:[['Who ruled Viet Nam?','The Ming army.'],['Who found the blade?','Le Than, a fisherman.'],['How many times was it caught?','Three times.'],['What was written on it?','Thuan Thien.'],['Where was the handle found?','In a banyan tree.'],['How long was the war?','Ten years.'],['When was the enemy defeated?','In 1428.'],['Who asked for the sword?','A golden turtle.'],['What is the lake called?','Ho Hoan Kiem.']],
+ b:{type:'who',items:[['“The sword must be returned.”','The golden turtle','Le Loi','Le Than','Con rùa vàng nói.'],['“Our land must be freed.”','Le Loi','The turtle','Le Than','Lê Lợi nói.'],['“This is strange.”','Le Than','Le Loi','The turtle','Người đánh cá nghĩ.'],['“With it, the enemy can be beaten!”','The soldiers','The turtle','Le Than','Các binh lính nói.']]},
+ gt:GT,gi:GI,h1:'Questions · Who said it · Passive · Review',
+ g:[['The enemy can ______ beaten.','be','been','being','can + be + V3.'],['Our land must be ______.','freed','free','freeing','must be + V3.'],['The sword ______ returned.','must be','must','must been','must be + V3.'],['______ said that the turtle still guards the lake.','It is','It was saying','They are','It is said that…'],['A new bridge will ______ next year.','be built','built','be build','will be + V3.']],
+ rt:'Review: Stories 1–2',ri:'Ôn truyện 1 và 2.',rv:[['The statue ______ in 1958. (Story 1)','was built','built','has built','was + V3.'],['The seals haven’t ______ broken. (Story 2)','been','be','being','haven’t been + V3.'],['The tomb is still ______ studied. (Story 2)','being','been','be','is being + V3.'],['Paper cranes ______ to the statue. (Story 1)','are sent','are send','sent','are + V3.']],
+ bonus:[['unsc',[['sword','thanh kiếm'],['turtle','con rùa'],['net','cái lưới']]],['ch',[['It is said that the lake is magic.','It said that the lake is magic.','It is saying that the lake is magic.','People say that… → It is said that…'],['He is said to be very rich.','He is said being very rich.','He said to be very rich.','People say he is… → He is said to be…'],['Old buildings must be protected.','Old buildings must protected.','Old buildings must be protect.','We must protect… → must be + V3'],['A new museum will be opened next year.','A new museum will opened next year.','A new museum will be open next year.','They will open… → will be + V3']]],['sent',['The sword must be returned.','The enemy can be beaten.','It is said that the turtle still lives here.']]]});
+const g1=G8.gram({n:1,h:'Passive: is done / was done',gh:'Hiện tại đơn',gt:'am / is / are + V3',gl:['Millions of cranes <mark class="g">are sent</mark> to the statue every year.','The statue <mark class="g">is visited</mark> by thousands of children.'],wh:'Quá khứ đơn',wt:'was / were + V3',wl:['A bomb <mark class="w">was dropped</mark> on Hiroshima.','The statue <mark class="w">was built</mark> in 1958.'],
+ extra:`<table class="ft"><tr><th>Chủ động</th><th>→</th><th>Bị động</th></tr><tr><td>They <b>built</b> the statue in 1958.</td><td>→</td><td>The statue <b>was built</b> in 1958.</td></tr><tr><td>Children <b>send</b> cranes every year.</td><td>→</td><td>Cranes <b>are sent</b> (by children) every year.</td></tr></table>`,
+ rule:'Tân ngữ lên làm chủ ngữ, động từ thành <b>be + V3</b>. Không cần “by people / by them”. <span class="bad">✗ The statue was build.</span> <span class="good">✓ The statue was built.</span>',
+ recap:'“A statue <b>was built</b> in the Peace Park.”',recall:'Unit 5: <b>Have you ever seen</b> a paper crane?'});
+const g2=G8.gram({n:2,h:'Passive: has been done / is being done',gh:'Hiện tại hoàn thành',gt:'has / have been + V3',gl:['Nothing <mark class="g">has been found</mark>.','The seals <mark class="g">haven’t been broken</mark>!','The treasures <mark class="g">have been seen</mark> by millions.'],wh:'Hiện tại tiếp diễn',wt:'am / is / are being + V3',wl:['The tomb <mark class="w">is being guarded</mark> day and night.','The tomb <mark class="w">is still being studied</mark>.'],
+ extra:`<table class="ft"><tr><th>Thì</th><th>Chủ động</th><th>Bị động</th></tr><tr><td>HTĐ</td><td>They <b>keep</b> it.</td><td>It <b>is kept</b>.</td></tr><tr><td>QKĐ</td><td>They <b>found</b> it.</td><td>It <b>was found</b>.</td></tr><tr><td>HTTD</td><td>They <b>are guarding</b> it.</td><td>It <b>is being guarded</b>.</td></tr><tr><td>HTHT</td><td>They <b>have opened</b> it.</td><td>It <b>has been opened</b>.</td></tr></table>`,
+ rule:'Giữ nguyên thì, chỉ đổi <b>be</b>. <span class="bad">✗ It has opened by Carter.</span> <span class="good">✓ It has been opened by Carter.</span>',
+ recap:'“The seals <b>haven’t been broken</b>!”',recall:'Story 1: The statue <b>was built</b> in 1958.'});
+const g3=G8.gram({n:3,h:'can / must / will be done · It is said that…',gh:'Động từ khuyết thiếu',gt:'modal + be + V3',gl:['The enemy <mark class="g">can be beaten</mark>!','The sword <mark class="g">must be returned</mark>.','Peace <mark class="g">should be kept</mark> without swords.'],wh:'Người ta nói rằng…',wt:'It is said that… / is said to…',wl:['<mark class="w">It is said that</mark> the turtle still guards the lake.','The turtle <mark class="w">is said to</mark> guard the lake.'],
+ extra:`<table class="ft"><tr><th>Đề thi hay cho</th><th>Viết lại</th></tr><tr><td>We <b>must protect</b> old buildings.</td><td>Old buildings <b>must be protected</b>.</td></tr><tr><td>They <b>will open</b> a museum.</td><td>A museum <b>will be opened</b>.</td></tr><tr><td>People <b>say</b> that he is rich.</td><td><b>It is said that</b> he is rich. / He <b>is said to be</b> rich.</td></tr></table>`,
+ rule:'Sau can / must / should / will luôn là <b>be + V3</b>. <span class="bad">✗ must returned</span> <span class="good">✓ must be returned</span>',
+ recap:'“The sword <b>must be returned</b>.”',recall:'Story 2: The tomb <b>is being guarded</b> day and night.'});
+const READ={title:'How Was the Great Pyramid Built?',
+ paras:[`The Great Pyramid of Giza is the oldest of the Seven Wonders of the Ancient World, and it is the only one that still stands. It ${IF('was built')} about 4,500 years ago for a king called Khufu.`,
+ `It ${IF('is made')} of more than two million stone blocks. Many of them weigh more than two tonnes. How ${IF('were')} they ${IF('moved')} without machines? Scientists think the blocks ${IF('were pulled')} on wooden sleds, and water ${IF('was poured')} on the sand to make it slippery.`,
+ `For many years, people believed that the pyramid ${IF('was built')} by slaves. But the tombs of the workers ${IF('have been found')} nearby. Now we know that the workers ${IF('were paid')}, and they ${IF('were given')} bread and beer.`,
+ `Today, the pyramid is a world ${S('heritage')} site, and it ${IF('is visited')} by millions of tourists every year. It ${IF('must be')} ${S('preserved')} for future generations. Have you ever seen it?`],
+ gloss:'<b>block</b> khối đá · <b>weigh</b> nặng · <b>sled</b> xe trượt · <b>slippery</b> trơn · <b>slave</b> nô lệ · <b>generation</b> thế hệ',
+ fact:'It was the tallest building in the world for almost 4,000 years.',
+ art:desert()+pyramid(200,205,1.5)+pyramid(330,205,.8)+`<rect x="60" y="180" width="40" height="22" fill="#d8b070" stroke="#a87a3a"/>`+P(130,workerE(),.8),
+ tf:[['The Great Pyramid is about 4,500 years old.',1,'Đúng.'],['It is made of two hundred blocks.',0,'Sai. More than two million.'],['The blocks were moved by machines.',0,'Sai. Without machines.'],['The workers were paid.',1,'Đúng.'],['The pyramid is visited by millions of tourists.',1,'Đúng.']],
+ q:[['Who was the pyramid built for?','King Khufu.','Tutankhamun.','Cleopatra.','Đoạn 1.'],['How were the blocks moved?','On wooden sleds.','By trucks.','By boats only.','Đoạn 2.'],['What have been found nearby?','The workers’ tombs.','A new pyramid.','Gold mines.','Đoạn 3.'],['Why must it be preserved?','For future generations.','For the king.','For the workers.','Đoạn 4.']]};
+const coverArt=`<rect width="400" height="280" fill="#f8e8d0"/><rect y="210" width="400" height="70" fill="#e5c487"/>${pyramid(330,210,.9)}${peaceStatue(80,215,.8)}${maskS(200,150,.7)}${[150,250].map((x,i)=>crane(x,70+i*20,1.1,['#e8402a','#3a8ad8'][i])).join('')}${swordS(260,200,.7,-30)}${goldTurtle(200,272,.8)}`;
+const PLUS=[];
+PLUS.push({"title": "have something done", "ins": "Chọn đáp án đúng.", "gram": {"h": "have something done · more passive", "gh": "Nhờ / thuê người làm", "gt": "have / get + O + V3", "gl": ["She <mark class=\"g\">had</mark> her hair <mark class=\"g\">cut</mark>. (người khác cắt)", "I <mark class=\"g\">got</mark> my bike <mark class=\"g\">repaired</mark>."], "wh": "Bị động quá khứ tiếp diễn", "wt": "was / were being + V3", "wl": ["The road <mark class=\"w\">was being built</mark> when we came.", "The tomb <mark class=\"w\">was being guarded</mark> day and night."], "extra": "<table class=\"ft\"><tr><th>Chủ động (đề cho)</th><th>Viết lại</th></tr><tr><td>A man cut my hair.</td><td>I had my hair cut.</td></tr><tr><td>The mechanic is repairing my car.</td><td>I am having my car repaired.</td></tr><tr><td>They were painting the house.</td><td>The house was being painted.</td></tr></table>", "rule": "<span class=\"bad\">✗ I had cut my hair. (tự cắt)</span> <span class=\"good\">✓ I had my hair cut. (người khác cắt)</span>", "recap": "Carter <b>had</b> the steps <b>cleared</b> again.", "recall": "Unit 5B: was / has been + V3"}, "items": [["I ______ my car washed yesterday.", "had", "was", "did", "have + O + V3."], ["She is having her house ______.", "painted", "paint", "painting", "have + O + V3."], ["We got the TV ______.", "repaired", "repair", "to repair", "get + O + V3."], ["The bridge ______ when I passed.", "was being built", "was building", "is built", "QKTD bị động."], ["The tomb ______ when Lord Carnarvon arrived.", "was being guarded", "was guarding", "is guarded", "QKTD bị động."], ["Where do you ______ your hair cut?", "have", "make", "do", "have + O + V3."]]});
+var BOOK=G8.unit({plus:PLUS,unit:'5B',
+ cover:coverPage(coverArt,'The Passive: Wonders and Legends','Classic Tales · Lớp 9 · Unit 5B (học sau Unit 5) · 3 stories + reading',[['1 Sadako and the Paper Cranes','#e8402a'],['2 Tutankhamun’s Tomb','#c9a02a'],['3 The Returned Sword','#2a7a5a']]),
+ legend:`<span class="lg">was built / has been found / must be returned (bị động)</span>`,
+ wordsSpec:{unit:'5B',topic:'The passive',keys:[['g','be + V3','được / bị','A statue <mark class="g">was built</mark> in 1958.'],['w','has been / is being / must be + V3','','Nothing <mark class="g">has been found</mark>.']],
+  voc:[['bomb','quả bom','1'],['crane','con hạc','1'],['hospital','bệnh viện','1'],['statue','bức tượng','1'],['tomb','lăng mộ','2'],['step','bậc thang','2'],['candle','cây nến','2'],['mask','mặt nạ','2'],['fisherman','người đánh cá','3'],['net','cái lưới','3'],['sword','thanh kiếm','3'],['turtle','con rùa','3']],
+  again:'Unit 5: <b>Have you ever…?</b>, <b>for / since</b> · Unit 4: <b>was …ing</b>',
+  sgk:[['explore','khám phá'],['unforgettable','không thể quên'],['heritage','di sản'],['preserve','bảo tồn']],
+  prev:'Unit 5: experience, explore · Unit 4: heritage, preserve',
+  morals:[['One small hope can travel around the world.','Một hy vọng nhỏ có thể lan khắp thế giới.'],['Don’t give up one step too early.','Đừng bỏ cuộc sớm một bước.'],['Peace is the greatest treasure.','Hòa bình là báu vật lớn nhất.']]},
+ stories:[
+  {title:'Sadako and the Paper Cranes',T:ST1,A:A1,recall:'Unit 5: <b>Have you ever folded</b> a paper crane?',moral:'One small hope can travel around the world.',gram:g1,ex:X1},
+  {title:'Tutankhamun’s Tomb',T:ST2,A:A2,recall:'Story 1: A statue <b>was built</b> in 1958.',moral:'Don’t give up one step too early.',gram:g2,ex:X2},
+  {title:'The Legend of the Returned Sword',T:ST3,A:A3,recall:'Story 2: Nothing <b>has been found</b>.',moral:'Peace is the greatest treasure.',gram:g3,ex:X3}],
+ reading:READ,
+ chant:CHANT('It was built!',[`<span class="g">It was built</span> by many hands! <em>(xếp gạch)</em>`,`<span class="g">It was found</span> beneath the sands! <em>(đào cát)</em>`,`<span class="w">It has been seen</span> by you and me! <em>(chỉ tay)</em>`,`<span class="w">It must be kept</span> for history! <em>(ôm vào lòng)</em>`],['A: When was your school built?','B: It was built in …','A: What is your town known for?','B: It is known for …'],['Finish: My house was built in …','Name 3 things that are made in Viet Nam.','People say Hoan Kiem Lake is magic. → It is said that …','Which story moved you most? Why?']),
+ review:[['Where was Sadako born?','In Hiroshima.',1],['What did she fold?','Paper cranes.',1],['Who made the first crane?','Chizuko.',1],['When was the statue built?','In 1958.',1],['Who searched the valley?','Howard Carter.',2],['Who found the first step?','A water boy.',2],['What was on the king’s face?','A gold mask.',2],['Who paid for the work?','Lord Carnarvon.',2],['Who found the blade?','Le Than.',3],['Where was the handle?','In a banyan tree.',3],['Who asked for the sword back?','A golden turtle.',3],['What is the lake called?','Ho Hoan Kiem.',3]],
+ order:[['Sadako','A bomb was dropped → She was taken to hospital → She folded a thousand cranes → A statue was built'],['Tutankhamun','Nothing was found for five years → A step was found → “Wonderful things!” → The treasures were taken to a museum'],['The Returned Sword','A blade was caught in a net → A handle was found in a tree → The enemy was defeated → The sword was returned']],
+ sessions:SESS(['Sadako and the Paper Cranes (15 cảnh)','Tutankhamun’s Tomb (12)','The Returned Sword (12)'],['is done / was done; chủ động → bị động','has been done / is being done','can / must / will be done; It is said that…'],'How Was the Great Pyramid Built?','Cuối buổi: mỗi bạn nói 1 câu “My school was built in…”. Đầu buổi sau: đổi 5 câu chủ động sang bị động. Từ Unit 6 trở đi: mỗi bài ôn đầu buổi có 2 câu bị động. Sau 3–4 tuần: Review.'),
+ rotNote:'Unit 5B dạy ngay sau Unit 5 (cần HTHT để học “has been done”). Sách giáo khoa Global Success không có bài bị động riêng ở lớp 6–9, nhưng đề vào 10 vẫn hay ra dạng viết lại câu bị động. Truyện 1 khá buồn: nhấn vào ý nghĩa hòa bình. Tutankhamun: dừng ở cảnh 8 cho học sinh đoán Carter nhìn thấy gì.'});
+
+/* ---------- render + navigation ---------- */
+(function(){
+let {P,NM,CL}=BOOK;
+if(window.MODE==='student'){const k=NM.indexOf('Giáo viên');if(k>=0){P=P.slice(0,k);NM=NM.slice(0,k);CL=CL.slice(0,k)}}
+const book=document.getElementById('book'),dots=document.getElementById('dots'),pg=document.getElementById('pg');
+book.innerHTML=P.map((h,i)=>`<section class="sheet far ${CL[i]}" aria-label="${NM[i]}"><div class="paper">${h}</div></section>`).join('');
+dots.innerHTML=P.map((_,i)=>`<button data-go="${i}" title="${NM[i]}" aria-label="${NM[i]}"></button>`).join('');
+let cur=0;
+function show(n){
+  cur=Math.max(0,Math.min(P.length-1,n));
+  [...book.children].forEach((s,j)=>{s.className='sheet '+(CL[j]||'')+' '+(j<cur?'past':j===cur?'cur':j===cur+1?'next':'far');s.setAttribute('aria-hidden',j===cur?'false':'true')});
+  [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===cur));
+  pg.textContent=(cur+1)+' / '+P.length+' · '+NM[cur];
+}
+window.show=show;show(0);
+document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('prev').onclick=()=>show(cur-1);
+dots.onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.go)};
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+let sx=0,sy=0,sOk=false;
+book.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;sOk=!e.target.closest('input,textarea,.ml,.tile')},{passive:true});
+
+document.getElementById('fs').onclick=()=>{try{const d=document,e=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement){const r=(d.exitFullscreen||d.webkitExitFullscreen).call(d);r&&r.catch&&r.catch(()=>{})}else{const r=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);r&&r.catch&&r.catch(()=>{})}}catch(_){}};
+})();
+/* ---------- exercise logic ---------- */
+function score(el){const ex=el.closest('.ex');if(!ex)return;const all=ex.querySelectorAll('.q,.build').length,done=ex.querySelectorAll('.q.done,.build.done').length;ex.querySelector('.sc').textContent=done+' / '+all}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.opts button');
+  if(b){const q=b.closest('.q');if(q.classList.contains('done')||b.classList.contains('no'))return;const fb=q.querySelector('.fb');
+    if(+b.dataset.k===+q.dataset.a){q.classList.add('done');b.classList.add('ok');fb.className='fb good';fb.textContent='✔ '+q.dataset.why}
+    else{b.classList.add('no');fb.className='fb bad';fb.textContent='✘ Chưa đúng, thử lại nhé!'}
+    score(q);return}
+  const t=e.target.closest('.tile');
+  if(t){const bd=t.closest('.build');if(bd.classList.contains('done'))return;
+    const slots=bd.querySelector('.slots'),pool=bd.querySelector('.pool'),fb=bd.querySelector('.fb');
+    if(t.parentNode===pool)slots.appendChild(t);else pool.appendChild(t);
+    if(!pool.children.length){const got=[...slots.children].map(x=>x.textContent).join(bd.dataset.join);
+      if(got===bd.dataset.ans){bd.classList.add('done');fb.className='fb good';fb.textContent='✔ '+bd.dataset.ans}
+      else{fb.className='fb bad';fb.textContent='✘ Chưa đúng, bấm vào ô để bỏ ra rồi xếp lại.'}}
+    else{fb.textContent='';fb.className='fb'}
+    score(bd)}
+});
+(function(){
+ const NS='http://www.w3.org/2000/svg';
+ const P=(el,box,side)=>{const r=el.getBoundingClientRect();return [(side==='r'?r.right:r.left)-box.left,r.top+r.height/2-box.top]};
+ const mk=(ex,x1,y1,x2,y2,cls)=>{const l=document.createElementNS(NS,'line');l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);l.setAttribute('class',cls);ex.querySelector('.lines').appendChild(l);return l};
+ function check(ex,a,b){
+  if(a.dataset.w===b.dataset.w){
+   const box=ex.querySelector('.mt').getBoundingClientRect();const [x1,y1]=P(a,box,'r'),[x2,y2]=P(b,box,'l');
+   mk(ex,x1,y1,x2,y2,'ln ok');a.classList.remove('sel');a.classList.add('ok');b.classList.add('ok');
+   const tot=ex.querySelectorAll('.mr').length,n=ex.querySelectorAll('.mr.ok').length;
+   ex.querySelector('.sc').textContent=n+' / '+tot;const fb=ex.querySelector('.fb');fb.className='fb good';fb.textContent=n===tot?'✔ Giỏi lắm! Nối đúng hết.':'';
+  }else{b.classList.add('no');a.classList.add('no');setTimeout(()=>{b.classList.remove('no');a.classList.remove('no')},450)}
+ }
+ let drag=null;
+ document.addEventListener('pointerdown',e=>{const a=e.target.closest('.ml');if(!a||a.classList.contains('ok'))return;const ex=a.closest('.mex');
+  ex.querySelectorAll('.ml.sel').forEach(x=>x.classList.remove('sel'));a.classList.add('sel');
+  const box=ex.querySelector('.mt').getBoundingClientRect();const [x1,y1]=P(a,box,'r');drag={ex,a,l:mk(ex,x1,y1,x1,y1,'ln tmp'),box,moved:false}});
+ document.addEventListener('pointermove',e=>{if(!drag)return;drag.moved=true;drag.l.setAttribute('x2',e.clientX-drag.box.left);drag.l.setAttribute('y2',e.clientY-drag.box.top)});
+ const end=(e,cancel)=>{if(!drag)return;const d=drag;drag=null;d.l.remove();if(cancel||!d.moved)return;
+  const t=document.elementFromPoint(e.clientX,e.clientY),b=t&&t.closest('.mr');if(b&&d.ex.contains(b)&&!b.classList.contains('ok'))check(d.ex,d.a,b)};
+ document.addEventListener('pointerup',e=>end(e,false));document.addEventListener('pointercancel',e=>end(e,true));
+ document.addEventListener('click',e=>{const b=e.target.closest('.mr');if(!b||b.classList.contains('ok'))return;const ex=b.closest('.mex'),a=ex&&ex.querySelector('.ml.sel');if(a)check(ex,a,b)});
+})();
+
+(()=>{if(window.__imm)return;window.__imm=1;
+const SEL='button,a,input,textarea,select,label,canvas,svg a,.ml,.mr,.tile,.build,.q,.ex,.mex,.opts,.card,.chip,.clr,.gb,.line,.match,.slot,.tb,.w,.yrow,.read,.reset,.pc,#sheet,#nav,nav';
+const st=document.createElement('style');st.textContent='body.imm #nav,body.imm nav.bar,body.imm #fs,body.imm #note{display:none!important}body.imm .paper{padding-bottom:16px!important}#immTip{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:300;background:#000b;color:#fff;font:600 14px system-ui,sans-serif;padding:8px 14px;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .3s}#immTip.on{opacity:1}';document.head.appendChild(st);
+const tip=document.createElement('div');tip.id='immTip';document.body.appendChild(tip);let tt;
+document.addEventListener('click',e=>{if(e.target.closest(SEL))return;const s=window.getSelection&&String(getSelection());if(s)return;
+const on=document.body.classList.toggle('imm');tip.textContent='Chạm 1 lần để hiện lại nút';tip.classList.toggle('on',on);clearTimeout(tt);tt=setTimeout(()=>tip.classList.remove('on'),1600);
+try{const d=document,de=d.documentElement,fe=d.fullscreenElement||d.webkitFullscreenElement;let r;if(on&&!fe){const f=de.requestFullscreen||de.webkitRequestFullscreen;r=f&&f.call(de)}else if(!on&&fe){const x=d.exitFullscreen||d.webkitExitFullscreen;r=x&&x.call(d)}r&&r.catch&&r.catch(()=>{})}catch(_){}});})();
+(()=>{const W=document.createTreeWalker(document.body,4);let n;while(n=W.nextNode()){const v=n.nodeValue;if(v.indexOf('Vuốt')<0)continue;n.nodeValue=v.replace('Vuốt sang trái hoặc bấm ▶ để lật trang','Bấm ▶ để lật trang · chạm 1 lần để ẩn nút').replace('Vuốt sang trái để lật trang.','Bấm › để lật trang, chạm 1 lần để ẩn nút.')}})();
+</script><a id="homeBtn" href="../index.html" aria-label="Mục lục">☰</a><style>#homeBtn{position:fixed;top:calc(8px + env(safe-area-inset-top));left:8px;z-index:250;width:40px;height:40px;border-radius:12px;background:#12163fcc;color:#fff;font:20px/40px system-ui;text-align:center;text-decoration:none}body.imm #homeBtn{display:none}</style></body></html>

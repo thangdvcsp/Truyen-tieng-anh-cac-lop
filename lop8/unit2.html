@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lớp 8 · Unit 2 – Life in the Countryside (How Much Land Does a Man Need? · John Henry · The Fox and the Cat)</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap"><style>:root{--ink:#2a2140;--paper:#fff8e8;--gold:#e9a820;--indigo:#232a63;--teal:#1f8a8a;--rose:#c75b8a;--hl:#ffe27a;--g:#ffd1e3;--w:#c8efe3}
+html,body{margin:0;height:100%;background:#12163f;overflow:hidden;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:'Baloo 2','Nunito',system-ui,sans-serif;margin:0;line-height:1.15}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#book{position:fixed;inset:0;perspective:2800px;background:#12163f}
+.sheet{position:absolute;inset:0;transform-origin:left center;backface-visibility:hidden;will-change:transform}
+.sheet.cur{transform:none;opacity:1;z-index:10;transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity 0s;box-shadow:0 0 40px #0008}
+.sheet.next{transform:none;opacity:1;z-index:5;pointer-events:none}
+.sheet.past{transform:rotateY(-112deg);opacity:0;z-index:30;pointer-events:none;transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .25s ease .65s;box-shadow:14px 0 50px #000a}
+.sheet.far{opacity:0;visibility:hidden;z-index:1;pointer-events:none}
+.paper{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:16px 20px calc(78px + env(safe-area-inset-bottom));background:var(--paper);background-image:linear-gradient(90deg,#0002 0,#0000 14px)}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:100;display:flex;align-items:center;gap:10px;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#12163fe6;backdrop-filter:blur(6px)}
+#nav button{background:#ffffff1f;color:#fff;border:0;border-radius:12px;min-width:48px;height:42px;font-size:20px}
+#nav button:active{background:#ffffff40}
+#dots{display:flex;gap:5px;align-items:center;flex-wrap:wrap;max-width:60vw;justify-content:center}
+#dots button{min-width:0;width:11px;height:11px;border-radius:50%;padding:0;background:#ffffff44}
+#dots button.on{background:var(--gold);transform:scale(1.35)}
+#pg{color:#fff;font-weight:800;font-size:14px;min-width:120px;text-align:center}
+@media (max-width:640px){#dots{display:none}}
+.ph{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ph h2{font-size:clamp(24px,3.4vw,38px);color:var(--indigo)}
+.ph .pn{font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--rose)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-weight:800;font-size:14px;margin:0 0 12px}
+.legend span{padding:3px 10px;border-radius:99px}
+.lg{background:var(--g)}.lw{background:var(--w)}
+.cover{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;margin:-16px -20px;padding:20px 20px 80px;background:radial-gradient(ellipse at 50% 30%,#3b4399,#171b4a 70%)}
+.cover svg{width:min(72vw,520px)}
+.cover h1{font-size:clamp(34px,6vw,64px);color:#ffd24a;text-shadow:0 3px 0 #0006}
+.cover .sub{font-size:clamp(16px,2.2vw,24px);margin-top:6px;opacity:.92}
+.cover .hint{margin-top:18px;font-size:15px;opacity:.75}
+.cover .tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.cover .tags b{padding:5px 14px;border-radius:99px;font-size:15px}
+.keys{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-bottom:16px}
+.key{border-radius:20px;padding:16px 18px;box-shadow:0 3px 12px #0002}
+.key.g{background:var(--g)}.key.w{background:var(--w)}
+.key .big{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:clamp(24px,3.6vw,40px);font-weight:800}
+.key .use{font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+.key .eg{font-size:clamp(16px,2vw,21px);margin-top:6px}
+.words{display:grid;gap:10px;grid-template-columns:repeat(6,1fr)}
+.word{background:#fff;border-radius:16px;padding:8px 6px 10px;text-align:center;box-shadow:0 2px 8px #0002}
+.word svg{width:64px;height:64px}
+.word b{display:block;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:clamp(16px,2vw,22px)}
+.word span{font-size:clamp(13px,1.5vw,16px);opacity:.8}
+.recall{margin-top:16px;background:#fff3c4;border:2px dashed var(--gold);border-radius:16px;padding:10px 14px;font-size:clamp(15px,1.8vw,19px)}
+@media (max-width:760px){.keys{grid-template-columns:1fr}.words{grid-template-columns:repeat(3,1fr)}}
+.story{display:grid;gap:14px;grid-template-columns:1fr}
+.scene{background:#fff;border-radius:18px;box-shadow:0 3px 14px #0002;overflow:hidden;display:flex;flex-direction:column}
+.scene svg{width:100%;display:block;background:#bfe6f5}
+.scene .tx{padding:6px 14px 12px}
+.scene p{margin:8px 0;font-size:clamp(16px,1.85vw,21px);line-height:1.5}
+.scene mark{padding:1px 4px;border-radius:6px;font-weight:800}
+mark.g{background:var(--g)}mark.w{background:var(--w)}
+mark.sg{background:transparent!important;color:#0b57b8;font-weight:800;border-bottom:3px solid #2f8cf0;border-radius:0;padding:0 1px}
+.scene .qq{font-size:clamp(14px,1.6vw,17px);background:#eef0ff;border-radius:12px;padding:6px 10px;font-weight:700;color:var(--indigo)}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--indigo);color:#fff;font-weight:800;font-size:15px;margin-right:6px}
+@media (orientation:landscape) and (min-width:820px){.story{grid-template-columns:repeat(3,1fr)}}
+@media (orientation:portrait) and (min-width:600px){.scene{flex-direction:row}.scene svg{width:46%;flex:none;height:auto}.scene .tx{flex:1;align-self:center}}
+.chant{background:linear-gradient(135deg,#fff,#fff3d6);border-radius:22px;padding:18px 22px;box-shadow:0 3px 14px #0002}
+.chant p{margin:8px 0;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:600;font-size:clamp(20px,3vw,32px)}
+.chant em{font-family:'Nunito',system-ui,sans-serif;font-style:normal;font-size:14px;opacity:.65;font-weight:700;margin-left:8px}
+.chant .g{color:var(--rose)}.chant .w{color:var(--teal)}
+.two{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-top:16px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 3px 12px #0002}
+.card ol{margin:6px 0 0;padding-left:24px;font-size:clamp(16px,1.9vw,20px);line-height:1.6}
+.gr{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media (max-width:760px){.gr{grid-template-columns:1fr}}
+.gc{border-radius:20px;padding:14px 18px;box-shadow:0 3px 12px #0002}
+.gc.g{background:var(--g)}.gc.w{background:var(--w)}
+.gc h3{font-size:clamp(22px,3vw,32px)}
+.gc .tg{font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.gc ul{margin:8px 0 0;padding-left:20px;font-size:clamp(15px,1.8vw,19px);line-height:1.55}
+.gc li{margin-bottom:6px}
+.rule{margin:14px 0;background:var(--indigo);color:#fff;border-radius:16px;padding:12px 18px;font-size:clamp(16px,2vw,21px);font-weight:700}
+.rule b{color:#ffd24a}
+table.ft{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px #0002;font-size:clamp(15px,1.8vw,19px)}
+table.ft th,table.ft td{padding:8px 12px;border-bottom:1px solid #eadfc3;text-align:left}
+table.ft th{background:#efe6cc}
+.bad{color:#b3261e}.good{color:#1c7a3d}
+.ex{background:#fff;border-radius:20px;padding:14px 18px 18px;margin-bottom:16px;box-shadow:0 3px 12px #0002}
+.ex h3{font-size:clamp(20px,2.6vw,28px);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 4px;border-radius:10px;background:var(--indigo);color:#fff;font-size:20px}
+.sc{margin-left:auto;font-family:'Nunito',system-ui,sans-serif;font-size:15px;font-weight:800;background:#eef0ff;border-radius:99px;padding:2px 12px;color:var(--indigo)}
+.ins{margin:4px 0 10px;opacity:.8;font-size:15px}
+.q{padding:10px 0;border-top:1px dashed #d8cdb0;font-size:clamp(16px,1.9vw,20px)}
+.q p{margin:0 0 8px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{border:2px solid #d9cfe9;background:#faf7ff;border-radius:12px;padding:8px 14px;color:var(--ink);font-weight:700;min-height:44px}
+.opts button.ok{background:#c8efd2;border-color:#2e9a54}
+.opts button.no{background:#ffd9d6;border-color:#d1493f;opacity:.6}
+.fb{min-height:20px;font-size:15px;font-weight:700;margin-top:6px}
+.fb.good{color:#1c7a3d}.fb.bad{color:#b3261e}
+.build{padding:10px 0;border-top:1px dashed #d8cdb0;display:grid;grid-template-columns:190px 1fr;column-gap:14px;align-items:center}
+.bh{grid-row:1/3}.build .slots,.build .pool,.build .fb{grid-column:2}
+@media (max-width:640px){.build{grid-template-columns:1fr}.bh{grid-row:auto}.build .slots,.build .pool,.build .fb{grid-column:1}}
+.bh{display:flex;align-items:center;gap:10px;font-weight:700}
+.bh svg{width:44px;height:44px}
+.slots,.pool{display:flex;gap:6px;flex-wrap:wrap;min-height:48px;align-items:center}
+.slots{border-bottom:3px solid var(--gold);margin-bottom:8px;padding-bottom:4px}
+.tile{border:0;background:var(--indigo);color:#fff;border-radius:10px;padding:8px 13px;font-weight:800;font-size:clamp(16px,2vw,21px);min-height:44px;min-width:40px;box-shadow:0 3px 0 #0005}
+.slots .tile{background:var(--teal)}
+.build.done .slots .tile{background:#2e9a54}
+.tc h3{margin:18px 0 6px;color:var(--indigo)}
+.tc{font-size:clamp(15px,1.8vw,19px);line-height:1.55}
+.tc table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #0002;margin:6px 0}
+.tc td,.tc th{padding:6px 10px;border-bottom:1px solid #eadfc3;text-align:left;vertical-align:top}
+.tc th{background:#efe6cc;white-space:nowrap}
+.vi{font-size:clamp(13px,1.5vw,16px);color:#6b6480;font-style:italic;margin:2px 0 8px;line-height:1.4}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:70px;position:relative}.mcol{display:grid;gap:7px;align-content:start}
+.mt button{border:2px solid #d9cfe9;background:#faf7ff;border-radius:12px;padding:8px 12px;color:var(--ink);font-weight:700;font-size:clamp(13px,1.55vw,17px);min-height:44px;text-align:left}
+.mt button.sel{border-color:#7a4fd0;background:#ece3ff}.mt button.ok{background:#c8efd2;border-color:#2e9a54}.mt button.no{background:#ffd9d6;border-color:#d1493f}
+.mt b{opacity:.6;margin-right:4px}
+.mt .lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.ln{stroke-width:5;stroke-linecap:round;fill:none}.ln.ok{stroke:#2e9a54;opacity:.85;stroke-dasharray:600;animation:dr .35s ease-out}.ln.tmp{stroke:#7a4fd0;opacity:.8}
+@keyframes dr{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+.mt .ml{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.mt .ml.s1{border-left:7px solid #1f8a8a}.mt .ml.s2{border-left:7px solid #c75b8a}.mt .ml.s3{border-left:7px solid #e9a820}
+.mt .ml.ok,.mt .mr.ok{background:#c8efd2;border-color:#2e9a54}
+.choose .opts{flex-direction:column;align-items:stretch}.choose .opts button{text-align:left}
+.recap{border:2px dashed #b9a7e0;background:#faf7ff;border-radius:14px;padding:8px 14px;margin:8px 0;font-size:clamp(14px,1.7vw,18px)}.recap b{color:#6a3fb5}
+.stg{display:block;font-size:11px;opacity:.7;font-style:normal;margin-top:2px}
+.bonus{border:2px solid #e9a820}.bonus .tag{background:#e9a820;color:#3a2b00}
+.moral{margin:10px 4px 2px;padding:10px 16px;border-radius:16px;background:#fff3c4;border:2px dashed #e0a800;font-weight:800;font-size:1.12em;text-align:center;color:#6b4a00;break-inside:avoid}
+.saying{margin:10px 4px 0;padding:10px 14px;border-radius:14px;background:#eaf6ff;border:2px solid #bfe0f7;font-size:.95em;line-height:1.6}.saying b{color:#1f6aa5}
+.sgk{margin:10px 4px 0;padding:10px 14px;border-radius:14px;background:#eef5ff;border:2px solid #bcd6fa;font-size:.95em;line-height:1.7}.sgk>b{color:#0b57b8}
+.read{background:#fff;border-radius:20px;padding:16px 22px;box-shadow:0 3px 12px #0002;margin-bottom:16px;display:grid;grid-template-columns:1fr 34%;gap:18px;align-items:start}
+.read p{font-size:clamp(16px,1.9vw,20px);line-height:1.65;margin:0 0 10px;text-indent:1.4em}
+.read svg{width:100%;border-radius:14px;background:#bfe6f5}
+.read .fact{background:#f2f7ff;border-radius:12px;padding:8px 12px;font-size:clamp(14px,1.6vw,17px);margin-top:10px}
+@media (max-width:760px){.read{grid-template-columns:1fr}}
+.gl{font-size:clamp(14px,1.6vw,17px);color:#4a4466;margin-top:6px}.gl b{color:#0b57b8}
+</style><style>@media print{
+ @page{size:A4;margin:10mm}
+ html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #nav{display:none!important}
+ #book{position:static!important;perspective:none!important;background:none!important}
+ .sheet{position:relative!important;inset:auto!important;opacity:1!important;visibility:visible!important;transform:none!important;box-shadow:none!important;transition:none!important;page-break-after:always;break-after:page;will-change:auto!important;backface-visibility:visible!important}
+ .sheet:last-child{page-break-after:auto!important}
+ .paper{height:auto!important;overflow:visible!important;padding:0!important;background:#fff!important}
+ .cover{margin:0!important;min-height:250mm;background:#fff8e8!important;color:#232a63!important;padding:10mm!important}
+ .cover svg{background:#232a63;border-radius:24px;padding:8px}
+ .cover h1{color:#c75b8a!important;text-shadow:none!important}
+ .scene,.ex,.card,.key,.gc,.word,.read{box-shadow:none!important;border:1.5px solid #cfc3a3}
+ .scene{break-inside:avoid}.q,.build{break-inside:avoid}
+ .opts button::before{content:"○ "}
+ .opts button{background:#fff!important;border:1.5px solid #888!important}
+ .tile{background:#fff!important;color:#222!important;border:1.5px solid #555!important;box-shadow:none!important}
+ .slots{min-height:42px!important;border-bottom:1.5px solid #555!important}
+ .sc{display:none!important}.fb{display:none!important}
+ .ph h2{font-size:28px}.ph{break-after:avoid;page-break-after:avoid}
+ .story{gap:5mm!important}
+ .scene{flex-direction:row!important}.scene svg{width:46%!important;flex:none}.scene .tx{flex:1;align-self:center}
+ .scene p{font-size:17px!important}.scene .qq{font-size:14px!important}
+ .story{grid-template-columns:1fr!important}
+ .ex{break-inside:avoid!important;margin-bottom:5mm;padding:8px 14px!important}
+ .words{gap:10px}.word svg{width:70px;height:70px}.word b{font-size:20px}.word span{font-size:14px}
+ .q{display:flex!important;flex-wrap:wrap;align-items:center;gap:2px 14px;padding:3px 0!important}
+ .q>p{flex:1 1 50%;margin:2px 0!important}.opts{flex:0 1 auto}
+ .opts button{min-height:28px!important;padding:2px 10px!important;font-size:15px}
+ .choose .q{display:block!important}.choose .opts{flex-direction:column;align-items:flex-start}
+ .mt .lines{display:none}.mt{gap:36px}.mt button{font-size:14px!important;min-height:28px!important;padding:2px 8px!important;background:#fff!important;border:1.5px solid #888!important}.mcol{gap:3px!important}
+ .mt .ml::after{content:"  ○";float:right}.mt .mr::before{content:"○  "}
+ .build{padding:2px 0!important}.slots{min-height:26px!important}.bh svg{width:34px!important;height:34px!important}
+ .bonus{break-inside:avoid}
+ .read{grid-template-columns:1fr 30%!important;box-shadow:none!important}.read p{font-size:16px!important}
+ .zx .paper{zoom:.78}.zs .paper{zoom:.9}
+}
+</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Classic Tales"><link rel="apple-touch-icon" href="../icon.png"></head><body>
+<div id="book"></div><nav id="nav"><button id="prev" aria-label="Trang trước">◀</button><div id="dots"></div><span id="pg"></span><button id="next" aria-label="Trang sau">▶</button><button id="fs" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></nav>
+<script>window.MODE="all";
+/* ===== Classic Tales lớp 8 – shared library (same engine as lớp 6–7) ===== */
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const G=(x,y,s,i,f)=>`<g transform="translate(${x} ${y}) scale(${f?-s:s} ${s})">${i}</g>`;
+const SH=`<ellipse rx="24" ry="5" fill="#0003"/>`;
+const spark=(x,y,r=7,c='#ffd24a')=>`<path d="M${x} ${y-r}L${x+r*.3} ${y-r*.3}L${x+r} ${y}L${x+r*.3} ${y+r*.3}L${x} ${y+r}L${x-r*.3} ${y+r*.3}L${x-r} ${y}L${x-r*.3} ${y-r*.3}Z" fill="${c}"/>`;
+const svg=(w,h,i)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${i}</svg>`;
+/* caption on picture (white box so it is readable on any background) */
+const cap=(t,c='#2a2140')=>{const f=t.length>34?13:t.length>26?15:17,w=Math.min(380,t.length*f*.52+24);return `<rect x="10" y="10" width="${w}" height="${f+14}" rx="9" fill="#fffffff0"/><text x="22" y="${f+17}" font-family="Nunito,sans-serif" font-size="${f}" font-weight="800" fill="${c}">${esc(t)}</text>`};
+const say=(x,y,t,c='#2a2140')=>{const w=t.length*7.4+20;return `<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-16" width="${w}" height="26" rx="13" fill="#fff" stroke="${c}" stroke-width="2"/><text y="3" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" font-weight="800" fill="${c}">${esc(t)}</text></g>`};
+/* ---------- people (origin = feet) ---------- */
+const SKIN='#e3a273';
+const man=(c,hat='',hair='#4a3a2a',skin=SKIN,legs='#4a3a2a')=>`${SH}<rect x="-13" y="-42" width="11" height="40" rx="5" fill="${legs}"/><rect x="2" y="-42" width="11" height="40" rx="5" fill="${legs}"/><rect x="-15" y="-5" width="14" height="7" rx="3.5" fill="#2b1f14"/><rect x="1" y="-5" width="14" height="7" rx="3.5" fill="#2b1f14"/><rect x="-18" y="-80" width="36" height="42" rx="12" fill="${c}"/><rect x="-29" y="-76" width="11" height="32" rx="5.5" fill="${skin}"/><rect x="18" y="-76" width="11" height="32" rx="5.5" fill="${skin}"/><circle cy="-94" r="17" fill="${skin}"/><path d="M-17 -96a17 17 0 0 1 34 0q-17 -9 -34 0z" fill="${hair}"/><circle cx="-6" cy="-95" r="2" fill="#2b1b17"/><circle cx="6" cy="-95" r="2" fill="#2b1b17"/><path d="M-6 -88q6 5 12 0" stroke="#7a3b1e" stroke-width="2" fill="none" stroke-linecap="round"/>${hat}`;
+const woman=(c,h,skin=SKIN)=>`${SH}<path d="M-22 -2L-15 -74h30L22 -2z" fill="${c}"/><path d="M-12 -2L-8 -52h16l4 50z" fill="#fff" opacity=".35"/><rect x="-27" y="-72" width="10" height="30" rx="5" fill="${skin}"/><rect x="17" y="-72" width="10" height="30" rx="5" fill="${skin}"/><circle cy="-90" r="16" fill="${skin}"/><path d="M-19 -90a19 19 0 0 1 38 0v8q-19 -14 -38 0z" fill="${h}"/><rect x="-20" y="-92" width="8" height="28" rx="4" fill="${h}"/><rect x="12" y="-92" width="8" height="28" rx="4" fill="${h}"/><circle cx="-5" cy="-88" r="2" fill="#2b1b17"/><circle cx="5" cy="-88" r="2" fill="#2b1b17"/><path d="M-6 -81q6 6 12 0" stroke="#7a3b1e" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+const beard=(c='#e4e4ea',l=26)=>`<path d="M-13 -88q13 ${l} 26 0q-13 7 -26 0z" fill="${c}"/>`;
+const kidB=(c,hair='#4a3a2a',hat='')=>`<g transform="scale(.74)">${man(c,hat,hair)}</g>`;
+const kidG=(c,hair='#6b3a1e')=>`<g transform="scale(.74)">${woman(c,hair)}</g>`;
+const crownStr='<path d="M-14 -106l4 -14l6 8l4 -10l4 10l6 -8l4 14z" fill="#ffd24a"/>';
+const tiara='<path d="M-10 -104l2 -12l6 7l2 -9l2 9l6 -7l2 12z" fill="#ffd24a"/>';
+const oldMan=(c='#7a6a5a',hat='')=>man(c,hat,'#dddddd')+beard();
+const oldWoman=(c='#8a5aa0')=>woman(c,'#e4e4ea');
+const king=(c='#7a2a8a')=>man(c,crownStr,'#cfcfcf')+beard('#cfcfcf',18);
+const emperor=(c='#b8322a')=>man(c,crownStr,'#2a2a2a');
+const queen=(c='#7a2a8a')=>woman(c,'#2a2a2a')+tiara;
+const prince=(c='#2a5db0')=>man(c,'<path d="M-12 -108l3 -11l5 7l4 -9l4 9l5 -7l3 11z" fill="#ffd24a"/>','#f0c24a');
+const princess=(c='#f2c14a',h='#e8a23a')=>woman(c,h)+tiara;
+const guard=(c='#c0392b')=>man(c,'<path d="M-18 -106h36l-4 -12h-28z" fill="#2a2a2a"/>','#2a2a2a');
+const capHat=(c)=>`<path d="M-18 -104h36l-4 -14h-28z" fill="${c}"/>`;
+const wizHat=(c)=>`<path d="M-16 -104l16 -40l16 40z" fill="${c}"/>`;
+const greek=(c='#f4f0e6',band='#c9a02a')=>man(c,`<rect x="-17" y="-106" width="34" height="5" rx="2.5" fill="${band}"/>`,'#3a2a1a','#d99a6a','#d99a6a');
+/* ---------- animals ---------- */
+const fox=()=>`${SH}<ellipse cx="-2" cy="-32" rx="34" ry="18" fill="#e8742a"/><rect x="-28" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="-8" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="14" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="26" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><path d="M-34 -38q-30 -10 -34 -34q20 4 36 24z" fill="#e8742a"/><path d="M-66 -70q8 6 6 14l-8 -6z" fill="#fff"/><circle cx="34" cy="-50" r="17" fill="#e8742a"/><path d="M22 -62l-2 -20l14 10zM40 -64l6 -18l8 16z" fill="#b8541a"/><path d="M42 -48l24 6q4 8 -4 10l-20 -2z" fill="#fff3e0"/><circle cx="68" cy="-42" r="3" fill="#222"/><circle cx="38" cy="-54" r="4" fill="#fff"/><circle cx="39" cy="-54" r="2" fill="#222"/>`;
+const cat=(c='#d98a3a')=>`${SH}<ellipse cx="0" cy="-30" rx="32" ry="28" fill="${c}"/><path d="M28 -14q34 -6 30 -40" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="-6" cy="-72" r="22" fill="${c}"/><path d="M-26 -84l2 -24l15 13zM14 -84l-2 -24l-15 13z" fill="${c}"/><circle cx="-14" cy="-74" r="3" fill="#222"/><circle cx="2" cy="-74" r="3" fill="#222"/><path d="M-10 -66q4 4 8 0" stroke="#7a3b1e" stroke-width="2" fill="none"/>`;
+const dog=(c='#8a5a2b')=>`${SH}<ellipse cx="0" cy="-34" rx="40" ry="22" fill="${c}"/><rect x="-30" y="-26" width="9" height="26" rx="4" fill="#6b4226"/><rect x="18" y="-26" width="9" height="26" rx="4" fill="#6b4226"/><path d="M-38 -44q-18 -10 -22 -28l14 4z" fill="${c}"/><circle cx="40" cy="-52" r="17" fill="${c}"/><ellipse cx="30" cy="-62" rx="7" ry="13" fill="#6b4226"/><path d="M48 -48l18 4q3 8 -4 9l-14 -2z" fill="#f2d9b0"/><circle cx="66" cy="-44" r="3" fill="#222"/><circle cx="44" cy="-56" r="3" fill="#222"/>`;
+const rabbit=(c='#f4f4f4',coat='')=>`${SH}<ellipse cx="0" cy="-26" rx="22" ry="24" fill="${coat||c}"/><ellipse cx="-8" cy="-86" rx="7" ry="22" fill="${c}"/><ellipse cx="9" cy="-86" rx="7" ry="22" fill="${c}"/><circle cy="-52" r="18" fill="${c}"/><circle cx="-7" cy="-55" r="2.6" fill="#222"/><circle cx="7" cy="-55" r="2.6" fill="#222"/><circle cy="-48" r="3" fill="#f27a9a"/>`;
+const bird=(c='#9a6a3a')=>`${SH}<ellipse cx="0" cy="-30" rx="22" ry="16" fill="${c}"/><circle cx="18" cy="-42" r="11" fill="${c}"/><path d="M27 -42l12 3l-12 4z" fill="#e8a23a"/><circle cx="21" cy="-45" r="2" fill="#222"/><path d="M-20 -32l-22 -6l6 14z" fill="${c}"/><path d="M-4 -30q-10 -14 6 -22" stroke="#00000033" stroke-width="5" fill="none"/>`;
+const robin=()=>bird('#8a5a3a')+`<ellipse cx="10" cy="-30" rx="10" ry="9" fill="#e8542a"/>`;
+const pigeon=(c='#9aa4b4')=>`<ellipse cx="0" cy="-26" rx="24" ry="15" fill="${c}"/><circle cx="20" cy="-40" r="10" fill="#7a8494"/><path d="M29 -40l9 3l-9 3z" fill="#e8a23a"/><circle cx="22" cy="-43" r="2" fill="#e86a2a"/><path d="M-22 -28l-20 -4l8 12z" fill="#7a8494"/><path d="M-6 -30q4 -22 22 -26q-4 18 -22 26z" fill="#c8ced8"/><path d="M-4 -12v10M6 -12v10" stroke="#e86a6a" stroke-width="3"/>`;
+const horse=(c='#8a5a2b',m='#3a2414')=>`${SH}<ellipse cx="0" cy="-44" rx="44" ry="20" fill="${c}"/><rect x="-34" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="-16" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="12" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="28" y="-34" width="9" height="34" rx="4" fill="${c}"/><path d="M30 -56l16 -34l20 8l-10 34z" fill="${c}"/><path d="M46 -90l26 6q6 10 -4 14l-18 -2z" fill="${c}"/><path d="M34 -60l10 -30" stroke="${m}" stroke-width="8"/><path d="M-44 -50q-16 8 -10 32" stroke="${m}" stroke-width="7" fill="none"/><circle cx="58" cy="-86" r="2.6" fill="#222"/>`;
+const fish=(c='#ffb020')=>`<path d="M-26 0q26 -24 50 0q-24 24 -50 0z" fill="${c}"/><path d="M-26 0l-16 -14v28z" fill="${c}"/><circle cx="12" cy="-4" r="3" fill="#222"/>${spark(20,-18,5)}`;
+const hummingbird=()=>`<ellipse cx="0" cy="0" rx="16" ry="8" fill="#2fae7a"/><circle cx="14" cy="-6" r="7" fill="#2fae7a"/><path d="M20 -6l20 2l-20 2z" fill="#333"/><path d="M-2 -4q-10 -26 10 -30q4 16 -10 30z" fill="#7fd9b8"/><path d="M-16 0l-12 6l2 -10z" fill="#1f7a5a"/><circle cx="16" cy="-8" r="1.6" fill="#222"/><ellipse cx="6" cy="2" rx="6" ry="4" fill="#e84a6a"/>`;
+const elephant=()=>`${SH}<ellipse cx="0" cy="-46" rx="46" ry="30" fill="#9aa0aa"/><rect x="-34" y="-30" width="14" height="30" rx="6" fill="#9aa0aa"/><rect x="18" y="-30" width="14" height="30" rx="6" fill="#9aa0aa"/><circle cx="44" cy="-62" r="22" fill="#9aa0aa"/><path d="M60 -56q14 20 4 40" stroke="#9aa0aa" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="34" cy="-62" rx="12" ry="16" fill="#878d97"/><circle cx="52" cy="-68" r="2.6" fill="#222"/>`;
+const deer=()=>`${SH}<ellipse cx="0" cy="-40" rx="32" ry="14" fill="#c08a4a"/><rect x="-24" y="-32" width="6" height="32" fill="#a8743a"/><rect x="18" y="-32" width="6" height="32" fill="#a8743a"/><path d="M24 -48l10 -24" stroke="#c08a4a" stroke-width="10"/><circle cx="36" cy="-76" r="9" fill="#c08a4a"/><path d="M32 -84l-6 -14M40 -84l6 -14" stroke="#7a5a2a" stroke-width="3"/>`;
+/* ---------- scenery ---------- */
+const sky=c=>`<rect width="400" height="260" fill="${c}"/>`;
+const ground=(c='#e5c487',y=205)=>`<rect y="${y}" width="400" height="${260-y}" fill="${c}"/>`;
+const sun=`<circle cx="340" cy="46" r="24" fill="#ffd24a"/>`;
+const tree=(c='#4fa05a')=>`<rect x="-4" y="-34" width="8" height="34" fill="#8a5a2b"/><circle cy="-48" r="22" fill="${c}"/><circle cx="-12" cy="-40" r="14" fill="${c}"/><circle cx="12" cy="-40" r="14" fill="${c}"/>`;
+const bigTree=(x,y,s=1.7,c='#2a6a3a')=>`<g transform="translate(${x} ${y}) scale(${s})">${tree(c)}</g>`;
+const cloudS=(x,y,s=1,c='#fff')=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><circle cx="0" cy="0" r="18"/><circle cx="22" cy="-6" r="22"/><circle cx="46" cy="2" r="16"/></g>`;
+const hillB=()=>sky('#bfe6f5')+sun+`<path d="M-20 205Q100 100 220 205z" fill="#8fc56f"/><path d="M180 205Q300 110 430 205z" fill="#7bb862"/>`+ground('#9ccf7a',205);
+const roadB=()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+`<path d="M-10 238q160 -34 420 -8" stroke="#d9c08a" stroke-width="30" fill="none"/>`;
+const nightB=(g='#3a4a3a')=>`<rect width="400" height="260" fill="#1f2a4a"/>${spark(60,40,4,'#fff')}${spark(150,70,3,'#fff')}${spark(300,36,4,'#fff')}${spark(350,90,3,'#fff')}<circle cx="320" cy="50" r="20" fill="#f5eeb8"/>`+ground(g,205);
+const forestB=()=>`<rect width="400" height="260" fill="#2f4a3a"/>`+[40,120,200,280,360].map((x,i)=>`<g transform="translate(${x} ${215-i%2*8}) scale(1.5)">${tree('#2a6a3a')}</g>`).join('')+`<rect y="215" width="400" height="45" fill="#3a5a3a"/>`;
+const gardenB=()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205);
+const roomB=(wall='#f6e3bc',floor='#b8844a')=>`<rect width="400" height="260" fill="${wall}"/><rect y="205" width="400" height="55" fill="${floor}"/>`;
+const winS=(x=36,y=46,c='#bfe6f5')=>`<rect x="${x}" y="${y}" width="76" height="70" fill="${c}" stroke="#8a5a2b" stroke-width="6"/><path d="M${x+38} ${y}v70M${x} ${y+35}h76" stroke="#8a5a2b" stroke-width="4"/>`;
+const tableS=(x,y,w=120)=>`<rect x="${x}" y="${y}" width="${w}" height="14" fill="#c9a77a"/><rect x="${x+10}" y="${y+14}" width="8" height="${205-y-14}" fill="#a8855a"/><rect x="${x+w-18}" y="${y+14}" width="8" height="${205-y-14}" fill="#a8855a"/>`;
+const bedS=(x,y,c='#d6372b',h=16)=>`<g transform="translate(${x} ${y})"><rect width="90" height="16" fill="#8a5a2b"/><rect x="3" y="-14" width="84" height="14" rx="5" fill="${c}"/><rect x="3" y="-20" width="26" height="8" rx="4" fill="#fff"/></g>`;
+const houseS=(x,y=100,w=110,c='#e8c88a',r='#8a5a2b')=>`<g transform="translate(${x} ${y})"><rect y="40" width="${w}" height="68" fill="${c}"/><path d="M-10 42L${w/2} -8L${w+10} 42z" fill="${r}"/><rect x="${w/2-11}" y="68" width="22" height="40" rx="11" fill="#5a3a1a"/><rect x="14" y="58" width="22" height="20" fill="#bfe6f5"/><rect x="${w-36}" y="58" width="22" height="20" fill="#bfe6f5"/></g>`;
+const hutS=(x,y=120,c='#c9a06a')=>`<g transform="translate(${x} ${y})"><rect y="30" width="90" height="56" fill="${c}"/><path d="M-12 32L45 -14L102 32z" fill="#a8843a"/><rect x="34" y="50" width="22" height="36" fill="#5a3a1a"/></g>`;
+const castleB=(sk='#e8d6f2')=>`<rect width="400" height="260" fill="${sk}"/><rect y="205" width="400" height="55" fill="#b89ad0"/><rect x="40" y="60" width="60" height="145" fill="#a88ac0"/><rect x="300" y="60" width="60" height="145" fill="#a88ac0"/><path d="M34 62l36 -40l36 40zM294 62l36 -40l36 40z" fill="#7a5a9a"/><rect x="100" y="110" width="200" height="95" fill="#c8aae0"/><rect x="175" y="140" width="50" height="65" rx="25" fill="#5a3a7a"/>`;
+const hallB=(w='#e8d6f2',f='#b89ad0')=>`<rect width="400" height="260" fill="${w}"/><rect y="205" width="400" height="55" fill="${f}"/><rect x="250" y="40" width="110" height="80" fill="#00000014"/><path d="M40 205V60M90 205V60" stroke="#ffffff88" stroke-width="10"/>`;
+const throne=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-30" y="-100" width="60" height="100" rx="8" fill="#c0392b"/><rect x="-36" y="-50" width="72" height="14" fill="#ffd24a"/><circle cy="-104" r="8" fill="#ffd24a"/></g>`;
+const seaB=()=>sky('#bfe6f5')+sun+`<rect y="170" width="400" height="90" fill="#4a98d8"/><path d="M0 182q20 -8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0" stroke="#bfe6f5" stroke-width="3" fill="none"/>`;
+const shipT=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-70 -20h140l-20 28h-100z" fill="#6a4a2a"/><rect x="-4" y="-90" width="6" height="72" fill="#5a3a1a"/><path d="M2 -88l50 36h-50z" fill="#fff"/><path d="M-4 -80l-40 28h40z" fill="#f4f4f4"/></g>`;
+const riverB=`<path d="M0 195Q100 180 200 197T400 192V260H0z" fill="#5aa8e0"/>`;
+const caveW=()=>`<rect width="400" height="260" fill="#6a5a4a"/><path d="M-10 205Q60 60 200 50Q340 60 410 205z" fill="#3a2a1a"/><rect y="205" width="400" height="55" fill="#5a4a3a"/>`;
+const townB=(sk='#bfe6f5')=>sky(sk)+`<rect x="20" y="110" width="70" height="95" fill="#d8b890"/><path d="M14 112l41 -34l41 34z" fill="#8a5a2b"/><rect x="110" y="96" width="60" height="109" fill="#c9b0a0"/><path d="M104 98l36 -30l36 30z" fill="#6a4a2b"/><rect x="290" y="100" width="80" height="105" fill="#c9a888"/><path d="M284 102l46 -38l46 38z" fill="#7a4a2b"/>`+[[40,130],[130,120],[150,150],[310,130],[345,130]].map(([x,y])=>`<rect x="${x}" y="${y}" width="14" height="16" fill="#bfe6f5"/>`).join('')+ground('#b8b0a0',205);
+const shopB=(w='#fbe3c8')=>`<rect width="400" height="260" fill="${w}"/><rect y="205" width="400" height="55" fill="#a8744a"/><rect x="20" y="70" width="360" height="10" fill="#8a5a2b"/><rect x="20" y="130" width="360" height="10" fill="#8a5a2b"/>`+[40,90,140,190,240,290,340].map((x,i)=>`<rect x="${x}" y="${48-i%2*6}" width="22" height="${22+i%2*6}" rx="3" fill="${['#d6372b','#4a8ad8','#e9a820','#4fa05a'][i%4]}"/><rect x="${x+4}" y="${108-i%3*4}" width="18" height="${22+i%3*4}" rx="3" fill="${['#c75b8a','#1f8a8a','#e8742a'][i%3]}"/>`).join('');
+const marketB=()=>sky('#bfe6f5')+sun+ground('#d8c8a0',205)+stallS(30,205,'#d6372b')+stallS(150,205,'#4a8ad8')+stallS(270,205,'#e9a820');
+const stallS=(x,y,c='#d6372b')=>`<g transform="translate(${x} ${y})"><rect x="0" y="-70" width="6" height="70" fill="#8a5a2b"/><rect x="94" y="-70" width="6" height="70" fill="#8a5a2b"/><path d="M-8 -70h116l-10 -22h-96z" fill="${c}"/><rect x="0" y="-30" width="100" height="30" fill="#c9a77a"/><circle cx="18" cy="-36" r="6" fill="#ff8a2a"/><circle cx="38" cy="-36" r="6" fill="#ffd24a"/><circle cx="58" cy="-36" r="6" fill="#d6372b"/><circle cx="78" cy="-36" r="6" fill="#4fa05a"/></g>`;
+const hrtS=(x,y,s=1,c="#ff5c8a")=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 8C-14 -2 -12 -14 -5 -14Q0 -14 0 -8Q0 -14 5 -14C12 -14 14 -2 0 8z" fill="${c}"/>`;
+const flower=(x,y,c='#ff7aa8',s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-2" y="-30" width="4" height="30" fill="#4fa05a"/>${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-42" rx="6" ry="10" fill="${c}" transform="rotate(${a} 0 -34)"/>`).join('')}<circle cy="-34" r="6" fill="#ffd24a"/></g>`;
+const coin=(x,y,r=9)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffd24a" stroke="#c9a23a" stroke-width="2"/>`;
+const coins=(x,y)=>coin(x,y)+coin(x+16,y+4)+coin(x+8,y-12);
+const bagS=(x,y,s=1,c='#c9a050')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-18 0q-6 -26 4 -34h28q10 8 4 34z" fill="${c}"/><rect x="-10" y="-38" width="20" height="8" fill="#8a6a2a"/></g>`;
+const fireS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-22 0q-8 -40 14 -60q-2 22 10 26q4 -26 18 -40q14 30 2 74z" fill="#ff7a1a"/><path d="M-10 0q-2 -22 10 -30q4 14 12 14q2 8 -4 16z" fill="#ffd24a"/></g>`;
+const smokeS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#8a8a8a" opacity=".75"><circle r="16"/><circle cx="18" cy="-16" r="20"/><circle cx="-6" cy="-36" r="18"/><circle cx="22" cy="-50" r="24"/></g>`;
+const moonS=(x,y,r=40)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f3efc2"/><circle cx="${x-r*.35}" cy="${y-r*.3}" r="${r*.18}" fill="#ddd8a5"/><circle cx="${x+r*.3}" cy="${y+r*.25}" r="${r*.22}" fill="#ddd8a5"/>`;
+const stars=()=>[[30,30],[90,60],[150,24],[210,70],[260,20],[330,64],[370,30],[60,110],[180,120]].map(([x,y])=>spark(x,y,4,'#fff')).join('');
+const spaceB=()=>`<rect width="400" height="260" fill="#0f1438"/>`+stars();
+const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}" font-family="Nunito,sans-serif">${t}</text>`;
+const arrowR=(x,y,c='#c0392b')=>`<path d="M${x} ${y}h40l-10 -10M${x+40} ${y}l-10 10" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+const w74=(f,s=.8,tx=40,ty=76)=>`<g transform="translate(${tx} ${ty}) scale(${s})">${f}</g>`;
+
+/* ---------- exercise widgets ---------- */
+const IC={};
+const icon=n=>svg(80,80,IC[n]||'');
+const Q=(n,p,o,a,why)=>`<div class="q" data-a="${a}" data-why="${esc(why||'')}"><p><b>${n}.</b> ${p}</p><div class="opts">${o.map((x,k)=>`<button data-k="${k}">${x}</button>`).join('')}</div><div class="fb"></div></div>`;
+let SEED=7;const rnd=()=>{SEED=(SEED*9301+49297)%233280;return SEED/233280};
+const shuf=(arr,orig)=>{let a=[...arr],t=0;do{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}t++}while(a.join('')===orig&&a.length>1&&t<20);return a};
+const B=(ans,join,hint)=>{const toks=shuf(ans.split(join),ans.split(join).join(''));return `<div class="build" data-ans="${esc(ans)}" data-join="${join}"><div class="bh">${hint}</div><div class="slots"></div><div class="pool">${toks.map(t=>`<button class="tile">${esc(t)}</button>`).join('')}</div><div class="fb"></div></div>`};
+const EX=(tag,title,ins,body,count)=>`<div class="ex"><h3><span class="tag">${tag}</span>${title}<span class="sc">0 / ${count}</span></h3><p class="ins">${ins}</p>${body}</div>`;
+const T2=['True','False'];
+const mkQ=(items)=>items.map(([p,o,a,w],i)=>Q(i+1,p,o,a,w)).join('');
+const ex=(tag,title,ins,items)=>EX(tag,title,ins,mkQ(items),items.length);
+const rot=(items)=>items.map(([p,o,a,w],i)=>{if(o===T2)return [p,o,a,w];const n=o.length,k=(i*2+1)%n;return [p,o.map((_,j)=>o[(j+k)%n]),(a-k+n)%n,w]});
+const exr=(t,ti,ins,items)=>ex(t,ti,ins,rot(items));
+const mc=(q,right,w1,w2,why)=>[q,[right,w1,w2],0,why];
+const tf=(q,ans,why)=>[q,T2,ans?0:1,why];
+const ch3=(a,b,c,why)=>['',[a,b,c],0,why];
+const ak=(items)=>items.map((r,i)=>(i+1)+' '+(r[1]===T2?T2[r[2]]:r[1][r[2]])).join(' · ');
+const kc=(items)=>rot(items).map((r,i)=>(i+1)+' '+'abc'[r[2]]).join(' · ');
+const pm=n=>{const k=[5,7,3,11].find(k=>{let g=(a,b)=>b?g(b,a%b):a;return g(k,n)===1});return [...Array(n)].map((_,j)=>(j*k+2)%n)};
+const keyOf=(perm)=>perm.map((_,i)=>(i+1)+' '+'abcdefghijkl'[perm.indexOf(i)]).join(' · ');
+const matchEx=(tag,title,qa,perm,ins)=>{
+ const L=qa.map((x,i)=>`<button class="ml s${x[2]||0}" data-w="${i}"><b>${i+1}.</b> ${x[0]}</button>`).join('');
+ const R=perm.map((k,j)=>`<button class="mr" data-w="${k}"><b>${'abcdefghijkl'[j]}.</b> ${qa[k][1]}</button>`).join('');
+ return `<div class="ex mex"><h3><span class="tag">${tag}</span>${title}<span class="sc">0 / ${qa.length}</span></h3><p class="ins">${ins||'Kéo từ câu hỏi bên trái sang câu trả lời đúng bên phải (hoặc bấm câu hỏi rồi bấm đáp án). Bản in: nối bằng bút chì.'}</p><div class="mt"><svg class="lines" aria-hidden="true"></svg><div class="mcol">${L}</div><div class="mcol">${R}</div></div><div class="fb"></div></div>`};
+const IV=(w,vi)=>`${icon(w)}<span>${vi}</span>`;
+const bonusWrap=s=>s.replace('class="ex"','class="ex bonus"');
+const unsc=(tag,items)=>bonusWrap(EX('⭐ '+tag,'Unscramble the word','Bấm các chữ cái theo đúng thứ tự để xếp thành từ.',items.map(([w,vi])=>B(w,'',IV(w,vi))).join(''),items.length));
+const mksent=(tag,sents)=>bonusWrap(EX('⭐ '+tag,'Make the sentence','Bấm các từ theo đúng thứ tự để xếp thành câu.',sents.map((s,i)=>B(s,' ',`<span>${i+1}. Sắp xếp thành câu</span>`)).join(''),sents.length));
+const choose=(tag,items)=>EX('⭐ '+tag,'Choose the correct sentence','Mỗi nhóm chỉ có 1 câu đúng. Chọn câu đúng.',mkQ(items),items.length).replace('class="ex"','class="ex bonus choose"');
+const orderB=(tag,lines)=>bonusWrap(EX('⭐ '+tag,'Put the events in order','Bấm các câu theo đúng thứ tự trong truyện.',lines.map(([t,s])=>B(s,' → ',`<span>${t}</span>`)).join(''),lines.length));
+const hd=(pn,t)=>`<div class="ph"><span class="pn">${pn}</span><h2>${t}</h2></div>`;
+const ep=(title,badge,T,SCs,recall,legend)=>`<div class="ph"><span class="pn">${badge}</span><h2>${title}</h2></div>
+${recall?`<div class="recap"><b>Remember:</b> ${recall}</div>`:''}${legend?`<div class="legend">${legend}</div>`:''}
+<div class="story">${T.map((t,i)=>`<div class="scene">${svg(400,260,SCs[i]())}<div class="tx"><p><span class="num">${t[2]}</span>${t[0]}</p><div class="qq">❓ ${t[1]}</div></div></div>`).join('')}</div>`;
+const epp=(title,badge,T,A,recall,legend,per=3)=>{if(T.length!==A.length)throw new Error(title+': text '+T.length+' vs art '+A.length);const n=Math.ceil(T.length/per),o=[];for(let k=0;k<n;k++){o.push(ep(title,badge+' · '+(k+1)+'/'+n,T.slice(k*per,k*per+per).map((t,j)=>[t[0],t[1],k*per+j+1]),A.slice(k*per,k*per+per),k?null:recall,legend))}return o};
+const coverPage=(art,title,sub,tags)=>`<div class="cover">${svg(400,280,art)}<h1>${title}</h1><div class="sub">${sub}</div><div class="tags">${tags.map(([t,c])=>`<b style="background:${c}">${t}</b>`).join('')}</div><div class="hint">Bấm ▶ để lật trang · chạm 1 lần để ẩn nút</div></div>`;
+
+/* ---------- G8 builder ---------- */
+const G8={};
+const S=w=>`<mark class="sg">${w}</mark>`;
+const IF=w=>`<mark class="g">${w}</mark>`;
+const WL=w=>`<mark class="w">${w}</mark>`;
+G8.ex=(s)=>{
+ const n=s.n,rows=[],mcs=a=>a.map(r=>mc(...r)),PM=pm(s.QA.length);
+ const A=matchEx('A',`Match: questions about ${s.title}`,s.QA,PM);rows.push([n+'A',keyOf(PM)]);
+ let Bx,bi;const b=s.b;
+ if(b.type==='tf'){bi=b.items.map(([q,v,w])=>tf(q,v,w));Bx=exr('B','True or False?','Đúng hay sai? Chọn True hoặc False.',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='who'){bi=mcs(b.items);Bx=exr('B','Who said it?','Ai nói / làm việc này? Chọn nhân vật.',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='odd'){Bx=ex('B','Odd one out','Chọn từ khác loại với ba từ còn lại.',b.items);rows.push([n+'B',b.items.map((r,i)=>(i+1)+' '+r[1][r[2]]).join(' · ')])}
+ else if(b.type==='vocab'){bi=mcs(b.items);Bx=exr('B','Words in a new context','Chọn từ đúng (từ trong truyện, câu mới).',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='why'){bi=mcs(b.items);Bx=exr('B','Why? Think about the story','Vì sao? Chọn lí do đúng.',bi);rows.push([n+'B',ak(bi)])}
+ const gi=mcs(s.g),C=exr('C',s.gt,s.gi,gi);rows.push([n+'C',ak(gi)]);
+ const rv=mcs(s.rv);let D='',E='';
+ if(s.g2){const g2=mcs(s.g2);D=exr('D',s.g2t||s.gt,s.g2i||'Chọn dạng đúng.',g2);rows.push([n+'D',ak(g2)]);E=exr('E',s.rt,s.ri,rv);rows.push([n+'E',ak(rv)])}
+ else{D=exr('D',s.rt,s.ri,rv);rows.push([n+'D',ak(rv)])}
+ const bon=s.bonus.map(([t,d],i)=>{const L='FGH'[i];
+  if(t==='unsc'){rows.push([n+' ⭐'+L,d.map(x=>x[0]).join(' · ')]);return unsc(L,d)}
+  if(t==='sent'){rows.push([n+' ⭐'+L,d.join(' · ')]);return mksent(L,d.map(x=>x.replace(/[.,!?]/g,'')))}
+  if(t==='order'){rows.push([n+' ⭐'+L,d.map(x=>x[1]).join(' / ')]);return orderB(L,d)}
+  const it=d.map(x=>ch3(...x));rows.push([n+' ⭐'+L,kc(it)]);return choose(L,rot(it))}).join('');
+ const t=s.title,N=s.n;
+ const pages=s.g2?[hd(`Story ${N} · ${t} · Exercises 1`,s.h1)+A+Bx,hd(`Story ${N} · ${t} · Exercises 2`,s.h2)+C+D+E,hd(`Story ${N} · ${t} · ⭐ Bonus`,'Làm một mình khi xong sớm')+bon]
+  :[hd(`Story ${N} · ${t} · Exercises`,s.h1)+A+Bx+C+D,hd(`Story ${N} · ${t} · ⭐ Bonus`,'Làm một mình khi xong sớm')+bon];
+ return {pages,rows};
+};
+G8.gram=(s)=>`<div class="ph"><span class="pn">Grammar · Story ${s.n}</span><h2>${s.h}</h2></div>
+<div class="gr"><div class="gc g"><div class="tg">${s.gh}</div><h3>${s.gt}</h3><ul>${s.gl.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div class="gc w"><div class="tg">${s.wh}</div><h3>${s.wt}</h3><ul>${s.wl.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+${s.extra||''}<div class="rule">${s.rule}</div>
+<div class="recap"><b>Look back at the story:</b> ${s.recap}</div>
+<div class="recall"><b>Again:</b> ${s.recall}</div>`;
+G8.reading=(r,unit)=>{
+ const tfI=r.tf.map(([q,v,w])=>tf(q,v,w)),qI=r.q.map(x=>mc(...x));
+ const page=hd(`Unit ${unit} · Reading`,r.title)+`<div class="read"><div>${r.paras.map(p=>`<p>${p}</p>`).join('')}<div class="gl"><b>Glossary:</b> ${r.gloss}</div></div><div>${svg(400,260,r.art)}<div class="fact">💡 ${r.fact}</div></div></div>`+
+  exr('R1','True or False?','Đọc bài rồi chọn True hoặc False.',tfI)+exr('R2','Read and choose','Chọn câu trả lời đúng theo bài đọc.',qI);
+ return {page,rows:[['Reading R1',ak(tfI)],['Reading R2',ak(rot(qI))]]};
+};
+G8.words=(s)=>`<div class="ph"><span class="pn">Unit ${s.unit} · Today</span><h2>Key sentences and new words</h2></div>
+<div class="keys">${s.keys.map(([c,use,big,eg])=>`<div class="key ${c}"><div class="use">${use}</div><div class="big">${big}</div><div class="eg">${eg}</div></div>`).join('')}</div>
+<div class="words">${s.voc.map(([w,v,st])=>`<div class="word">${icon(w)}<b>${w}</b><span>${v}</span><i class="stg">${st==='123'?'★ in all 3 stories':'Story '+st}</i></div>`).join('')}</div>
+<div class="recall"><b>Again:</b> ${s.again}</div>
+<div class="sgk"><b>Từ SGK Unit ${s.unit} – ${s.topic} (gạch chân xanh trong truyện):</b> ${s.sgk.map(([w,v])=>`<b>${w}</b> ${v}`).join(' · ')}<br><b>Ôn từ unit trước:</b> ${s.prev}</div>
+<div class="saying"><b>Bài học cuối mỗi truyện:</b> ${s.morals.map(([e,v])=>`<b>${e}</b> = ${v}`).join(' · ')}</div>`;
+G8.teacher=(rows,sess,rot)=>`<div class="ph"><span class="pn">Teacher only</span><h2>Trang giáo viên</h2></div><div class="tc"><h3>Đáp án</h3><table>${rows.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>
+<h3>Các buổi của unit (90 phút / buổi)</h3><table>${sess.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>
+<h3>Xoay tua và ghi chú</h3><p>${rot}</p></div>`;
+/* assemble a whole unit */
+G8.unit=(U)=>{
+ const P=[],NM=[],CL=[];const add=(h,nm,cl='')=>{P.push(h);NM.push(nm);CL.push(cl)};
+ add(U.cover,'Bìa');add(G8.words(U.wordsSpec),'Từ mới','zs');
+ const rows=[];
+ U.stories.forEach((st,k)=>{
+  const pages=epp(st.title,`Story ${k+1}`+(k?' · Short story':''),st.T,st.A,st.recall,U.legend);
+  pages.forEach((p,i)=>add(p+(i===pages.length-1?`<div class="moral">💡 ${st.moral}</div>`:''),`Truyện ${k+1} (${i+1}/${pages.length})`));
+  add(typeof st.gram==='string'?st.gram:G8.gram(st.gram),`Ngữ pháp ${k+1}`);
+  const X=st.ex.pages?st.ex:G8.ex(st.ex);X.pages.forEach((p,i)=>add(p,i===X.pages.length-1?`Bài ⭐ truyện ${k+1}`:`Bài tập truyện ${k+1}`,'zx'));rows.push(...X.rows);
+ });
+ const R=G8.reading(U.reading,U.unit);add(R.page,'Bài đọc thông tin','zx');rows.push(...R.rows);
+ if(U.plus)U.plus.forEach((q,i)=>{const it=q.items.map(r=>mc(...r));add(G8.gram(Object.assign({n:'+'},q.gram)).replace('Grammar · Story +','Grammar plus').replace('Look back at the story:','Example:'),'Ngữ pháp thêm');add(hd(`Unit ${U.unit} · Grammar plus`,q.title)+exr('P'+(i+1),q.title,q.ins,it),'Bài tập thêm','zx');rows.push(['Plus '+(i+1),ak(it)])});
+ add(U.chant,'Chant');
+ const QR=U.review,PMR=pm(QR.length);
+ add(hd(`Unit ${U.unit} · Review`,'All 3 stories')+matchEx('★','Match: all 3 stories',QR,PMR,'Kéo từ câu hỏi bên trái sang đáp án đúng bên phải. Màu viền = truyện 1, 2, 3.')+EX('★','Put the stories in order','Bấm các câu theo đúng thứ tự của truyện.',U.order.map(([t,s])=>B(s,' → ',`<span>${t}</span>`)).join(''),U.order.length),'Ôn cả unit','zx');
+ rows.push(['Review ★',keyOf(PMR)],['Order',U.order.map(x=>x[1]).join(' / ')]);
+ add(G8.teacher(rows,U.sessions,U.rotNote),'Giáo viên');
+ return {P,NM,CL};
+};
+
+// TITLE: Lớp 8 · Unit 2 – Life in the Countryside (How Much Land Does a Man Need? · John Henry · The Fox and the Cat)
+/* ===== art ===== */
+const pahom=()=>man('#8a6a3a',capHat('#5a4a3a'),'#5a3a1a')+beard('#5a3a1a',16);
+const wifeP=()=>woman('#a84a3a','#5a3a1a');
+const sister=()=>woman('#7a4ab0','#2a2a2a')+'<path d="M-20 -104h40l-8 -12h-24z" fill="#c75b8a"/>';
+const chief=()=>man('#c0392b','<path d="M-20 -104q20 -26 40 0z" fill="#7a5a3a"/>','#2a2a2a','#c98a5a')+beard('#2a2a2a',12);
+const bashkir=(c='#2a8a6a')=>man(c,'<path d="M-18 -104q18 -22 36 0z" fill="#7a5a3a"/>','#2a2a2a','#c98a5a');
+const spadeS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-2" y="-60" width="4" height="50" fill="#8a5a2b"/><path d="M-9 -12h18l-2 14h-14z" fill="#9aa4b4"/></g>`;
+const flagM=(x,y)=>`<rect x="${x}" y="${y-30}" width="3" height="30" fill="#8a5a2b"/><path d="M${x+3} ${y-30}h16l-4 6l4 6h-16z" fill="#c0392b"/>`;
+const steppe=(sk='#bfe6f5',sunX=340,sunY=46,sunC='#ffd24a')=>`<rect width="400" height="260" fill="${sk}"/><circle cx="${sunX}" cy="${sunY}" r="22" fill="${sunC}"/><rect y="190" width="400" height="70" fill="#a8c86a"/><path d="M0 190q100 -10 200 0t200 0" fill="#98b85a"/>`;
+const hillTop=(x=60)=>`<path d="M${x-60} 192q60 -50 120 0z" fill="#8aa84a"/>`;
+const fieldRows=(x,w)=>[0,1,2,3].map(i=>`<path d="M${x} ${200+i*14}h${w}" stroke="#7a9a3a" stroke-width="5"/>`).join('');
+const cropB=()=>sky('#bfe6f5')+sun+ground('#c9a86a',205)+fieldRows(20,360)+`<path d="M20 205h360" stroke="#e8c86a" stroke-width="2"/>`;
+const izba=(x,y=110,c='#a8743a')=>`<g transform="translate(${x} ${y})"><rect y="30" width="100" height="66" fill="${c}"/>${[38,50,62,74,86].map(v=>`<path d="M0 ${v}h100" stroke="#7a4a2a" stroke-width="2"/>`).join('')}<path d="M-10 32L50 -16L110 32z" fill="#7a5a3a"/><rect x="38" y="56" width="24" height="40" fill="#4a2a1a"/><rect x="10" y="46" width="20" height="18" fill="#bfe6f5"/></g>`;
+const villageR=()=>sky('#bfe6f5')+sun+izba(30)+izba(260,110,'#b8844a')+ground('#9ccf7a',205);
+const cattle=(c='#8a5a3a')=>`${SH}<ellipse cx="0" cy="-38" rx="36" ry="18" fill="${c}"/><rect x="-28" y="-28" width="8" height="28" fill="${c}"/><rect x="18" y="-28" width="8" height="28" fill="${c}"/><circle cx="36" cy="-46" r="13" fill="${c}"/><path d="M30 -58l-6 -8M42 -58l6 -8" stroke="#eee" stroke-width="3"/><ellipse cx="44" cy="-40" rx="7" ry="5" fill="#e8b8a0"/><circle cx="-10" cy="-40" r="7" fill="#fff" opacity=".7"/>`;
+const jh=()=>man('#c0392b','','#1a1a1a','#8a5a3a','#3a4a7a');
+const hammer=(x,y,r=0,s=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><rect x="-3" y="-60" width="6" height="60" fill="#8a5a2b"/><rect x="-14" y="-70" width="28" height="14" rx="3" fill="#6a6a74"/></g>`;
+const tunnelB=()=>sky('#bfe6f5')+sun+`<path d="M-20 205Q120 30 300 60T420 205z" fill="#8a7a6a"/><path d="M150 205q0 -70 50 -70q50 0 50 70z" fill="#2a1f1a"/>`+ground('#b8a888',205)+`<path d="M0 230h400M0 246h400" stroke="#6a5a4a" stroke-width="4"/>`+[...Array(14)].map((_,i)=>`<rect x="${i*30}" y="226" width="8" height="24" fill="#7a5a3a"/>`).join('');
+const drill=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-40" y="-50" width="80" height="40" rx="6" fill="#4a4a54"/><rect x="-30" y="-80" width="14" height="32" fill="#3a3a44"/><circle cx="-24" cy="-90" r="10" fill="#bbb" opacity=".8"/><circle cx="-16" cy="-104" r="12" fill="#ccc" opacity=".7"/><circle cx="-26" cy="0" r="10" fill="#222"/><circle cx="26" cy="0" r="10" fill="#222"/><path d="M40 -30h30" stroke="#9aa" stroke-width="6"/></g>`;
+const boss=()=>man('#3a3a4a',capHat('#222'),'#6b4a2b');
+const salesman=()=>man('#7a2a2a',capHat('#222'),'#cfcfcf')+'<rect x="-6" y="-78" width="12" height="30" fill="#fff"/>';
+const polly2=()=>woman('#4a8ad8','#1a1a1a','#8a5a3a');
+const hunterM=()=>man('#3d7a3a','<path d="M-22 -104h44l-6 -14h-32z" fill="#6b4a2b"/>','#6b4a2b');
+const farmyard=()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+bigTree(320,210,1.9,'#3f8a3a');
+/* Story 1 (18) */
+const A1=[
+ ()=>cropB()+izba(270,100)+G(150,246,1.0,pahom())+spadeS(185,246)+cap('Pahom is a poor farmer.'),
+ ()=>villageR()+G(130,246,1.0,wifeP())+G(230,246,1.0,sister(),true)+cap('Two sisters talk: town or country?'),
+ ()=>villageR()+G(170,246,1.0,pahom())+qm(210,120,'More land!','#8a3a3a',20)+cap('Pahom wants more land.'),
+ ()=>cropB()+G(150,246,1.0,pahom())+spadeS(185,246)+`<path d="M220 205v-26M240 205v-30M260 205v-24" stroke="#4f8a2a" stroke-width="4"/>`+cap('He works harder than before.'),
+ ()=>cropB()+G(110,246,.7,cattle())+G(220,246,.7,cattle('#5a3a2a'))+G(320,246,1.0,pahom(),true)+qm(250,110,'!','#c0392b',36)+cap('Cattle walk on his crops.'),
+ ()=>steppe()+G(160,246,1.0,pahom())+G(240,246,1.0,wifeP())+cap('He moves to a vast new land.'),
+ ()=>steppe()+izba(250,100)+G(150,246,1.0,pahom())+coins(70,230)+cap('He is richer, but he wants more.'),
+ ()=>villageR()+G(130,246,1.0,pahom())+G(240,246,1.0,man('#5a5a7a',capHat('#3a3a4a'),'#cfcfcf'),true)+cap('A traveller tells him about cheap land.'),
+ ()=>steppe()+G(120,246,1.0,pahom())+G(220,246,.6,horse())+cap('Pahom travels for many days.'),
+ ()=>steppe()+hillTop(80)+G(80,192,1.0,chief())+G(200,246,1.0,bashkir())+G(300,246,1.0,pahom(),true)+cap('The people are very hospitable.'),
+ ()=>steppe()+hillTop(80)+G(80,192,1.0,chief())+G(250,246,1.0,pahom(),true)+say(150,70,'Walk all day!','#c0392b')+cap('“Walk around the land before sunset.”'),
+ ()=>steppe('#ffd8b0',40,150,'#ff9a3a')+hillTop(60)+G(170,246,1.0,pahom())+spadeS(205,246)+cap('At sunrise he starts walking.'),
+ ()=>steppe('#cfe8f5',140,60)+G(220,246,1.0,pahom())+flagM(120,240)+cap('He walks faster and farther.'),
+ ()=>steppe('#e8f4fb',200,30)+G(250,246,1.0,pahom())+qm(285,110,'Hot!','#c0392b',22)+cap('At noon he walks more slowly.'),
+ ()=>steppe('#ffc890',330,140,'#ff7a2a')+hillTop(60)+G(280,246,1.0,pahom(),true)+qm(200,80,'Oh no!','#8a3a3a',22)+cap('The sun is going down!'),
+ ()=>steppe('#ffb070',340,170,'#ff5a1a')+hillTop(60)+G(220,246,1.0,`<g transform="rotate(-12)">${pahom()}</g>`)+`<path d="M270 240h20l-4 8h-14z" fill="#4a2a1a"/>`+cap('He runs harder and harder.'),
+ ()=>steppe('#ff9a60',350,188,'#ff4a1a')+hillTop(80)+G(80,192,1.0,chief())+G(170,246,1.0,`<g transform="rotate(-20)">${pahom()}</g>`)+cap('He reaches the hill and falls.'),
+ ()=>steppe('#d8b8c8',360,200,'#ff6a3a')+G(180,246,1.0,bashkir('#5a5a7a'))+spadeS(220,246)+`<rect x="240" y="228" width="80" height="18" fill="#6a4a2a"/>`+cap('Six feet of land is enough.')
+];
+const ST1=[
+ [`Pahom was a poor farmer in a small Russian village. Every day he ploughed his little field and grew his ${S('crops')}. He worked hard, and his family had enough to eat. But Pahom always wanted more.`,`What did Pahom grow in his field?`],
+ [`One day his wife's sister came from the town. “Life in the town is more exciting,” she said. “We dress better and eat better than you.” “Maybe,” said Pahom's wife, “but we live ${WL('more peacefully')} and sleep ${WL('more soundly')} than you.”`,`What did the two sisters talk about?`],
+ [`Pahom listened from the corner. “My wife is right,” he thought. “Country life is good. My only problem is land. If I have enough land, I won't be afraid of anything.”`,`What was Pahom's only problem?`],
+ [`Pahom saved his money and bought a small farm. Now he worked ${IF('harder')} than before. He got up ${IF('earlier')} and went to bed ${IF('later')} than his neighbours. His ${S('crops')} grew well, and the ${S('harvest')} was good.`,`How did Pahom work on his new farm?`],
+ [`But soon there were problems. The neighbours' ${S('cattle')} walked on his fields and ate his ${S('crops')}. Pahom shouted at the neighbours and went to the judge. He argued ${WL('more angrily')} every month. The village was not peaceful for him anymore.`,`What ate Pahom's crops?`],
+ [`Then Pahom heard about a ${S('vast')} land far away. “There the land is cheaper and the soil is better,” people said. Pahom sold his farm and moved there with his family. He bought much more land.`,`Where did Pahom move?`],
+ [`In the new place Pahom ${S('cultivated')} big fields of wheat. He became richer than ever. But still he was not happy. “If I have more land, I'll be happier,” he thought. He wanted more and more.`,`Was Pahom happy in the new place?`],
+ [`One day a traveller visited Pahom. “Far away, the Bashkir people have huge fields,” he said. “They are very kind and sell land very cheaply. You can get a lot for only a little money.” Pahom's eyes shone.`,`What did the traveller tell Pahom?`],
+ [`Pahom took his servant and some gifts, and set off. They travelled for seven days across the green plains. The further they went, the ${S('vaster')} the land looked. At last they came to the Bashkir camp.`,`How long did Pahom travel?`],
+ [`The Bashkirs were very ${S('hospitable')}. They gave Pahom tea and food and played music for him. “What do you want?” they asked. “I want some of your land,” he said. They called their chief.`,`How did the Bashkirs treat Pahom?`],
+ [`“Our price is a thousand roubles a day,” said the chief. “Start walking at sunrise. All the land you walk around in one day is yours. But you must come back to this hill before sunset. If you don't, you lose your money.”`,`What did Pahom have to do before sunset?`],
+ [`At sunrise, Pahom stood on the hill with a spade. He looked at the beautiful land. Then he started walking. He walked ${IF('faster')} than usual because the morning was cool. Every few kilometres he dug a hole to mark his land.`,`What did Pahom carry?`],
+ [`The ground was soft and green. “I'll go a little ${IF('further')},” he thought. He walked ${IF('farther')} and ${IF('farther')} from the hill. Every field looked better than the last one. He did not want to turn back.`,`Did Pahom want to turn back?`],
+ [`At noon the sun was very hot. Pahom was tired and hungry. He walked ${WL('more slowly')} now, and his feet hurt. But then he saw a lovely field near a river. “I must have that field too,” he said, and he went on.`,`How did Pahom walk at noon?`],
+ [`Suddenly Pahom looked at the sky. The sun was going down! The hill was very far away. “I went too far,” he thought. “I must go back ${WL('more quickly')}, or I'll lose everything!”`,`Why was Pahom afraid?`],
+ [`Pahom began to run. He threw away his coat and his boots. His heart was beating ${IF('faster')} and ${IF('faster')}. He ran ${IF('harder')} than he ever ran in his life. The sun was red and very low.`,`What did Pahom throw away?`],
+ [`He could see the Bashkirs on the hill. They were shouting and waving. With his last strength, Pahom reached the top of the hill just as the sun went down. Then he fell to the ground. “What a lot of land!” said the chief.`,`What happened when Pahom reached the hill?`],
+ [`But Pahom could not get up. He was too tired, and his heart stopped. His servant took the spade and dug a grave for him. It was six feet long. That was all the land he really needed.`,`How much land did Pahom really need?`]
+];
+/* Story 2: John Henry (12) */
+const A2=[
+ ()=>tunnelB()+G(120,246,1.1,jh())+hammer(150,190,20)+cap('John Henry is very strong.'),
+ ()=>tunnelB()+G(110,246,1.0,jh())+hammer(140,170,-30)+G(220,246,.9,man('#4a6a8a','','#1a1a1a','#8a5a3a'))+G(290,246,.9,man('#7a5a2a','','#1a1a1a','#c98a5a'))+cap('He works on the railway.'),
+ ()=>tunnelB()+G(150,246,1.1,jh())+hammer(180,160,-40)+spark(205,140,8)+cap('He hammers faster than anyone.'),
+ ()=>tunnelB()+drill(270,240,1.0)+G(120,246,1.0,salesman())+cap('A man brings a steam drill.'),
+ ()=>tunnelB()+drill(300,240,.9)+G(110,246,1.0,boss())+G(200,246,1.1,jh(),true)+say(200,60,'I can beat it!','#c0392b')+cap('John Henry says, “I can beat it!”'),
+ ()=>tunnelB()+drill(300,240,.9)+G(130,246,1.1,jh())+hammer(160,160,-40)+G(220,246,.8,polly2())+cap('The race begins.'),
+ ()=>tunnelB()+drill(300,240,.9)+smokeS(270,140,.7)+G(130,246,1.1,jh())+hammer(160,150,-60)+spark(190,150,9)+cap('The machine works more loudly.'),
+ ()=>tunnelB()+drill(300,240,.9)+G(130,246,1.1,jh())+hammer(160,150,-60)+hammer(70,170,40)+spark(190,150,9)+cap('He swings two hammers.'),
+ ()=>tunnelB()+drill(300,240,.9)+smokeS(300,170,1)+qm(300,120,'Bang!','#c0392b',24)+G(130,246,1.1,jh())+cap('The drill breaks down!'),
+ ()=>tunnelB()+G(120,246,1.1,jh())+G(220,246,.9,man('#4a6a8a','','#1a1a1a','#8a5a3a'))+G(290,246,.9,polly2())+hrtS(200,70,1.4)+cap('John Henry wins!'),
+ ()=>nightB('#6a5a4a')+G(200,246,1.0,`<g transform="rotate(-80)">${jh()}</g>`)+hammer(250,236,90)+cap('He lies down to rest.','#2a2140'),
+ ()=>tunnelB()+G(120,246,.8,kidB('#e9a820','#1a1a1a'))+G(170,246,.8,kidG('#c75b8a','#1a1a1a'))+G(260,246,1.0,polly2())+qm(220,90,'♪ ♫','#2a5db0',30)+cap('People still sing about him.')
+];
+const ST2=[
+ [`John Henry was born in the American countryside. He was the strongest man anyone had ever seen. As a baby, he picked up a hammer and said, “This hammer will be the death of me.” His parents laughed.`,`What did baby John Henry pick up?`],
+ [`When he grew up, John Henry worked on the railway. The workers were making a long tunnel through a mountain. They hit long steel spikes into the rock with heavy hammers. It was very hard work.`,`Where did John Henry work?`],
+ [`John Henry swung his hammer ${IF('faster')} than anyone else. He worked ${IF('harder')} and sang ${WL('more happily')} than the other men. “Ring, ring!” went his hammer. The other workers loved him.`,`How did John Henry swing his hammer?`],
+ [`One day a salesman came with a new steam drill. “My machine can work ${IF('faster')} than ten men,” he said. “It never gets tired. You won't need these workers any more.” The workers were worried about their jobs.`,`What did the salesman bring?`],
+ [`John Henry stepped forward. “A man is not a machine,” he said. “I can drill ${IF('faster')} than your steam drill. Let's have a race!” The boss agreed. If the machine lost, the workers could keep their jobs.`,`Why did John Henry want a race?`],
+ [`The next morning, the race began. The steam drill hissed and roared. John Henry picked up his hammer. His wife Polly Ann stood near him and sang to help him.`,`Who sang to help John Henry?`],
+ [`At first, the machine worked ${WL('more loudly')} and ${WL('more quickly')} than John Henry. Smoke filled the air. Everyone thought the machine would win. But John Henry did not stop. He hammered ${IF('harder')} and ${IF('harder')}.`,`Who worked more quickly at first?`],
+ [`Then John Henry took a hammer in each hand. He swung them ${IF('faster')} than lightning. Sparks flew from the rock. The other workers cheered ${WL('more loudly')} than ever. “Go, John Henry, go!”`,`How many hammers did John Henry use?`],
+ [`Suddenly, there was a loud bang. The steam drill broke down! Steam and smoke came out of it, and it stopped. John Henry kept hammering until the end of the day.`,`What happened to the steam drill?`],
+ [`The boss measured the holes. John Henry drilled fourteen feet. The machine drilled only nine. John Henry won! The workers threw their hats into the air. Their jobs were safe.`,`Who won the race?`],
+ [`But John Henry was very, very tired. He lay down on the ground with his hammer in his hand. “I beat the machine,” he said softly, and he closed his eyes.`,`What did John Henry say?`],
+ [`Today, people in the countryside still sing songs about John Henry. They remember the strong man who worked ${IF('harder')} than a machine. He showed everyone that people are important.`,`What do people still sing about?`]
+];
+/* Story 3: The Fox and the Cat (12) */
+const A3=[
+ ()=>farmyard()+G(140,246,1.0,fox())+cap('The Fox is very proud.'),
+ ()=>farmyard()+G(110,246,1.0,fox())+G(240,246,.8,cat('#7a7a7a'),true)+cap('The Cat meets the Fox.'),
+ ()=>farmyard()+G(110,246,1.0,fox())+G(240,246,.8,cat('#7a7a7a'),true)+say(130,70,'I know 100 tricks!','#e8742a')+cap('“I have a hundred tricks!”'),
+ ()=>farmyard()+G(110,246,1.0,fox())+G(240,246,.8,cat('#7a7a7a'),true)+say(240,70,'I have one trick.','#5a5a5a')+cap('The Cat has only one trick.'),
+ ()=>farmyard()+G(140,246,1.0,fox())+qm(190,90,'Ha ha!','#e8742a',24)+cap('The Fox laughs at the Cat.'),
+ ()=>farmyard()+G(330,246,.8,hunterM())+G(250,246,.7,dog())+G(100,246,.8,fox())+cap('Hunters and dogs are coming!'),
+ ()=>farmyard()+G(320,140,.6,cat('#7a7a7a'))+G(120,246,.9,fox())+G(240,246,.7,dog())+cap('The Cat climbs the tree quickly.'),
+ ()=>farmyard()+G(320,140,.6,cat('#7a7a7a'))+G(160,246,.9,fox())+qm(200,100,'?','#e8742a',34)+cap('The Fox thinks and thinks.'),
+ ()=>farmyard()+G(320,140,.6,cat('#7a7a7a'))+G(110,246,.9,fox())+G(220,246,.7,dog())+G(280,246,.6,dog('#5a3a2a'))+cap('The dogs run faster.'),
+ ()=>farmyard()+G(320,140,.6,cat('#7a7a7a'))+G(160,246,.9,fox())+G(250,246,.7,dog(),true)+say(320,70,'Climb!','#5a5a5a')+cap('The Cat shouts, “Climb!”'),
+ ()=>farmyard()+G(320,140,.6,cat('#7a7a7a'))+G(170,246,.7,dog())+G(240,246,.7,dog('#5a3a2a'),true)+cap('The Fox cannot climb.'),
+ ()=>farmyard()+G(320,140,.6,cat('#7a7a7a'))+say(250,90,'One good trick!','#5a5a5a')+cap('One good trick is enough.')
+];
+const ST3=[
+ [`In a ${S('picturesque')} valley, near a farm and an ${S('orchard')}, there lived a Fox. He was very clever, and he knew it. He liked to talk ${WL('more loudly')} than the other animals so everyone could hear him.`,`Where did the Fox live?`],
+ [`One morning, a Cat was walking across the farmyard. She saw the Fox under an apple tree. “Good morning, Mr Fox,” she said politely. “How are you today? Is life in the country treating you well?”`,`Who did the Cat meet?`],
+ [`The Fox looked at her proudly. “I am very well,” he said. “I am the cleverest animal in the countryside. I know a hundred tricks. I can escape from anything. I think ${IF('faster')} than any animal on this farm.”`,`How many tricks did the Fox know?`],
+ [`“How wonderful!” said the Cat. “I only know one trick. When the dogs come, I jump into a tree. That is all I can do.” She spoke ${WL('more quietly')} than the Fox.`,`What was the Cat's trick?`],
+ [`The Fox laughed. “Only one trick? Poor little Cat! Come with me and I'll teach you some of mine. Then you can live ${WL('more safely')}.” He laughed ${IF('louder')} and ${IF('louder')}.`,`What did the Fox do?`],
+ [`Just then they heard a horn. Hunters were coming across the ${S('fields')} with a ${S('herd')} of horses and a pack of dogs! The dogs were barking and running towards the orchard.`,`Who was coming?`],
+ [`The Cat did not wait. She used her one trick. She ran to the tallest tree and climbed up ${IF('faster')} than ever. In a moment she was safe among the highest branches.`,`What did the Cat do?`],
+ [`The Fox stood still. “Which trick shall I use?” he thought. “Shall I run? Shall I hide? Shall I swim across the river?” He had a hundred tricks, but he thought ${WL('more slowly')} than the Cat.`,`Why did the Fox stand still?`],
+ [`The dogs came closer and closer. They ran ${IF('faster')} than the Fox expected. He started one trick, then stopped and tried another. He could not decide.`,`Could the Fox decide?`],
+ [`“Mr Fox, use one of your tricks!” the Cat shouted from the tree. “Quick! Run ${IF('faster')}!” But the Fox was too late. The dogs were all around him.`,`What did the Cat shout?`],
+ [`The dogs caught the Fox. All his hundred tricks did not help him. The hunters took him away, and the farmyard was quiet again.`,`What happened to the Fox?`],
+ [`The Cat looked down from the tree. “One good trick is better than a hundred bad ones,” she said. “It's better to act quickly than to think about a hundred plans.”`,`What did the Cat say at the end?`]
+];
+Object.assign(IC,{
+ land:`<rect x="8" y="34" width="64" height="36" fill="#a8c86a"/>`+flagM(30,40)+flagM(56,40),
+ field:`<rect x="6" y="30" width="68" height="40" fill="#c9a86a"/>`+[0,1,2,3].map(i=>`<path d="M6 ${36+i*9}h68" stroke="#7a9a3a" stroke-width="4"/>`).join(''),
+ spade:w74(spadeS(0,0,1.1),1,40,76),
+ sunrise:`<rect y="48" width="80" height="32" fill="#a8c86a"/><circle cx="40" cy="50" r="18" fill="#ff9a3a"/><rect y="50" width="80" height="30" fill="#a8c86a"/><path d="M40 20v-10M18 30l-7 -7M62 30l7 -7" stroke="#ff9a3a" stroke-width="4"/>`,
+ sunset:`<rect width="80" height="80" rx="8" fill="#ffb070"/><circle cx="40" cy="56" r="18" fill="#ff5a1a"/><rect y="56" width="80" height="24" fill="#8aa84a"/>`,
+ boots:`<path d="M16 20h16v34h18v12h-34z" fill="#4a2a1a"/><path d="M44 20h16v46h-22v-12h6z" fill="#5a3a2a"/>`,
+ hammer:w74(hammer(0,0,0,1),.9,40,78),
+ railway:`<path d="M10 74L30 10M70 74L50 10" stroke="#6a5a4a" stroke-width="4"/>`+[0,1,2,3,4].map(i=>`<rect x="${14+i*2}" y="${66-i*13}" width="${52-i*4}" height="5" fill="#7a5a3a"/>`).join(''),
+ tunnel:`<path d="M4 70Q40 0 76 70z" fill="#8a7a6a"/><path d="M26 70q0 -24 14 -24q14 0 14 24z" fill="#2a1f1a"/>`,
+ machine:w74(drill(0,0,.6),1,40,66),
+ trick:`<circle cx="40" cy="40" r="26" fill="#fff3c4" stroke="#e9a820" stroke-width="3"/>`+qm(30,52,'?','#e8742a',34),
+ hunter:w74(hunterM(),.5,40,74),
+ fox:w74(fox(),.6,34,70)
+});
+/* ===== exercises ===== */
+const GT='So sánh hơn của trạng từ',GI='Trạng từ ngắn: + er (faster, harder, earlier, later). Trạng từ đuôi -ly: more + adv (more slowly, more quickly). Bất quy tắc: well → better, badly → worse, far → farther/further.';
+const X1=G8.ex({n:1,title:'How Much Land Does a Man Need?',
+ QA:[['What did Pahom grow in his field?','Crops.'],['What was Pahom\'s only problem?','Land.'],['How did Pahom work on his new farm?','Harder than before.'],['What ate Pahom\'s crops?','The neighbours\' cattle.'],['How did the Bashkirs treat Pahom?','Very kindly.'],['What did Pahom have to do before sunset?','Come back to the hill.'],['How did Pahom walk at noon?','More slowly.'],['What did Pahom throw away?','His coat and boots.'],['How much land did Pahom really need?','Six feet.']],
+ b:{type:'vocab',items:[['The Bashkirs gave Pahom tea and music. They were very ______.','hospitable','vast','proud','hospitable = mến khách.'],['The farmer cut his rice at ______ time.','harvest','sunset','grave','harvest = mùa gặt.'],['Many cows together are a herd of ______.','cattle','crops','fields','cattle = gia súc.'],['The steppe was so ______ that you could not see the end.','vast','narrow','small','vast = rộng lớn.'],['We grow ______ such as rice and corn.','crops','cattle','boots','crops = cây trồng.']]},
+ gt:GT,gi:GI,h1:'Questions · Words in a new context',h2:'Comparative adverbs · Review',
+ g:[['Pahom worked ______ than before.','harder','more hard','hardly','hard → harder.'],['He got up ______ than his neighbours.','earlier','more early','early','early → earlier.'],['At noon he walked ______.','more slowly','slowlier','slower more','slowly → more slowly.'],['He ran ______ than ever in his life.','harder','more harder','hardest','hard → harder.'],['We live ______ than people in the town.','more peacefully','peacefullier','peaceful','peacefully → more peacefully.'],['He went ______ and farther from the hill.','farther','more far','farer','far → farther.']],
+ g2:[['The town sister dresses ______ than us. (well)','better','weller','more well','well → better.'],['Pahom slept ______ after he moved. (badly)','worse','badlier','more bad','badly → worse.'],['He argued ______ every month. (angrily)','more angrily','angrilier','angrier','angrily → more angrily.'],['The morning was cool, so he walked ______.','faster','more fast','fastly','fast → faster.']],g2t:'Irregular and -ly adverbs',g2i:'well → better, badly → worse, angrily → more angrily.',
+ rt:'Review: Unit 1',ri:'Ôn Unit 1: V-ing / to V.',rv:[['Rip loved ______ in the river. (Unit 1)','fishing','fish','to fishing','love + V-ing.'],['Tom hated ______ the fence.','painting','to painted','paint','hate + V-ing.'],['Ben wanted ______.','to paint','painting','paint','want + to V.'],['Do you fancy ______ out this weekend?','hanging','to hang','hang','fancy + V-ing.']],
+ bonus:[['unsc',[['spade','cái xẻng'],['sunset','hoàng hôn'],['field','cánh đồng']]],['order',[['How Much Land?','He bought a farm → He moved to a vast land → He walked all day → He ran back at sunset']]],['ch',[['He walked more slowly.','He walked slowlier.','He walked more slowlier.','slowly → more slowly.'],['She sings better than me.','She sings weller than me.','She sings more good than me.','well → better.'],['They arrived earlier than us.','They arrived more early than us.','They arrived earlyer than us.','early → earlier.']]]]});
+const X2=G8.ex({n:2,title:'John Henry',
+ QA:[['What did baby John Henry pick up?','A hammer.'],['Where did John Henry work?','On the railway.'],['What did the salesman bring?','A steam drill.'],['Why did John Henry want a race?','To save the workers\' jobs.'],['Who sang to help him?','His wife, Polly Ann.'],['Who worked more quickly at first?','The machine.'],['How many hammers did he use?','Two.'],['What happened to the steam drill?','It broke down.'],['Who won the race?','John Henry.']],
+ b:{type:'why',items:[['Why were the workers worried?','The machine could take their jobs.','They were hungry.','The tunnel was too short.','Cảnh 4.'],['Why did the boss agree to the race?','To see if a man could beat the machine.','He wanted a holiday.','He liked singing.','Cảnh 5.'],['Why did the workers throw their hats?','Their jobs were safe.','It was windy.','They were angry.','Cảnh 10.'],['Why do people still sing about him?','He showed people are important.','He was rich.','He made a machine.','Cảnh 12.']]},
+ gt:GT,gi:GI,h1:'Questions · Why? · Comparative adverbs · Review',
+ g:[['John Henry swung his hammer ______ than anyone.','faster','more fast','fastly','fast → faster.'],['He worked ______ than the other men.','harder','more hard','hardlier','hard → harder.'],['At first the machine worked ______.','more loudly','loudlier','more loud','loudly → more loudly.'],['He hammered ______ and harder.','harder','more harder','hardly','hard → harder.'],['He sang ______ than the others.','more happily','happilier','more happy','happily → more happily.'],['The workers cheered ______ than ever.','more loudly','loudlier','louder more','loudly → more loudly.']],
+ rt:'Review: Story 1 + Unit 1',ri:'Ôn truyện 1 và Unit 1.',rv:[['Pahom worked ______ on his new farm. (Story 1)','harder','more hard','hardly','hard → harder.'],['At noon he walked ______.','more slowly','slowlier','slow','slowly → more slowly.'],['John Henry enjoyed ______. (Unit 1)','singing','to sing','sing','enjoy + V-ing.'],['The salesman wanted ______ his machine.','to sell','selling','sell','want + to V.']],
+ bonus:[['sent',['John Henry worked harder than anyone.','The machine broke down.','People still sing about him.']],['ch',[['He ran faster than the train.','He ran more fast than the train.','He ran fastlier than the train.','fast → faster.'],['She speaks more quietly than me.','She speaks quietlier than me.','She speaks more quieter than me.','quietly → more quietly.'],['He sings worse than his brother.','He sings badder than his brother.','He sings more bad than his brother.','badly → worse.']]]]});
+const X3=G8.ex({n:3,title:'The Fox and the Cat',
+ QA:[['Where did the Fox live?','In a valley near a farm.'],['How many tricks did the Fox know?','A hundred.'],['What was the Cat\'s trick?','Jumping into a tree.'],['Who was coming?','Hunters and dogs.'],['What did the Cat do?','She climbed a tall tree.'],['Why did the Fox stand still?','He could not choose a trick.'],['What did the Cat shout?','“Run faster!”'],['What happened to the Fox?','The dogs caught him.']],
+ b:{type:'tf',items:[['The Fox talked more quietly than the Cat.',0,'Sai. He talked more loudly.'],['The Cat knew only one trick.',1,'Đúng.'],['The Cat climbed the tree faster than ever.',1,'Đúng.'],['The Fox decided quickly.',0,'Sai. He could not decide.'],['The Fox escaped from the dogs.',0,'Sai. The dogs caught him.']]},
+ gt:GT,gi:GI,h1:'Questions · True/False · Comparative adverbs · Review',
+ g:[['The Fox talked ______ than the others.','more loudly','loudlier','more loud','loudly → more loudly.'],['The Cat spoke ______ than the Fox.','more quietly','quietlier','more quiet','quietly → more quietly.'],['She climbed ______ than ever.','faster','more fast','fastlier','fast → faster.'],['The Fox thought ______ than the Cat.','more slowly','slowlier','slower more','slowly → more slowly.'],['The dogs ran ______ than he expected.','faster','more fastly','fastly','fast → faster.'],['Now you can live ______.','more safely','safelier','more safe','safely → more safely.']],
+ rt:'Review: Stories 1–2',ri:'Ôn truyện 1 và 2.',rv:[['John Henry hammered ______ than the machine. (Story 2)','faster','more fast','fast','fast → faster.'],['Pahom ran ______ at sunset. (Story 1)','harder','more hard','hardly','hard → harder.'],['The machine worked ______ at first.','more loudly','loudlier','loud','loudly → more loudly.'],['The Bashkirs were very ______.','hospitable','vast','proud','hospitable = mến khách.']],
+ bonus:[['unsc',[['fox','con cáo'],['trick','mẹo'],['hunter','thợ săn']]],['sent',['The Cat climbed the tree.','The Fox thought too slowly.','One good trick is enough.']]]});
+const g1=G8.gram({n:1,h:'Comparative adverbs (1)',gh:'Trạng từ ngắn',gt:'+ er',gl:['He worked <mark class="g">harder</mark> than before.','He got up <mark class="g">earlier</mark> than his neighbours.','He walked <mark class="g">faster</mark> than usual.'],wh:'Trạng từ -ly',wt:'more + adv',wl:['We live <mark class="w">more peacefully</mark>.','He walked <mark class="w">more slowly</mark>.','He argued <mark class="w">more angrily</mark>.'],
+ extra:`<table class="ft"><tr><th>+ er</th><th>more + -ly</th><th>Bất quy tắc</th></tr><tr><td>fast → faster · hard → harder · early → earlier · late → later</td><td>slowly → more slowly · quickly → more quickly · carefully → more carefully</td><td>well → better · badly → worse · far → farther / further</td></tr></table>`,
+ rule:'Trạng từ đuôi <b>-ly</b> dùng <b>more</b>. <span class="bad">✗ He walked slowlier.</span> <span class="good">✓ He walked more slowly.</span>',
+ recap:'“He worked <b>harder</b> than before.” · “At noon he walked <b>more slowly</b>.”',recall:'Unit 1: Rip <b>loved fishing</b>. · Ben <b>wanted to paint</b>.'});
+const g2=G8.gram({n:2,h:'Comparative adverbs (2)',gh:'Ai làm nhanh hơn?',gt:'A + V + adv-er + than B',gl:['John Henry hammered <mark class="g">faster than</mark> the machine.','He worked <mark class="g">harder than</mark> the other men.'],wh:'more + adv + than',wt:'Tính từ dài',wl:['The machine worked <mark class="w">more loudly than</mark> him.','He sang <mark class="w">more happily than</mark> the others.'],
+ rule:'Tính từ đi với <b>be</b>, trạng từ đi với <b>động từ thường</b>. <span class="bad">✗ He worked hardly than me.</span> <span class="good">✓ He worked harder than me.</span>',
+ recap:'“He swung his hammer <b>faster</b> than anyone else.”',recall:'Story 1: He walked <b>more slowly</b> at noon.'});
+const g3=G8.gram({n:3,h:'Adjective or adverb?',gh:'Tính từ (be + adj)',gt:'The Fox is loud.',gl:['The Fox is <b>proud</b>.','The dogs are <b>fast</b>.'],wh:'Trạng từ (V + adv)',wt:'The Fox talks loudly.',wl:['He talked <mark class="w">more loudly</mark> than the others.','The dogs ran <mark class="g">faster</mark> than he expected.'],
+ rule:'quick → quickly → <b>more quickly</b>; fast → fast → <b>faster</b> (không có fastly).',
+ recap:'“She climbed up <b>faster</b> than ever.” · “He thought <b>more slowly</b> than the Cat.”',recall:'Story 2: John Henry hammered <b>harder</b>. · Unit 1: <b>enjoy + V-ing</b>.'});
+const READ={title:'Life in the Countryside in Viet Nam',
+ paras:[`About two thirds of people in Viet Nam live in the countryside. Life there is different from life in a big city. People usually get up earlier and go to bed earlier. The air is fresher, and the traffic moves more slowly.`,
+ `Many families grow rice in ${S('paddy fields')}. Some also ${S('raise')} pigs, chickens and ${S('cattle')}. At ${S('harvest')} time, everyone works harder than usual. Farmers cut the rice, and children help to ${S('dry the rice')} in the sun. Today, many farmers use a ${S('combine harvester')}, so they can finish the work more quickly.`,
+ `Country people are often very ${S('hospitable')}. They invite visitors into their homes and share their food. Children enjoy flying kites, swimming in rivers and ${S('herding')} buffaloes after school.`,
+ `Of course, country life has problems too. There are fewer hospitals and fewer jobs. Many young people move to the city. But many of them come back at Tet to enjoy the peaceful, ${S('picturesque')} villages where they grew up.`],
+ gloss:'<b>two thirds</b> hai phần ba · <b>raise</b> nuôi · <b>buffalo</b> con trâu · <b>peaceful</b> yên bình',
+ fact:'Viet Nam is one of the biggest rice exporters in the world.',
+ art:sky('#bfe6f5')+sun+`<rect y="150" width="400" height="110" fill="#8fc56f"/>`+[0,1,2,3,4].map(i=>`<path d="M0 ${165+i*18}h400" stroke="#6aa84a" stroke-width="5"/>`).join('')+G(120,240,.8,kidB('#e9a820','#1a1a1a'))+G(250,236,.7,cattle('#5a5a5a')),
+ tf:[['Most people in Viet Nam live in big cities.',0,'Sai. About two thirds live in the countryside.'],['In the countryside, traffic moves more slowly.',1,'Đúng.'],['At harvest time, people work harder than usual.',1,'Đúng.'],['A combine harvester makes the work slower.',0,'Sai. They finish more quickly.'],['Many young people come back at Tet.',1,'Đúng.']],
+ q:[['When do country people usually get up?','Earlier than city people.','Later than city people.','At noon.','Đoạn 1.'],['What do children help to do at harvest time?','Dry the rice.','Drive the harvester.','Sell cattle.','Đoạn 2.'],['What do children enjoy after school?','Flying kites and swimming.','Playing computer games.','Going to hospitals.','Đoạn 3.'],['What is one problem of country life?','Fewer jobs.','Too many hospitals.','Too much traffic.','Đoạn 4.']]};
+const coverArt=`<rect width="400" height="280" fill="#ffd8b0"/><circle cx="330" cy="160" r="26" fill="#ff7a2a"/><rect y="190" width="400" height="90" fill="#a8c86a"/>${G(90,262,.9,pahom())}${spadeS(120,262)}${G(200,262,.9,jh())}${hammer(225,210,-30)}${G(290,262,.6,fox())}${G(350,262,.5,cat('#7a7a7a'))}`;
+var BOOK=G8.unit({unit:2,
+ cover:coverPage(coverArt,'Life in the Countryside','Classic Tales · Lớp 8 · Unit 2 · 3 stories + reading',[['1 How Much Land Does a Man Need?','#8a6a3a'],['2 John Henry','#c0392b'],['3 The Fox and the Cat','#e8742a']]),
+ legend:`<span class="lg">fast → faster (+er)</span><span class="lw">slowly → more slowly</span>`,
+ wordsSpec:{unit:2,topic:'Life in the countryside',keys:[['g','+ er','faster · harder · earlier','He worked <mark class="g">harder</mark> than before.'],['w','more + -ly','more slowly · more quickly','At noon he walked <mark class="w">more slowly</mark>.']],
+  voc:[['land','đất đai','1'],['field','cánh đồng','1'],['spade','cái xẻng','1'],['sunrise','bình minh','1'],['sunset','hoàng hôn','1'],['boots','đôi ủng','1'],['hammer','cái búa','2'],['railway','đường ray','2'],['tunnel','đường hầm','2'],['machine','máy móc','2'],['trick','mẹo','3'],['hunter','thợ săn','3']],
+  again:'Unit 1: Rip <b>loved fishing</b>. · Tom <b>hated painting</b>. · Ben <b>wanted to paint</b>.',
+  sgk:[['crop','cây trồng, vụ mùa'],['harvest','thu hoạch'],['cattle','gia súc'],['herd','đàn; chăn dắt'],['cultivate','trồng trọt'],['vast','rộng lớn'],['hospitable','mến khách'],['picturesque','đẹp như tranh'],['orchard','vườn cây ăn quả'],['paddy field','ruộng lúa'],['combine harvester','máy gặt đập'],['dry rice','phơi lúa']],
+  prev:'Unit 1: leisure, hang out, fond of, fancy, detest, keen on',
+  morals:[['Enough is enough.','Biết đủ là đủ.'],['People are stronger than machines.','Con người mạnh hơn máy móc.'],['One good trick is better than a hundred.','Một mẹo hay hơn trăm mẹo dở.']]},
+ stories:[
+  {title:'How Much Land Does a Man Need?',T:ST1,A:A1,recall:'Unit 1: Rip <b>loved fishing</b>. He <b>hated working</b>.',moral:'Enough is enough.',gram:g1,ex:X1},
+  {title:'John Henry',T:ST2,A:A2,recall:'Story 1: Pahom worked <b>harder</b>. At noon he walked <b>more slowly</b>.',moral:'People are stronger than machines.',gram:g2,ex:X2},
+  {title:'The Fox and the Cat',T:ST3,A:A3,recall:'Story 2: John Henry hammered <b>faster</b> than the machine.',moral:'One good trick is better than a hundred.',gram:g3,ex:X3}],
+ reading:READ,
+ chant:`<div class="ph"><span class="pn">Chant</span><h2>Faster, harder, more slowly!</h2></div>
+<div class="chant"><p class="g">Run faster, run faster! <em>(chạy tại chỗ)</em></p><p class="g">Work harder, work harder! <em>(giả vờ quai búa)</em></p><p class="w">Walk more slowly, more slowly… <em>(đi chậm lại)</em></p><p class="w">Speak more quietly… shhh! <em>(ngón tay lên môi)</em></p></div>
+<div class="two"><div class="card"><h3>🎭 Ask and answer</h3><ol><li>A: Who gets up earlier in your family?</li><li>B: My mum gets up earlier than me.</li><li>A: Who runs faster, you or your friend?</li><li>B: … runs faster than me.</li></ol></div>
+<div class="card"><h3>💬 Think and say</h3><ol><li>In the countryside, people live more …</li><li>Pahom ran … at sunset.</li><li>John Henry hammered … than the machine.</li><li>Compare yourself with a friend: 3 sentences.</li></ol></div></div>`,
+ review:[['What did Pahom want?','More land.',1],['Who were very hospitable?','The Bashkirs.',1],['When did Pahom start walking?','At sunrise.',1],['How much land did he need?','Six feet.',1],['Where did John Henry work?','On the railway.',2],['What did the salesman bring?','A steam drill.',2],['Who won the race?','John Henry.',2],['Who sang for him?','Polly Ann.',2],['How many tricks did the Fox know?','A hundred.',3],['What was the Cat\'s trick?','Climbing a tree.',3],['Why was the Fox caught?','He thought too slowly.',3],['Who came with dogs?','The hunters.',3]],
+ order:[['How Much Land?','Pahom bought a farm → He met the Bashkirs → He walked all day → He fell on the hill'],['John Henry','A salesman came → The race began → The drill broke down → John Henry won'],['The Fox and the Cat','The Fox boasted → The hunters came → The Cat climbed → The dogs caught the Fox']],
+ sessions:[['Buổi 1','How Much Land Does a Man Need? (18 cảnh) → so sánh trạng từ → bài tập.'],['Buổi 2','Gọi nhớ truyện 1. John Henry (12 cảnh) → ngữ pháp → bài tập.'],['Buổi 3','Gọi nhớ truyện 1–2. The Fox and the Cat (12 cảnh) → tính từ hay trạng từ → bài tập.'],['Buổi 4','Bài đọc Life in the Countryside in Viet Nam + R1, R2. Chant và hỏi đáp cặp so sánh bản thân.'],['Buổi 5','Review cả unit.'],['90 phút','0–5 gọi nhớ · 5–45 đọc truyện + câu ❓ · 45–80 bài tập · 80–90 ⭐ và nói 1 câu.'],['Ôn giãn cách','Cuối buổi: nói 1 câu so sánh. Đầu buổi sau: 5 câu chọn faster / more slowly. Sau 1 tuần: viết 3 câu so sánh. Sau 3–4 tuần: Review.']],
+ rotNote:'Unit này dùng Words in a new context, Why?, True/False; ⭐: xếp chữ, xếp thứ tự sự kiện, xếp câu, chọn câu đúng. Truyện 1 có cái chết nhẹ nhàng ở cuối (Tolstoy): giáo viên nên hỏi “Pahom thật sự cần gì?” để học sinh rút ra bài học biết đủ.'});
+
+/* ---------- render + navigation ---------- */
+(function(){
+let {P,NM,CL}=BOOK;
+if(window.MODE==='student'){const k=NM.indexOf('Giáo viên');if(k>=0){P=P.slice(0,k);NM=NM.slice(0,k);CL=CL.slice(0,k)}}
+const book=document.getElementById('book'),dots=document.getElementById('dots'),pg=document.getElementById('pg');
+book.innerHTML=P.map((h,i)=>`<section class="sheet far ${CL[i]}" aria-label="${NM[i]}"><div class="paper">${h}</div></section>`).join('');
+dots.innerHTML=P.map((_,i)=>`<button data-go="${i}" title="${NM[i]}" aria-label="${NM[i]}"></button>`).join('');
+let cur=0;
+function show(n){
+  cur=Math.max(0,Math.min(P.length-1,n));
+  [...book.children].forEach((s,j)=>{s.className='sheet '+(CL[j]||'')+' '+(j<cur?'past':j===cur?'cur':j===cur+1?'next':'far');s.setAttribute('aria-hidden',j===cur?'false':'true')});
+  [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===cur));
+  pg.textContent=(cur+1)+' / '+P.length+' · '+NM[cur];
+}
+window.show=show;show(0);
+document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('prev').onclick=()=>show(cur-1);
+dots.onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.go)};
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+let sx=0,sy=0,sOk=false;
+book.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;sOk=!e.target.closest('input,textarea,.ml,.tile')},{passive:true});
+
+document.getElementById('fs').onclick=()=>{try{const d=document,e=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement){const r=(d.exitFullscreen||d.webkitExitFullscreen).call(d);r&&r.catch&&r.catch(()=>{})}else{const r=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);r&&r.catch&&r.catch(()=>{})}}catch(_){}};
+})();
+/* ---------- exercise logic ---------- */
+function score(el){const ex=el.closest('.ex');if(!ex)return;const all=ex.querySelectorAll('.q,.build').length,done=ex.querySelectorAll('.q.done,.build.done').length;ex.querySelector('.sc').textContent=done+' / '+all}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.opts button');
+  if(b){const q=b.closest('.q');if(q.classList.contains('done')||b.classList.contains('no'))return;const fb=q.querySelector('.fb');
+    if(+b.dataset.k===+q.dataset.a){q.classList.add('done');b.classList.add('ok');fb.className='fb good';fb.textContent='✔ '+q.dataset.why}
+    else{b.classList.add('no');fb.className='fb bad';fb.textContent='✘ Chưa đúng, thử lại nhé!'}
+    score(q);return}
+  const t=e.target.closest('.tile');
+  if(t){const bd=t.closest('.build');if(bd.classList.contains('done'))return;
+    const slots=bd.querySelector('.slots'),pool=bd.querySelector('.pool'),fb=bd.querySelector('.fb');
+    if(t.parentNode===pool)slots.appendChild(t);else pool.appendChild(t);
+    if(!pool.children.length){const got=[...slots.children].map(x=>x.textContent).join(bd.dataset.join);
+      if(got===bd.dataset.ans){bd.classList.add('done');fb.className='fb good';fb.textContent='✔ '+bd.dataset.ans}
+      else{fb.className='fb bad';fb.textContent='✘ Chưa đúng, bấm vào ô để bỏ ra rồi xếp lại.'}}
+    else{fb.textContent='';fb.className='fb'}
+    score(bd)}
+});
+(function(){
+ const NS='http://www.w3.org/2000/svg';
+ const P=(el,box,side)=>{const r=el.getBoundingClientRect();return [(side==='r'?r.right:r.left)-box.left,r.top+r.height/2-box.top]};
+ const mk=(ex,x1,y1,x2,y2,cls)=>{const l=document.createElementNS(NS,'line');l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);l.setAttribute('class',cls);ex.querySelector('.lines').appendChild(l);return l};
+ function check(ex,a,b){
+  if(a.dataset.w===b.dataset.w){
+   const box=ex.querySelector('.mt').getBoundingClientRect();const [x1,y1]=P(a,box,'r'),[x2,y2]=P(b,box,'l');
+   mk(ex,x1,y1,x2,y2,'ln ok');a.classList.remove('sel');a.classList.add('ok');b.classList.add('ok');
+   const tot=ex.querySelectorAll('.mr').length,n=ex.querySelectorAll('.mr.ok').length;
+   ex.querySelector('.sc').textContent=n+' / '+tot;const fb=ex.querySelector('.fb');fb.className='fb good';fb.textContent=n===tot?'✔ Giỏi lắm! Nối đúng hết.':'';
+  }else{b.classList.add('no');a.classList.add('no');setTimeout(()=>{b.classList.remove('no');a.classList.remove('no')},450)}
+ }
+ let drag=null;
+ document.addEventListener('pointerdown',e=>{const a=e.target.closest('.ml');if(!a||a.classList.contains('ok'))return;const ex=a.closest('.mex');
+  ex.querySelectorAll('.ml.sel').forEach(x=>x.classList.remove('sel'));a.classList.add('sel');
+  const box=ex.querySelector('.mt').getBoundingClientRect();const [x1,y1]=P(a,box,'r');drag={ex,a,l:mk(ex,x1,y1,x1,y1,'ln tmp'),box,moved:false}});
+ document.addEventListener('pointermove',e=>{if(!drag)return;drag.moved=true;drag.l.setAttribute('x2',e.clientX-drag.box.left);drag.l.setAttribute('y2',e.clientY-drag.box.top)});
+ const end=(e,cancel)=>{if(!drag)return;const d=drag;drag=null;d.l.remove();if(cancel||!d.moved)return;
+  const t=document.elementFromPoint(e.clientX,e.clientY),b=t&&t.closest('.mr');if(b&&d.ex.contains(b)&&!b.classList.contains('ok'))check(d.ex,d.a,b)};
+ document.addEventListener('pointerup',e=>end(e,false));document.addEventListener('pointercancel',e=>end(e,true));
+ document.addEventListener('click',e=>{const b=e.target.closest('.mr');if(!b||b.classList.contains('ok'))return;const ex=b.closest('.mex'),a=ex&&ex.querySelector('.ml.sel');if(a)check(ex,a,b)});
+})();
+
+(()=>{if(window.__imm)return;window.__imm=1;
+const SEL='button,a,input,textarea,select,label,canvas,svg a,.ml,.mr,.tile,.build,.q,.ex,.mex,.opts,.card,.chip,.clr,.gb,.line,.match,.slot,.tb,.w,.yrow,.read,.reset,.pc,#sheet,#nav,nav';
+const st=document.createElement('style');st.textContent='body.imm #nav,body.imm nav.bar,body.imm #fs,body.imm #note{display:none!important}body.imm .paper{padding-bottom:16px!important}#immTip{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:300;background:#000b;color:#fff;font:600 14px system-ui,sans-serif;padding:8px 14px;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .3s}#immTip.on{opacity:1}';document.head.appendChild(st);
+const tip=document.createElement('div');tip.id='immTip';document.body.appendChild(tip);let tt;
+document.addEventListener('click',e=>{if(e.target.closest(SEL))return;const s=window.getSelection&&String(getSelection());if(s)return;
+const on=document.body.classList.toggle('imm');tip.textContent='Chạm 1 lần để hiện lại nút';tip.classList.toggle('on',on);clearTimeout(tt);tt=setTimeout(()=>tip.classList.remove('on'),1600);
+try{const d=document,de=d.documentElement,fe=d.fullscreenElement||d.webkitFullscreenElement;let r;if(on&&!fe){const f=de.requestFullscreen||de.webkitRequestFullscreen;r=f&&f.call(de)}else if(!on&&fe){const x=d.exitFullscreen||d.webkitExitFullscreen;r=x&&x.call(d)}r&&r.catch&&r.catch(()=>{})}catch(_){}});})();
+(()=>{const W=document.createTreeWalker(document.body,4);let n;while(n=W.nextNode()){const v=n.nodeValue;if(v.indexOf('Vuốt')<0)continue;n.nodeValue=v.replace('Vuốt sang trái hoặc bấm ▶ để lật trang','Bấm ▶ để lật trang · chạm 1 lần để ẩn nút').replace('Vuốt sang trái để lật trang.','Bấm › để lật trang, chạm 1 lần để ẩn nút.')}})();
+</script><a id="homeBtn" href="../index.html" aria-label="Mục lục">☰</a><style>#homeBtn{position:fixed;top:calc(8px + env(safe-area-inset-top));left:8px;z-index:250;width:40px;height:40px;border-radius:12px;background:#12163fcc;color:#fff;font:20px/40px system-ui;text-align:center;text-decoration:none}body.imm #homeBtn{display:none}</style></body></html>

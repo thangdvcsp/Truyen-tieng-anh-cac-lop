@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lớp 9 · Unit 4 – Remembering the Past (The Snow Queen · Urashima Taro · Pandora's Box)</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap"><style>:root{--ink:#2a2140;--paper:#fff8e8;--gold:#e9a820;--indigo:#232a63;--teal:#1f8a8a;--rose:#c75b8a;--hl:#ffe27a;--g:#ffd1e3;--w:#c8efe3}
+html,body{margin:0;height:100%;background:#12163f;overflow:hidden;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:'Baloo 2','Nunito',system-ui,sans-serif;margin:0;line-height:1.15}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#book{position:fixed;inset:0;perspective:2800px;background:#12163f}
+.sheet{position:absolute;inset:0;transform-origin:left center;backface-visibility:hidden;will-change:transform}
+.sheet.cur{transform:none;opacity:1;z-index:10;transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity 0s;box-shadow:0 0 40px #0008}
+.sheet.next{transform:none;opacity:1;z-index:5;pointer-events:none}
+.sheet.past{transform:rotateY(-112deg);opacity:0;z-index:30;pointer-events:none;transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .25s ease .65s;box-shadow:14px 0 50px #000a}
+.sheet.far{opacity:0;visibility:hidden;z-index:1;pointer-events:none}
+.paper{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:16px 20px calc(78px + env(safe-area-inset-bottom));background:var(--paper);background-image:linear-gradient(90deg,#0002 0,#0000 14px)}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:100;display:flex;align-items:center;gap:10px;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#12163fe6;backdrop-filter:blur(6px)}
+#nav button{background:#ffffff1f;color:#fff;border:0;border-radius:12px;min-width:48px;height:42px;font-size:20px}
+#nav button:active{background:#ffffff40}
+#dots{display:flex;gap:5px;align-items:center;flex-wrap:wrap;max-width:60vw;justify-content:center}
+#dots button{min-width:0;width:11px;height:11px;border-radius:50%;padding:0;background:#ffffff44}
+#dots button.on{background:var(--gold);transform:scale(1.35)}
+#pg{color:#fff;font-weight:800;font-size:14px;min-width:120px;text-align:center}
+@media (max-width:640px){#dots{display:none}}
+.ph{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ph h2{font-size:clamp(24px,3.4vw,38px);color:var(--indigo)}
+.ph .pn{font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--rose)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-weight:800;font-size:14px;margin:0 0 12px}
+.legend span{padding:3px 10px;border-radius:99px}
+.lg{background:var(--g)}.lw{background:var(--w)}
+.cover{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;margin:-16px -20px;padding:20px 20px 80px;background:radial-gradient(ellipse at 50% 30%,#3b4399,#171b4a 70%)}
+.cover svg{width:min(72vw,520px)}
+.cover h1{font-size:clamp(34px,6vw,64px);color:#ffd24a;text-shadow:0 3px 0 #0006}
+.cover .sub{font-size:clamp(16px,2.2vw,24px);margin-top:6px;opacity:.92}
+.cover .hint{margin-top:18px;font-size:15px;opacity:.75}
+.cover .tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.cover .tags b{padding:5px 14px;border-radius:99px;font-size:15px}
+.keys{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-bottom:16px}
+.key{border-radius:20px;padding:16px 18px;box-shadow:0 3px 12px #0002}
+.key.g{background:var(--g)}.key.w{background:var(--w)}
+.key .big{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:clamp(24px,3.6vw,40px);font-weight:800}
+.key .use{font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+.key .eg{font-size:clamp(16px,2vw,21px);margin-top:6px}
+.words{display:grid;gap:10px;grid-template-columns:repeat(6,1fr)}
+.word{background:#fff;border-radius:16px;padding:8px 6px 10px;text-align:center;box-shadow:0 2px 8px #0002}
+.word svg{width:64px;height:64px}
+.word b{display:block;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:clamp(16px,2vw,22px)}
+.word span{font-size:clamp(13px,1.5vw,16px);opacity:.8}
+.recall{margin-top:16px;background:#fff3c4;border:2px dashed var(--gold);border-radius:16px;padding:10px 14px;font-size:clamp(15px,1.8vw,19px)}
+@media (max-width:760px){.keys{grid-template-columns:1fr}.words{grid-template-columns:repeat(3,1fr)}}
+.story{display:grid;gap:14px;grid-template-columns:1fr}
+.scene{background:#fff;border-radius:18px;box-shadow:0 3px 14px #0002;overflow:hidden;display:flex;flex-direction:column}
+.scene svg{width:100%;display:block;background:#bfe6f5}
+.scene .tx{padding:6px 14px 12px}
+.scene p{margin:5px 0;font-size:clamp(15px,1.78vw,20px);line-height:1.42}
+.scene mark{padding:1px 4px;border-radius:6px;font-weight:800}
+mark.g{background:var(--g)}mark.w{background:var(--w)}
+mark.sg{background:transparent!important;color:#0b57b8;font-weight:800;border-bottom:3px solid #2f8cf0;border-radius:0;padding:0 1px}
+.scene .qq{font-size:clamp(14px,1.6vw,17px);background:#eef0ff;border-radius:12px;padding:6px 10px;font-weight:700;color:var(--indigo)}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--indigo);color:#fff;font-weight:800;font-size:15px;margin-right:6px}
+@media (orientation:landscape) and (min-width:820px){.story{grid-template-columns:repeat(3,1fr)}}
+@media (orientation:portrait) and (min-width:600px){.scene{flex-direction:row}.scene svg{width:46%;flex:none;height:auto}.scene .tx{flex:1;align-self:center}}
+.chant{background:linear-gradient(135deg,#fff,#fff3d6);border-radius:22px;padding:18px 22px;box-shadow:0 3px 14px #0002}
+.chant p{margin:8px 0;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:600;font-size:clamp(20px,3vw,32px)}
+.chant em{font-family:'Nunito',system-ui,sans-serif;font-style:normal;font-size:14px;opacity:.65;font-weight:700;margin-left:8px}
+.chant .g{color:var(--rose)}.chant .w{color:var(--teal)}
+.two{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-top:16px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 3px 12px #0002}
+.card ol{margin:6px 0 0;padding-left:24px;font-size:clamp(16px,1.9vw,20px);line-height:1.6}
+.gr{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media (max-width:760px){.gr{grid-template-columns:1fr}}
+.gc{border-radius:20px;padding:14px 18px;box-shadow:0 3px 12px #0002}
+.gc.g{background:var(--g)}.gc.w{background:var(--w)}
+.gc h3{font-size:clamp(22px,3vw,32px)}
+.gc .tg{font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.gc ul{margin:8px 0 0;padding-left:20px;font-size:clamp(15px,1.8vw,19px);line-height:1.55}
+.gc li{margin-bottom:6px}
+.rule{margin:14px 0;background:var(--indigo);color:#fff;border-radius:16px;padding:12px 18px;font-size:clamp(16px,2vw,21px);font-weight:700}
+.rule b{color:#ffd24a}
+table.ft{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px #0002;font-size:clamp(15px,1.8vw,19px)}
+table.ft th,table.ft td{padding:8px 12px;border-bottom:1px solid #eadfc3;text-align:left}
+table.ft th{background:#efe6cc}
+.bad{color:#b3261e}.good{color:#1c7a3d}
+.ex{background:#fff;border-radius:20px;padding:14px 18px 18px;margin-bottom:16px;box-shadow:0 3px 12px #0002}
+.ex h3{font-size:clamp(20px,2.6vw,28px);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 4px;border-radius:10px;background:var(--indigo);color:#fff;font-size:20px}
+.sc{margin-left:auto;font-family:'Nunito',system-ui,sans-serif;font-size:15px;font-weight:800;background:#eef0ff;border-radius:99px;padding:2px 12px;color:var(--indigo)}
+.ins{margin:4px 0 10px;opacity:.8;font-size:15px}
+.q{padding:10px 0;border-top:1px dashed #d8cdb0;font-size:clamp(16px,1.9vw,20px)}
+.q p{margin:0 0 8px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{border:2px solid #d9cfe9;background:#faf7ff;border-radius:12px;padding:8px 14px;color:var(--ink);font-weight:700;min-height:44px}
+.opts button.ok{background:#c8efd2;border-color:#2e9a54}
+.opts button.no{background:#ffd9d6;border-color:#d1493f;opacity:.6}
+.fb{min-height:20px;font-size:15px;font-weight:700;margin-top:6px}
+.fb.good{color:#1c7a3d}.fb.bad{color:#b3261e}
+.build{padding:10px 0;border-top:1px dashed #d8cdb0;display:grid;grid-template-columns:190px 1fr;column-gap:14px;align-items:center}
+.bh{grid-row:1/3}.build .slots,.build .pool,.build .fb{grid-column:2}
+@media (max-width:640px){.build{grid-template-columns:1fr}.bh{grid-row:auto}.build .slots,.build .pool,.build .fb{grid-column:1}}
+.bh{display:flex;align-items:center;gap:10px;font-weight:700}
+.bh svg{width:44px;height:44px}
+.slots,.pool{display:flex;gap:6px;flex-wrap:wrap;min-height:48px;align-items:center}
+.slots{border-bottom:3px solid var(--gold);margin-bottom:8px;padding-bottom:4px}
+.tile{border:0;background:var(--indigo);color:#fff;border-radius:10px;padding:8px 13px;font-weight:800;font-size:clamp(16px,2vw,21px);min-height:44px;min-width:40px;box-shadow:0 3px 0 #0005}
+.slots .tile{background:var(--teal)}
+.build.done .slots .tile{background:#2e9a54}
+.tc h3{margin:18px 0 6px;color:var(--indigo)}
+.tc{font-size:clamp(15px,1.8vw,19px);line-height:1.55}
+.tc table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #0002;margin:6px 0}
+.tc td,.tc th{padding:6px 10px;border-bottom:1px solid #eadfc3;text-align:left;vertical-align:top}
+.tc th{background:#efe6cc;white-space:nowrap}
+.vi{font-size:clamp(13px,1.5vw,16px);color:#6b6480;font-style:italic;margin:2px 0 8px;line-height:1.4}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:70px;position:relative}.mcol{display:grid;gap:7px;align-content:start}
+.mt button{border:2px solid #d9cfe9;background:#faf7ff;border-radius:12px;padding:8px 12px;color:var(--ink);font-weight:700;font-size:clamp(13px,1.55vw,17px);min-height:44px;text-align:left}
+.mt button.sel{border-color:#7a4fd0;background:#ece3ff}.mt button.ok{background:#c8efd2;border-color:#2e9a54}.mt button.no{background:#ffd9d6;border-color:#d1493f}
+.mt b{opacity:.6;margin-right:4px}
+.mt .lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.ln{stroke-width:5;stroke-linecap:round;fill:none}.ln.ok{stroke:#2e9a54;opacity:.85;stroke-dasharray:600;animation:dr .35s ease-out}.ln.tmp{stroke:#7a4fd0;opacity:.8}
+@keyframes dr{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+.mt .ml{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.mt .ml.s1{border-left:7px solid #1f8a8a}.mt .ml.s2{border-left:7px solid #c75b8a}.mt .ml.s3{border-left:7px solid #e9a820}
+.mt .ml.ok,.mt .mr.ok{background:#c8efd2;border-color:#2e9a54}
+.choose .opts{flex-direction:column;align-items:stretch}.choose .opts button{text-align:left}
+.recap{border:2px dashed #b9a7e0;background:#faf7ff;border-radius:14px;padding:8px 14px;margin:8px 0;font-size:clamp(14px,1.7vw,18px)}.recap b{color:#6a3fb5}
+.stg{display:block;font-size:11px;opacity:.7;font-style:normal;margin-top:2px}
+.bonus{border:2px solid #e9a820}.bonus .tag{background:#e9a820;color:#3a2b00}
+.moral{margin:10px 4px 2px;padding:10px 16px;border-radius:16px;background:#fff3c4;border:2px dashed #e0a800;font-weight:800;font-size:1.12em;text-align:center;color:#6b4a00;break-inside:avoid}
+.saying{margin:10px 4px 0;padding:10px 14px;border-radius:14px;background:#eaf6ff;border:2px solid #bfe0f7;font-size:.95em;line-height:1.6}.saying b{color:#1f6aa5}
+.sgk{margin:10px 4px 0;padding:10px 14px;border-radius:14px;background:#eef5ff;border:2px solid #bcd6fa;font-size:.95em;line-height:1.7}.sgk>b{color:#0b57b8}
+.read{background:#fff;border-radius:20px;padding:16px 22px;box-shadow:0 3px 12px #0002;margin-bottom:16px;display:grid;grid-template-columns:1fr 34%;gap:18px;align-items:start}
+.read p{font-size:clamp(16px,1.9vw,20px);line-height:1.65;margin:0 0 10px;text-indent:1.4em}
+.read svg{width:100%;border-radius:14px;background:#bfe6f5}
+.read .fact{background:#f2f7ff;border-radius:12px;padding:8px 12px;font-size:clamp(14px,1.6vw,17px);margin-top:10px}
+@media (max-width:760px){.read{grid-template-columns:1fr}}
+.gl{font-size:clamp(14px,1.6vw,17px);color:#4a4466;margin-top:6px}.gl b{color:#0b57b8}
+</style><style>@media print{
+ @page{size:A4;margin:10mm}
+ html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #nav{display:none!important}
+ #book{position:static!important;perspective:none!important;background:none!important}
+ .sheet{position:relative!important;inset:auto!important;opacity:1!important;visibility:visible!important;transform:none!important;box-shadow:none!important;transition:none!important;page-break-after:always;break-after:page;will-change:auto!important;backface-visibility:visible!important}
+ .sheet:last-child{page-break-after:auto!important}
+ .paper{height:auto!important;overflow:visible!important;padding:0!important;background:#fff!important}
+ .cover{margin:0!important;min-height:250mm;background:#fff8e8!important;color:#232a63!important;padding:10mm!important}
+ .cover svg{background:#232a63;border-radius:24px;padding:8px}
+ .cover h1{color:#c75b8a!important;text-shadow:none!important}
+ .scene,.ex,.card,.key,.gc,.word,.read{box-shadow:none!important;border:1.5px solid #cfc3a3}
+ .scene{break-inside:avoid}.q,.build{break-inside:avoid}
+ .opts button::before{content:"○ "}
+ .opts button{background:#fff!important;border:1.5px solid #888!important}
+ .tile{background:#fff!important;color:#222!important;border:1.5px solid #555!important;box-shadow:none!important}
+ .slots{min-height:42px!important;border-bottom:1.5px solid #555!important}
+ .sc{display:none!important}.fb{display:none!important}
+ .ph h2{font-size:28px}.ph{break-after:avoid;page-break-after:avoid}
+ .story{gap:5mm!important}
+ .scene{flex-direction:row!important}.scene svg{width:46%!important;flex:none}.scene .tx{flex:1;align-self:center}
+ .scene p{font-size:17px!important}.scene .qq{font-size:14px!important}
+ .story{grid-template-columns:1fr!important}
+ .ex{break-inside:avoid!important;margin-bottom:5mm;padding:8px 14px!important}
+ .words{gap:10px}.word svg{width:70px;height:70px}.word b{font-size:20px}.word span{font-size:14px}
+ .q{display:flex!important;flex-wrap:wrap;align-items:center;gap:2px 14px;padding:3px 0!important}
+ .q>p{flex:1 1 50%;margin:2px 0!important}.opts{flex:0 1 auto}
+ .opts button{min-height:28px!important;padding:2px 10px!important;font-size:15px}
+ .choose .q{display:block!important}.choose .opts{flex-direction:column;align-items:flex-start}
+ .mt .lines{display:none}.mt{gap:36px}.mt button{font-size:14px!important;min-height:28px!important;padding:2px 8px!important;background:#fff!important;border:1.5px solid #888!important}.mcol{gap:3px!important}
+ .mt .ml::after{content:"  ○";float:right}.mt .mr::before{content:"○  "}
+ .build{padding:2px 0!important}.slots{min-height:26px!important}.bh svg{width:34px!important;height:34px!important}
+ .bonus{break-inside:avoid}
+ .read{grid-template-columns:1fr 30%!important;box-shadow:none!important}.read p{font-size:16px!important}
+ .zx .paper{zoom:.78}.zs .paper{zoom:.9}
+}
+</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Classic Tales"><link rel="apple-touch-icon" href="../icon.png"></head><body>
+<div id="book"></div><nav id="nav"><button id="prev" aria-label="Trang trước">◀</button><div id="dots"></div><span id="pg"></span><button id="next" aria-label="Trang sau">▶</button><button id="fs" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></nav>
+<script>window.MODE="all";
+/* ===== Classic Tales lớp 8 – shared library (same engine as lớp 6–7) ===== */
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const G=(x,y,s,i,f)=>`<g transform="translate(${x} ${y}) scale(${f?-s:s} ${s})">${i}</g>`;
+const SH=`<ellipse rx="24" ry="5" fill="#0003"/>`;
+const spark=(x,y,r=7,c='#ffd24a')=>`<path d="M${x} ${y-r}L${x+r*.3} ${y-r*.3}L${x+r} ${y}L${x+r*.3} ${y+r*.3}L${x} ${y+r}L${x-r*.3} ${y+r*.3}L${x-r} ${y}L${x-r*.3} ${y-r*.3}Z" fill="${c}"/>`;
+const svg=(w,h,i)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${i}</svg>`;
+/* caption on picture (white box so it is readable on any background) */
+const cap=(t,c='#2a2140')=>{const f=t.length>34?13:t.length>26?15:17,w=Math.min(380,t.length*f*.52+24);return `<rect x="10" y="10" width="${w}" height="${f+14}" rx="9" fill="#fffffff0"/><text x="22" y="${f+17}" font-family="Nunito,sans-serif" font-size="${f}" font-weight="800" fill="${c}">${esc(t)}</text>`};
+const say=(x,y,t,c='#2a2140')=>{const w=t.length*7.4+20;return `<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-16" width="${w}" height="26" rx="13" fill="#fff" stroke="${c}" stroke-width="2"/><text y="3" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" font-weight="800" fill="${c}">${esc(t)}</text></g>`};
+/* ---------- people (origin = feet) ---------- */
+const SKIN='#e3a273';
+const man=(c,hat='',hair='#4a3a2a',skin=SKIN,legs='#4a3a2a')=>`${SH}<rect x="-13" y="-42" width="11" height="40" rx="5" fill="${legs}"/><rect x="2" y="-42" width="11" height="40" rx="5" fill="${legs}"/><rect x="-15" y="-5" width="14" height="7" rx="3.5" fill="#2b1f14"/><rect x="1" y="-5" width="14" height="7" rx="3.5" fill="#2b1f14"/><rect x="-18" y="-80" width="36" height="42" rx="12" fill="${c}"/><rect x="-29" y="-76" width="11" height="32" rx="5.5" fill="${skin}"/><rect x="18" y="-76" width="11" height="32" rx="5.5" fill="${skin}"/><circle cy="-94" r="17" fill="${skin}"/><path d="M-17 -96a17 17 0 0 1 34 0q-17 -9 -34 0z" fill="${hair}"/><circle cx="-6" cy="-95" r="2" fill="#2b1b17"/><circle cx="6" cy="-95" r="2" fill="#2b1b17"/><path d="M-6 -88q6 5 12 0" stroke="#7a3b1e" stroke-width="2" fill="none" stroke-linecap="round"/>${hat}`;
+const woman=(c,h,skin=SKIN)=>`${SH}<path d="M-22 -2L-15 -74h30L22 -2z" fill="${c}"/><path d="M-12 -2L-8 -52h16l4 50z" fill="#fff" opacity=".35"/><rect x="-27" y="-72" width="10" height="30" rx="5" fill="${skin}"/><rect x="17" y="-72" width="10" height="30" rx="5" fill="${skin}"/><circle cy="-90" r="16" fill="${skin}"/><path d="M-19 -90a19 19 0 0 1 38 0v8q-19 -14 -38 0z" fill="${h}"/><rect x="-20" y="-92" width="8" height="28" rx="4" fill="${h}"/><rect x="12" y="-92" width="8" height="28" rx="4" fill="${h}"/><circle cx="-5" cy="-88" r="2" fill="#2b1b17"/><circle cx="5" cy="-88" r="2" fill="#2b1b17"/><path d="M-6 -81q6 6 12 0" stroke="#7a3b1e" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+const beard=(c='#e4e4ea',l=26)=>`<path d="M-13 -88q13 ${l} 26 0q-13 7 -26 0z" fill="${c}"/>`;
+const kidB=(c,hair='#4a3a2a',hat='')=>`<g transform="scale(.74)">${man(c,hat,hair)}</g>`;
+const kidG=(c,hair='#6b3a1e')=>`<g transform="scale(.74)">${woman(c,hair)}</g>`;
+const crownStr='<path d="M-14 -106l4 -14l6 8l4 -10l4 10l6 -8l4 14z" fill="#ffd24a"/>';
+const tiara='<path d="M-10 -104l2 -12l6 7l2 -9l2 9l6 -7l2 12z" fill="#ffd24a"/>';
+const oldMan=(c='#7a6a5a',hat='')=>man(c,hat,'#dddddd')+beard();
+const oldWoman=(c='#8a5aa0')=>woman(c,'#e4e4ea');
+const king=(c='#7a2a8a')=>man(c,crownStr,'#cfcfcf')+beard('#cfcfcf',18);
+const emperor=(c='#b8322a')=>man(c,crownStr,'#2a2a2a');
+const queen=(c='#7a2a8a')=>woman(c,'#2a2a2a')+tiara;
+const prince=(c='#2a5db0')=>man(c,'<path d="M-12 -108l3 -11l5 7l4 -9l4 9l5 -7l3 11z" fill="#ffd24a"/>','#f0c24a');
+const princess=(c='#f2c14a',h='#e8a23a')=>woman(c,h)+tiara;
+const guard=(c='#c0392b')=>man(c,'<path d="M-18 -106h36l-4 -12h-28z" fill="#2a2a2a"/>','#2a2a2a');
+const capHat=(c)=>`<path d="M-18 -104h36l-4 -14h-28z" fill="${c}"/>`;
+const wizHat=(c)=>`<path d="M-16 -104l16 -40l16 40z" fill="${c}"/>`;
+const greek=(c='#f4f0e6',band='#c9a02a')=>man(c,`<rect x="-17" y="-106" width="34" height="5" rx="2.5" fill="${band}"/>`,'#3a2a1a','#d99a6a','#d99a6a');
+/* ---------- animals ---------- */
+const fox=()=>`${SH}<ellipse cx="-2" cy="-32" rx="34" ry="18" fill="#e8742a"/><rect x="-28" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="-8" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="14" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="26" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><path d="M-34 -38q-30 -10 -34 -34q20 4 36 24z" fill="#e8742a"/><path d="M-66 -70q8 6 6 14l-8 -6z" fill="#fff"/><circle cx="34" cy="-50" r="17" fill="#e8742a"/><path d="M22 -62l-2 -20l14 10zM40 -64l6 -18l8 16z" fill="#b8541a"/><path d="M42 -48l24 6q4 8 -4 10l-20 -2z" fill="#fff3e0"/><circle cx="68" cy="-42" r="3" fill="#222"/><circle cx="38" cy="-54" r="4" fill="#fff"/><circle cx="39" cy="-54" r="2" fill="#222"/>`;
+const cat=(c='#d98a3a')=>`${SH}<ellipse cx="0" cy="-30" rx="32" ry="28" fill="${c}"/><path d="M28 -14q34 -6 30 -40" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="-6" cy="-72" r="22" fill="${c}"/><path d="M-26 -84l2 -24l15 13zM14 -84l-2 -24l-15 13z" fill="${c}"/><circle cx="-14" cy="-74" r="3" fill="#222"/><circle cx="2" cy="-74" r="3" fill="#222"/><path d="M-10 -66q4 4 8 0" stroke="#7a3b1e" stroke-width="2" fill="none"/>`;
+const dog=(c='#8a5a2b')=>`${SH}<ellipse cx="0" cy="-34" rx="40" ry="22" fill="${c}"/><rect x="-30" y="-26" width="9" height="26" rx="4" fill="#6b4226"/><rect x="18" y="-26" width="9" height="26" rx="4" fill="#6b4226"/><path d="M-38 -44q-18 -10 -22 -28l14 4z" fill="${c}"/><circle cx="40" cy="-52" r="17" fill="${c}"/><ellipse cx="30" cy="-62" rx="7" ry="13" fill="#6b4226"/><path d="M48 -48l18 4q3 8 -4 9l-14 -2z" fill="#f2d9b0"/><circle cx="66" cy="-44" r="3" fill="#222"/><circle cx="44" cy="-56" r="3" fill="#222"/>`;
+const rabbit=(c='#f4f4f4',coat='')=>`${SH}<ellipse cx="0" cy="-26" rx="22" ry="24" fill="${coat||c}"/><ellipse cx="-8" cy="-86" rx="7" ry="22" fill="${c}"/><ellipse cx="9" cy="-86" rx="7" ry="22" fill="${c}"/><circle cy="-52" r="18" fill="${c}"/><circle cx="-7" cy="-55" r="2.6" fill="#222"/><circle cx="7" cy="-55" r="2.6" fill="#222"/><circle cy="-48" r="3" fill="#f27a9a"/>`;
+const bird=(c='#9a6a3a')=>`${SH}<ellipse cx="0" cy="-30" rx="22" ry="16" fill="${c}"/><circle cx="18" cy="-42" r="11" fill="${c}"/><path d="M27 -42l12 3l-12 4z" fill="#e8a23a"/><circle cx="21" cy="-45" r="2" fill="#222"/><path d="M-20 -32l-22 -6l6 14z" fill="${c}"/><path d="M-4 -30q-10 -14 6 -22" stroke="#00000033" stroke-width="5" fill="none"/>`;
+const robin=()=>bird('#8a5a3a')+`<ellipse cx="10" cy="-30" rx="10" ry="9" fill="#e8542a"/>`;
+const pigeon=(c='#9aa4b4')=>`<ellipse cx="0" cy="-26" rx="24" ry="15" fill="${c}"/><circle cx="20" cy="-40" r="10" fill="#7a8494"/><path d="M29 -40l9 3l-9 3z" fill="#e8a23a"/><circle cx="22" cy="-43" r="2" fill="#e86a2a"/><path d="M-22 -28l-20 -4l8 12z" fill="#7a8494"/><path d="M-6 -30q4 -22 22 -26q-4 18 -22 26z" fill="#c8ced8"/><path d="M-4 -12v10M6 -12v10" stroke="#e86a6a" stroke-width="3"/>`;
+const horse=(c='#8a5a2b',m='#3a2414')=>`${SH}<ellipse cx="0" cy="-44" rx="44" ry="20" fill="${c}"/><rect x="-34" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="-16" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="12" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="28" y="-34" width="9" height="34" rx="4" fill="${c}"/><path d="M30 -56l16 -34l20 8l-10 34z" fill="${c}"/><path d="M46 -90l26 6q6 10 -4 14l-18 -2z" fill="${c}"/><path d="M34 -60l10 -30" stroke="${m}" stroke-width="8"/><path d="M-44 -50q-16 8 -10 32" stroke="${m}" stroke-width="7" fill="none"/><circle cx="58" cy="-86" r="2.6" fill="#222"/>`;
+const fish=(c='#ffb020')=>`<path d="M-26 0q26 -24 50 0q-24 24 -50 0z" fill="${c}"/><path d="M-26 0l-16 -14v28z" fill="${c}"/><circle cx="12" cy="-4" r="3" fill="#222"/>${spark(20,-18,5)}`;
+const hummingbird=()=>`<ellipse cx="0" cy="0" rx="16" ry="8" fill="#2fae7a"/><circle cx="14" cy="-6" r="7" fill="#2fae7a"/><path d="M20 -6l20 2l-20 2z" fill="#333"/><path d="M-2 -4q-10 -26 10 -30q4 16 -10 30z" fill="#7fd9b8"/><path d="M-16 0l-12 6l2 -10z" fill="#1f7a5a"/><circle cx="16" cy="-8" r="1.6" fill="#222"/><ellipse cx="6" cy="2" rx="6" ry="4" fill="#e84a6a"/>`;
+const elephant=()=>`${SH}<ellipse cx="0" cy="-46" rx="46" ry="30" fill="#9aa0aa"/><rect x="-34" y="-30" width="14" height="30" rx="6" fill="#9aa0aa"/><rect x="18" y="-30" width="14" height="30" rx="6" fill="#9aa0aa"/><circle cx="44" cy="-62" r="22" fill="#9aa0aa"/><path d="M60 -56q14 20 4 40" stroke="#9aa0aa" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="34" cy="-62" rx="12" ry="16" fill="#878d97"/><circle cx="52" cy="-68" r="2.6" fill="#222"/>`;
+const deer=()=>`${SH}<ellipse cx="0" cy="-40" rx="32" ry="14" fill="#c08a4a"/><rect x="-24" y="-32" width="6" height="32" fill="#a8743a"/><rect x="18" y="-32" width="6" height="32" fill="#a8743a"/><path d="M24 -48l10 -24" stroke="#c08a4a" stroke-width="10"/><circle cx="36" cy="-76" r="9" fill="#c08a4a"/><path d="M32 -84l-6 -14M40 -84l6 -14" stroke="#7a5a2a" stroke-width="3"/>`;
+/* ---------- scenery ---------- */
+const sky=c=>`<rect width="400" height="260" fill="${c}"/>`;
+const ground=(c='#e5c487',y=205)=>`<rect y="${y}" width="400" height="${260-y}" fill="${c}"/>`;
+const sun=`<circle cx="340" cy="46" r="24" fill="#ffd24a"/>`;
+const tree=(c='#4fa05a')=>`<rect x="-4" y="-34" width="8" height="34" fill="#8a5a2b"/><circle cy="-48" r="22" fill="${c}"/><circle cx="-12" cy="-40" r="14" fill="${c}"/><circle cx="12" cy="-40" r="14" fill="${c}"/>`;
+const bigTree=(x,y,s=1.7,c='#2a6a3a')=>`<g transform="translate(${x} ${y}) scale(${s})">${tree(c)}</g>`;
+const cloudS=(x,y,s=1,c='#fff')=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><circle cx="0" cy="0" r="18"/><circle cx="22" cy="-6" r="22"/><circle cx="46" cy="2" r="16"/></g>`;
+const hillB=()=>sky('#bfe6f5')+sun+`<path d="M-20 205Q100 100 220 205z" fill="#8fc56f"/><path d="M180 205Q300 110 430 205z" fill="#7bb862"/>`+ground('#9ccf7a',205);
+const roadB=()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+`<path d="M-10 238q160 -34 420 -8" stroke="#d9c08a" stroke-width="30" fill="none"/>`;
+const nightB=(g='#3a4a3a')=>`<rect width="400" height="260" fill="#1f2a4a"/>${spark(60,40,4,'#fff')}${spark(150,70,3,'#fff')}${spark(300,36,4,'#fff')}${spark(350,90,3,'#fff')}<circle cx="320" cy="50" r="20" fill="#f5eeb8"/>`+ground(g,205);
+const forestB=()=>`<rect width="400" height="260" fill="#2f4a3a"/>`+[40,120,200,280,360].map((x,i)=>`<g transform="translate(${x} ${215-i%2*8}) scale(1.5)">${tree('#2a6a3a')}</g>`).join('')+`<rect y="215" width="400" height="45" fill="#3a5a3a"/>`;
+const gardenB=()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205);
+const roomB=(wall='#f6e3bc',floor='#b8844a')=>`<rect width="400" height="260" fill="${wall}"/><rect y="205" width="400" height="55" fill="${floor}"/>`;
+const winS=(x=36,y=46,c='#bfe6f5')=>`<rect x="${x}" y="${y}" width="76" height="70" fill="${c}" stroke="#8a5a2b" stroke-width="6"/><path d="M${x+38} ${y}v70M${x} ${y+35}h76" stroke="#8a5a2b" stroke-width="4"/>`;
+const tableS=(x,y,w=120)=>`<rect x="${x}" y="${y}" width="${w}" height="14" fill="#c9a77a"/><rect x="${x+10}" y="${y+14}" width="8" height="${205-y-14}" fill="#a8855a"/><rect x="${x+w-18}" y="${y+14}" width="8" height="${205-y-14}" fill="#a8855a"/>`;
+const bedS=(x,y,c='#d6372b',h=16)=>`<g transform="translate(${x} ${y})"><rect width="90" height="16" fill="#8a5a2b"/><rect x="3" y="-14" width="84" height="14" rx="5" fill="${c}"/><rect x="3" y="-20" width="26" height="8" rx="4" fill="#fff"/></g>`;
+const houseS=(x,y=100,w=110,c='#e8c88a',r='#8a5a2b')=>`<g transform="translate(${x} ${y})"><rect y="40" width="${w}" height="68" fill="${c}"/><path d="M-10 42L${w/2} -8L${w+10} 42z" fill="${r}"/><rect x="${w/2-11}" y="68" width="22" height="40" rx="11" fill="#5a3a1a"/><rect x="14" y="58" width="22" height="20" fill="#bfe6f5"/><rect x="${w-36}" y="58" width="22" height="20" fill="#bfe6f5"/></g>`;
+const hutS=(x,y=120,c='#c9a06a')=>`<g transform="translate(${x} ${y})"><rect y="30" width="90" height="56" fill="${c}"/><path d="M-12 32L45 -14L102 32z" fill="#a8843a"/><rect x="34" y="50" width="22" height="36" fill="#5a3a1a"/></g>`;
+const castleB=(sk='#e8d6f2')=>`<rect width="400" height="260" fill="${sk}"/><rect y="205" width="400" height="55" fill="#b89ad0"/><rect x="40" y="60" width="60" height="145" fill="#a88ac0"/><rect x="300" y="60" width="60" height="145" fill="#a88ac0"/><path d="M34 62l36 -40l36 40zM294 62l36 -40l36 40z" fill="#7a5a9a"/><rect x="100" y="110" width="200" height="95" fill="#c8aae0"/><rect x="175" y="140" width="50" height="65" rx="25" fill="#5a3a7a"/>`;
+const hallB=(w='#e8d6f2',f='#b89ad0')=>`<rect width="400" height="260" fill="${w}"/><rect y="205" width="400" height="55" fill="${f}"/><rect x="250" y="40" width="110" height="80" fill="#00000014"/><path d="M40 205V60M90 205V60" stroke="#ffffff88" stroke-width="10"/>`;
+const throne=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-30" y="-100" width="60" height="100" rx="8" fill="#c0392b"/><rect x="-36" y="-50" width="72" height="14" fill="#ffd24a"/><circle cy="-104" r="8" fill="#ffd24a"/></g>`;
+const seaB=()=>sky('#bfe6f5')+sun+`<rect y="170" width="400" height="90" fill="#4a98d8"/><path d="M0 182q20 -8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0" stroke="#bfe6f5" stroke-width="3" fill="none"/>`;
+const shipT=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-70 -20h140l-20 28h-100z" fill="#6a4a2a"/><rect x="-4" y="-90" width="6" height="72" fill="#5a3a1a"/><path d="M2 -88l50 36h-50z" fill="#fff"/><path d="M-4 -80l-40 28h40z" fill="#f4f4f4"/></g>`;
+const riverB=`<path d="M0 195Q100 180 200 197T400 192V260H0z" fill="#5aa8e0"/>`;
+const caveW=()=>`<rect width="400" height="260" fill="#6a5a4a"/><path d="M-10 205Q60 60 200 50Q340 60 410 205z" fill="#3a2a1a"/><rect y="205" width="400" height="55" fill="#5a4a3a"/>`;
+const townB=(sk='#bfe6f5')=>sky(sk)+`<rect x="20" y="110" width="70" height="95" fill="#d8b890"/><path d="M14 112l41 -34l41 34z" fill="#8a5a2b"/><rect x="110" y="96" width="60" height="109" fill="#c9b0a0"/><path d="M104 98l36 -30l36 30z" fill="#6a4a2b"/><rect x="290" y="100" width="80" height="105" fill="#c9a888"/><path d="M284 102l46 -38l46 38z" fill="#7a4a2b"/>`+[[40,130],[130,120],[150,150],[310,130],[345,130]].map(([x,y])=>`<rect x="${x}" y="${y}" width="14" height="16" fill="#bfe6f5"/>`).join('')+ground('#b8b0a0',205);
+const shopB=(w='#fbe3c8')=>`<rect width="400" height="260" fill="${w}"/><rect y="205" width="400" height="55" fill="#a8744a"/><rect x="20" y="70" width="360" height="10" fill="#8a5a2b"/><rect x="20" y="130" width="360" height="10" fill="#8a5a2b"/>`+[40,90,140,190,240,290,340].map((x,i)=>`<rect x="${x}" y="${48-i%2*6}" width="22" height="${22+i%2*6}" rx="3" fill="${['#d6372b','#4a8ad8','#e9a820','#4fa05a'][i%4]}"/><rect x="${x+4}" y="${108-i%3*4}" width="18" height="${22+i%3*4}" rx="3" fill="${['#c75b8a','#1f8a8a','#e8742a'][i%3]}"/>`).join('');
+const marketB=()=>sky('#bfe6f5')+sun+ground('#d8c8a0',205)+stallS(30,205,'#d6372b')+stallS(150,205,'#4a8ad8')+stallS(270,205,'#e9a820');
+const stallS=(x,y,c='#d6372b')=>`<g transform="translate(${x} ${y})"><rect x="0" y="-70" width="6" height="70" fill="#8a5a2b"/><rect x="94" y="-70" width="6" height="70" fill="#8a5a2b"/><path d="M-8 -70h116l-10 -22h-96z" fill="${c}"/><rect x="0" y="-30" width="100" height="30" fill="#c9a77a"/><circle cx="18" cy="-36" r="6" fill="#ff8a2a"/><circle cx="38" cy="-36" r="6" fill="#ffd24a"/><circle cx="58" cy="-36" r="6" fill="#d6372b"/><circle cx="78" cy="-36" r="6" fill="#4fa05a"/></g>`;
+const hrtS=(x,y,s=1,c="#ff5c8a")=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 8C-14 -2 -12 -14 -5 -14Q0 -14 0 -8Q0 -14 5 -14C12 -14 14 -2 0 8z" fill="${c}"/>`;
+const flower=(x,y,c='#ff7aa8',s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-2" y="-30" width="4" height="30" fill="#4fa05a"/>${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-42" rx="6" ry="10" fill="${c}" transform="rotate(${a} 0 -34)"/>`).join('')}<circle cy="-34" r="6" fill="#ffd24a"/></g>`;
+const coin=(x,y,r=9)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffd24a" stroke="#c9a23a" stroke-width="2"/>`;
+const coins=(x,y)=>coin(x,y)+coin(x+16,y+4)+coin(x+8,y-12);
+const bagS=(x,y,s=1,c='#c9a050')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-18 0q-6 -26 4 -34h28q10 8 4 34z" fill="${c}"/><rect x="-10" y="-38" width="20" height="8" fill="#8a6a2a"/></g>`;
+const fireS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-22 0q-8 -40 14 -60q-2 22 10 26q4 -26 18 -40q14 30 2 74z" fill="#ff7a1a"/><path d="M-10 0q-2 -22 10 -30q4 14 12 14q2 8 -4 16z" fill="#ffd24a"/></g>`;
+const smokeS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#8a8a8a" opacity=".75"><circle r="16"/><circle cx="18" cy="-16" r="20"/><circle cx="-6" cy="-36" r="18"/><circle cx="22" cy="-50" r="24"/></g>`;
+const moonS=(x,y,r=40)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f3efc2"/><circle cx="${x-r*.35}" cy="${y-r*.3}" r="${r*.18}" fill="#ddd8a5"/><circle cx="${x+r*.3}" cy="${y+r*.25}" r="${r*.22}" fill="#ddd8a5"/>`;
+const stars=()=>[[30,30],[90,60],[150,24],[210,70],[260,20],[330,64],[370,30],[60,110],[180,120]].map(([x,y])=>spark(x,y,4,'#fff')).join('');
+const spaceB=()=>`<rect width="400" height="260" fill="#0f1438"/>`+stars();
+const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}" font-family="Nunito,sans-serif">${t}</text>`;
+const arrowR=(x,y,c='#c0392b')=>`<path d="M${x} ${y}h40l-10 -10M${x+40} ${y}l-10 10" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+const w74=(f,s=.8,tx=40,ty=76)=>`<g transform="translate(${tx} ${ty}) scale(${s})">${f}</g>`;
+
+/* ---------- exercise widgets ---------- */
+const IC={};
+const icon=n=>svg(80,80,IC[n]||'');
+const Q=(n,p,o,a,why)=>`<div class="q" data-a="${a}" data-why="${esc(why||'')}"><p><b>${n}.</b> ${p}</p><div class="opts">${o.map((x,k)=>`<button data-k="${k}">${x}</button>`).join('')}</div><div class="fb"></div></div>`;
+let SEED=7;const rnd=()=>{SEED=(SEED*9301+49297)%233280;return SEED/233280};
+const shuf=(arr,orig)=>{let a=[...arr],t=0;do{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}t++}while(a.join('')===orig&&a.length>1&&t<20);return a};
+const B=(ans,join,hint)=>{const toks=shuf(ans.split(join),ans.split(join).join(''));return `<div class="build" data-ans="${esc(ans)}" data-join="${join}"><div class="bh">${hint}</div><div class="slots"></div><div class="pool">${toks.map(t=>`<button class="tile">${esc(t)}</button>`).join('')}</div><div class="fb"></div></div>`};
+const EX=(tag,title,ins,body,count)=>`<div class="ex"><h3><span class="tag">${tag}</span>${title}<span class="sc">0 / ${count}</span></h3><p class="ins">${ins}</p>${body}</div>`;
+const T2=['True','False'];
+const mkQ=(items)=>items.map(([p,o,a,w],i)=>Q(i+1,p,o,a,w)).join('');
+const ex=(tag,title,ins,items)=>EX(tag,title,ins,mkQ(items),items.length);
+const rot=(items)=>items.map(([p,o,a,w],i)=>{if(o===T2)return [p,o,a,w];const n=o.length,k=(i*2+1)%n;return [p,o.map((_,j)=>o[(j+k)%n]),(a-k+n)%n,w]});
+const exr=(t,ti,ins,items)=>ex(t,ti,ins,rot(items));
+const mc=(q,right,w1,w2,why)=>[q,[right,w1,w2],0,why];
+const tf=(q,ans,why)=>[q,T2,ans?0:1,why];
+const ch3=(a,b,c,why)=>['',[a,b,c],0,why];
+const ak=(items)=>items.map((r,i)=>(i+1)+' '+(r[1]===T2?T2[r[2]]:r[1][r[2]])).join(' · ');
+const kc=(items)=>rot(items).map((r,i)=>(i+1)+' '+'abc'[r[2]]).join(' · ');
+const pm=n=>{const k=[5,7,3,11].find(k=>{let g=(a,b)=>b?g(b,a%b):a;return g(k,n)===1});return [...Array(n)].map((_,j)=>(j*k+2)%n)};
+const keyOf=(perm)=>perm.map((_,i)=>(i+1)+' '+'abcdefghijkl'[perm.indexOf(i)]).join(' · ');
+const matchEx=(tag,title,qa,perm,ins)=>{
+ const L=qa.map((x,i)=>`<button class="ml s${x[2]||0}" data-w="${i}"><b>${i+1}.</b> ${x[0]}</button>`).join('');
+ const R=perm.map((k,j)=>`<button class="mr" data-w="${k}"><b>${'abcdefghijkl'[j]}.</b> ${qa[k][1]}</button>`).join('');
+ return `<div class="ex mex"><h3><span class="tag">${tag}</span>${title}<span class="sc">0 / ${qa.length}</span></h3><p class="ins">${ins||'Kéo từ câu hỏi bên trái sang câu trả lời đúng bên phải (hoặc bấm câu hỏi rồi bấm đáp án). Bản in: nối bằng bút chì.'}</p><div class="mt"><svg class="lines" aria-hidden="true"></svg><div class="mcol">${L}</div><div class="mcol">${R}</div></div><div class="fb"></div></div>`};
+const IV=(w,vi)=>`${icon(w)}<span>${vi}</span>`;
+const bonusWrap=s=>s.replace('class="ex"','class="ex bonus"');
+const unsc=(tag,items)=>bonusWrap(EX('⭐ '+tag,'Unscramble the word','Bấm các chữ cái theo đúng thứ tự để xếp thành từ.',items.map(([w,vi])=>B(w,'',IV(w,vi))).join(''),items.length));
+const mksent=(tag,sents)=>bonusWrap(EX('⭐ '+tag,'Make the sentence','Bấm các từ theo đúng thứ tự để xếp thành câu.',sents.map((s,i)=>B(s,' ',`<span>${i+1}. Sắp xếp thành câu</span>`)).join(''),sents.length));
+const choose=(tag,items)=>EX('⭐ '+tag,'Choose the correct sentence','Mỗi nhóm chỉ có 1 câu đúng. Chọn câu đúng.',mkQ(items),items.length).replace('class="ex"','class="ex bonus choose"');
+const orderB=(tag,lines)=>bonusWrap(EX('⭐ '+tag,'Put the events in order','Bấm các câu theo đúng thứ tự trong truyện.',lines.map(([t,s])=>B(s,' → ',`<span>${t}</span>`)).join(''),lines.length));
+const hd=(pn,t)=>`<div class="ph"><span class="pn">${pn}</span><h2>${t}</h2></div>`;
+const ep=(title,badge,T,SCs,recall,legend)=>`<div class="ph"><span class="pn">${badge}</span><h2>${title}</h2></div>
+${recall?`<div class="recap"><b>Remember:</b> ${recall}</div>`:''}${legend?`<div class="legend">${legend}</div>`:''}
+<div class="story">${T.map((t,i)=>`<div class="scene">${svg(400,260,SCs[i]())}<div class="tx"><p><span class="num">${t[2]}</span>${t[0]}</p><div class="qq">❓ ${t[1]}</div></div></div>`).join('')}</div>`;
+const epp=(title,badge,T,A,recall,legend,per=3)=>{if(T.length!==A.length)throw new Error(title+': text '+T.length+' vs art '+A.length);const n=Math.ceil(T.length/per),o=[];for(let k=0;k<n;k++){o.push(ep(title,badge+' · '+(k+1)+'/'+n,T.slice(k*per,k*per+per).map((t,j)=>[t[0],t[1],k*per+j+1]),A.slice(k*per,k*per+per),k?null:recall,legend))}return o};
+const coverPage=(art,title,sub,tags)=>`<div class="cover">${svg(400,280,art)}<h1>${title}</h1><div class="sub">${sub}</div><div class="tags">${tags.map(([t,c])=>`<b style="background:${c}">${t}</b>`).join('')}</div><div class="hint">Bấm ▶ để lật trang · chạm 1 lần để ẩn nút</div></div>`;
+
+/* ---------- G8 builder ---------- */
+const G8={};
+const S=w=>`<mark class="sg">${w}</mark>`;
+const IF=w=>`<mark class="g">${w}</mark>`;
+const WL=w=>`<mark class="w">${w}</mark>`;
+G8.ex=(s)=>{
+ const n=s.n,rows=[],mcs=a=>a.map(r=>mc(...r)),PM=pm(s.QA.length);
+ const A=matchEx('A',`Match: questions about ${s.title}`,s.QA,PM);rows.push([n+'A',keyOf(PM)]);
+ let Bx,bi;const b=s.b;
+ if(b.type==='tf'){bi=b.items.map(([q,v,w])=>tf(q,v,w));Bx=exr('B','True or False?','Đúng hay sai? Chọn True hoặc False.',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='who'){bi=mcs(b.items);Bx=exr('B','Who said it?','Ai nói / làm việc này? Chọn nhân vật.',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='odd'){Bx=ex('B','Odd one out','Chọn từ khác loại với ba từ còn lại.',b.items);rows.push([n+'B',b.items.map((r,i)=>(i+1)+' '+r[1][r[2]]).join(' · ')])}
+ else if(b.type==='vocab'){bi=mcs(b.items);Bx=exr('B','Words in a new context','Chọn từ đúng (từ trong truyện, câu mới).',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='why'){bi=mcs(b.items);Bx=exr('B','Why? Think about the story','Vì sao? Chọn lí do đúng.',bi);rows.push([n+'B',ak(bi)])}
+ const gi=mcs(s.g),C=exr('C',s.gt,s.gi,gi);rows.push([n+'C',ak(gi)]);
+ const rv=mcs(s.rv);let D='',E='';
+ if(s.g2){const g2=mcs(s.g2);D=exr('D',s.g2t||s.gt,s.g2i||'Chọn dạng đúng.',g2);rows.push([n+'D',ak(g2)]);E=exr('E',s.rt,s.ri,rv);rows.push([n+'E',ak(rv)])}
+ else{D=exr('D',s.rt,s.ri,rv);rows.push([n+'D',ak(rv)])}
+ const bon=s.bonus.map(([t,d],i)=>{const L='FGH'[i];
+  if(t==='unsc'){rows.push([n+' ⭐'+L,d.map(x=>x[0]).join(' · ')]);return unsc(L,d)}
+  if(t==='sent'){rows.push([n+' ⭐'+L,d.join(' · ')]);return mksent(L,d.map(x=>x.replace(/[.,!?]/g,'')))}
+  if(t==='order'){rows.push([n+' ⭐'+L,d.map(x=>x[1]).join(' / ')]);return orderB(L,d)}
+  const it=d.map(x=>ch3(...x));rows.push([n+' ⭐'+L,kc(it)]);return choose(L,rot(it))}).join('');
+ const t=s.title,N=s.n;
+ const pages=s.g2?[hd(`Story ${N} · ${t} · Exercises 1`,s.h1)+A+Bx,hd(`Story ${N} · ${t} · Exercises 2`,s.h2)+C+D+E,hd(`Story ${N} · ${t} · ⭐ Bonus`,'Làm một mình khi xong sớm')+bon]
+  :[hd(`Story ${N} · ${t} · Exercises`,s.h1)+A+Bx+C+D,hd(`Story ${N} · ${t} · ⭐ Bonus`,'Làm một mình khi xong sớm')+bon];
+ return {pages,rows};
+};
+G8.gram=(s)=>`<div class="ph"><span class="pn">Grammar · Story ${s.n}</span><h2>${s.h}</h2></div>
+<div class="gr"><div class="gc g"><div class="tg">${s.gh}</div><h3>${s.gt}</h3><ul>${s.gl.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div class="gc w"><div class="tg">${s.wh}</div><h3>${s.wt}</h3><ul>${s.wl.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+${s.extra||''}<div class="rule">${s.rule}</div>
+<div class="recap"><b>Look back at the story:</b> ${s.recap}</div>
+<div class="recall"><b>Again:</b> ${s.recall}</div>`;
+G8.reading=(r,unit)=>{
+ const tfI=r.tf.map(([q,v,w])=>tf(q,v,w)),qI=r.q.map(x=>mc(...x));
+ const page=hd(`Unit ${unit} · Reading`,r.title)+`<div class="read"><div>${r.paras.map(p=>`<p>${p}</p>`).join('')}<div class="gl"><b>Glossary:</b> ${r.gloss}</div></div><div>${svg(400,260,r.art)}<div class="fact">💡 ${r.fact}</div></div></div>`+
+  exr('R1','True or False?','Đọc bài rồi chọn True hoặc False.',tfI)+exr('R2','Read and choose','Chọn câu trả lời đúng theo bài đọc.',qI);
+ return {page,rows:[['Reading R1',ak(tfI)],['Reading R2',ak(rot(qI))]]};
+};
+G8.words=(s)=>`<div class="ph"><span class="pn">Unit ${s.unit} · Today</span><h2>Key sentences and new words</h2></div>
+<div class="keys">${s.keys.map(([c,use,big,eg])=>`<div class="key ${c}"><div class="use">${use}</div><div class="big">${big}</div><div class="eg">${eg}</div></div>`).join('')}</div>
+<div class="words">${s.voc.map(([w,v,st])=>`<div class="word">${icon(w)}<b>${w}</b><span>${v}</span><i class="stg">${st==='123'?'★ in all 3 stories':'Story '+st}</i></div>`).join('')}</div>
+<div class="recall"><b>Again:</b> ${s.again}</div>
+<div class="sgk"><b>Từ SGK Unit ${s.unit} – ${s.topic} (gạch chân xanh trong truyện):</b> ${s.sgk.map(([w,v])=>`<b>${w}</b> ${v}`).join(' · ')}<br><b>Ôn từ unit trước:</b> ${s.prev}</div>
+<div class="saying"><b>Bài học cuối mỗi truyện:</b> ${s.morals.map(([e,v])=>`<b>${e}</b> = ${v}`).join(' · ')}</div>`;
+G8.teacher=(rows,sess,rot)=>`<div class="ph"><span class="pn">Teacher only</span><h2>Trang giáo viên</h2></div><div class="tc"><h3>Đáp án</h3><table>${rows.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>
+<h3>Các buổi của unit (90 phút / buổi)</h3><table>${sess.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>
+<h3>Xoay tua và ghi chú</h3><p>${rot}</p></div>`;
+/* assemble a whole unit */
+G8.unit=(U)=>{
+ const P=[],NM=[],CL=[];const add=(h,nm,cl='')=>{P.push(h);NM.push(nm);CL.push(cl)};
+ add(U.cover,'Bìa');add(G8.words(U.wordsSpec),'Từ mới','zs');
+ const rows=[];
+ U.stories.forEach((st,k)=>{
+  const pages=epp(st.title,`Story ${k+1}`+(k?' · Short story':''),st.T,st.A,st.recall,U.legend);
+  pages.forEach((p,i)=>add(p+(i===pages.length-1?`<div class="moral">💡 ${st.moral}</div>`:''),`Truyện ${k+1} (${i+1}/${pages.length})`));
+  add(typeof st.gram==='string'?st.gram:G8.gram(st.gram),`Ngữ pháp ${k+1}`);
+  const X=st.ex.pages?st.ex:G8.ex(st.ex);X.pages.forEach((p,i)=>add(p,i===X.pages.length-1?`Bài ⭐ truyện ${k+1}`:`Bài tập truyện ${k+1}`,'zx'));rows.push(...X.rows);
+ });
+ const R=G8.reading(U.reading,U.unit);add(R.page,'Bài đọc thông tin','zx');rows.push(...R.rows);
+ if(U.plus)U.plus.forEach((q,i)=>{const it=q.items.map(r=>mc(...r));add(G8.gram(Object.assign({n:'+'},q.gram)).replace('Grammar · Story +','Grammar plus').replace('Look back at the story:','Example:'),'Ngữ pháp thêm');add(hd(`Unit ${U.unit} · Grammar plus`,q.title)+exr('P'+(i+1),q.title,q.ins,it),'Bài tập thêm','zx');rows.push(['Plus '+(i+1),ak(it)])});
+ add(U.chant,'Chant');
+ const QR=U.review,PMR=pm(QR.length);
+ add(hd(`Unit ${U.unit} · Review`,'All 3 stories')+matchEx('★','Match: all 3 stories',QR,PMR,'Kéo từ câu hỏi bên trái sang đáp án đúng bên phải. Màu viền = truyện 1, 2, 3.')+EX('★','Put the stories in order','Bấm các câu theo đúng thứ tự của truyện.',U.order.map(([t,s])=>B(s,' → ',`<span>${t}</span>`)).join(''),U.order.length),'Ôn cả unit','zx');
+ rows.push(['Review ★',keyOf(PMR)],['Order',U.order.map(x=>x[1]).join(' / ')]);
+ add(G8.teacher(rows,U.sessions,U.rotNote),'Giáo viên');
+ return {P,NM,CL};
+};
+
+/* lớp 9 shared helpers */
+const eye=(x,y,r=2.4)=>`<circle cx="${x}" cy="${y}" r="${r+1.2}" fill="#fff"/><circle cx="${x+.4}" cy="${y}" r="${r*.6}" fill="#1d1410"/>`;
+const P=(x,f,s=1,fl)=>G(x,246,s,f,fl);
+const ship2=(x,y,s=1,c='#6a4a2a')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-60 0h120l-18 26h-84z" fill="${c}"/><rect x="-4" y="-70" width="6" height="70" fill="#5a3a1a"/><path d="M2 -66l40 30h-40z" fill="#f4f0e6"/><path d="M-4 -60l-36 26h36z" fill="#e8e0d0"/></g>`;
+const rockS=(x,y,s=1,c='#6a6a6a')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M-40 0l14 -30l20 -10l22 14l24 26z" fill="${c}"/>`;
+const lighthouse=(x,y=60,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-16 0h32l10 140h-52z" fill="#f4f4f4"/><path d="M-13 40h26l3 30h-32zM-9 100h18" fill="#c0392b"/><rect x="-14" y="-24" width="28" height="24" fill="#ffd24a"/><path d="M-18 -24l18 -16l18 16z" fill="#2a2a2a"/></g>`;
+const stormS=()=>`<rect width="400" height="260" fill="#3a4258"/><rect y="170" width="400" height="90" fill="#2a4a6a"/>`+[0,60,120,180,240,300,360].map(x=>`<path d="M${x} 180q15 -16 30 0t30 0" stroke="#bcd" stroke-width="3" fill="none"/>`).join('')+[30,110,190,270,350].map(x=>`<path d="M${x} 20l-10 50" stroke="#9ab" stroke-width="2"/>`).join('');
+const leafS=(x,y,s=1,c='#4a8a3a')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0q14 -14 0 -30q-14 16 0 30z" fill="${c}"/>`;
+const wallIvy=(n)=>`<rect width="400" height="260" fill="#b8a48a"/>`+[...Array(8)].map((_,i)=>`<rect x="${i*50}" y="0" width="48" height="260" fill="none" stroke="#a08a70"/>`).join('')+`<path d="M200 260q-40 -80 10 -150q40 -60 -10 -100" stroke="#5a4a2a" stroke-width="4" fill="none"/>`+[[180,200],[225,170],[190,140],[220,110],[195,80],[215,50],[200,30]].slice(0,n).map(([x,y])=>leafS(x,y,1.1)).join('');
+const bookS=(x,y,c='#2a5db0',s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-14" y="-18" width="28" height="22" rx="2" fill="${c}"/><path d="M0 -18v22" stroke="#fff" stroke-width="2"/></g>`;
+const potS=(x,y,s=1,c='#b8642a')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M-12 0q-14 -18 -4 -34h32q10 16 -4 34z" fill="${c}"/>`;
+const bottleS=(x,y,s=1,c='#5aa86a')=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-8" y="-24" width="16" height="24" rx="4" fill="${c}"/><rect x="-3" y="-32" width="6" height="9" fill="${c}"/></g>`;
+const bulbS=(x,y,s=1,on=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cy="-14" r="14" fill="${on?'#ffe46a':'#ddd'}"/><rect x="-6" y="-2" width="12" height="10" fill="#888"/>${on?spark(0,-14,22,'#fff3a0'):''}</g>`;
+const phoneOld=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-14" y="-40" width="28" height="40" fill="#5a3a1a"/><circle cy="-30" r="7" fill="#222"/><rect x="-4" y="-56" width="8" height="18" fill="#222"/></g>`;
+const broomS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0v-70" stroke="#8a5a2b" stroke-width="5"/><path d="M-12 0l4 24h16l4 -24z" fill="#d8b04a"/></g>`;
+const bucketS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 -24h28l-4 24h-20z" fill="#8a8a9a"/><path d="M-14 -24q14 -16 28 0" stroke="#555" stroke-width="2" fill="none"/></g>`;
+const iceB=()=>`<rect width="400" height="260" fill="#cfe6f8"/><rect y="200" width="400" height="60" fill="#f4fbff"/>`+[[60,200,40],[150,200,30],[300,200,50]].map(([x,y,h])=>`<path d="M${x-30} ${y}l30 -${h*2}l30 ${h*2}z" fill="#e4f2fc"/>`).join('');
+const palaceIce=()=>iceB()+`<path d="M120 200v-90l20 -30l20 30v-20l40 -50l40 50v20l20 -30l20 30v90z" fill="#bfe0f6" stroke="#8ab8d8"/>`;
+const shellS=(x,y,s=1)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0l-16 -20q16 -14 32 0z" fill="#f4c0a0"/>`;
+const turtle=(s=1)=>`<g transform="scale(${s})"><ellipse rx="34" ry="20" cy="-20" fill="#4a8a5a"/><circle cx="36" cy="-24" r="10" fill="#6aaa6a"/>${eye(39,-26,1.6)}<ellipse cx="-24" cy="-4" rx="10" ry="5" fill="#6aaa6a"/><ellipse cx="22" cy="-4" rx="10" ry="5" fill="#6aaa6a"/></g>`;
+const boxS=(x,y,s=1,c='#8a5a2b')=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-26" y="-34" width="52" height="34" fill="${c}"/><rect x="-28" y="-40" width="56" height="10" fill="#6a3a1a"/><circle cy="-18" r="4" fill="#ffd24a"/></g>`;
+const mtB=(c='#8a9aa8')=>sky('#bfe6f5')+`<path d="M0 205l90 -130l70 80l80 -120l90 110l70 -60v120z" fill="${c}"/>`+ground('#9ccf7a',205);
+const volcB=()=>sky('#e8b080')+`<path d="M60 205l110 -130h60l110 130z" fill="#6a4a3a"/><path d="M170 75q30 -40 60 0" fill="#e8542a"/>`+smokeS(200,50,1)+ground('#8a6a4a',205);
+const caveIn=(c='#3a3030')=>`<rect width="400" height="260" fill="${c}"/><path d="M0 0h400v40q-200 40 -400 0z" fill="#2a2020"/>`+[[60,40],[140,50],[260,45],[340,38]].map(([x,h])=>`<path d="M${x-10} 30l10 ${h}l10 -${h}z" fill="#5a4a40"/>`).join('')+`<rect y="205" width="400" height="55" fill="#4a3a30"/>`;
+const ufall=()=>sky('#bfe6f5')+`<rect x="0" y="80" width="400" height="40" fill="#5aa8e0"/><rect x="0" y="120" width="400" height="140" fill="#cfe8f4"/>`+[...Array(12)].map((_,i)=>`<path d="M${i*34} 120v140" stroke="#9ad0ec" stroke-width="6"/>`).join('');
+const barrel=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-20" y="-44" width="40" height="44" rx="10" fill="#9a6a3a"/><path d="M-20 -32h40M-20 -12h40" stroke="#5a3a1a" stroke-width="3"/></g>`;
+const goose=(s=1,c='#f4f4f4')=>`<g transform="scale(${s})"><ellipse cy="-20" rx="26" ry="16" fill="${c}"/><path d="M18 -26q14 -30 4 -40" stroke="${c}" stroke-width="9" fill="none"/><circle cx="22" cy="-66" r="7" fill="${c}"/>${eye(24,-68,1.4)}<path d="M28 -66l10 3l-10 3z" fill="#e8a020"/></g>`;
+const boatS=(x,y,s=1,c='#8a5a2b')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-50 0h100l-14 18h-72z" fill="${c}"/></g>`;
+const trainS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-70" y="-40" width="60" height="40" fill="#2a2a3a"/><rect x="-10" y="-30" width="60" height="30" fill="#c0392b"/><rect x="50" y="-30" width="50" height="30" fill="#2a5db0"/><circle cx="-50" cy="4" r="8"/><circle cx="20" cy="4" r="8"/><circle cx="75" cy="4" r="8"/>${smokeS(-60,-50,.6)}</g>`;
+const globeS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle r="30" fill="#4a98d8"/><path d="M-20 -14q10 -8 18 0q4 10 -6 16q-12 0 -12 -16zM8 6q12 -6 16 6q-6 12 -16 6z" fill="#5ab84a"/></g>`;
+const dictS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-24" y="-40" width="48" height="40" fill="#7a2a2a"/><rect x="-20" y="-36" width="40" height="4" fill="#ffd24a"/><text y="-14" text-anchor="middle" font-size="9" fill="#ffd24a" font-weight="800">A–Z</text></g>`;
+const pumpS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-10" y="-60" width="20" height="60" fill="#5a5a6a"/><path d="M-10 -50h-24v8" stroke="#5a5a6a" stroke-width="6" fill="none"/><path d="M10 -56l24 -14" stroke="#5a5a6a" stroke-width="5"/></g>`;
+const subB=()=>`<rect width="400" height="260" fill="#0f3a5a"/>`+[...Array(14)].map((_,i)=>`<circle cx="${(i*67)%400}" cy="${(i*41)%240}" r="3" fill="#5a9ac8"/>`).join('')+`<path d="M0 230q60 -20 120 0t120 0t160 -10v40h-400z" fill="#c8b070"/>`;
+const nautilus=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="110" ry="24" fill="#4a5a6a"/><rect x="-20" y="-40" width="40" height="20" rx="6" fill="#4a5a6a"/>${[-60,-20,20,60].map(x=>`<circle cx="${x}" cy="0" r="7" fill="#ffe46a"/>`).join('')}<path d="M110 0l20 -14v28z" fill="#3a4a5a"/></g>`;
+const octo=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${[-30,-15,0,15,30].map(d=>`<path d="M${d} 0q${d/2} 30 ${d} 50" stroke="#a84a7a" stroke-width="8" fill="none"/>`).join('')}<ellipse cy="-14" rx="32" ry="28" fill="#c85a8a"/>${eye(-10,-16,3)}${eye(10,-16,3)}</g>`;
+const columns=()=>sky('#bfe6f5')+sun+ground('#e5d4a7',205)+[70,140,260,330].map(x=>`<rect x="${x-10}" y="90" width="20" height="115" fill="#f4f0e6"/>`).join('')+`<rect x="50" y="80" width="300" height="14" fill="#f4f0e6"/><path d="M50 80l150 -40l150 40z" fill="#e8e0d0"/>`;
+const desk=(x,y=205)=>`<rect x="${x}" y="${y-60}" width="120" height="10" fill="#8a5a2b"/><rect x="${x+8}" y="${y-50}" width="8" height="50" fill="#6a3a1a"/><rect x="${x+104}" y="${y-50}" width="8" height="50" fill="#6a3a1a"/>`;
+const feather=(x,y,s=1,c='#e8e0c0')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0q-10 -30 6 -60q10 30 -6 60z" fill="${c}"/>`;
+const lab=()=>roomB('#e4eaf0','#8a8a9a')+desk(130)+[150,180,210].map((x,i)=>bottleS(x,145,1,['#5aa86a','#5ab8e8','#c75b8a'][i])).join('');
+/* auto teacher sessions */
+const SESS=(t,gr,rd,say)=>[['Buổi 1',`${t[0]} → ${gr[0]} → bài tập.`],['Buổi 2',`Gọi nhớ truyện 1. ${t[1]} → ${gr[1]} → bài tập.`],['Buổi 3',`Gọi nhớ truyện 1–2. ${t[2]} → ${gr[2]} → bài tập.`],['Buổi 4',`Bài đọc ${rd} + R1, R2. Chant và hỏi đáp.`],['Buổi 5','Review cả unit.'],['90 phút','0–5 gọi nhớ · 5–45 đọc truyện · 45–80 bài tập · 80–90 ⭐.'],['Ôn giãn cách',say]];
+const CHANT=(title,lines,qa,think)=>`<div class="ph"><span class="pn">Chant</span><h2>${title}</h2></div><div class="chant">${lines.map(l=>`<p>${l}</p>`).join('')}</div><div class="two"><div class="card"><h3>🎭 Ask and answer</h3><ol>${qa.map(x=>`<li>${x}</li>`).join('')}</ol></div><div class="card"><h3>💬 Think and say</h3><ol>${think.map(x=>`<li>${x}</li>`).join('')}</ol></div></div>`;
+const rat=()=>`<ellipse rx="16" ry="3" fill="#0002"/><path d="M-18 -8q-20 0 -24 -14" stroke="#c88" stroke-width="2" fill="none"/><ellipse cy="-10" rx="20" ry="10" fill="#6a6a6a"/><circle cx="18" cy="-14" r="8" fill="#6a6a6a"/><circle cx="14" cy="-22" r="4" fill="#8a8a8a"/>${eye(21,-16,1.4)}`;
+const bowlS=(x,y)=>`<path d="M${x-14} ${y}h28q0 14 -14 14q-14 0 -14 -14z" fill="#d8d0c0"/>`;
+const lantern=(x,y)=>`<rect x="${x-8}" y="${y-18}" width="16" height="20" fill="#ffd24a" stroke="#555" stroke-width="2"/>`;
+const desert=()=>sky('#f8e0b0')+sun+`<path d="M0 205q100 -50 200 0t200 0v55h-400z" fill="#e8c070"/>`+ground('#e5c487',225);
+const camel=(s=1)=>`<g transform="scale(${s})"><ellipse cy="-50" rx="40" ry="18" fill="#c9a060"/><ellipse cx="-8" cy="-66" rx="16" ry="12" fill="#c9a060"/><path d="M36 -56q14 -30 20 -36" stroke="#c9a060" stroke-width="10"/><circle cx="58" cy="-94" r="8" fill="#c9a060"/>${[-28,-12,14,28].map(x=>`<rect x="${x}" y="-36" width="6" height="36" fill="#b8904a"/>`).join('')}</g>`;
+
+// TITLE: Lớp 9 · Unit 4 – Remembering the Past (The Snow Queen · Urashima Taro · Pandora's Box)
+/* ===== art ===== */
+const gerda=(c='#c0392b')=>kidG(c,'#e0a040');
+const kay=()=>kidB('#2a5db0','#c9a050');
+const granny=()=>oldWoman('#6a5a8a');
+const snowQ=()=>woman('#e8f4fc','#f4f4f4')+`<path d="M-14 -104l4 -14l6 8l4 -12l4 12l6 -8l4 14z" fill="#bfe0f6"/>`;
+const robberG=()=>kidG('#6a4a2a','#2a1a1a');
+const reindeer=(s=1)=>`<g transform="scale(${s})">${deer()}</g>`;
+const crow=()=>`<g><ellipse cy="-16" rx="16" ry="11" fill="#2a2a2a"/><circle cx="14" cy="-26" r="8" fill="#2a2a2a"/>${eye(16,-28,1.5)}<path d="M20 -26l10 2l-10 3z" fill="#e8a020"/></g>`;
+const roses=(x,y)=>[0,1,2].map(i=>flower(x+i*18,y-(i%2)*10,'#e8405a',1.2)).join('');
+const roofs=()=>sky('#bfe6f5')+houseS(40,90,120,'#e8c88a')+houseS(240,90,120,'#d8b8a0')+`<rect x="160" y="150" width="80" height="12" fill="#8a5a2b"/>`+roses(170,150)+ground('#c8c0b0',205);
+const sledge=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-40 0h80q10 0 10 -10" stroke="#8a5a2b" stroke-width="4" fill="none"/><rect x="-36" y="-22" width="70" height="18" fill="#f4f4f4"/></g>`;
+const taro=()=>man('#3a6a8a','','#1a1a1a');
+const otohime=()=>woman('#e8607a','#1a1a1a')+`<path d="M-14 -112h28l-4 -10h-20z" fill="#ffd24a"/>`;
+const jpVillage=()=>sky('#bfe6f5')+hutS(60,110,'#c9a06a')+hutS(260,110,'#b8905a')+`<rect y="200" width="400" height="60" fill="#e5d4a7"/><rect y="215" width="400" height="45" fill="#4a98d8"/>`;
+const palaceSea=()=>subB()+`<rect x="110" y="80" width="180" height="120" fill="#e8607a"/><path d="M90 80h220l-30 -30h-160z" fill="#c0392b"/><path d="M80 130h240l-20 -20h-200z" fill="#c0392b"/>`;
+const giftBox=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-22" y="-30" width="44" height="30" fill="#1a1a1a"/><path d="M-22 -16h44M0 -30v30" stroke="#e8405a" stroke-width="5"/><path d="M0 -30q-14 -14 -8 -2M0 -30q14 -14 8 -2" stroke="#e8405a" stroke-width="4" fill="none"/></g>`;
+const zeus=()=>man('#f4f0e6','','#e4e4ea')+beard('#e4e4ea',22)+`<path d="M24 -110l-8 20h8l-6 18" stroke="#ffd24a" stroke-width="4" fill="none"/>`;
+const pandora=()=>woman('#f4f0e6','#3a2a1a')+`<path d="M-16 -60h32" stroke="#c9a02a" stroke-width="3"/>`;
+const epi=()=>man('#f4f0e6','','#7a4a2a');
+const prom=()=>man('#e8d8c0','','#5a3a2a')+fireS(30,-80,.4);
+const jar=(x,y,s=1,open)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-20 0q-14 -30 0 -60h40q14 30 0 60z" fill="#c9a02a"/><path d="M-20 -50h40" stroke="#8a6a1a" stroke-width="4"/>${open?'':'<ellipse cy="-62" rx="16" ry="6" fill="#8a6a1a"/>'}</g>`;
+const bugs=(n)=>[...Array(n)].map((_,i)=>`<g transform="translate(${100+((i*53)%220)} ${40+((i*37)%110)})"><ellipse rx="9" ry="6" fill="#3a3a3a"/><path d="M-6 -2l-8 -8M6 -2l8 -8" stroke="#555" stroke-width="2"/>${eye(-3,-1,1.2)}${eye(3,-1,1.2)}</g>`).join('');
+const hopeB=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0 0q-18 -20 -4 -26q4 10 4 26q0 -16 4 -26q14 6 -4 26z" fill="#ffe46a"/>${spark(0,-14,18,'#fff7c0')}</g>`;
+const olymp=()=>sky('#d8e8f8')+cloudS(80,180,2)+cloudS(300,190,2)+columns().slice(0,0)+`<rect x="100" y="80" width="200" height="12" fill="#f4f0e6"/>`+[120,170,230,280].map(x=>`<rect x="${x-8}" y="92" width="16" height="110" fill="#f4f0e6"/>`).join('');
+const greekHome=()=>roomB('#f2e6d0','#c9a06a')+`<rect x="40" y="60" width="18" height="145" fill="#f4f0e6"/><rect x="340" y="60" width="18" height="145" fill="#f4f0e6"/>`;
+/* Story 1 (15) */
+const A1=[
+ ()=>roofs()+P(140,kay(),1)+P(260,gerda(),1,true)+cap('Kay and Gerda are best friends.'),
+ ()=>roomB('#f2e6d0')+fireS(330,205,.6)+P(110,kay(),1)+P(180,gerda(),1)+P(260,granny(),1,true)+cap('Granny tells stories about the Snow Queen.'),
+ ()=>roofs()+P(140,kay(),1)+P(260,gerda(),1,true)+spark(140,120,8,'#bfe0f6')+say(140,90,'Ow! My eye!','#2a5db0')+cap('A piece of a magic mirror.'),
+ ()=>roofs()+P(130,kay(),1)+P(260,gerda(),1,true)+say(130,90,'Your roses are ugly!','#2a5db0')+cap('Kay becomes cold and unkind.'),
+ ()=>iceB()+sledge(140,215,1)+P(130,kay(),.8)+P(280,snowQ(),1.1,true)+cap('The Snow Queen takes Kay away.'),
+ ()=>`<rect width="400" height="260" fill="#bfe6f5"/>`+riverB+boatS(200,205,1)+P(200,gerda(),.8)+cap('Gerda looks for Kay.'),
+ ()=>gardenB()+roses(120,190)+P(160,gerda(),1)+P(270,oldWoman('#c75b8a'),1,true)+cap('A magic garden makes her forget.'),
+ ()=>sky('#bfe6f5')+ground('#e8e0d0',205)+P(150,gerda(),1)+G(260,200,1.2,crow())+say(260,110,'I know a boy…','#2a2a2a')+cap('A crow helps her.'),
+ ()=>castleB()+P(130,gerda(),1)+P(230,prince(),1,true)+P(290,princess(),1,true)+cap('It is not Kay. But they help her.'),
+ ()=>forestB()+P(130,gerda(),1)+P(250,robberG(),1,true)+G(320,246,1,reindeer(),true)+cap('The robber girl and her reindeer.'),
+ ()=>iceB()+G(220,246,1.1,reindeer())+P(200,gerda(),.7)+cap('North to the land of snow.'),
+ ()=>iceB()+hutS(220,110,'#9a7a5a')+P(130,gerda(),1)+P(300,oldWoman('#5a5a8a'),1,true)+cap('“Her power is in her heart.”'),
+ ()=>palaceIce()+P(200,kay(),.9)+`<rect x="130" y="220" width="90" height="10" fill="#cfe8ff"/>`+cap('Kay is playing with pieces of ice.'),
+ ()=>palaceIce()+P(170,gerda(),1)+P(240,kay(),1,true)+hrtS(205,90,1.3)+cap('Gerda’s warm tears melt his heart.'),
+ ()=>roofs()+P(140,kay(),1.15)+P(260,gerda(),1.15,true)+roses(180,150)+cap('Home again, and summer has come.')
+];
+const ST1=[
+ [`Long ago, in a big city, two children lived in two houses opposite each other. Kay and Gerda were best friends. Every summer they ${IF('were sitting')} between the windows in their tiny rooftop garden, among the roses.`,`What grew in their rooftop garden?`],
+ [`In winter, Kay's grandmother told them stories by the fire. One night, while the snow ${IF('was falling')}, she said, "Watch out for the Snow Queen. She flies with the snowflakes and freezes people's hearts."`,`Who told them stories by the fire?`],
+ [`Far away, a bad troll made a magic mirror. It made everything good look ugly. The mirror broke into millions of pieces. One day, while Kay ${IF('was looking')} at a picture book, a tiny piece flew into his eye and his heart.`,`What flew into Kay's eye?`],
+ [`From that moment, Kay changed. His heart became cold like ice. "Your roses are ugly," he said. He laughed at Granny and broke Gerda's flowers. Gerda cried. "${WL('I wish')} you ${WL('were')} my old Kay again."`,`What did Kay say about the roses?`],
+ [`One winter day, while the boys ${IF('were playing')} with their sledges in the square, a big white sledge came. Kay tied his little sledge to it. It was the Snow Queen! She kissed his cold forehead and took him to the far north.`,`Who took Kay away?`],
+ [`Everyone thought Kay was dead, but Gerda didn't believe it. "${WL('I wish')} I ${WL('knew')} where he is," she said. When spring came, she put on her new red shoes and went to look for him. A little boat carried her down the river.`,`What did Gerda put on?`],
+ [`She stopped at the house of an old woman with a magic garden. The woman wanted Gerda to stay with her forever, so she made Gerda forget everything. But one day, while Gerda ${IF('was walking')} among the roses, she remembered Kay and ran away.`,`What made Gerda remember Kay?`],
+ [`It was autumn now, and Gerda was cold and tired. A friendly crow landed beside her. "I know a clever boy who married a princess," he said. "Maybe it's your Kay!" The crow showed her the way to the palace.`,`Who did the crow talk about?`],
+ [`At night, Gerda crept into the palace with a lamp. But the young man was not Kay. Gerda told her story, and the prince and princess felt sorry for her. They gave her warm clothes, boots and a golden coach.`,`What did the prince and princess give her?`],
+ [`In a dark forest, robbers stopped the coach. A wild robber girl took Gerda home. While everyone ${IF('was sleeping')}, the girl's reindeer whispered, "I saw Kay. He was going to the Snow Queen's palace in the north." The robber girl let them go.`,`What did the reindeer say?`],
+ [`The reindeer ran day and night across the snow. ${WL('I wish')} I ${WL('could')} fly, Gerda thought. The wind was freezing and the land was white. At last they reached a small hut in the far north.`,`Where did the reindeer take Gerda?`],
+ [`A wise old woman lived there. The reindeer asked her, "Can you give Gerda the power of twelve men?" "No," said the woman. "She already has great power. It is in her kind and loving heart."`,`Where was Gerda's power?`],
+ [`Inside the huge ice palace, Kay ${IF('was sitting')} alone on a frozen lake. He was blue with cold, but he didn't feel it. He ${IF('was trying')} to make the word "forever" with pieces of ice. The Snow Queen was away.`,`What was Kay trying to make?`],
+ [`Gerda ran to him and held him tightly. She cried hot tears. Her tears fell on his chest and melted his icy heart. Then Kay cried too, and the piece of mirror came out of his eye. "Gerda!" he said. "Where have you been?"`,`What melted Kay's heart?`],
+ [`They went home together, holding hands. When they arrived, the roses were blooming and it was summer. Granny was sitting in the sunshine. Kay and Gerda were not children any more, but in their hearts they were still young.`,`What season was it when they got home?`]
+];
+/* Story 2 (12) */
+const A2=[
+ ()=>jpVillage()+boatS(300,226,.8)+P(150,taro(),1)+cap('Taro, a young fisherman.'),
+ ()=>jpVillage()+G(220,230,.9,turtle())+[160,280].map(x=>P(x,kidB('#c07a3a'),.9,x>200)).join('')+P(90,taro(),1)+cap('Children are hurting a turtle.'),
+ ()=>seaB()+G(220,200,1,turtle())+P(120,taro(),1)+cap('Taro puts it back in the sea.'),
+ ()=>seaB()+G(240,205,1.4,turtle())+P(130,taro(),1)+say(240,110,'Come with me!','#4a8a5a')+cap('The turtle comes back.'),
+ ()=>subB()+G(200,160,1.6,turtle())+G(200,120,.6,taro())+cap('Under the sea.'),
+ ()=>palaceSea()+P(150,taro(),1)+P(250,otohime(),1,true)+cap('The Dragon Palace.'),
+ ()=>palaceSea()+P(150,taro(),1)+P(250,otohime(),1,true)+hrtS(200,90,1.2)+[60,340].map(x=>G(x,150,1,fish())).join('')+cap('Three happy days.'),
+ ()=>palaceSea()+giftBox(200,200,1.2)+P(130,taro(),1)+P(280,otohime(),1,true)+say(280,80,'Never open it!','#e8607a')+cap('A gift from the princess.'),
+ ()=>sky('#bfe6f5')+`<rect y="200" width="400" height="60" fill="#e5d4a7"/>`+houseS(60,90,110,'#d8d0c8')+houseS(240,90,110,'#c8c0b8')+P(200,taro(),1)+qm(240,110,'?','#3a6a8a',40)+cap('Everything has changed.'),
+ ()=>sky('#bfe6f5')+ground('#e5d4a7',205)+P(150,taro(),1)+P(260,oldMan(),1,true)+say(260,80,'300 years ago…','#7a6a5a')+cap('An old man remembers a story.'),
+ ()=>seaB()+giftBox(200,205,1.2)+smokeS(200,120,1.5)+P(130,taro(),1)+cap('He opens the box.'),
+ ()=>seaB()+P(180,oldMan('#3a6a8a'),1)+cap('Taro becomes a very old man.')
+];
+const ST2=[
+ [`Long ago, in a small fishing village in Japan, there lived a young fisherman called Urashima Taro. He was kind and honest, and he lived with his old mother. Every morning he went fishing in his little boat.`,`What was Taro's job?`],
+ [`One day, while he ${IF('was walking')} along the beach, he saw some children. They ${IF('were hitting')} a small turtle with sticks. "Stop it!" said Taro. He gave the children some money, and they ran away.`,`What were the children doing?`],
+ [`Taro picked up the turtle gently and carried it to the water. "Go home, little turtle," he said. "Be careful next time." The turtle swam away into the deep blue sea.`,`Where did Taro carry the turtle?`],
+ [`A few days later, while Taro ${IF('was fishing')}, a big turtle swam up to his boat. "I am the turtle you saved," it said. "The Sea Princess wants to thank you. Climb on my back!"`,`Who wanted to thank Taro?`],
+ [`Taro climbed on, and they went down, down, down under the sea. Colourful fish ${IF('were swimming')} all around them. Taro could breathe under the water. He couldn't believe his eyes.`,`What was swimming around them?`],
+ [`At the bottom of the sea stood the Dragon Palace, made of red coral and pearls. The beautiful Princess Otohime came out to meet him. "Thank you for saving my turtle," she smiled. "Please be our guest."`,`What was the Dragon Palace made of?`],
+ [`Every day there were feasts, music and dancing. Fish danced for him, and the princess showed him the four seasons through magic windows. Taro was so happy that he forgot about time.`,`What did the princess show him?`],
+ [`After three days, Taro thought of his mother. "${WL('I wish')} I ${WL('could')} stay, but I must go home," he said. The princess was sad. She gave him a beautiful black box. "Take this. But never, never open it."`,`What did the princess give him?`],
+ [`The turtle took Taro back to the beach. But something was wrong. The houses looked different, and the trees were taller. He didn't know anyone. His mother's house was gone.`,`What was wrong in the village?`],
+ [`Taro asked an old man about Urashima Taro. "Oh, that's an old story," said the man. "My grandfather told me. A young fisherman went to sea three hundred years ago and never came back."`,`When did the fisherman go to sea, in the old story?`],
+ [`Three days in the palace were three hundred years on land! Taro sat on the beach, lonely and lost. "${WL('I wish')} I ${WL('was')} back in the palace," he cried. He forgot the princess's warning and opened the box.`,`What did Taro do with the box?`],
+ [`A cloud of white smoke came out. In a moment, his black hair turned white, his face became wrinkled, and his back bent. Urashima Taro was a very old man. The box held all his lost years.`,`What did the box hold?`]
+];
+/* Story 3 (12) */
+const A3=[
+ ()=>olymp()+P(150,zeus(),1.1)+P(270,prom(),1,true)+cap('Prometheus gives fire to people.'),
+ ()=>olymp()+P(200,zeus(),1.2)+say(200,70,'I will punish them!','#c9a02a')+cap('Zeus is very angry.'),
+ ()=>olymp()+P(200,pandora(),1.1)+[110,290].map(x=>P(x,woman('#f4f0e6','#c9a050'),1,x>200)).join('')+cap('The gods make Pandora.'),
+ ()=>greekHome()+P(140,epi(),1)+P(250,pandora(),1,true)+hrtS(195,90,1.2)+cap('She marries Epimetheus.'),
+ ()=>greekHome()+jar(200,205,1.2)+P(110,pandora(),1)+P(300,epi(),1,true)+say(300,80,'Never open it!','#7a4a2a')+cap('A gift from Zeus: a closed jar.'),
+ ()=>greekHome()+jar(220,205,1.2)+P(130,pandora(),1)+qm(170,90,'?','#c9a02a',40)+cap('What is inside?'),
+ ()=>nightB('#4a4a5a')+greekHome().slice(0,0)+jar(240,205,1.2)+P(150,pandora(),1)+moonS(330,50,22)+cap('While everyone is sleeping…','#2a2140'),
+ ()=>greekHome()+jar(200,205,1.2,1)+bugs(9)+P(110,pandora(),1)+cap('Terrible things fly out!'),
+ ()=>greekHome()+jar(200,205,1.2)+bugs(4)+P(120,pandora(),1)+P(290,epi(),1,true)+cap('She closes it quickly.'),
+ ()=>greekHome()+jar(200,205,1.2)+P(130,pandora(),1)+say(230,120,'Let me out…','#c9a02a')+cap('A small voice from the jar.'),
+ ()=>greekHome()+jar(200,205,1.2,1)+hopeB(200,110)+P(110,pandora(),1)+P(300,epi(),1,true)+cap('Out comes Hope.'),
+ ()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+hopeB(200,90)+[100,160,240,300].map((x,i)=>P(x,[man('#5a7a5a'),woman('#c75b8a','#3a2a1a'),kidB('#3a7bd5'),kidG('#ffb020')][i],1,x>200)).join('')+cap('Hope stays with people.')
+];
+const ST3=[
+ [`Long ago, people lived on Earth without fire. They were cold and ate raw food. Prometheus, a kind Titan, felt sorry for them. One day, while Zeus ${IF('was sleeping')}, Prometheus stole fire from the gods and gave it to people.`,`What did Prometheus give to people?`],
+ [`When Zeus saw fires burning on Earth, he was furious. "Prometheus has tricked me," he shouted. He chained Prometheus to a mountain. "And I will punish the people too," he said. He began to make a clever plan.`,`What did Zeus do to Prometheus?`],
+ [`Zeus asked the gods to make the first woman. They made her from clay and gave her many gifts: beauty, music, clever words and a lot of curiosity. They called her Pandora, which means "all gifts".`,`What does "Pandora" mean?`],
+ [`Zeus sent Pandora to Earth to marry Epimetheus, Prometheus's brother. Prometheus warned him, "Never take a gift from Zeus." But Pandora was beautiful and charming, and Epimetheus fell in love.`,`Who did Pandora marry?`],
+ [`As a wedding gift, Zeus sent a large, heavy jar with a tight lid. "Keep it safe," said the message, "but never open it." Epimetheus put it in a corner of the house. "We don't need to know what's inside," he said.`,`What was Zeus's wedding gift?`],
+ [`But Pandora couldn't stop thinking about the jar. While she ${IF('was cooking')} or ${IF('was weaving')}, she looked at it. Maybe there were jewels inside, or beautiful dresses. "${WL('I wish')} I ${WL('knew')} what's inside," she said.`,`What did Pandora wish?`],
+ [`One night, while her husband ${IF('was sleeping')}, she got up quietly. "Just one little look," she whispered. "Nobody will know." Her hands were shaking as she slowly lifted the lid.`,`When did Pandora open the jar?`],
+ [`Suddenly, terrible things flew out like black insects: illness, pain, hunger, anger, fear and sadness. They flew out of the window and all over the world. Before that day, people never got sick or sad.`,`What flew out of the jar?`],
+ [`Pandora screamed and shut the lid quickly. Epimetheus woke up and ran to her. But it was too late. "${WL('I wish')} I ${WL('didn’t')} open it," Pandora cried. "${WL('I wish')} I ${WL('could')} catch them all again."`,`What did Pandora wish now?`],
+ [`Then, while she ${IF('was crying')}, she heard a small, gentle voice from inside the jar. "Please let me out. I can help you." Pandora was afraid. But the voice sounded so kind.`,`What did Pandora hear?`],
+ [`She opened the lid again. A tiny, shining creature flew out, with wings like a butterfly. "I am Hope," it said. "I will go with people everywhere. When they are sad or ill, I will help them keep going."`,`What was the shining creature's name?`],
+ [`Since that day, there are troubles in the world. But there is also hope. However bad things are, people can still hope for a better tomorrow. That was the last and best gift in Pandora's jar.`,`What was the last and best gift in the jar?`]
+];
+Object.assign(IC,{
+ roses:roses(18,60), mirror:`<ellipse cx="40" cy="36" rx="20" ry="26" fill="#cfe8ff" stroke="#c9a06a" stroke-width="5"/>`, sledge:sledge(40,56,.7), reindeer:w74(reindeer(),.5,36,76),
+ turtle:w74(turtle(),.9,36,62), palace:`<rect x="14" y="30" width="52" height="40" fill="#e8607a"/><path d="M8 32h64l-10 -14h-44z" fill="#c0392b"/>`, box:giftBox(40,62,1.2), smoke:smokeS(40,60,.9),
+ fire:fireS(40,70,.6), jar:jar(40,72,.9), insects:`<g transform="translate(-60 -10)">${bugs(3)}</g>`, hope:hopeB(40,60)
+});
+const GT='Quá khứ tiếp diễn và wish + quá khứ đơn',GI='Quá khứ tiếp diễn (was/were + V-ing): việc đang xảy ra tại một thời điểm trong quá khứ, hay đi với while/when. Wish + quá khứ đơn: ước điều không có thật ở hiện tại (I wish I knew…, I wish you were…).';
+const X1=G8.ex({n:1,title:'The Snow Queen',
+ QA:[['Who were best friends?','Kay and Gerda.'],['What grew in their garden?','Roses.'],['What flew into Kay’s eye?','A piece of a magic mirror.'],['Who took Kay away?','The Snow Queen.'],['What did Gerda put on?','Her red shoes.'],['Who showed her the way to the palace?','A crow.'],['Who let her go with the reindeer?','The robber girl.'],['What was Kay trying to make?','The word “forever”.'],['What melted Kay’s heart?','Gerda’s tears.']],
+ b:{type:'who',items:[['“Watch out for the Snow Queen.”','Granny','Gerda','The crow','Bà kể chuyện.'],['“Your roses are ugly.”','Kay','The robber girl','The prince','Kay nói.'],['“I know a clever boy who married a princess.”','The crow','The reindeer','Granny','Con quạ nói.'],['“She already has great power.”','The wise old woman','The Snow Queen','Kay','Bà lão thông thái nói.']]},
+ gt:GT,gi:GI,h1:'Questions · Who said it · Past continuous · Review',
+ g:[['While the snow ______, Granny told stories.','was falling','is falling','were falling','the snow → was.'],['While Kay was looking at a book, a piece ______ into his eye.','flew','was flying','flies','Việc xen vào: quá khứ đơn.'],['I wish you ______ my old Kay again.','were','are','will be','wish + quá khứ (were).'],['I wish I ______ where he is.','knew','know','known','wish + quá khứ đơn.'],['While everyone ______, the reindeer whispered.','was sleeping','slept','sleeping','while + quá khứ tiếp diễn.']],
+ rt:'Review: Unit 1–3',ri:'Ôn Unit 1–3.',rv:[['Gerda didn’t know where ______. (Unit 1)','to go','go','going','where to go.'],['The further she walked, ______ she felt. (Unit 2)','the colder','colder','the coldest','the + so sánh hơn.'],['If you see Kay, you ______ tell me. (Unit 3)','must','must to','musting','must + V.'],['Kay’s heart became cold ______ ice.','like','as','than','like ice.']],
+ bonus:[['unsc',[['roses','hoa hồng'],['sledge','xe trượt tuyết'],['reindeer','tuần lộc']]],['sent',['While the snow was falling Granny told stories.','I wish I knew where he is.','Her tears melted his heart.']],['ch',[['I wish I could fly.','I wish I can fly.','I wish I could flying.','wish + could + V'],['They were playing when it started to snow.','They played when it was starting to snow.','They were play when it started to snow.','QKTD + QKĐ'],['I wish it were summer.','I wish it is summer.','I wish it will be summer.','wish + were']]]]});
+const X2=G8.ex({n:2,title:'Urashima Taro',
+ QA:[['What was Taro’s job?','A fisherman.'],['What were the children hitting?','A small turtle.'],['Who wanted to thank Taro?','The Sea Princess.'],['How did Taro go under the sea?','On the turtle’s back.'],['What was the palace made of?','Red coral and pearls.'],['How long did he stay?','Three days.'],['What did the princess give him?','A black box.'],['How long was he away on land?','Three hundred years.'],['What happened when he opened the box?','He became very old.']],
+ b:{type:'why',items:[['Why did the turtle take Taro to the palace?','Taro saved it.','Taro paid it.','Taro was lost.','Cảnh 4.'],['Why did Taro want to go home?','He thought of his mother.','He was bored.','The princess was angry.','Cảnh 8.'],['Why didn’t Taro know anyone?','Three hundred years passed.','He lost his memory.','He went to a new village.','Cảnh 10.'],['Why did Taro become old?','He opened the box.','He ate bad fish.','He was ill.','Cảnh 12.']]},
+ gt:GT,gi:GI,h1:'Questions · Why? · Past continuous · Review',
+ g:[['While he ______ along the beach, he saw some children.','was walking','walked','is walking','QKTD + QKĐ.'],['They ______ a small turtle with sticks.','were hitting','was hitting','hitting','They → were.'],['While Taro was fishing, a big turtle ______ up.','swam','was swimming','swims','Việc xen vào: QKĐ.'],['I wish I ______ stay.','could','can','will','wish + could.'],['I wish I ______ back in the palace.','was','am','will be','wish + quá khứ.']],
+ rt:'Review: Story 1',ri:'Ôn truyện 1.',rv:[['While the boys ______ in the square, a big sledge came.','were playing','was playing','played','The boys → were.'],['I wish you ______ my old Kay.','were','are','be','wish + were.'],['Kay ______ alone on a frozen lake when Gerda came.','was sitting','sat','sits','QKTD.'],['Gerda’s tears ______ his icy heart.','melted','was melting','melt','QKĐ.']],
+ bonus:[['order',[['Urashima Taro','Taro saved a turtle → He visited the Dragon Palace → He came home after 300 years → He opened the box']]],['ch',[['I wish I had more time.','I wish I have more time.','I wish I will have more time.','wish + quá khứ đơn'],['While I was swimming, I saw a turtle.','While I swam, I was seeing a turtle.','While I was swim, I saw a turtle.','QKTD + QKĐ'],['I wish it didn’t rain.','I wish it doesn’t rain.','I wish it not rain.','wish + didn’t']]]]});
+const X3=G8.ex({n:3,title:'Pandora’s Box',
+ QA:[['Who stole fire?','Prometheus.'],['Who was furious?','Zeus.'],['What does Pandora mean?','All gifts.'],['Who did Pandora marry?','Epimetheus.'],['What was the wedding gift?','A heavy jar.'],['When did she open it?','At night, while her husband was sleeping.'],['What flew out first?','Illness, pain, anger and sadness.'],['What did she hear?','A small voice.'],['What was the last gift?','Hope.']],
+ b:{type:'tf',items:[['Prometheus gave fire to people.',1,'Đúng.'],['Zeus was happy about the fire.',0,'Sai. He was furious.'],['Epimetheus opened the jar.',0,'Sai. Pandora opened it.'],['Bad things flew all over the world.',1,'Đúng.'],['Hope stayed inside the jar forever.',0,'Sai. Pandora let Hope out.']]},
+ gt:GT,gi:GI,h1:'Questions · True/False · Past continuous · Review',
+ g:[['While Zeus ______, Prometheus stole fire.','was sleeping','slept','is sleeping','QKTD.'],['While she was cooking, she ______ at the jar.','looked','was looked','looks','QKĐ.'],['I wish I ______ what’s inside.','knew','know','knowing','wish + quá khứ.'],['I wish I ______ open it.','didn’t','don’t','won’t','wish + didn’t.'],['While she ______, she heard a small voice.','was crying','cried','is crying','QKTD.']],
+ rt:'Review: Stories 1–2',ri:'Ôn truyện 1 và 2.',rv:[['I wish I ______ stay. (Story 2)','could','can','will','wish + could.'],['While Taro ______, a turtle swam up.','was fishing','fished','is fishing','QKTD.'],['While Kay ______ at a book, a piece flew into his eye. (Story 1)','was looking','looked','looks','QKTD.'],['Three days in the palace ______ three hundred years on land.','were','was','are','QKĐ số nhiều.']],
+ bonus:[['unsc',[['fire','lửa'],['jar','cái chum'],['hope','hy vọng']]],['sent',['While her husband was sleeping she opened the jar.','I wish I didn’t open it.','Hope was the last gift.']]]});
+const g1=G8.gram({n:1,h:'Past continuous',gh:'was / were + V-ing',gt:'đang làm gì (quá khứ)',gl:['While the snow <mark class="g">was falling</mark>, …','While Kay <mark class="g">was looking</mark> at a book, …','Kay <mark class="g">was sitting</mark> alone on a frozen lake.'],wh:'wish + quá khứ đơn',wt:'ước (hiện tại)',wl:['<mark class="w">I wish</mark> you <mark class="w">were</mark> my old Kay again.','<mark class="w">I wish</mark> I <mark class="w">knew</mark> where he is.','<mark class="w">I wish</mark> I <mark class="w">could</mark> fly.'],
+ extra:`<table class="ft"><tr><th>QKTD + QKĐ</th><th>wish</th></tr><tr><td>While Kay <b>was looking</b> at a book, a piece <b>flew</b> into his eye. (việc dài + việc xen vào)</td><td>I wish + S + V2 / were / could + V</td></tr></table>`,
+ rule:'Sau wish dùng <b>were</b> cho mọi ngôi: I wish it <b>were</b> summer. <span class="bad">✗ I wish I know</span> <span class="good">✓ I wish I knew</span>',
+ recap:'“While Kay <b>was looking</b> at a book, a piece <b>flew</b> into his eye.”',recall:'Unit 3: If you see Kay, you <b>must tell</b> me.'});
+const g2=G8.gram({n:2,h:'While / when + past continuous',gh:'while + QKTD',gt:'việc đang diễn ra',gl:['<mark class="g">While he was walking</mark> along the beach, he saw some children.','<mark class="g">While Taro was fishing</mark>, a big turtle swam up.'],wh:'I wish…',wt:'',wl:['<mark class="w">I wish I could</mark> stay.','<mark class="w">I wish I was</mark> back in the palace.'],
+ rule:'Hai việc cùng đang xảy ra: dùng QKTD cả hai. Colourful fish <b>were swimming</b> while Taro <b>was looking</b>.',
+ recap:'“<b>While he was walking</b> along the beach, he <b>saw</b> some children.”',recall:'Story 1: <b>I wish I knew</b> where he is.'});
+const g3=G8.gram({n:3,h:'Wishes and regrets',gh:'While + QKTD',gt:'',gl:['While her husband <mark class="g">was sleeping</mark>, she got up.'],wh:'wish + didn’t / could',wt:'',wl:['<mark class="w">I wish I didn’t</mark> open it.','<mark class="w">I wish I could</mark> catch them all again.'],
+ rule:'Lớp 9 SGK dùng <b>wish + quá khứ đơn</b> cho mong ước ở hiện tại. (Lớp 10 sẽ học wish + had V3 cho điều đã qua.)',
+ recap:'“<b>I wish I knew</b> what’s inside,” she said.',recall:'Story 2: <b>While Taro was fishing</b>, a turtle swam up.'});
+const READ={title:'Life in Viet Nam in the Past',
+ paras:[`Life in Viet Nam fifty years ago was very different. Most families lived in ${S('extended families')}, with grandparents, parents and children under one roof. Children often walked ${S('barefoot')} and played ${S('traditional games')} like hide-and-seek and kite flying.`,
+ `In Ha Noi, people travelled by bicycle or by ${S('tram')}. ${S('Street vendors')} were walking along the streets, selling noodles, fruit and sweets. People rarely ${S('ate out')}; they cooked and ate together at home.`,
+ `Villages had a ${S('communal house')}, where people met for festivals and important events. Under the big banyan tree, old people were telling stories while children were playing. Life was simple and people talked ${S('face-to-face')}.`,
+ `Today, many old ways have changed. Some older people say, "I wish young people knew more about the past." That is why it is important to ${S('preserve')} our ${S('heritage')} and visit ${S('historic')} places.`],
+ gloss:'<b>under one roof</b> chung một mái nhà · <b>rarely</b> hiếm khi · <b>banyan tree</b> cây đa · <b>festival</b> lễ hội',
+ fact:'Ha Noi had trams from 1900 to 1990.',
+ art:sky('#bfe6f5')+sun+ground('#c8c0b0',205)+`<rect x="40" y="140" width="160" height="50" rx="6" fill="#c0392b"/><rect x="50" y="150" width="140" height="20" fill="#bfe6f5"/><circle cx="70" cy="194" r="8"/><circle cx="170" cy="194" r="8"/><path d="M0 132h400" stroke="#555" stroke-width="2"/>`+P(280,woman('#7a6a5a','#2a1a1a'),1)+bigTree(350,205,1),
+ tf:[['Many families lived with their grandparents.',1,'Đúng.'],['People in Ha Noi travelled by metro.',0,'Sai. By bicycle or tram.'],['People often ate out.',0,'Sai. They rarely ate out.'],['People met at the communal house for festivals.',1,'Đúng.'],['It is important to preserve our heritage.',1,'Đúng.']],
+ q:[['What games did children play?','Hide-and-seek and kite flying.','Video games.','Football on TV.','Đoạn 1.'],['What were street vendors selling?','Noodles, fruit and sweets.','Phones.','Bicycles.','Đoạn 2.'],['Where did old people tell stories?','Under the banyan tree.','In the tram.','In the market.','Đoạn 3.'],['What do some older people wish?','Young people knew more about the past.','They had more phones.','They lived in the city.','Đoạn 4.']]};
+const coverArt=`<rect width="400" height="280" fill="#cfe6f8"/><rect y="215" width="400" height="65" fill="#f4fbff"/>${G(70,262,1,gerda())}${G(120,262,1,kay())}${G(200,262,1,taro())}${G(250,240,.7,turtle())}${G(320,262,1,pandora())}${jar(370,262,.8)}`;
+var BOOK=G8.unit({unit:4,
+ cover:coverPage(coverArt,'Remembering the Past','Classic Tales · Lớp 9 · Unit 4 · 3 stories + reading',[['1 The Snow Queen','#2a5db0'],['2 Urashima Taro','#3a6a8a'],['3 Pandora’s Box','#c9a02a']]),
+ legend:`<span class="lg">was falling (QKTD)</span><span class="lw">I wish I knew (wish)</span>`,
+ wordsSpec:{unit:4,topic:'Remembering the past',keys:[['g','was / were + V-ing','đang làm (quá khứ)','While the snow <mark class="g">was falling</mark>, …'],['w','wish + quá khứ đơn','ước điều không có thật','<mark class="w">I wish</mark> I <mark class="w">knew</mark>.']],
+  voc:[['roses','hoa hồng','1'],['mirror','cái gương','1'],['sledge','xe trượt tuyết','1'],['reindeer','tuần lộc','1'],['turtle','con rùa','2'],['palace','cung điện','2'],['box','cái hộp','2'],['smoke','khói','2'],['fire','lửa','3'],['jar','cái chum','3'],['insects','côn trùng','3'],['hope','hy vọng','3']],
+  again:'Unit 1: <b>where to go</b> · Unit 2: <b>the colder…</b> · Unit 3: <b>If…, you must…</b>',
+  sgk:[['extended family','gia đình nhiều thế hệ'],['barefoot','chân đất'],['traditional games','trò chơi dân gian'],['tram','tàu điện'],['street vendor','người bán hàng rong'],['eat out','ăn ngoài'],['communal house','đình làng'],['face-to-face','trực tiếp'],['preserve','bảo tồn'],['heritage','di sản'],['historic','có tính lịch sử']],
+  prev:'Unit 3: well-balanced, stressed out · Unit 1: community, pass down',
+  morals:[['A loving heart is stronger than ice.','Trái tim yêu thương mạnh hơn băng giá.'],['Time is the most precious gift.','Thời gian là món quà quý nhất.'],['There is always hope.','Luôn luôn có hy vọng.']]},
+ stories:[
+  {title:'The Snow Queen',T:ST1,A:A1,recall:'Unit 1: Gerda didn’t know <b>where to go</b>, but she didn’t <b>give up</b>.',moral:'A loving heart is stronger than ice.',gram:g1,ex:X1},
+  {title:'Urashima Taro',T:ST2,A:A2,recall:'Story 1: <b>While the snow was falling</b>, Granny told stories.',moral:'Time is the most precious gift.',gram:g2,ex:X2},
+  {title:'Pandora’s Box',T:ST3,A:A3,recall:'Story 2: <b>I wish I could</b> stay.',moral:'There is always hope.',gram:g3,ex:X3}],
+ reading:READ,
+ chant:CHANT('I wish, I wish',[`<span class="g">While I was sleeping,</span> the snow came down! <em>(ngủ)</em>`,`<span class="g">While I was dreaming,</span> it covered the town! <em>(vươn tay)</em>`,`<span class="w">I wish I could fly,</span> <span class="w">I wish I knew,</span> <em>(dang tay)</em>`,`<span class="w">I wish it were summer</span> and the sky were blue! <em>(chỉ trời)</em>`],['A: What were you doing at 8 o’clock last night?','B: I was …','A: What do you wish?','B: I wish I …'],['Finish: While I was walking to school, …','Finish: I wish I could …','Tell one thing your grandparents did in the past.','Which traditional game do you know?']),
+ review:[['What flew into Kay’s eye?','A piece of mirror.',1],['Who took Kay away?','The Snow Queen.',1],['Who helped Gerda in the forest?','The robber girl.',1],['What melted Kay’s heart?','Gerda’s tears.',1],['What did Taro save?','A turtle.',2],['Where did he go?','The Dragon Palace.',2],['How long was he away on land?','300 years.',2],['What was in the box?','His lost years.',2],['Who stole fire?','Prometheus.',3],['Who opened the jar?','Pandora.',3],['What flew out?','Troubles.',3],['What was the last gift?','Hope.',3]],
+ order:[['The Snow Queen','A mirror piece flew into Kay’s eye → The Snow Queen took Kay → Gerda found the ice palace → Her tears melted his heart'],['Urashima Taro','Taro saved a turtle → He stayed in the palace → He came home → He opened the box'],['Pandora’s Box','Zeus sent Pandora → She got a jar → She opened it → Hope came out']],
+ sessions:SESS(['The Snow Queen (15 cảnh)','Urashima Taro (12)','Pandora’s Box (12)'],['quá khứ tiếp diễn + wish','while + QKTD, I wish I could','wish + didn’t / could'],'Life in Viet Nam in the Past','Cuối buổi: mỗi bạn nói 1 câu “I wish I…”. Đầu buổi sau: “What were you doing at 8 pm yesterday?”. Sau 1 tuần: viết 4 câu về đời ông bà. Sau 3–4 tuần: Review.'),
+ rotNote:'Unit này dùng Who said it, Why?, True/False. Urashima Taro có kết bất ngờ: dừng ở cảnh 10 cho học sinh đoán chuyện gì xảy ra. Pandora: hỏi học sinh “Nếu là em, em có mở không?”.'});
+
+/* ---------- render + navigation ---------- */
+(function(){
+let {P,NM,CL}=BOOK;
+if(window.MODE==='student'){const k=NM.indexOf('Giáo viên');if(k>=0){P=P.slice(0,k);NM=NM.slice(0,k);CL=CL.slice(0,k)}}
+const book=document.getElementById('book'),dots=document.getElementById('dots'),pg=document.getElementById('pg');
+book.innerHTML=P.map((h,i)=>`<section class="sheet far ${CL[i]}" aria-label="${NM[i]}"><div class="paper">${h}</div></section>`).join('');
+dots.innerHTML=P.map((_,i)=>`<button data-go="${i}" title="${NM[i]}" aria-label="${NM[i]}"></button>`).join('');
+let cur=0;
+function show(n){
+  cur=Math.max(0,Math.min(P.length-1,n));
+  [...book.children].forEach((s,j)=>{s.className='sheet '+(CL[j]||'')+' '+(j<cur?'past':j===cur?'cur':j===cur+1?'next':'far');s.setAttribute('aria-hidden',j===cur?'false':'true')});
+  [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===cur));
+  pg.textContent=(cur+1)+' / '+P.length+' · '+NM[cur];
+}
+window.show=show;show(0);
+document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('prev').onclick=()=>show(cur-1);
+dots.onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.go)};
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+let sx=0,sy=0,sOk=false;
+book.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;sOk=!e.target.closest('input,textarea,.ml,.tile')},{passive:true});
+
+document.getElementById('fs').onclick=()=>{try{const d=document,e=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement){const r=(d.exitFullscreen||d.webkitExitFullscreen).call(d);r&&r.catch&&r.catch(()=>{})}else{const r=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);r&&r.catch&&r.catch(()=>{})}}catch(_){}};
+})();
+/* ---------- exercise logic ---------- */
+function score(el){const ex=el.closest('.ex');if(!ex)return;const all=ex.querySelectorAll('.q,.build').length,done=ex.querySelectorAll('.q.done,.build.done').length;ex.querySelector('.sc').textContent=done+' / '+all}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.opts button');
+  if(b){const q=b.closest('.q');if(q.classList.contains('done')||b.classList.contains('no'))return;const fb=q.querySelector('.fb');
+    if(+b.dataset.k===+q.dataset.a){q.classList.add('done');b.classList.add('ok');fb.className='fb good';fb.textContent='✔ '+q.dataset.why}
+    else{b.classList.add('no');fb.className='fb bad';fb.textContent='✘ Chưa đúng, thử lại nhé!'}
+    score(q);return}
+  const t=e.target.closest('.tile');
+  if(t){const bd=t.closest('.build');if(bd.classList.contains('done'))return;
+    const slots=bd.querySelector('.slots'),pool=bd.querySelector('.pool'),fb=bd.querySelector('.fb');
+    if(t.parentNode===pool)slots.appendChild(t);else pool.appendChild(t);
+    if(!pool.children.length){const got=[...slots.children].map(x=>x.textContent).join(bd.dataset.join);
+      if(got===bd.dataset.ans){bd.classList.add('done');fb.className='fb good';fb.textContent='✔ '+bd.dataset.ans}
+      else{fb.className='fb bad';fb.textContent='✘ Chưa đúng, bấm vào ô để bỏ ra rồi xếp lại.'}}
+    else{fb.textContent='';fb.className='fb'}
+    score(bd)}
+});
+(function(){
+ const NS='http://www.w3.org/2000/svg';
+ const P=(el,box,side)=>{const r=el.getBoundingClientRect();return [(side==='r'?r.right:r.left)-box.left,r.top+r.height/2-box.top]};
+ const mk=(ex,x1,y1,x2,y2,cls)=>{const l=document.createElementNS(NS,'line');l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);l.setAttribute('class',cls);ex.querySelector('.lines').appendChild(l);return l};
+ function check(ex,a,b){
+  if(a.dataset.w===b.dataset.w){
+   const box=ex.querySelector('.mt').getBoundingClientRect();const [x1,y1]=P(a,box,'r'),[x2,y2]=P(b,box,'l');
+   mk(ex,x1,y1,x2,y2,'ln ok');a.classList.remove('sel');a.classList.add('ok');b.classList.add('ok');
+   const tot=ex.querySelectorAll('.mr').length,n=ex.querySelectorAll('.mr.ok').length;
+   ex.querySelector('.sc').textContent=n+' / '+tot;const fb=ex.querySelector('.fb');fb.className='fb good';fb.textContent=n===tot?'✔ Giỏi lắm! Nối đúng hết.':'';
+  }else{b.classList.add('no');a.classList.add('no');setTimeout(()=>{b.classList.remove('no');a.classList.remove('no')},450)}
+ }
+ let drag=null;
+ document.addEventListener('pointerdown',e=>{const a=e.target.closest('.ml');if(!a||a.classList.contains('ok'))return;const ex=a.closest('.mex');
+  ex.querySelectorAll('.ml.sel').forEach(x=>x.classList.remove('sel'));a.classList.add('sel');
+  const box=ex.querySelector('.mt').getBoundingClientRect();const [x1,y1]=P(a,box,'r');drag={ex,a,l:mk(ex,x1,y1,x1,y1,'ln tmp'),box,moved:false}});
+ document.addEventListener('pointermove',e=>{if(!drag)return;drag.moved=true;drag.l.setAttribute('x2',e.clientX-drag.box.left);drag.l.setAttribute('y2',e.clientY-drag.box.top)});
+ const end=(e,cancel)=>{if(!drag)return;const d=drag;drag=null;d.l.remove();if(cancel||!d.moved)return;
+  const t=document.elementFromPoint(e.clientX,e.clientY),b=t&&t.closest('.mr');if(b&&d.ex.contains(b)&&!b.classList.contains('ok'))check(d.ex,d.a,b)};
+ document.addEventListener('pointerup',e=>end(e,false));document.addEventListener('pointercancel',e=>end(e,true));
+ document.addEventListener('click',e=>{const b=e.target.closest('.mr');if(!b||b.classList.contains('ok'))return;const ex=b.closest('.mex'),a=ex&&ex.querySelector('.ml.sel');if(a)check(ex,a,b)});
+})();
+
+(()=>{if(window.__imm)return;window.__imm=1;
+const SEL='button,a,input,textarea,select,label,canvas,svg a,.ml,.mr,.tile,.build,.q,.ex,.mex,.opts,.card,.chip,.clr,.gb,.line,.match,.slot,.tb,.w,.yrow,.read,.reset,.pc,#sheet,#nav,nav';
+const st=document.createElement('style');st.textContent='body.imm #nav,body.imm nav.bar,body.imm #fs,body.imm #note{display:none!important}body.imm .paper{padding-bottom:16px!important}#immTip{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:300;background:#000b;color:#fff;font:600 14px system-ui,sans-serif;padding:8px 14px;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .3s}#immTip.on{opacity:1}';document.head.appendChild(st);
+const tip=document.createElement('div');tip.id='immTip';document.body.appendChild(tip);let tt;
+document.addEventListener('click',e=>{if(e.target.closest(SEL))return;const s=window.getSelection&&String(getSelection());if(s)return;
+const on=document.body.classList.toggle('imm');tip.textContent='Chạm 1 lần để hiện lại nút';tip.classList.toggle('on',on);clearTimeout(tt);tt=setTimeout(()=>tip.classList.remove('on'),1600);
+try{const d=document,de=d.documentElement,fe=d.fullscreenElement||d.webkitFullscreenElement;let r;if(on&&!fe){const f=de.requestFullscreen||de.webkitRequestFullscreen;r=f&&f.call(de)}else if(!on&&fe){const x=d.exitFullscreen||d.webkitExitFullscreen;r=x&&x.call(d)}r&&r.catch&&r.catch(()=>{})}catch(_){}});})();
+(()=>{const W=document.createTreeWalker(document.body,4);let n;while(n=W.nextNode()){const v=n.nodeValue;if(v.indexOf('Vuốt')<0)continue;n.nodeValue=v.replace('Vuốt sang trái hoặc bấm ▶ để lật trang','Bấm ▶ để lật trang · chạm 1 lần để ẩn nút').replace('Vuốt sang trái để lật trang.','Bấm › để lật trang, chạm 1 lần để ẩn nút.')}})();
+</script><a id="homeBtn" href="../index.html" aria-label="Mục lục">☰</a><style>#homeBtn{position:fixed;top:calc(8px + env(safe-area-inset-top));left:8px;z-index:250;width:40px;height:40px;border-radius:12px;background:#12163fcc;color:#fff;font:20px/40px system-ui;text-align:center;text-decoration:none}body.imm #homeBtn{display:none}</style></body></html>

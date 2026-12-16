@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lớp 8 · Unit 5 – Our Customs and Traditions (Saint Nicholas · Stingy Jack · The Princess and the Pea)</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap"><style>:root{--ink:#2a2140;--paper:#fff8e8;--gold:#e9a820;--indigo:#232a63;--teal:#1f8a8a;--rose:#c75b8a;--hl:#ffe27a;--g:#ffd1e3;--w:#c8efe3}
+html,body{margin:0;height:100%;background:#12163f;overflow:hidden;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:'Baloo 2','Nunito',system-ui,sans-serif;margin:0;line-height:1.15}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#book{position:fixed;inset:0;perspective:2800px;background:#12163f}
+.sheet{position:absolute;inset:0;transform-origin:left center;backface-visibility:hidden;will-change:transform}
+.sheet.cur{transform:none;opacity:1;z-index:10;transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity 0s;box-shadow:0 0 40px #0008}
+.sheet.next{transform:none;opacity:1;z-index:5;pointer-events:none}
+.sheet.past{transform:rotateY(-112deg);opacity:0;z-index:30;pointer-events:none;transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .25s ease .65s;box-shadow:14px 0 50px #000a}
+.sheet.far{opacity:0;visibility:hidden;z-index:1;pointer-events:none}
+.paper{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:16px 20px calc(78px + env(safe-area-inset-bottom));background:var(--paper);background-image:linear-gradient(90deg,#0002 0,#0000 14px)}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:100;display:flex;align-items:center;gap:10px;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#12163fe6;backdrop-filter:blur(6px)}
+#nav button{background:#ffffff1f;color:#fff;border:0;border-radius:12px;min-width:48px;height:42px;font-size:20px}
+#nav button:active{background:#ffffff40}
+#dots{display:flex;gap:5px;align-items:center;flex-wrap:wrap;max-width:60vw;justify-content:center}
+#dots button{min-width:0;width:11px;height:11px;border-radius:50%;padding:0;background:#ffffff44}
+#dots button.on{background:var(--gold);transform:scale(1.35)}
+#pg{color:#fff;font-weight:800;font-size:14px;min-width:120px;text-align:center}
+@media (max-width:640px){#dots{display:none}}
+.ph{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ph h2{font-size:clamp(24px,3.4vw,38px);color:var(--indigo)}
+.ph .pn{font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--rose)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-weight:800;font-size:14px;margin:0 0 12px}
+.legend span{padding:3px 10px;border-radius:99px}
+.lg{background:var(--g)}.lw{background:var(--w)}
+.cover{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;margin:-16px -20px;padding:20px 20px 80px;background:radial-gradient(ellipse at 50% 30%,#3b4399,#171b4a 70%)}
+.cover svg{width:min(72vw,520px)}
+.cover h1{font-size:clamp(34px,6vw,64px);color:#ffd24a;text-shadow:0 3px 0 #0006}
+.cover .sub{font-size:clamp(16px,2.2vw,24px);margin-top:6px;opacity:.92}
+.cover .hint{margin-top:18px;font-size:15px;opacity:.75}
+.cover .tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.cover .tags b{padding:5px 14px;border-radius:99px;font-size:15px}
+.keys{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-bottom:16px}
+.key{border-radius:20px;padding:16px 18px;box-shadow:0 3px 12px #0002}
+.key.g{background:var(--g)}.key.w{background:var(--w)}
+.key .big{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:clamp(24px,3.6vw,40px);font-weight:800}
+.key .use{font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+.key .eg{font-size:clamp(16px,2vw,21px);margin-top:6px}
+.words{display:grid;gap:10px;grid-template-columns:repeat(6,1fr)}
+.word{background:#fff;border-radius:16px;padding:8px 6px 10px;text-align:center;box-shadow:0 2px 8px #0002}
+.word svg{width:64px;height:64px}
+.word b{display:block;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:clamp(16px,2vw,22px)}
+.word span{font-size:clamp(13px,1.5vw,16px);opacity:.8}
+.recall{margin-top:16px;background:#fff3c4;border:2px dashed var(--gold);border-radius:16px;padding:10px 14px;font-size:clamp(15px,1.8vw,19px)}
+@media (max-width:760px){.keys{grid-template-columns:1fr}.words{grid-template-columns:repeat(3,1fr)}}
+.story{display:grid;gap:14px;grid-template-columns:1fr}
+.scene{background:#fff;border-radius:18px;box-shadow:0 3px 14px #0002;overflow:hidden;display:flex;flex-direction:column}
+.scene svg{width:100%;display:block;background:#bfe6f5}
+.scene .tx{padding:6px 14px 12px}
+.scene p{margin:8px 0;font-size:clamp(16px,1.85vw,21px);line-height:1.5}
+.scene mark{padding:1px 4px;border-radius:6px;font-weight:800}
+mark.g{background:var(--g)}mark.w{background:var(--w)}
+mark.sg{background:transparent!important;color:#0b57b8;font-weight:800;border-bottom:3px solid #2f8cf0;border-radius:0;padding:0 1px}
+.scene .qq{font-size:clamp(14px,1.6vw,17px);background:#eef0ff;border-radius:12px;padding:6px 10px;font-weight:700;color:var(--indigo)}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--indigo);color:#fff;font-weight:800;font-size:15px;margin-right:6px}
+@media (orientation:landscape) and (min-width:820px){.story{grid-template-columns:repeat(3,1fr)}}
+@media (orientation:portrait) and (min-width:600px){.scene{flex-direction:row}.scene svg{width:46%;flex:none;height:auto}.scene .tx{flex:1;align-self:center}}
+.chant{background:linear-gradient(135deg,#fff,#fff3d6);border-radius:22px;padding:18px 22px;box-shadow:0 3px 14px #0002}
+.chant p{margin:8px 0;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:600;font-size:clamp(20px,3vw,32px)}
+.chant em{font-family:'Nunito',system-ui,sans-serif;font-style:normal;font-size:14px;opacity:.65;font-weight:700;margin-left:8px}
+.chant .g{color:var(--rose)}.chant .w{color:var(--teal)}
+.two{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-top:16px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 3px 12px #0002}
+.card ol{margin:6px 0 0;padding-left:24px;font-size:clamp(16px,1.9vw,20px);line-height:1.6}
+.gr{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media (max-width:760px){.gr{grid-template-columns:1fr}}
+.gc{border-radius:20px;padding:14px 18px;box-shadow:0 3px 12px #0002}
+.gc.g{background:var(--g)}.gc.w{background:var(--w)}
+.gc h3{font-size:clamp(22px,3vw,32px)}
+.gc .tg{font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.gc ul{margin:8px 0 0;padding-left:20px;font-size:clamp(15px,1.8vw,19px);line-height:1.55}
+.gc li{margin-bottom:6px}
+.rule{margin:14px 0;background:var(--indigo);color:#fff;border-radius:16px;padding:12px 18px;font-size:clamp(16px,2vw,21px);font-weight:700}
+.rule b{color:#ffd24a}
+table.ft{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px #0002;font-size:clamp(15px,1.8vw,19px)}
+table.ft th,table.ft td{padding:8px 12px;border-bottom:1px solid #eadfc3;text-align:left}
+table.ft th{background:#efe6cc}
+.bad{color:#b3261e}.good{color:#1c7a3d}
+.ex{background:#fff;border-radius:20px;padding:14px 18px 18px;margin-bottom:16px;box-shadow:0 3px 12px #0002}
+.ex h3{font-size:clamp(20px,2.6vw,28px);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 4px;border-radius:10px;background:var(--indigo);color:#fff;font-size:20px}
+.sc{margin-left:auto;font-family:'Nunito',system-ui,sans-serif;font-size:15px;font-weight:800;background:#eef0ff;border-radius:99px;padding:2px 12px;color:var(--indigo)}
+.ins{margin:4px 0 10px;opacity:.8;font-size:15px}
+.q{padding:10px 0;border-top:1px dashed #d8cdb0;font-size:clamp(16px,1.9vw,20px)}
+.q p{margin:0 0 8px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{border:2px solid #d9cfe9;background:#faf7ff;border-radius:12px;padding:8px 14px;color:var(--ink);font-weight:700;min-height:44px}
+.opts button.ok{background:#c8efd2;border-color:#2e9a54}
+.opts button.no{background:#ffd9d6;border-color:#d1493f;opacity:.6}
+.fb{min-height:20px;font-size:15px;font-weight:700;margin-top:6px}
+.fb.good{color:#1c7a3d}.fb.bad{color:#b3261e}
+.build{padding:10px 0;border-top:1px dashed #d8cdb0;display:grid;grid-template-columns:190px 1fr;column-gap:14px;align-items:center}
+.bh{grid-row:1/3}.build .slots,.build .pool,.build .fb{grid-column:2}
+@media (max-width:640px){.build{grid-template-columns:1fr}.bh{grid-row:auto}.build .slots,.build .pool,.build .fb{grid-column:1}}
+.bh{display:flex;align-items:center;gap:10px;font-weight:700}
+.bh svg{width:44px;height:44px}
+.slots,.pool{display:flex;gap:6px;flex-wrap:wrap;min-height:48px;align-items:center}
+.slots{border-bottom:3px solid var(--gold);margin-bottom:8px;padding-bottom:4px}
+.tile{border:0;background:var(--indigo);color:#fff;border-radius:10px;padding:8px 13px;font-weight:800;font-size:clamp(16px,2vw,21px);min-height:44px;min-width:40px;box-shadow:0 3px 0 #0005}
+.slots .tile{background:var(--teal)}
+.build.done .slots .tile{background:#2e9a54}
+.tc h3{margin:18px 0 6px;color:var(--indigo)}
+.tc{font-size:clamp(15px,1.8vw,19px);line-height:1.55}
+.tc table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #0002;margin:6px 0}
+.tc td,.tc th{padding:6px 10px;border-bottom:1px solid #eadfc3;text-align:left;vertical-align:top}
+.tc th{background:#efe6cc;white-space:nowrap}
+.vi{font-size:clamp(13px,1.5vw,16px);color:#6b6480;font-style:italic;margin:2px 0 8px;line-height:1.4}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:70px;position:relative}.mcol{display:grid;gap:7px;align-content:start}
+.mt button{border:2px solid #d9cfe9;background:#faf7ff;border-radius:12px;padding:8px 12px;color:var(--ink);font-weight:700;font-size:clamp(13px,1.55vw,17px);min-height:44px;text-align:left}
+.mt button.sel{border-color:#7a4fd0;background:#ece3ff}.mt button.ok{background:#c8efd2;border-color:#2e9a54}.mt button.no{background:#ffd9d6;border-color:#d1493f}
+.mt b{opacity:.6;margin-right:4px}
+.mt .lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.ln{stroke-width:5;stroke-linecap:round;fill:none}.ln.ok{stroke:#2e9a54;opacity:.85;stroke-dasharray:600;animation:dr .35s ease-out}.ln.tmp{stroke:#7a4fd0;opacity:.8}
+@keyframes dr{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+.mt .ml{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.mt .ml.s1{border-left:7px solid #1f8a8a}.mt .ml.s2{border-left:7px solid #c75b8a}.mt .ml.s3{border-left:7px solid #e9a820}
+.mt .ml.ok,.mt .mr.ok{background:#c8efd2;border-color:#2e9a54}
+.choose .opts{flex-direction:column;align-items:stretch}.choose .opts button{text-align:left}
+.recap{border:2px dashed #b9a7e0;background:#faf7ff;border-radius:14px;padding:8px 14px;margin:8px 0;font-size:clamp(14px,1.7vw,18px)}.recap b{color:#6a3fb5}
+.stg{display:block;font-size:11px;opacity:.7;font-style:normal;margin-top:2px}
+.bonus{border:2px solid #e9a820}.bonus .tag{background:#e9a820;color:#3a2b00}
+.moral{margin:10px 4px 2px;padding:10px 16px;border-radius:16px;background:#fff3c4;border:2px dashed #e0a800;font-weight:800;font-size:1.12em;text-align:center;color:#6b4a00;break-inside:avoid}
+.saying{margin:10px 4px 0;padding:10px 14px;border-radius:14px;background:#eaf6ff;border:2px solid #bfe0f7;font-size:.95em;line-height:1.6}.saying b{color:#1f6aa5}
+.sgk{margin:10px 4px 0;padding:10px 14px;border-radius:14px;background:#eef5ff;border:2px solid #bcd6fa;font-size:.95em;line-height:1.7}.sgk>b{color:#0b57b8}
+.read{background:#fff;border-radius:20px;padding:16px 22px;box-shadow:0 3px 12px #0002;margin-bottom:16px;display:grid;grid-template-columns:1fr 34%;gap:18px;align-items:start}
+.read p{font-size:clamp(16px,1.9vw,20px);line-height:1.65;margin:0 0 10px;text-indent:1.4em}
+.read svg{width:100%;border-radius:14px;background:#bfe6f5}
+.read .fact{background:#f2f7ff;border-radius:12px;padding:8px 12px;font-size:clamp(14px,1.6vw,17px);margin-top:10px}
+@media (max-width:760px){.read{grid-template-columns:1fr}}
+.gl{font-size:clamp(14px,1.6vw,17px);color:#4a4466;margin-top:6px}.gl b{color:#0b57b8}
+</style><style>@media print{
+ @page{size:A4;margin:10mm}
+ html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #nav{display:none!important}
+ #book{position:static!important;perspective:none!important;background:none!important}
+ .sheet{position:relative!important;inset:auto!important;opacity:1!important;visibility:visible!important;transform:none!important;box-shadow:none!important;transition:none!important;page-break-after:always;break-after:page;will-change:auto!important;backface-visibility:visible!important}
+ .sheet:last-child{page-break-after:auto!important}
+ .paper{height:auto!important;overflow:visible!important;padding:0!important;background:#fff!important}
+ .cover{margin:0!important;min-height:250mm;background:#fff8e8!important;color:#232a63!important;padding:10mm!important}
+ .cover svg{background:#232a63;border-radius:24px;padding:8px}
+ .cover h1{color:#c75b8a!important;text-shadow:none!important}
+ .scene,.ex,.card,.key,.gc,.word,.read{box-shadow:none!important;border:1.5px solid #cfc3a3}
+ .scene{break-inside:avoid}.q,.build{break-inside:avoid}
+ .opts button::before{content:"○ "}
+ .opts button{background:#fff!important;border:1.5px solid #888!important}
+ .tile{background:#fff!important;color:#222!important;border:1.5px solid #555!important;box-shadow:none!important}
+ .slots{min-height:42px!important;border-bottom:1.5px solid #555!important}
+ .sc{display:none!important}.fb{display:none!important}
+ .ph h2{font-size:28px}.ph{break-after:avoid;page-break-after:avoid}
+ .story{gap:5mm!important}
+ .scene{flex-direction:row!important}.scene svg{width:46%!important;flex:none}.scene .tx{flex:1;align-self:center}
+ .scene p{font-size:17px!important}.scene .qq{font-size:14px!important}
+ .story{grid-template-columns:1fr!important}
+ .ex{break-inside:avoid!important;margin-bottom:5mm;padding:8px 14px!important}
+ .words{gap:10px}.word svg{width:70px;height:70px}.word b{font-size:20px}.word span{font-size:14px}
+ .q{display:flex!important;flex-wrap:wrap;align-items:center;gap:2px 14px;padding:3px 0!important}
+ .q>p{flex:1 1 50%;margin:2px 0!important}.opts{flex:0 1 auto}
+ .opts button{min-height:28px!important;padding:2px 10px!important;font-size:15px}
+ .choose .q{display:block!important}.choose .opts{flex-direction:column;align-items:flex-start}
+ .mt .lines{display:none}.mt{gap:36px}.mt button{font-size:14px!important;min-height:28px!important;padding:2px 8px!important;background:#fff!important;border:1.5px solid #888!important}.mcol{gap:3px!important}
+ .mt .ml::after{content:"  ○";float:right}.mt .mr::before{content:"○  "}
+ .build{padding:2px 0!important}.slots{min-height:26px!important}.bh svg{width:34px!important;height:34px!important}
+ .bonus{break-inside:avoid}
+ .read{grid-template-columns:1fr 30%!important;box-shadow:none!important}.read p{font-size:16px!important}
+ .zx .paper{zoom:.78}.zs .paper{zoom:.9}
+}
+</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Classic Tales"><link rel="apple-touch-icon" href="../icon.png"></head><body>
+<div id="book"></div><nav id="nav"><button id="prev" aria-label="Trang trước">◀</button><div id="dots"></div><span id="pg"></span><button id="next" aria-label="Trang sau">▶</button><button id="fs" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></nav>
+<script>window.MODE="all";
+/* ===== Classic Tales lớp 8 – shared library (same engine as lớp 6–7) ===== */
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const G=(x,y,s,i,f)=>`<g transform="translate(${x} ${y}) scale(${f?-s:s} ${s})">${i}</g>`;
+const SH=`<ellipse rx="24" ry="5" fill="#0003"/>`;
+const spark=(x,y,r=7,c='#ffd24a')=>`<path d="M${x} ${y-r}L${x+r*.3} ${y-r*.3}L${x+r} ${y}L${x+r*.3} ${y+r*.3}L${x} ${y+r}L${x-r*.3} ${y+r*.3}L${x-r} ${y}L${x-r*.3} ${y-r*.3}Z" fill="${c}"/>`;
+const svg=(w,h,i)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${i}</svg>`;
+/* caption on picture (white box so it is readable on any background) */
+const cap=(t,c='#2a2140')=>{const f=t.length>34?13:t.length>26?15:17,w=Math.min(380,t.length*f*.52+24);return `<rect x="10" y="10" width="${w}" height="${f+14}" rx="9" fill="#fffffff0"/><text x="22" y="${f+17}" font-family="Nunito,sans-serif" font-size="${f}" font-weight="800" fill="${c}">${esc(t)}</text>`};
+const say=(x,y,t,c='#2a2140')=>{const w=t.length*7.4+20;return `<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-16" width="${w}" height="26" rx="13" fill="#fff" stroke="${c}" stroke-width="2"/><text y="3" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" font-weight="800" fill="${c}">${esc(t)}</text></g>`};
+/* ---------- people (origin = feet) ---------- */
+const SKIN='#e3a273';
+const man=(c,hat='',hair='#4a3a2a',skin=SKIN,legs='#4a3a2a')=>`${SH}<rect x="-13" y="-42" width="11" height="40" rx="5" fill="${legs}"/><rect x="2" y="-42" width="11" height="40" rx="5" fill="${legs}"/><rect x="-15" y="-5" width="14" height="7" rx="3.5" fill="#2b1f14"/><rect x="1" y="-5" width="14" height="7" rx="3.5" fill="#2b1f14"/><rect x="-18" y="-80" width="36" height="42" rx="12" fill="${c}"/><rect x="-29" y="-76" width="11" height="32" rx="5.5" fill="${skin}"/><rect x="18" y="-76" width="11" height="32" rx="5.5" fill="${skin}"/><circle cy="-94" r="17" fill="${skin}"/><path d="M-17 -96a17 17 0 0 1 34 0q-17 -9 -34 0z" fill="${hair}"/><circle cx="-6" cy="-95" r="2" fill="#2b1b17"/><circle cx="6" cy="-95" r="2" fill="#2b1b17"/><path d="M-6 -88q6 5 12 0" stroke="#7a3b1e" stroke-width="2" fill="none" stroke-linecap="round"/>${hat}`;
+const woman=(c,h,skin=SKIN)=>`${SH}<path d="M-22 -2L-15 -74h30L22 -2z" fill="${c}"/><path d="M-12 -2L-8 -52h16l4 50z" fill="#fff" opacity=".35"/><rect x="-27" y="-72" width="10" height="30" rx="5" fill="${skin}"/><rect x="17" y="-72" width="10" height="30" rx="5" fill="${skin}"/><circle cy="-90" r="16" fill="${skin}"/><path d="M-19 -90a19 19 0 0 1 38 0v8q-19 -14 -38 0z" fill="${h}"/><rect x="-20" y="-92" width="8" height="28" rx="4" fill="${h}"/><rect x="12" y="-92" width="8" height="28" rx="4" fill="${h}"/><circle cx="-5" cy="-88" r="2" fill="#2b1b17"/><circle cx="5" cy="-88" r="2" fill="#2b1b17"/><path d="M-6 -81q6 6 12 0" stroke="#7a3b1e" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+const beard=(c='#e4e4ea',l=26)=>`<path d="M-13 -88q13 ${l} 26 0q-13 7 -26 0z" fill="${c}"/>`;
+const kidB=(c,hair='#4a3a2a',hat='')=>`<g transform="scale(.74)">${man(c,hat,hair)}</g>`;
+const kidG=(c,hair='#6b3a1e')=>`<g transform="scale(.74)">${woman(c,hair)}</g>`;
+const crownStr='<path d="M-14 -106l4 -14l6 8l4 -10l4 10l6 -8l4 14z" fill="#ffd24a"/>';
+const tiara='<path d="M-10 -104l2 -12l6 7l2 -9l2 9l6 -7l2 12z" fill="#ffd24a"/>';
+const oldMan=(c='#7a6a5a',hat='')=>man(c,hat,'#dddddd')+beard();
+const oldWoman=(c='#8a5aa0')=>woman(c,'#e4e4ea');
+const king=(c='#7a2a8a')=>man(c,crownStr,'#cfcfcf')+beard('#cfcfcf',18);
+const emperor=(c='#b8322a')=>man(c,crownStr,'#2a2a2a');
+const queen=(c='#7a2a8a')=>woman(c,'#2a2a2a')+tiara;
+const prince=(c='#2a5db0')=>man(c,'<path d="M-12 -108l3 -11l5 7l4 -9l4 9l5 -7l3 11z" fill="#ffd24a"/>','#f0c24a');
+const princess=(c='#f2c14a',h='#e8a23a')=>woman(c,h)+tiara;
+const guard=(c='#c0392b')=>man(c,'<path d="M-18 -106h36l-4 -12h-28z" fill="#2a2a2a"/>','#2a2a2a');
+const capHat=(c)=>`<path d="M-18 -104h36l-4 -14h-28z" fill="${c}"/>`;
+const wizHat=(c)=>`<path d="M-16 -104l16 -40l16 40z" fill="${c}"/>`;
+const greek=(c='#f4f0e6',band='#c9a02a')=>man(c,`<rect x="-17" y="-106" width="34" height="5" rx="2.5" fill="${band}"/>`,'#3a2a1a','#d99a6a','#d99a6a');
+/* ---------- animals ---------- */
+const fox=()=>`${SH}<ellipse cx="-2" cy="-32" rx="34" ry="18" fill="#e8742a"/><rect x="-28" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="-8" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="14" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="26" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><path d="M-34 -38q-30 -10 -34 -34q20 4 36 24z" fill="#e8742a"/><path d="M-66 -70q8 6 6 14l-8 -6z" fill="#fff"/><circle cx="34" cy="-50" r="17" fill="#e8742a"/><path d="M22 -62l-2 -20l14 10zM40 -64l6 -18l8 16z" fill="#b8541a"/><path d="M42 -48l24 6q4 8 -4 10l-20 -2z" fill="#fff3e0"/><circle cx="68" cy="-42" r="3" fill="#222"/><circle cx="38" cy="-54" r="4" fill="#fff"/><circle cx="39" cy="-54" r="2" fill="#222"/>`;
+const cat=(c='#d98a3a')=>`${SH}<ellipse cx="0" cy="-30" rx="32" ry="28" fill="${c}"/><path d="M28 -14q34 -6 30 -40" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="-6" cy="-72" r="22" fill="${c}"/><path d="M-26 -84l2 -24l15 13zM14 -84l-2 -24l-15 13z" fill="${c}"/><circle cx="-14" cy="-74" r="3" fill="#222"/><circle cx="2" cy="-74" r="3" fill="#222"/><path d="M-10 -66q4 4 8 0" stroke="#7a3b1e" stroke-width="2" fill="none"/>`;
+const dog=(c='#8a5a2b')=>`${SH}<ellipse cx="0" cy="-34" rx="40" ry="22" fill="${c}"/><rect x="-30" y="-26" width="9" height="26" rx="4" fill="#6b4226"/><rect x="18" y="-26" width="9" height="26" rx="4" fill="#6b4226"/><path d="M-38 -44q-18 -10 -22 -28l14 4z" fill="${c}"/><circle cx="40" cy="-52" r="17" fill="${c}"/><ellipse cx="30" cy="-62" rx="7" ry="13" fill="#6b4226"/><path d="M48 -48l18 4q3 8 -4 9l-14 -2z" fill="#f2d9b0"/><circle cx="66" cy="-44" r="3" fill="#222"/><circle cx="44" cy="-56" r="3" fill="#222"/>`;
+const rabbit=(c='#f4f4f4',coat='')=>`${SH}<ellipse cx="0" cy="-26" rx="22" ry="24" fill="${coat||c}"/><ellipse cx="-8" cy="-86" rx="7" ry="22" fill="${c}"/><ellipse cx="9" cy="-86" rx="7" ry="22" fill="${c}"/><circle cy="-52" r="18" fill="${c}"/><circle cx="-7" cy="-55" r="2.6" fill="#222"/><circle cx="7" cy="-55" r="2.6" fill="#222"/><circle cy="-48" r="3" fill="#f27a9a"/>`;
+const bird=(c='#9a6a3a')=>`${SH}<ellipse cx="0" cy="-30" rx="22" ry="16" fill="${c}"/><circle cx="18" cy="-42" r="11" fill="${c}"/><path d="M27 -42l12 3l-12 4z" fill="#e8a23a"/><circle cx="21" cy="-45" r="2" fill="#222"/><path d="M-20 -32l-22 -6l6 14z" fill="${c}"/><path d="M-4 -30q-10 -14 6 -22" stroke="#00000033" stroke-width="5" fill="none"/>`;
+const robin=()=>bird('#8a5a3a')+`<ellipse cx="10" cy="-30" rx="10" ry="9" fill="#e8542a"/>`;
+const pigeon=(c='#9aa4b4')=>`<ellipse cx="0" cy="-26" rx="24" ry="15" fill="${c}"/><circle cx="20" cy="-40" r="10" fill="#7a8494"/><path d="M29 -40l9 3l-9 3z" fill="#e8a23a"/><circle cx="22" cy="-43" r="2" fill="#e86a2a"/><path d="M-22 -28l-20 -4l8 12z" fill="#7a8494"/><path d="M-6 -30q4 -22 22 -26q-4 18 -22 26z" fill="#c8ced8"/><path d="M-4 -12v10M6 -12v10" stroke="#e86a6a" stroke-width="3"/>`;
+const horse=(c='#8a5a2b',m='#3a2414')=>`${SH}<ellipse cx="0" cy="-44" rx="44" ry="20" fill="${c}"/><rect x="-34" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="-16" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="12" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="28" y="-34" width="9" height="34" rx="4" fill="${c}"/><path d="M30 -56l16 -34l20 8l-10 34z" fill="${c}"/><path d="M46 -90l26 6q6 10 -4 14l-18 -2z" fill="${c}"/><path d="M34 -60l10 -30" stroke="${m}" stroke-width="8"/><path d="M-44 -50q-16 8 -10 32" stroke="${m}" stroke-width="7" fill="none"/><circle cx="58" cy="-86" r="2.6" fill="#222"/>`;
+const fish=(c='#ffb020')=>`<path d="M-26 0q26 -24 50 0q-24 24 -50 0z" fill="${c}"/><path d="M-26 0l-16 -14v28z" fill="${c}"/><circle cx="12" cy="-4" r="3" fill="#222"/>${spark(20,-18,5)}`;
+const hummingbird=()=>`<ellipse cx="0" cy="0" rx="16" ry="8" fill="#2fae7a"/><circle cx="14" cy="-6" r="7" fill="#2fae7a"/><path d="M20 -6l20 2l-20 2z" fill="#333"/><path d="M-2 -4q-10 -26 10 -30q4 16 -10 30z" fill="#7fd9b8"/><path d="M-16 0l-12 6l2 -10z" fill="#1f7a5a"/><circle cx="16" cy="-8" r="1.6" fill="#222"/><ellipse cx="6" cy="2" rx="6" ry="4" fill="#e84a6a"/>`;
+const elephant=()=>`${SH}<ellipse cx="0" cy="-46" rx="46" ry="30" fill="#9aa0aa"/><rect x="-34" y="-30" width="14" height="30" rx="6" fill="#9aa0aa"/><rect x="18" y="-30" width="14" height="30" rx="6" fill="#9aa0aa"/><circle cx="44" cy="-62" r="22" fill="#9aa0aa"/><path d="M60 -56q14 20 4 40" stroke="#9aa0aa" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="34" cy="-62" rx="12" ry="16" fill="#878d97"/><circle cx="52" cy="-68" r="2.6" fill="#222"/>`;
+const deer=()=>`${SH}<ellipse cx="0" cy="-40" rx="32" ry="14" fill="#c08a4a"/><rect x="-24" y="-32" width="6" height="32" fill="#a8743a"/><rect x="18" y="-32" width="6" height="32" fill="#a8743a"/><path d="M24 -48l10 -24" stroke="#c08a4a" stroke-width="10"/><circle cx="36" cy="-76" r="9" fill="#c08a4a"/><path d="M32 -84l-6 -14M40 -84l6 -14" stroke="#7a5a2a" stroke-width="3"/>`;
+/* ---------- scenery ---------- */
+const sky=c=>`<rect width="400" height="260" fill="${c}"/>`;
+const ground=(c='#e5c487',y=205)=>`<rect y="${y}" width="400" height="${260-y}" fill="${c}"/>`;
+const sun=`<circle cx="340" cy="46" r="24" fill="#ffd24a"/>`;
+const tree=(c='#4fa05a')=>`<rect x="-4" y="-34" width="8" height="34" fill="#8a5a2b"/><circle cy="-48" r="22" fill="${c}"/><circle cx="-12" cy="-40" r="14" fill="${c}"/><circle cx="12" cy="-40" r="14" fill="${c}"/>`;
+const bigTree=(x,y,s=1.7,c='#2a6a3a')=>`<g transform="translate(${x} ${y}) scale(${s})">${tree(c)}</g>`;
+const cloudS=(x,y,s=1,c='#fff')=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><circle cx="0" cy="0" r="18"/><circle cx="22" cy="-6" r="22"/><circle cx="46" cy="2" r="16"/></g>`;
+const hillB=()=>sky('#bfe6f5')+sun+`<path d="M-20 205Q100 100 220 205z" fill="#8fc56f"/><path d="M180 205Q300 110 430 205z" fill="#7bb862"/>`+ground('#9ccf7a',205);
+const roadB=()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+`<path d="M-10 238q160 -34 420 -8" stroke="#d9c08a" stroke-width="30" fill="none"/>`;
+const nightB=(g='#3a4a3a')=>`<rect width="400" height="260" fill="#1f2a4a"/>${spark(60,40,4,'#fff')}${spark(150,70,3,'#fff')}${spark(300,36,4,'#fff')}${spark(350,90,3,'#fff')}<circle cx="320" cy="50" r="20" fill="#f5eeb8"/>`+ground(g,205);
+const forestB=()=>`<rect width="400" height="260" fill="#2f4a3a"/>`+[40,120,200,280,360].map((x,i)=>`<g transform="translate(${x} ${215-i%2*8}) scale(1.5)">${tree('#2a6a3a')}</g>`).join('')+`<rect y="215" width="400" height="45" fill="#3a5a3a"/>`;
+const gardenB=()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205);
+const roomB=(wall='#f6e3bc',floor='#b8844a')=>`<rect width="400" height="260" fill="${wall}"/><rect y="205" width="400" height="55" fill="${floor}"/>`;
+const winS=(x=36,y=46,c='#bfe6f5')=>`<rect x="${x}" y="${y}" width="76" height="70" fill="${c}" stroke="#8a5a2b" stroke-width="6"/><path d="M${x+38} ${y}v70M${x} ${y+35}h76" stroke="#8a5a2b" stroke-width="4"/>`;
+const tableS=(x,y,w=120)=>`<rect x="${x}" y="${y}" width="${w}" height="14" fill="#c9a77a"/><rect x="${x+10}" y="${y+14}" width="8" height="${205-y-14}" fill="#a8855a"/><rect x="${x+w-18}" y="${y+14}" width="8" height="${205-y-14}" fill="#a8855a"/>`;
+const bedS=(x,y,c='#d6372b',h=16)=>`<g transform="translate(${x} ${y})"><rect width="90" height="16" fill="#8a5a2b"/><rect x="3" y="-14" width="84" height="14" rx="5" fill="${c}"/><rect x="3" y="-20" width="26" height="8" rx="4" fill="#fff"/></g>`;
+const houseS=(x,y=100,w=110,c='#e8c88a',r='#8a5a2b')=>`<g transform="translate(${x} ${y})"><rect y="40" width="${w}" height="68" fill="${c}"/><path d="M-10 42L${w/2} -8L${w+10} 42z" fill="${r}"/><rect x="${w/2-11}" y="68" width="22" height="40" rx="11" fill="#5a3a1a"/><rect x="14" y="58" width="22" height="20" fill="#bfe6f5"/><rect x="${w-36}" y="58" width="22" height="20" fill="#bfe6f5"/></g>`;
+const hutS=(x,y=120,c='#c9a06a')=>`<g transform="translate(${x} ${y})"><rect y="30" width="90" height="56" fill="${c}"/><path d="M-12 32L45 -14L102 32z" fill="#a8843a"/><rect x="34" y="50" width="22" height="36" fill="#5a3a1a"/></g>`;
+const castleB=(sk='#e8d6f2')=>`<rect width="400" height="260" fill="${sk}"/><rect y="205" width="400" height="55" fill="#b89ad0"/><rect x="40" y="60" width="60" height="145" fill="#a88ac0"/><rect x="300" y="60" width="60" height="145" fill="#a88ac0"/><path d="M34 62l36 -40l36 40zM294 62l36 -40l36 40z" fill="#7a5a9a"/><rect x="100" y="110" width="200" height="95" fill="#c8aae0"/><rect x="175" y="140" width="50" height="65" rx="25" fill="#5a3a7a"/>`;
+const hallB=(w='#e8d6f2',f='#b89ad0')=>`<rect width="400" height="260" fill="${w}"/><rect y="205" width="400" height="55" fill="${f}"/><rect x="250" y="40" width="110" height="80" fill="#00000014"/><path d="M40 205V60M90 205V60" stroke="#ffffff88" stroke-width="10"/>`;
+const throne=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-30" y="-100" width="60" height="100" rx="8" fill="#c0392b"/><rect x="-36" y="-50" width="72" height="14" fill="#ffd24a"/><circle cy="-104" r="8" fill="#ffd24a"/></g>`;
+const seaB=()=>sky('#bfe6f5')+sun+`<rect y="170" width="400" height="90" fill="#4a98d8"/><path d="M0 182q20 -8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0" stroke="#bfe6f5" stroke-width="3" fill="none"/>`;
+const shipT=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-70 -20h140l-20 28h-100z" fill="#6a4a2a"/><rect x="-4" y="-90" width="6" height="72" fill="#5a3a1a"/><path d="M2 -88l50 36h-50z" fill="#fff"/><path d="M-4 -80l-40 28h40z" fill="#f4f4f4"/></g>`;
+const riverB=`<path d="M0 195Q100 180 200 197T400 192V260H0z" fill="#5aa8e0"/>`;
+const caveW=()=>`<rect width="400" height="260" fill="#6a5a4a"/><path d="M-10 205Q60 60 200 50Q340 60 410 205z" fill="#3a2a1a"/><rect y="205" width="400" height="55" fill="#5a4a3a"/>`;
+const townB=(sk='#bfe6f5')=>sky(sk)+`<rect x="20" y="110" width="70" height="95" fill="#d8b890"/><path d="M14 112l41 -34l41 34z" fill="#8a5a2b"/><rect x="110" y="96" width="60" height="109" fill="#c9b0a0"/><path d="M104 98l36 -30l36 30z" fill="#6a4a2b"/><rect x="290" y="100" width="80" height="105" fill="#c9a888"/><path d="M284 102l46 -38l46 38z" fill="#7a4a2b"/>`+[[40,130],[130,120],[150,150],[310,130],[345,130]].map(([x,y])=>`<rect x="${x}" y="${y}" width="14" height="16" fill="#bfe6f5"/>`).join('')+ground('#b8b0a0',205);
+const shopB=(w='#fbe3c8')=>`<rect width="400" height="260" fill="${w}"/><rect y="205" width="400" height="55" fill="#a8744a"/><rect x="20" y="70" width="360" height="10" fill="#8a5a2b"/><rect x="20" y="130" width="360" height="10" fill="#8a5a2b"/>`+[40,90,140,190,240,290,340].map((x,i)=>`<rect x="${x}" y="${48-i%2*6}" width="22" height="${22+i%2*6}" rx="3" fill="${['#d6372b','#4a8ad8','#e9a820','#4fa05a'][i%4]}"/><rect x="${x+4}" y="${108-i%3*4}" width="18" height="${22+i%3*4}" rx="3" fill="${['#c75b8a','#1f8a8a','#e8742a'][i%3]}"/>`).join('');
+const marketB=()=>sky('#bfe6f5')+sun+ground('#d8c8a0',205)+stallS(30,205,'#d6372b')+stallS(150,205,'#4a8ad8')+stallS(270,205,'#e9a820');
+const stallS=(x,y,c='#d6372b')=>`<g transform="translate(${x} ${y})"><rect x="0" y="-70" width="6" height="70" fill="#8a5a2b"/><rect x="94" y="-70" width="6" height="70" fill="#8a5a2b"/><path d="M-8 -70h116l-10 -22h-96z" fill="${c}"/><rect x="0" y="-30" width="100" height="30" fill="#c9a77a"/><circle cx="18" cy="-36" r="6" fill="#ff8a2a"/><circle cx="38" cy="-36" r="6" fill="#ffd24a"/><circle cx="58" cy="-36" r="6" fill="#d6372b"/><circle cx="78" cy="-36" r="6" fill="#4fa05a"/></g>`;
+const hrtS=(x,y,s=1,c="#ff5c8a")=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 8C-14 -2 -12 -14 -5 -14Q0 -14 0 -8Q0 -14 5 -14C12 -14 14 -2 0 8z" fill="${c}"/>`;
+const flower=(x,y,c='#ff7aa8',s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-2" y="-30" width="4" height="30" fill="#4fa05a"/>${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-42" rx="6" ry="10" fill="${c}" transform="rotate(${a} 0 -34)"/>`).join('')}<circle cy="-34" r="6" fill="#ffd24a"/></g>`;
+const coin=(x,y,r=9)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffd24a" stroke="#c9a23a" stroke-width="2"/>`;
+const coins=(x,y)=>coin(x,y)+coin(x+16,y+4)+coin(x+8,y-12);
+const bagS=(x,y,s=1,c='#c9a050')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-18 0q-6 -26 4 -34h28q10 8 4 34z" fill="${c}"/><rect x="-10" y="-38" width="20" height="8" fill="#8a6a2a"/></g>`;
+const fireS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-22 0q-8 -40 14 -60q-2 22 10 26q4 -26 18 -40q14 30 2 74z" fill="#ff7a1a"/><path d="M-10 0q-2 -22 10 -30q4 14 12 14q2 8 -4 16z" fill="#ffd24a"/></g>`;
+const smokeS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#8a8a8a" opacity=".75"><circle r="16"/><circle cx="18" cy="-16" r="20"/><circle cx="-6" cy="-36" r="18"/><circle cx="22" cy="-50" r="24"/></g>`;
+const moonS=(x,y,r=40)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f3efc2"/><circle cx="${x-r*.35}" cy="${y-r*.3}" r="${r*.18}" fill="#ddd8a5"/><circle cx="${x+r*.3}" cy="${y+r*.25}" r="${r*.22}" fill="#ddd8a5"/>`;
+const stars=()=>[[30,30],[90,60],[150,24],[210,70],[260,20],[330,64],[370,30],[60,110],[180,120]].map(([x,y])=>spark(x,y,4,'#fff')).join('');
+const spaceB=()=>`<rect width="400" height="260" fill="#0f1438"/>`+stars();
+const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}" font-family="Nunito,sans-serif">${t}</text>`;
+const arrowR=(x,y,c='#c0392b')=>`<path d="M${x} ${y}h40l-10 -10M${x+40} ${y}l-10 10" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+const w74=(f,s=.8,tx=40,ty=76)=>`<g transform="translate(${tx} ${ty}) scale(${s})">${f}</g>`;
+
+/* ---------- exercise widgets ---------- */
+const IC={};
+const icon=n=>svg(80,80,IC[n]||'');
+const Q=(n,p,o,a,why)=>`<div class="q" data-a="${a}" data-why="${esc(why||'')}"><p><b>${n}.</b> ${p}</p><div class="opts">${o.map((x,k)=>`<button data-k="${k}">${x}</button>`).join('')}</div><div class="fb"></div></div>`;
+let SEED=7;const rnd=()=>{SEED=(SEED*9301+49297)%233280;return SEED/233280};
+const shuf=(arr,orig)=>{let a=[...arr],t=0;do{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}t++}while(a.join('')===orig&&a.length>1&&t<20);return a};
+const B=(ans,join,hint)=>{const toks=shuf(ans.split(join),ans.split(join).join(''));return `<div class="build" data-ans="${esc(ans)}" data-join="${join}"><div class="bh">${hint}</div><div class="slots"></div><div class="pool">${toks.map(t=>`<button class="tile">${esc(t)}</button>`).join('')}</div><div class="fb"></div></div>`};
+const EX=(tag,title,ins,body,count)=>`<div class="ex"><h3><span class="tag">${tag}</span>${title}<span class="sc">0 / ${count}</span></h3><p class="ins">${ins}</p>${body}</div>`;
+const T2=['True','False'];
+const mkQ=(items)=>items.map(([p,o,a,w],i)=>Q(i+1,p,o,a,w)).join('');
+const ex=(tag,title,ins,items)=>EX(tag,title,ins,mkQ(items),items.length);
+const rot=(items)=>items.map(([p,o,a,w],i)=>{if(o===T2)return [p,o,a,w];const n=o.length,k=(i*2+1)%n;return [p,o.map((_,j)=>o[(j+k)%n]),(a-k+n)%n,w]});
+const exr=(t,ti,ins,items)=>ex(t,ti,ins,rot(items));
+const mc=(q,right,w1,w2,why)=>[q,[right,w1,w2],0,why];
+const tf=(q,ans,why)=>[q,T2,ans?0:1,why];
+const ch3=(a,b,c,why)=>['',[a,b,c],0,why];
+const ak=(items)=>items.map((r,i)=>(i+1)+' '+(r[1]===T2?T2[r[2]]:r[1][r[2]])).join(' · ');
+const kc=(items)=>rot(items).map((r,i)=>(i+1)+' '+'abc'[r[2]]).join(' · ');
+const pm=n=>{const k=[5,7,3,11].find(k=>{let g=(a,b)=>b?g(b,a%b):a;return g(k,n)===1});return [...Array(n)].map((_,j)=>(j*k+2)%n)};
+const keyOf=(perm)=>perm.map((_,i)=>(i+1)+' '+'abcdefghijkl'[perm.indexOf(i)]).join(' · ');
+const matchEx=(tag,title,qa,perm,ins)=>{
+ const L=qa.map((x,i)=>`<button class="ml s${x[2]||0}" data-w="${i}"><b>${i+1}.</b> ${x[0]}</button>`).join('');
+ const R=perm.map((k,j)=>`<button class="mr" data-w="${k}"><b>${'abcdefghijkl'[j]}.</b> ${qa[k][1]}</button>`).join('');
+ return `<div class="ex mex"><h3><span class="tag">${tag}</span>${title}<span class="sc">0 / ${qa.length}</span></h3><p class="ins">${ins||'Kéo từ câu hỏi bên trái sang câu trả lời đúng bên phải (hoặc bấm câu hỏi rồi bấm đáp án). Bản in: nối bằng bút chì.'}</p><div class="mt"><svg class="lines" aria-hidden="true"></svg><div class="mcol">${L}</div><div class="mcol">${R}</div></div><div class="fb"></div></div>`};
+const IV=(w,vi)=>`${icon(w)}<span>${vi}</span>`;
+const bonusWrap=s=>s.replace('class="ex"','class="ex bonus"');
+const unsc=(tag,items)=>bonusWrap(EX('⭐ '+tag,'Unscramble the word','Bấm các chữ cái theo đúng thứ tự để xếp thành từ.',items.map(([w,vi])=>B(w,'',IV(w,vi))).join(''),items.length));
+const mksent=(tag,sents)=>bonusWrap(EX('⭐ '+tag,'Make the sentence','Bấm các từ theo đúng thứ tự để xếp thành câu.',sents.map((s,i)=>B(s,' ',`<span>${i+1}. Sắp xếp thành câu</span>`)).join(''),sents.length));
+const choose=(tag,items)=>EX('⭐ '+tag,'Choose the correct sentence','Mỗi nhóm chỉ có 1 câu đúng. Chọn câu đúng.',mkQ(items),items.length).replace('class="ex"','class="ex bonus choose"');
+const orderB=(tag,lines)=>bonusWrap(EX('⭐ '+tag,'Put the events in order','Bấm các câu theo đúng thứ tự trong truyện.',lines.map(([t,s])=>B(s,' → ',`<span>${t}</span>`)).join(''),lines.length));
+const hd=(pn,t)=>`<div class="ph"><span class="pn">${pn}</span><h2>${t}</h2></div>`;
+const ep=(title,badge,T,SCs,recall,legend)=>`<div class="ph"><span class="pn">${badge}</span><h2>${title}</h2></div>
+${recall?`<div class="recap"><b>Remember:</b> ${recall}</div>`:''}${legend?`<div class="legend">${legend}</div>`:''}
+<div class="story">${T.map((t,i)=>`<div class="scene">${svg(400,260,SCs[i]())}<div class="tx"><p><span class="num">${t[2]}</span>${t[0]}</p><div class="qq">❓ ${t[1]}</div></div></div>`).join('')}</div>`;
+const epp=(title,badge,T,A,recall,legend,per=3)=>{if(T.length!==A.length)throw new Error(title+': text '+T.length+' vs art '+A.length);const n=Math.ceil(T.length/per),o=[];for(let k=0;k<n;k++){o.push(ep(title,badge+' · '+(k+1)+'/'+n,T.slice(k*per,k*per+per).map((t,j)=>[t[0],t[1],k*per+j+1]),A.slice(k*per,k*per+per),k?null:recall,legend))}return o};
+const coverPage=(art,title,sub,tags)=>`<div class="cover">${svg(400,280,art)}<h1>${title}</h1><div class="sub">${sub}</div><div class="tags">${tags.map(([t,c])=>`<b style="background:${c}">${t}</b>`).join('')}</div><div class="hint">Bấm ▶ để lật trang · chạm 1 lần để ẩn nút</div></div>`;
+
+/* ---------- G8 builder ---------- */
+const G8={};
+const S=w=>`<mark class="sg">${w}</mark>`;
+const IF=w=>`<mark class="g">${w}</mark>`;
+const WL=w=>`<mark class="w">${w}</mark>`;
+G8.ex=(s)=>{
+ const n=s.n,rows=[],mcs=a=>a.map(r=>mc(...r)),PM=pm(s.QA.length);
+ const A=matchEx('A',`Match: questions about ${s.title}`,s.QA,PM);rows.push([n+'A',keyOf(PM)]);
+ let Bx,bi;const b=s.b;
+ if(b.type==='tf'){bi=b.items.map(([q,v,w])=>tf(q,v,w));Bx=exr('B','True or False?','Đúng hay sai? Chọn True hoặc False.',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='who'){bi=mcs(b.items);Bx=exr('B','Who said it?','Ai nói / làm việc này? Chọn nhân vật.',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='odd'){Bx=ex('B','Odd one out','Chọn từ khác loại với ba từ còn lại.',b.items);rows.push([n+'B',b.items.map((r,i)=>(i+1)+' '+r[1][r[2]]).join(' · ')])}
+ else if(b.type==='vocab'){bi=mcs(b.items);Bx=exr('B','Words in a new context','Chọn từ đúng (từ trong truyện, câu mới).',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='why'){bi=mcs(b.items);Bx=exr('B','Why? Think about the story','Vì sao? Chọn lí do đúng.',bi);rows.push([n+'B',ak(bi)])}
+ const gi=mcs(s.g),C=exr('C',s.gt,s.gi,gi);rows.push([n+'C',ak(gi)]);
+ const rv=mcs(s.rv);let D='',E='';
+ if(s.g2){const g2=mcs(s.g2);D=exr('D',s.g2t||s.gt,s.g2i||'Chọn dạng đúng.',g2);rows.push([n+'D',ak(g2)]);E=exr('E',s.rt,s.ri,rv);rows.push([n+'E',ak(rv)])}
+ else{D=exr('D',s.rt,s.ri,rv);rows.push([n+'D',ak(rv)])}
+ const bon=s.bonus.map(([t,d],i)=>{const L='FGH'[i];
+  if(t==='unsc'){rows.push([n+' ⭐'+L,d.map(x=>x[0]).join(' · ')]);return unsc(L,d)}
+  if(t==='sent'){rows.push([n+' ⭐'+L,d.join(' · ')]);return mksent(L,d.map(x=>x.replace(/[.,!?]/g,'')))}
+  if(t==='order'){rows.push([n+' ⭐'+L,d.map(x=>x[1]).join(' / ')]);return orderB(L,d)}
+  const it=d.map(x=>ch3(...x));rows.push([n+' ⭐'+L,kc(it)]);return choose(L,rot(it))}).join('');
+ const t=s.title,N=s.n;
+ const pages=s.g2?[hd(`Story ${N} · ${t} · Exercises 1`,s.h1)+A+Bx,hd(`Story ${N} · ${t} · Exercises 2`,s.h2)+C+D+E,hd(`Story ${N} · ${t} · ⭐ Bonus`,'Làm một mình khi xong sớm')+bon]
+  :[hd(`Story ${N} · ${t} · Exercises`,s.h1)+A+Bx+C+D,hd(`Story ${N} · ${t} · ⭐ Bonus`,'Làm một mình khi xong sớm')+bon];
+ return {pages,rows};
+};
+G8.gram=(s)=>`<div class="ph"><span class="pn">Grammar · Story ${s.n}</span><h2>${s.h}</h2></div>
+<div class="gr"><div class="gc g"><div class="tg">${s.gh}</div><h3>${s.gt}</h3><ul>${s.gl.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div class="gc w"><div class="tg">${s.wh}</div><h3>${s.wt}</h3><ul>${s.wl.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+${s.extra||''}<div class="rule">${s.rule}</div>
+<div class="recap"><b>Look back at the story:</b> ${s.recap}</div>
+<div class="recall"><b>Again:</b> ${s.recall}</div>`;
+G8.reading=(r,unit)=>{
+ const tfI=r.tf.map(([q,v,w])=>tf(q,v,w)),qI=r.q.map(x=>mc(...x));
+ const page=hd(`Unit ${unit} · Reading`,r.title)+`<div class="read"><div>${r.paras.map(p=>`<p>${p}</p>`).join('')}<div class="gl"><b>Glossary:</b> ${r.gloss}</div></div><div>${svg(400,260,r.art)}<div class="fact">💡 ${r.fact}</div></div></div>`+
+  exr('R1','True or False?','Đọc bài rồi chọn True hoặc False.',tfI)+exr('R2','Read and choose','Chọn câu trả lời đúng theo bài đọc.',qI);
+ return {page,rows:[['Reading R1',ak(tfI)],['Reading R2',ak(rot(qI))]]};
+};
+G8.words=(s)=>`<div class="ph"><span class="pn">Unit ${s.unit} · Today</span><h2>Key sentences and new words</h2></div>
+<div class="keys">${s.keys.map(([c,use,big,eg])=>`<div class="key ${c}"><div class="use">${use}</div><div class="big">${big}</div><div class="eg">${eg}</div></div>`).join('')}</div>
+<div class="words">${s.voc.map(([w,v,st])=>`<div class="word">${icon(w)}<b>${w}</b><span>${v}</span><i class="stg">${st==='123'?'★ in all 3 stories':'Story '+st}</i></div>`).join('')}</div>
+<div class="recall"><b>Again:</b> ${s.again}</div>
+<div class="sgk"><b>Từ SGK Unit ${s.unit} – ${s.topic} (gạch chân xanh trong truyện):</b> ${s.sgk.map(([w,v])=>`<b>${w}</b> ${v}`).join(' · ')}<br><b>Ôn từ unit trước:</b> ${s.prev}</div>
+<div class="saying"><b>Bài học cuối mỗi truyện:</b> ${s.morals.map(([e,v])=>`<b>${e}</b> = ${v}`).join(' · ')}</div>`;
+G8.teacher=(rows,sess,rot)=>`<div class="ph"><span class="pn">Teacher only</span><h2>Trang giáo viên</h2></div><div class="tc"><h3>Đáp án</h3><table>${rows.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>
+<h3>Các buổi của unit (90 phút / buổi)</h3><table>${sess.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>
+<h3>Xoay tua và ghi chú</h3><p>${rot}</p></div>`;
+/* assemble a whole unit */
+G8.unit=(U)=>{
+ const P=[],NM=[],CL=[];const add=(h,nm,cl='')=>{P.push(h);NM.push(nm);CL.push(cl)};
+ add(U.cover,'Bìa');add(G8.words(U.wordsSpec),'Từ mới','zs');
+ const rows=[];
+ U.stories.forEach((st,k)=>{
+  const pages=epp(st.title,`Story ${k+1}`+(k?' · Short story':''),st.T,st.A,st.recall,U.legend);
+  pages.forEach((p,i)=>add(p+(i===pages.length-1?`<div class="moral">💡 ${st.moral}</div>`:''),`Truyện ${k+1} (${i+1}/${pages.length})`));
+  add(typeof st.gram==='string'?st.gram:G8.gram(st.gram),`Ngữ pháp ${k+1}`);
+  const X=st.ex.pages?st.ex:G8.ex(st.ex);X.pages.forEach((p,i)=>add(p,i===X.pages.length-1?`Bài ⭐ truyện ${k+1}`:`Bài tập truyện ${k+1}`,'zx'));rows.push(...X.rows);
+ });
+ const R=G8.reading(U.reading,U.unit);add(R.page,'Bài đọc thông tin','zx');rows.push(...R.rows);
+ if(U.plus)U.plus.forEach((q,i)=>{const it=q.items.map(r=>mc(...r));add(G8.gram(Object.assign({n:'+'},q.gram)).replace('Grammar · Story +','Grammar plus').replace('Look back at the story:','Example:'),'Ngữ pháp thêm');add(hd(`Unit ${U.unit} · Grammar plus`,q.title)+exr('P'+(i+1),q.title,q.ins,it),'Bài tập thêm','zx');rows.push(['Plus '+(i+1),ak(it)])});
+ add(U.chant,'Chant');
+ const QR=U.review,PMR=pm(QR.length);
+ add(hd(`Unit ${U.unit} · Review`,'All 3 stories')+matchEx('★','Match: all 3 stories',QR,PMR,'Kéo từ câu hỏi bên trái sang đáp án đúng bên phải. Màu viền = truyện 1, 2, 3.')+EX('★','Put the stories in order','Bấm các câu theo đúng thứ tự của truyện.',U.order.map(([t,s])=>B(s,' → ',`<span>${t}</span>`)).join(''),U.order.length),'Ôn cả unit','zx');
+ rows.push(['Review ★',keyOf(PMR)],['Order',U.order.map(x=>x[1]).join(' / ')]);
+ add(G8.teacher(rows,U.sessions,U.rotNote),'Giáo viên');
+ return {P,NM,CL};
+};
+
+// TITLE: Lớp 8 · Unit 5 – Our Customs and Traditions (Saint Nicholas · Stingy Jack · The Princess and the Pea)
+/* ===== art ===== */
+const nick=(old)=>man('#c0392b','<path d="M-16 -104q16 -34 32 0z" fill="#c0392b"/><path d="M-16 -106h32" stroke="#fff" stroke-width="5"/>',old?'#f4f4f4':'#6b4a2b')+beard(old?'#f4f4f4':'#6b4a2b',old?40:22);
+const poorF=()=>oldMan('#7a6a5a');
+const dau=(c)=>kidG(c,'#5a3a1a');
+const stocking=(x,y,c='#c0392b')=>`<path d="M${x} ${y}h14v22q0 8 -8 8h-12q-6 0 -6 -6t8 -6h4z" fill="${c}"/><rect x="${x-1}" y="${y-4}" width="16" height="6" fill="#fff"/>`;
+const goldBag=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-12 0q-4 -18 3 -22h18q7 4 3 22z" fill="#e9a820"/><rect x="-7" y="-26" width="14" height="5" fill="#a8743a"/>${spark(10,-24,4)}</g>`;
+const fireplace=(x)=>`<g transform="translate(${x} 95)"><rect width="120" height="110" fill="#b85a3a"/><rect x="20" y="40" width="80" height="70" fill="#2a1a1a"/><rect x="-8" y="0" width="136" height="12" fill="#8a3a2a"/></g>`+fireS(x+60,205,.8);
+const shoeS=(x,y)=>`<path d="M${x} ${y}h26q8 0 8 -8h-14l-4 -8h-16z" fill="#5a3a1a"/>`;
+const xmasTree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -110l40 60h-20l30 40h-100l30 -40h-20z" fill="#2f7a3a"/><rect x="-6" y="-10" width="12" height="12" fill="#8a5a2b"/>${spark(0,-112,8)}<circle cx="-14" cy="-40" r="4" fill="#c0392b"/><circle cx="16" cy="-24" r="4" fill="#ffd24a"/><circle cx="-24" cy="-18" r="4" fill="#4a8ad8"/></g>`;
+const santa=()=>man('#c0392b','<path d="M-18 -104q18 -36 36 -8l10 -8" stroke="#fff" stroke-width="0" fill="#c0392b"/><circle cx="28" cy="-118" r="5" fill="#fff"/><path d="M-18 -104h36" stroke="#fff" stroke-width="6"/>','#f4f4f4')+beard('#f4f4f4',44)+'<rect x="-18" y="-50" width="36" height="6" fill="#222"/>';
+const jack=()=>man('#5a7a3a',capHat('#3a3a2a'),'#c9741a');
+const spirit=()=>`<path d="M-26 0q-4 -60 26 -70q30 10 26 70q-8 -10 -14 0q-6 -10 -12 0q-6 -10 -12 0q-6 -10 -14 0z" fill="#4a3a6a"/><circle cx="-8" cy="-44" r="4" fill="#ffd24a"/><circle cx="8" cy="-44" r="4" fill="#ffd24a"/><path d="M-10 -32q10 6 20 0" stroke="#ffd24a" stroke-width="2" fill="none"/>`;
+const turnipL=(x,y,s=1,lit=true)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="-16" rx="18" ry="16" fill="#efe6c8"/><path d="M0 -32q-4 -10 2 -16" stroke="#4fa05a" stroke-width="3" fill="none"/>${lit?'<path d="M-8 -20l4 -4l4 4zM4 -20l4 -4l4 4z" fill="#ff9a2a"/><path d="M-8 -10q8 6 16 0" stroke="#ff9a2a" stroke-width="3" fill="none"/>':''}</g>`;
+const pumpkin=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="-18" rx="26" ry="18" fill="#ff8a1a"/><path d="M-10 -18v-12M10 -18v-12" stroke="#d86a0a" stroke-width="2"/><rect x="-3" y="-40" width="6" height="8" fill="#4a7a2a"/><path d="M-12 -22l5 -6l5 6zM4 -22l5 -6l5 6z" fill="#3a1a0a"/><path d="M-12 -12q12 8 24 0" stroke="#3a1a0a" stroke-width="3" fill="none"/></g>`;
+const appleTr=(x,y)=>bigTree(x,y,1.6,'#3f8a3a')+[[-16,-86],[12,-96],[24,-72]].map(([a,b])=>`<circle cx="${x+a}" cy="${y+b}" r="6" fill="#d33"/>`).join('');
+const crossS=(x,y)=>`<path d="M${x} ${y-30}v40M${x-14} ${y-18}h28" stroke="#c9a02a" stroke-width="6"/>`;
+const pea=(x,y,r=6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#5ac85a" stroke="#3a8a3a"/>`;
+const mattStack=(x,y,n=8)=>[...Array(n)].map((_,i)=>`<rect x="${x}" y="${y-i*12}" width="120" height="11" rx="4" fill="${['#f07ca0','#ffd24a','#5ab8d8','#a8d878','#c75b8a','#e9a820','#4a8ad8','#f4f0e6'][i%8]}"/>`).join('');
+const prPea=()=>princess('#7ab8e8','#c9741a');
+const wetPr=()=>woman('#7ab8e8','#c9741a')+[[-20,-30],[22,-50],[-4,-110]].map(([x,y])=>`<path d="M${x} ${y}q-3 6 0 9q3 -3 0 -9z" fill="#4a8ad8"/>`).join('');
+const rainB=()=>`<rect width="400" height="260" fill="#4a5a7a"/>`+[...Array(30)].map((_,i)=>`<path d="M${(i*53)%400} ${(i*37)%220}l-6 16" stroke="#bcd" stroke-width="2"/>`).join('')+ground('#5a6a5a',205);
+/* Story 1: Saint Nicholas (18) */
+const A1=[
+ ()=>townB('#f6e8d0')+G(200,246,1.0,kidB('#c0392b'))+cap('Long ago, a boy lives in Myra.'),
+ ()=>townB('#f6e8d0')+G(160,246,1.0,nick())+coins(220,236)+cap('His parents leave him a fortune.'),
+ ()=>townB('#f6e8d0')+G(130,246,1.0,nick())+G(220,246,.8,kidG('#8a6a4a'))+G(270,246,.8,kidB('#7a6a5a'))+cap('He shares his money with the poor.'),
+ ()=>roomB('#e8d8c0','#9a7a5a')+G(110,246,1.0,poorF())+G(190,246,.9,dau('#c75b8a'))+G(240,246,.9,dau('#5a9ae8'))+G(290,246,.9,dau('#e9a820'))+cap('A poor man has three daughters.'),
+ ()=>roomB('#e8d8c0','#9a7a5a')+G(140,246,1.0,poorF())+qm(180,110,'No money…','#7a5a3a',18)+cap('He has no money for a dowry.'),
+ ()=>nightB()+houseS(220,100,120,'#e8c88a')+G(130,246,1.0,nick())+goldBag(160,200)+cap('One night, Nicholas comes quietly.'),
+ ()=>nightB()+houseS(200,100,120,'#e8c88a')+goldBag(250,150)+arrowR(180,150,'#ffd24a')+G(120,246,1.0,nick())+cap('He throws a bag of gold through a window.'),
+ ()=>roomB('#e8d8c0','#9a7a5a')+G(140,246,1.0,poorF())+G(220,246,.9,dau('#c75b8a'))+goldBag(180,200,1.2)+hrtS(180,90,1.3)+cap('The first daughter can marry.'),
+ ()=>nightB()+houseS(200,100,120,'#e8c88a')+goldBag(250,150)+G(120,246,1.0,nick())+cap('He does it again for the second daughter.'),
+ ()=>roomB('#e8d8c0','#9a7a5a')+fireplace(200)+stocking(230,110)+stocking(262,110,'#4a8ad8')+cap('The third time, the stockings are drying.'),
+ ()=>roomB('#e8d8c0','#9a7a5a')+fireplace(200)+stocking(230,110)+goldBag(237,140,.6)+G(120,246,1.0,nick())+cap('A bag falls into a stocking!'),
+ ()=>roomB('#e8d8c0','#9a7a5a')+fireplace(220)+G(120,246,1.0,poorF())+G(190,246,1.0,nick(),true)+say(130,70,'Thank you!','#7a5a3a')+cap('The father sees him.'),
+ ()=>townB('#f6e8d0')+G(160,246,1.0,nick(true))+G(240,246,.8,kidB('#e9a820'))+crossS(80,190)+cap('Nicholas becomes a bishop.'),
+ ()=>townB('#f6e8d0')+G(200,246,1.0,nick(true))+[100,140,260,300].map((x,i)=>G(x,246,.8,i%2?kidB('#4a8ad8'):kidG('#c75b8a'))).join('')+cap('People love him for his kindness.'),
+ ()=>roomB()+shoeS(120,205)+shoeS(170,205)+shoeS(220,205)+coin(132,190,7)+`<rect x="176" y="184" width="14" height="10" fill="#c0392b"/>`+cap('Children put shoes out for St Nicholas Day.'),
+ ()=>seaB()+shipT(200,180,1.4)+G(200,140,.4,nick(true))+cap('The tradition travels to America.'),
+ ()=>nightB()+houseS(160,100,140,'#e8c88a')+G(320,120,.8,santa())+cap('Now we call him Santa Claus.'),
+ ()=>roomB()+xmasTree(300,205,1.2)+fireplace(40)+stocking(70,110)+stocking(100,110,'#4a8ad8')+G(220,246,.8,kidG('#c75b8a'))+cap('The custom of giving is still alive.')
+];
+const ST1=[
+ [`About 1,700 years ago, ${IF('a')} boy called Nicholas lived in ${IF('a')} town called Myra, in ${WL('the')} land that is Turkey today. His parents were rich and kind. They taught him to help ${WL('the')} poor.`,`Where did Nicholas live?`],
+ [`When Nicholas was still ${IF('a')} young man, his parents died. They left him ${IF('a')} large fortune. Nicholas was sad, but he remembered his parents' words. “This money is ${IF('a')} gift. I must use it to help others.”`,`What did his parents leave him?`],
+ [`Nicholas gave food to hungry families and clothes to ${WL('the')} children in ${WL('the')} town. But he did not want thanks. He always gave his gifts secretly, so nobody knew ${WL('the')} giver.`,`How did Nicholas give his gifts?`],
+ [`In ${WL('the')} same town there lived ${IF('a')} poor man with three daughters. In those days, ${IF('a')} girl needed ${IF('a')} dowry, ${IF('an')} amount of money, before she could get married. ${WL('The')} man had nothing to give.`,`How many daughters did the poor man have?`],
+ [`${WL('The')} father was very worried. “Without ${IF('a')} dowry, my daughters can't marry,” he said. “What can I do?” ${WL('The')} girls were sad too, but they did not complain.`,`Why was the father worried?`],
+ [`Nicholas heard about ${WL('the')} family. He did not want to embarrass them, so he waited until ${WL('the')} night. He took ${IF('a')} small bag and filled it with gold coins. Then he walked quietly to their house.`,`What did Nicholas put in the bag?`],
+ [`${WL('The')} house was dark. Nicholas threw ${WL('the')} bag of gold through ${IF('an')} open window and ran away. In ${WL('the')} morning, ${WL('the')} father found ${WL('the')} gold on ${WL('the')} floor. He could not believe his eyes.`,`Where did Nicholas throw the bag?`],
+ [`Now ${WL('the')} oldest daughter had ${IF('a')} dowry. Soon there was ${IF('a')} happy wedding ${S('ceremony')}. Everybody danced and sang. “Who is our secret friend?” ${WL('the')} family wondered.`,`What happened to the oldest daughter?`],
+ [`${IF('A')} few months later, Nicholas came again in ${WL('the')} night. He threw ${IF('a')} second bag of gold through ${WL('the')} window. Now ${WL('the')} second daughter could get married too.`,`What did Nicholas do a few months later?`],
+ [`${WL('The')} third time, ${WL('the')} window was closed. But that day ${WL('the')} girls washed their stockings and hung them by ${WL('the')} fireplace to dry. Nicholas climbed onto ${WL('the')} roof and looked down ${WL('the')} chimney.`,`Where were the stockings?`],
+ [`He dropped ${WL('the')} third bag down ${WL('the')} chimney. It fell right into one of ${WL('the')} stockings! This is why many children today hang up ${IF('a')} stocking on Christmas Eve.`,`Where did the third bag fall?`],
+ [`This time, ${WL('the')} father was waiting. He ran outside and saw Nicholas. “Thank you! You saved my family!” he cried. “Please don't tell anyone,” said Nicholas. But ${WL('the')} story spread quickly.`,`Who did the father see?`],
+ [`Later, Nicholas became ${IF('a')} bishop, ${IF('a')} leader of ${WL('the')} church in Myra. He always wore ${IF('a')} red robe. He protected children and sailors, and he was famous for his kindness.`,`What did Nicholas become?`],
+ [`After he died, people remembered him on 6 December, St Nicholas Day. It became ${IF('a')} ${S('tradition')} to give small gifts secretly on that day, just like Nicholas did.`,`When is St Nicholas Day?`],
+ [`In many countries, children put their shoes outside ${WL('the')} door on ${WL('the')} night of 5 December. In ${WL('the')} morning, they find sweets, nuts and small coins inside. It is ${IF('a')} lovely ${S('custom')}.`,`What do children put outside the door?`],
+ [`In ${WL('the')} Netherlands, people called him Sinterklaas. Dutch families took ${WL('the')} ${S('tradition')} with them when they sailed to America. There, ${WL('the')} name Sinterklaas slowly changed.`,`What did Dutch people call him?`],
+ [`Today we call him Santa Claus. In ${WL('the')} stories, he lives at ${WL('the')} North Pole, rides in ${IF('a')} sleigh and comes down ${WL('the')} chimney with ${IF('a')} big bag of toys.`,`What do we call him today?`],
+ [`Families ${S('decorate')} ${IF('a')} Christmas tree and hang stockings by ${WL('the')} fire. ${WL('The')} costumes and names have changed, but ${WL('the')} message is ${WL('the')} same: give with ${IF('an')} open heart.`,`What is the message of the story?`]
+];
+/* Story 2: Stingy Jack (12) */
+const A2=[
+ ()=>villageB2()+G(180,246,1.0,jack())+coins(240,236)+cap('Stingy Jack never shares.'),
+ ()=>villageB2()+G(130,246,1.0,jack())+G(260,246,1.0,spirit(),true)+cap('A bad spirit comes to take him.'),
+ ()=>villageB2()+G(130,246,1.0,jack())+G(260,246,1.0,spirit(),true)+say(150,70,'Let\'s have a drink first!','#5a7a3a')+cap('Jack plays a trick.'),
+ ()=>villageB2()+G(130,246,1.0,jack())+coin(250,200,14)+cap('The spirit turns into a coin.'),
+ ()=>villageB2()+G(160,246,1.0,jack())+crossS(200,200)+coin(210,180,10)+cap('Jack puts it next to a cross.'),
+ ()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+appleTr(250,210)+G(120,246,1.0,jack())+G(250,120,.5,spirit())+cap('Next year, the spirit climbs a tree.'),
+ ()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+appleTr(250,210)+crossS(250,200)+G(120,246,1.0,jack())+G(250,120,.5,spirit())+cap('Jack carves a cross on the tree.'),
+ ()=>nightB()+G(200,246,1.0,jack())+qm(240,120,'?','#ffd24a',34)+cap('When Jack dies, nobody wants him.','#2a2140'),
+ ()=>nightB()+G(130,246,1.0,jack())+G(270,246,1.0,spirit(),true)+fireS(210,200,.4)+cap('The spirit gives him a burning coal.','#2a2140'),
+ ()=>nightB()+G(170,246,1.0,jack())+turnipL(215,210,1.3)+cap('He puts it in a turnip lantern.','#2a2140'),
+ ()=>nightB()+houseS(240,100,110,'#e8c88a')+turnipL(150,236,1.4)+turnipL(200,236,1.2)+cap('People make lanterns to chase him away.','#2a2140'),
+ ()=>nightB()+houseS(240,100,110,'#e8c88a')+pumpkin(140,236,1.4)+pumpkin(200,236,1.1)+G(90,246,.8,kidB('#ff8a1a'))+cap('Today we use pumpkins: jack-o\'-lanterns!','#2a2140')
+];
+const villageB2=()=>sky('#d8c8a8')+houseS(20,100,100,'#c9b090')+houseS(280,100,100,'#c9a888')+ground('#8a9a6a',205);
+const ST2=[
+ [`Long ago in Ireland there lived ${IF('a')} man called Jack. He was ${IF('a')} clever man, but he was mean and selfish. He never shared his money or his food. People called him Stingy Jack.`,`Why did people call him Stingy Jack?`],
+ [`One autumn evening, ${IF('a')} ${S('bad spirit')} came to Jack's village. It wanted to take Jack away. “Your time is over, Jack,” said ${WL('the')} spirit. Jack was afraid, but he had ${IF('an')} idea.`,`Who came to Jack's village?`],
+ [`“Before I go, let's have ${IF('a')} drink together,” said Jack. They went to ${IF('an')} inn and drank. When ${WL('the')} bill came, Jack said, “I have no money. Can you turn into ${IF('a')} coin? Then I can pay.”`,`What did Jack ask the spirit to do?`],
+ [`${WL('The')} spirit wanted to show its power, so it turned into ${IF('a')} shiny silver coin. Quickly, Jack picked up ${WL('the')} coin. He did not pay ${WL('the')} bill. He put ${WL('the')} coin into his pocket.`,`What did the spirit turn into?`],
+ [`In his pocket there was ${IF('a')} small silver cross. ${WL('The')} spirit could not escape from ${WL('the')} cross. “Let me go!” it cried. “Only if you leave me alone for one year,” said Jack. ${WL('The')} spirit agreed.`,`What was in Jack's pocket?`],
+ [`${IF('A')} year later, ${WL('the')} spirit came back. “Before I go, can you get me ${IF('an')} apple from that tree?” asked Jack. ${WL('The')} spirit climbed up ${WL('the')} tree to pick ${IF('an')} apple.`,`What did Jack ask for the second time?`],
+ [`Quickly, Jack carved ${IF('a')} cross on ${WL('the')} trunk of ${WL('the')} tree. ${WL('The')} spirit was stuck at ${WL('the')} top! “Promise never to take me away,” said Jack. ${WL('The')} spirit promised, and Jack let it down.`,`What did Jack carve on the tree?`],
+ [`Many years later, Jack died. Because he was so mean, ${WL('the')} good place did not want him. And ${WL('the')} spirit kept its promise, so it did not take him either. Jack had nowhere to go.`,`Did anyone want Jack when he died?`],
+ [`It was dark and cold. “How can I see ${WL('the')} way?” Jack asked. ${WL('The')} spirit laughed and threw him ${IF('a')} burning coal. “Take this light and walk forever,” it said.`,`What did the spirit throw to Jack?`],
+ [`Jack cut ${IF('a')} hole in ${IF('a')} turnip and put ${WL('the')} coal inside. It became ${IF('a')} small ${S('lantern')}. Since then, Jack has walked ${WL('the')} earth with his turnip ${S('lantern')}. People called him “Jack of ${WL('the')} Lantern”.`,`What did Jack make?`],
+ [`In Ireland, people carved scary faces into turnips and potatoes. They put them in windows on ${WL('the')} night of Halloween. They believed ${WL('the')} lanterns could ${S('chase away')} Jack and other bad spirits.`,`Why did people put lanterns in windows?`],
+ [`When Irish families moved to America, they found pumpkins. Pumpkins were bigger and easier to carve. So today, ${IF('a')} jack-o'-lantern is usually ${IF('a')} pumpkin. It is one of ${WL('the')} best-known Halloween ${S('traditions')}.`,`What do people use today?`]
+];
+/* Story 3: The Princess and the Pea (12) */
+const A3=[
+ ()=>castleB()+G(200,246,1.0,prince())+cap('A prince wants to marry a real princess.'),
+ ()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+G(150,246,1.0,prince())+G(250,246,.6,horse())+cap('He travels around the world.'),
+ ()=>castleB()+G(110,246,1.0,prince())+G(200,246,1.0,princess('#e8a0c0','#2a2a2a'))+G(290,246,1.0,princess('#a0c0e8','#8a5a2a'))+qm(150,110,'Real?','#2a5db0',20)+cap('He meets many princesses.'),
+ ()=>castleB()+G(200,246,1.0,prince())+qm(240,120,'…','#2a5db0',30)+cap('He comes home sad.'),
+ ()=>rainB()+castleB().slice(0,0)+G(200,246,1.0,wetPr())+cap('One stormy night, a girl knocks.','#2a2140'),
+ ()=>castleB()+G(130,246,1.0,queen())+G(250,246,1.0,wetPr(),true)+say(260,80,'I am a princess.','#4a8ad8')+cap('“I am a real princess,” she says.'),
+ ()=>roomB('#f6e8f6','#c9a8c9')+pea(200,196)+G(120,246,1.0,queen())+cap('The Queen puts a pea on the bed.'),
+ ()=>roomB('#f6e8f6','#c9a8c9')+mattStack(140,196,8)+G(90,246,1.0,queen())+cap('She adds twenty mattresses.'),
+ ()=>roomB('#3a3a6a','#4a4a6a')+mattStack(140,196,8)+G(200,104,.5,`<g transform="rotate(-80)">${prPea()}</g>`)+cap('The princess sleeps on top.','#2a2140'),
+ ()=>roomB('#f6e8f6','#c9a8c9')+G(130,246,1.0,queen())+G(250,246,1.0,prPea(),true)+say(250,70,'I slept badly!','#4a8ad8')+cap('In the morning, she is tired.'),
+ ()=>castleB()+G(130,246,1.0,queen())+G(210,246,1.0,prince())+G(290,246,1.0,prPea(),true)+hrtS(250,80,1.4)+cap('She is a real princess!'),
+ ()=>castleB()+G(160,246,1.0,prince())+G(240,246,1.0,prPea())+`<rect x="320" y="150" width="40" height="40" rx="6" fill="#fff" stroke="#c9a02a" stroke-width="3"/>`+pea(340,170,8)+cap('The pea goes into a museum.')
+];
+const ST3=[
+ [`Once upon ${IF('a')} time, there was ${IF('a')} prince. He wanted to marry ${IF('a')} princess, but she had to be ${IF('a')} real princess. “${IF('A')} real princess is kind, gentle and very sensitive,” said ${WL('the')} prince.`,`What kind of wife did the prince want?`],
+ [`${WL('The')} prince travelled all over ${WL('the')} world to find one. He rode ${IF('a')} white horse across mountains and rivers. He visited ${WL('the')} biggest palaces and ${WL('the')} smallest kingdoms.`,`Where did the prince travel?`],
+ [`He met many princesses. Some were beautiful and some were clever. But there was always something wrong. One was rude to ${WL('the')} servants. Another only talked about her dresses. “Are they real princesses?” he wondered.`,`What was wrong with the princesses?`],
+ [`At last ${WL('the')} prince came home. He was very sad. “I will never find ${IF('a')} real princess,” he said to his mother, ${WL('the')} Queen. ${WL('The')} Queen smiled. She had ${IF('an')} idea, but she did not tell him.`,`How did the prince feel when he came home?`],
+ [`One evening there was ${IF('a')} terrible storm. ${WL('The')} rain poured down and ${WL('the')} wind howled. Suddenly someone knocked at ${WL('the')} castle gate. ${WL('The')} old King went to open it himself.`,`What was the weather like?`],
+ [`${IF('A')} girl stood outside. She was wet from head to toe. Water ran from her hair into her shoes. “I am ${IF('a')} princess,” she said. “I lost my way in ${WL('the')} storm.” “We'll soon find out,” thought ${WL('the')} Queen.`,`Who stood outside the gate?`],
+ [`${WL('The')} Queen went to ${WL('the')} guest room and took all ${WL('the')} bedding off ${WL('the')} bed. Then she put ${IF('a')} tiny green pea on ${WL('the')} bottom of ${WL('the')} bed. She told nobody about it.`,`What did the Queen put on the bed?`],
+ [`On top of ${WL('the')} pea, she put twenty mattresses. On top of ${WL('the')} mattresses, she put twenty soft feather beds. ${WL('The')} bed was so high that ${WL('the')} girl needed ${IF('a')} ladder to climb up.`,`How many mattresses were there?`],
+ [`${WL('The')} princess climbed up and lay down. ${WL('The')} castle was quiet. Everyone slept well that night, except ${WL('the')} princess. She turned left and right all night long.`,`Did the princess sleep well?`],
+ [`In ${WL('the')} morning, ${WL('the')} Queen asked, “How did you sleep?” “Very badly!” said ${WL('the')} girl. “There was something hard in ${WL('the')} bed. I am black and blue all over!” ${WL('The')} Queen smiled.`,`What did the girl say in the morning?`],
+ [`Only ${IF('a')} real princess could feel ${IF('a')} pea through twenty mattresses and twenty feather beds! ${WL('The')} prince was delighted. He married her, and there was ${IF('a')} big wedding with music and flowers.`,`What did the prince do?`],
+ [`And ${WL('the')} pea? It was put in ${IF('a')} museum. People say you can still see it there, unless someone has taken it! ${WL('The')} story reminds us that little things can show who you really are.`,`Where did the pea go?`]
+];
+Object.assign(IC,{
+ gold:w74(goldBag(0,0,2),1,40,62), stocking:w74(stocking(0,0),1.8,30,18), window:w74(winS(0,0),.6,17,18), chimney:`<rect x="30" y="10" width="20" height="40" fill="#b85a3a"/><path d="M6 70l34 -26l34 26z" fill="#8a5a2b"/>`+smokeS(46,14,.25),
+ bishop:w74(nick(true),.45,40,76), shoe:w74(shoeS(0,0),1.6,12,52), robe:`<path d="M20 72L28 16h24l8 56z" fill="#c0392b"/><path d="M28 16q12 10 24 0" stroke="#fff" stroke-width="4" fill="none"/>`,
+ turnip:w74(turnipL(0,0,1.8,false),1,40,72), lantern:w74(turnipL(0,0,1.8),1,40,72), pumpkin:w74(pumpkin(0,0,1.6),1,40,70), coin:coin(40,40,20),
+ pea:pea(40,40,14), mattress:w74(mattStack(0,0,4),.55,7,64), storm:`<ellipse cx="40" cy="26" rx="26" ry="14" fill="#5d6678"/><path d="M40 34l-8 14h8l-6 14" stroke="#f6c945" stroke-width="4" fill="none"/>`, prince:w74(prince(),.45,40,76)
+});
+const GT='Mạo từ a / an / the (và không dùng mạo từ)',GI='a/an + danh từ số ít đếm được, nhắc lần đầu (an trước nguyên âm). the: đã biết, duy nhất, so sánh nhất. Không mạo từ: danh từ số nhiều/không đếm được nói chung, tên ngày lễ (Christmas, Halloween, Tet).';
+const X1=G8.ex({n:1,title:'The Legend of Saint Nicholas',
+ QA:[['Where did Nicholas live?','In Myra.'],['What did his parents leave him?','A large fortune.'],['How did Nicholas give his gifts?','Secretly.'],['How many daughters did the poor man have?','Three.'],['Where did Nicholas throw the first bag?','Through an open window.'],['Where did the third bag fall?','Into a stocking.'],['What did Nicholas become?','A bishop.'],['What do children put outside the door?','Their shoes.'],['What do we call him today?','Santa Claus.']],
+ b:{type:'vocab',items:[['People ______ their houses with flowers at Tet.','decorate','pray','release'],['Giving lucky money is a Tet ______.','tradition','ceremony','lantern'],['There was a wedding ______ with music.','ceremony','custom','spirit'],['Children carry ______ at the Mid-Autumn Festival.','lanterns','stockings','chimneys']].map(([q,a,b,c])=>[q,a,b,c,a+' – đúng nghĩa.'])},
+ gt:GT,gi:GI,h1:'Questions · Words in a new context',h2:'Articles · Review',
+ g:[['Nicholas lived in ______ town called Myra.','a','an','the','Nhắc lần đầu → a.'],['He threw the bag through ______ open window.','an','a','the','an + open (nguyên âm).'],['In ______ morning, the father found the gold.','the','a','an','in the morning (cụm cố định).'],['______ third bag fell into a stocking.','The','A','An','the third (số thứ tự).'],['Nicholas became ______ bishop.','a','an','the','a + nghề nghiệp.'],['Santa lives at ______ North Pole.','the','a','an','Địa danh duy nhất → the.']],
+ g2:[['Children love ______ Christmas.','(không mạo từ)','the','a','Tên ngày lễ không dùng mạo từ.'],['He gave food to ______ poor.','the','a','(không mạo từ)','the + adj = nhóm người (the poor).'],['______ money is a gift.','This','A','An','money không đếm được, không dùng a.'],['It was ______ honest act.','an','a','the','an + honest (h câm).']],g2t:'Articles: special cases',g2i:'Ngày lễ, the + adj, danh từ không đếm được, h câm.',
+ rt:'Review: Units 1–4',ri:'Ôn Unit 1–4.',rv:[['______ did Nicholas live? – In Myra. (Unit 4)','Where','Who','What','Hỏi nơi chốn → Where.'],['He loved ______ gifts. (Unit 1)','giving','to giving','give','love + V-ing.'],['He was rich, ______ he helped the poor. (Unit 3)','so','or','but','Kết quả → so.'],['He walked ______ to the house. (Unit 2)','more quietly','quietlier','quiet','quietly → more quietly.']],
+ bonus:[['unsc',[['gold','vàng'],['stocking','chiếc tất'],['robe','áo choàng']]],['order',[['St Nicholas','Nicholas gave gifts secretly → He threw gold through a window → A bag fell into a stocking → He became Santa Claus']]],['ch',[['He has an idea.','He has a idea.','He has idea.','an + idea.'],['The sun is hot.','A sun is hot.','Sun is the hot.','the + vật duy nhất.'],['We love Christmas.','We love the Christmas.','We love a Christmas.','Ngày lễ: không mạo từ.']]]]});
+const X2=G8.ex({n:2,title:'Stingy Jack',
+ QA:[['Why did people call him Stingy Jack?','He never shared anything.'],['Who came to Jack\'s village?','A bad spirit.'],['What did the spirit turn into?','A silver coin.'],['What was in Jack\'s pocket?','A small silver cross.'],['What did Jack carve on the tree?','A cross.'],['What did the spirit throw to Jack?','A burning coal.'],['What did Jack make?','A turnip lantern.'],['What do people use today?','Pumpkins.']],
+ b:{type:'why',items:[['Why did the spirit turn into a coin?','It wanted to show its power.','It was hungry.','It liked money.','Cảnh 4.'],['Why couldn\'t the spirit escape from the pocket?','There was a cross in it.','The pocket was closed.','Jack held it.','Cảnh 5.'],['Why did Jack have nowhere to go?','Nobody wanted him.','He lost his map.','The road was closed.','Cảnh 8.'],['Why did people put lanterns in windows?','To chase away bad spirits.','To cook food.','To read books.','Cảnh 11.']]},
+ gt:GT,gi:GI,h1:'Questions · Why? · Articles · Review',
+ g:[['Jack was ______ clever man.','a','an','the','a + clever.'],['He had ______ idea.','an','a','the','an + idea.'],['They went to ______ inn.','an','a','the','an + inn.'],['______ spirit turned into a coin.','The','A','An','Đã nhắc → the.'],['Can you get me ______ apple?','an','a','the','an + apple.'],['He walked ______ earth forever.','the','a','an','the earth (duy nhất).']],
+ rt:'Review: Story 1 + Unit 4',ri:'Ôn truyện 1 và Unit 4.',rv:[['Nicholas became ______ bishop. (Story 1)','a','an','the','a + nghề.'],['We love ______ Halloween.','(không mạo từ)','the','a','Ngày lễ: không mạo từ.'],['______ did Jack carve? – A cross. (Unit 4)','What','Who','Where','Hỏi vật → What.'],['______ the spirit keep its promise? – Yes.','Did','Does','Was','Quá khứ → Did.']],
+ bonus:[['sent',['Jack had an idea.','The spirit turned into a coin.','Jack carved a cross on the tree.']],['ch',[['I saw an owl.','I saw a owl.','I saw owl.','an + owl.'],['The moon is bright.','A moon is bright.','Moon is bright the.','the moon.'],['She is a teacher.','She is teacher.','She is an teacher.','a + nghề.']]]]});
+const X3=G8.ex({n:3,title:'The Princess and the Pea',
+ QA:[['What kind of wife did the prince want?','A real princess.'],['Where did the prince travel?','All over the world.'],['How did the prince feel at home?','Very sad.'],['What was the weather like?','There was a terrible storm.'],['What did the Queen put on the bed?','A tiny green pea.'],['How many mattresses were there?','Twenty.'],['Did the princess sleep well?','No, very badly.'],['Where did the pea go?','To a museum.']],
+ b:{type:'tf',items:[['The prince wanted to marry any girl.',0,'Sai. A real princess.'],['The girl arrived on a sunny day.',0,'Sai. There was a storm.'],['The Queen put a pea under the mattresses.',1,'Đúng.'],['The princess slept very well.',0,'Sai. She slept badly.'],['The pea is in a museum.',1,'Đúng.']]},
+ gt:GT,gi:GI,h1:'Questions · True/False · Articles · Review',
+ g:[['There was ______ prince.','a','an','the','Lần đầu → a.'],['He rode ______ white horse.','a','an','the','a + white.'],['______ Queen had an idea.','The','A','An','the Queen (đã biết).'],['She put a tiny pea on ______ bed.','the','a','an','giường đã biết → the.'],['She needed ______ ladder.','a','an','the','Lần đầu → a.'],['It was put in ______ museum.','a','an','the','Lần đầu → a.']],
+ rt:'Review: Stories 1–2',ri:'Ôn truyện 1 và 2.',rv:[['Jack made ______ lantern. (Story 2)','a','an','the','a + lantern.'],['He threw ______ bag through an open window. (Story 1)','the','a','an','the bag (đã nhắc).'],['We love ______ Christmas.','(không mạo từ)','the','a','Ngày lễ.'],['It was ______ honest act.','an','a','the','h câm → an.']],
+ bonus:[['unsc',[['pea','hạt đậu'],['storm','cơn bão'],['prince','hoàng tử']]],['sent',['The Queen put a pea on the bed.','The princess slept badly.','The pea went to a museum.']]]});
+const g1=G8.gram({n:1,h:'a / an / the',gh:'a / an',gt:'nhắc lần đầu · nghề nghiệp',gl:['A boy lived in <mark class="g">a</mark> town called Myra.','He threw the bag through <mark class="g">an</mark> open window.','Nicholas became <mark class="g">a</mark> bishop.'],wh:'the',wt:'đã biết · duy nhất',wl:['<mark class="w">The</mark> father found <mark class="w">the</mark> gold.','He lives at <mark class="w">the</mark> North Pole.','He gave food to <mark class="w">the</mark> poor.'],
+ extra:`<table class="ft"><tr><th>a / an</th><th>the</th><th>Không mạo từ</th></tr><tr><td>a bag · an idea · an honest man · a university</td><td>the sun · the North Pole · the third bag · the poor</td><td>Christmas · Tet · gold (nói chung) · children (nói chung)</td></tr></table>`,
+ rule:'<b>an</b> theo <b>âm</b>, không theo chữ: <span class="good">✓ an hour · a university</span> <span class="bad">✗ a hour · an university</span>',
+ recap:'“Nicholas threw <b>the</b> bag of gold through <b>an</b> open window.”',recall:'Unit 4: <b>Who</b> are you? · Unit 3: <b>and / but / or / so</b>.'});
+const g2=G8.gram({n:2,h:'First mention → second mention',gh:'Lần đầu',gt:'a / an',gl:['<mark class="g">A</mark> bad spirit came to the village.','Jack had <mark class="g">an</mark> idea.'],wh:'Lần sau',wt:'the',wl:['<mark class="w">The</mark> spirit turned into a coin.','Jack picked up <mark class="w">the</mark> coin.'],
+ rule:'Lần đầu <b>a / an</b>, lần sau <b>the</b>. <span class="bad">✗ He had a coin. A coin was silver.</span> <span class="good">✓ He had a coin. The coin was silver.</span>',
+ recap:'“Jack carved <b>a</b> cross on <b>the</b> trunk of <b>the</b> tree.”',recall:'Story 1: <b>the</b> North Pole · <b>an</b> open window.'});
+const g3=G8.gram({n:3,h:'Articles in a whole story',gh:'Kể chuyện bắt đầu',gt:'Once upon a time, there was a …',gl:['Once upon <mark class="g">a</mark> time, there was <mark class="g">a</mark> prince.','She needed <mark class="g">a</mark> ladder.'],wh:'Sau đó',wt:'the …',wl:['<mark class="w">The</mark> prince travelled all over <mark class="w">the</mark> world.','<mark class="w">The</mark> Queen smiled.'],
+ rule:'<b>the + so sánh nhất</b>: the biggest palaces · the smallest kingdoms.',
+ recap:'“He visited <b>the biggest</b> palaces and <b>the smallest</b> kingdoms.”',recall:'Story 2: <b>an</b> idea → <b>the</b> idea.'});
+const READ={title:'Tet Customs in Viet Nam',
+ paras:[`Tet, the Lunar New Year, is the most important festival in Viet Nam. Before Tet, families clean and ${S('decorate')} their houses. In the north, people buy ${S('peach blossoms')}; in the south, they prefer yellow apricot blossoms. Many families also buy a ${S('kumquat tree')} with small orange fruit.`,
+ `In the past, many families put up a tall ${S('bamboo pole')}, called cây nêu, in front of the house. People believed it could ${S('chase away')} ${S('bad spirits')}. On New Year's Eve, families make ${S('food offerings')} to their ancestors and ${S('pray')} for a happy new year.`,
+ `On the first days of Tet, children wear new clothes. They wish their grandparents good health and ${S('longevity')}, and the adults give them lucky money in red envelopes. The first visitor of the year is very important. Families hope that a kind and lucky person will visit first.`,
+ `Tet is also a time for ${S('festivals')}. ${S('Festival-goers')} watch lion dances, ${S('martial arts')} and folk games. Everywhere, people ${S('admire')} the ${S('blooming flowers')} and enjoy special food such as bánh chưng.`],
+ gloss:'<b>Lunar New Year</b> Tết Âm lịch · <b>ancestor</b> tổ tiên · <b>envelope</b> phong bao · <b>lion dance</b> múa lân',
+ fact:'Peach blossoms are popular in the north; apricot blossoms in the south.',
+ art:roomB('#fde8d8','#c9a06a')+`<g transform="translate(110 205)"><rect x="-14" y="-24" width="28" height="24" fill="#c0392b"/><path d="M0 -24q-30 -50 -10 -110M0 -24q30 -50 10 -110" stroke="#6a4a2a" stroke-width="4" fill="none"/>${[[-20,-70],[18,-60],[-8,-100],[14,-110],[-26,-40]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8" fill="#f7a0c0"/>`).join('')}</g>`+G(250,246,.9,kidG('#c0392b'))+`<rect x="276" y="170" width="18" height="12" fill="#e63946"/>`,
+ tf:[['Tet is the most important festival in Viet Nam.',1,'Đúng.'],['People in the south prefer peach blossoms.',0,'Sai. They prefer apricot blossoms.'],['The bamboo pole was believed to chase away bad spirits.',1,'Đúng.'],['Children give lucky money to adults.',0,'Sai. Adults give children lucky money.'],['The first visitor of the year is important.',1,'Đúng.']],
+ q:[['What do families do before Tet?','Clean and decorate their houses.','Plant rice.','Close the doors.','Đoạn 1.'],['What do families make on New Year\'s Eve?','Food offerings.','Lanterns.','Kites.','Đoạn 2.'],['What do children wish their grandparents?','Good health and longevity.','A lot of homework.','A new car.','Đoạn 3.'],['What can festival-goers watch?','Lion dances.','Football matches.','Movies only.','Đoạn 4.']]};
+const coverArt=`<rect width="400" height="280" fill="#1f2a4a"/>${stars()}<rect y="215" width="400" height="65" fill="#3a4a3a"/>${G(90,262,.9,nick(true))}${goldBag(130,250)}${pumpkin(200,262,1.3)}${G(280,262,.8,prPea())}${mattStack(310,262,4).replace(/width="120"/g,'width="60"')}`;
+const PLUS=[];
+PLUS.push({"title": "other / another", "ins": "Chọn đáp án đúng.", "gram": {"h": "another · other · the other · each · every", "gh": "Một cái khác", "gt": "another + N số ít", "gl": ["Can I have <mark class=\"g\">another</mark> mattress?", "Jack made <mark class=\"g\">another</mark> lantern."], "wh": "Những cái khác", "wt": "other · the other · others", "wl": ["<mark class=\"w\">Other</mark> children got gifts too. (những… khác)", "one sock … <mark class=\"w\">the other</mark> sock (cái còn lại trong 2)", "Some like it; <mark class=\"w\">others</mark> don’t. (những người khác)"], "extra": "<table class=\"ft\"><tr><th>Từ</th><th>Dùng</th><th>Ví dụ</th></tr><tr><td>another</td><td>+ N số ít, một cái nữa</td><td>another cup</td></tr><tr><td>other</td><td>+ N số nhiều</td><td>other people</td></tr><tr><td>the other</td><td>cái / những cái còn lại</td><td>the other hand</td></tr><tr><td>others</td><td>= other + N, đứng một mình</td><td>Some… others…</td></tr><tr><td>each</td><td>từng cái (2 trở lên)</td><td>each child</td></tr><tr><td>every</td><td>mọi (3 trở lên)</td><td>every day</td></tr></table>", "rule": "<span class=\"bad\">✗ another books</span> <span class=\"good\">✓ another book / other books</span>", "recap": "The Queen put a pea under one mattress and then <b>another</b> and <b>another</b>.", "recall": "Unit 5: a / an / the"}, "items": [["Would you like ______ cup of tea?", "another", "other", "others", "another + N số ít."], ["Some people like coffee; ______ like tea.", "others", "other", "another", "Đứng một mình → others."], ["I have two sisters. One is a nurse; ______ is a teacher.", "the other", "another", "other", "Cái còn lại trong 2."], ["There are ______ ways to do it.", "other", "another", "the another", "other + N số nhiều."], ["______ student has a book.", "Every", "All", "Both", "every + N số ít."], ["The two boys helped ______ other.", "each", "every", "another", "each other."]]});
+var BOOK=G8.unit({plus:PLUS,unit:5,
+ cover:coverPage(coverArt,'Our Customs and Traditions','Classic Tales · Lớp 8 · Unit 5 · 3 stories + reading',[['1 Saint Nicholas','#c0392b'],['2 Stingy Jack','#ff8a1a'],['3 The Princess and the Pea','#5ac85a']]),
+ legend:`<span class="lg">a / an (lần đầu)</span><span class="lw">the (đã biết, duy nhất)</span>`,
+ wordsSpec:{unit:5,topic:'Our customs and traditions',keys:[['g','a / an','lần đầu · nghề · số ít','He threw the bag through <mark class="g">an</mark> open window.'],['w','the','đã biết · duy nhất','<mark class="w">The</mark> father found <mark class="w">the</mark> gold.']],
+  voc:[['gold','vàng','1'],['stocking','chiếc tất dài','1'],['chimney','ống khói','1'],['bishop','giám mục','1'],['shoe','chiếc giày','1'],['coin','đồng xu','2'],['turnip','củ cải','2'],['lantern','đèn lồng','2'],['pumpkin','quả bí ngô','2'],['pea','hạt đậu','3'],['mattress','nệm','3'],['prince','hoàng tử','3']],
+  again:'Unit 4: <b>Who / Where / Did …?</b> · Unit 3: <b>and / but / or / so</b>.',
+  sgk:[['tradition','truyền thống'],['custom','phong tục'],['ceremony','nghi lễ'],['decorate','trang trí'],['lantern','đèn lồng'],['bad spirit','tà ma'],['chase away','xua đuổi'],['peach blossom','hoa đào'],['kumquat tree','cây quất'],['bamboo pole','cây nêu'],['food offering','đồ cúng'],['longevity','sự trường thọ']],
+  prev:'Unit 4: costume, folk, ethnic group · Unit 3: peer pressure',
+  morals:[['Give with an open heart.','Cho đi bằng cả tấm lòng.'],['Don\'t be mean.','Đừng keo kiệt.'],['Little things matter.','Chuyện nhỏ cũng quan trọng.']]},
+ stories:[
+  {title:'The Legend of Saint Nicholas',T:ST1,A:A1,recall:'Unit 4: <b>Who</b> are you? · <b>Where</b> do you come from?',moral:'Give with an open heart.',gram:g1,ex:X1},
+  {title:'Stingy Jack',T:ST2,A:A2,recall:'Story 1: <b>a</b> town · <b>the</b> gold · <b>the</b> North Pole.',moral:'Don\'t be mean.',gram:g2,ex:X2},
+  {title:'The Princess and the Pea',T:ST3,A:A3,recall:'Story 2: Jack had <b>an</b> idea. <b>The</b> spirit turned into <b>a</b> coin.',moral:'Little things matter.',gram:g3,ex:X3}],
+ reading:READ,
+ chant:`<div class="ph"><span class="pn">Chant</span><h2>A, an, the!</h2></div>
+<div class="chant"><p class="g">A bag, a coin, a cat! <em>(vỗ tay)</em></p><p class="g">An apple, an idea, an hour! <em>(chỉ lên đầu)</em></p><p class="w">The sun, the moon, the sea! <em>(giơ tay)</em></p><p class="w">The bag is full of gold! <em>(ôm túi)</em></p></div>
+<div class="two"><div class="card"><h3>🎭 Ask and answer</h3><ol><li>A: What do you do at Tet?</li><li>B: I visit my grandparents and get lucky money.</li><li>A: Do you have a peach blossom tree?</li><li>B: Yes. The tree is in the living room.</li></ol></div>
+<div class="card"><h3>💬 Think and say</h3><ol><li>Nicholas threw a bag … The bag …</li><li>Jack made a lantern. The lantern …</li><li>Describe a custom in your family.</li><li>Use a / an / the in 3 sentences.</li></ol></div></div>`,
+ review:[['Where did Nicholas live?','In Myra.',1],['What did he give secretly?','Bags of gold.',1],['Where did one bag fall?','Into a stocking.',1],['What do we call him today?','Santa Claus.',1],['Who came for Jack?','A bad spirit.',2],['What did the spirit become?','A coin.',2],['What did Jack carve?','A cross on a tree.',2],['What is a jack-o\'-lantern today?','A pumpkin.',2],['Who knocked at the gate?','A wet girl.',3],['What did the Queen hide?','A pea.',3],['How many mattresses?','Twenty.',3],['How did she sleep?','Very badly.',3]],
+ order:[['St Nicholas','He shared his money → He threw gold into a house → A bag fell into a stocking → He became Santa Claus'],['Stingy Jack','The spirit became a coin → It climbed a tree → Jack got a coal → People carved lanterns'],['The Princess and the Pea','The prince travelled → A girl came in a storm → The Queen hid a pea → They married']],
+ sessions:[['Buổi 1','The Legend of Saint Nicholas (18 cảnh) → a / an / the → bài tập.'],['Buổi 2','Gọi nhớ truyện 1. Stingy Jack (12) → lần đầu / lần sau → bài tập.'],['Buổi 3','Gọi nhớ truyện 1–2. The Princess and the Pea (12) → mạo từ trong cả câu chuyện → bài tập.'],['Buổi 4','Bài đọc Tet Customs in Viet Nam + R1, R2. Chant và kể phong tục gia đình.'],['Buổi 5','Review cả unit.'],['90 phút','0–5 gọi nhớ · 5–45 đọc truyện · 45–80 bài tập · 80–90 ⭐.'],['Ôn giãn cách','Cuối buổi: kể 2 câu “a … The …”. Đầu buổi sau: 5 câu chọn mạo từ. Sau 1 tuần: viết đoạn 4 câu về Tet. Sau 3–4 tuần: Review.']],
+ rotNote:'Lớp 7 Unit 12 đã học a / an / the; lớp 8 thêm trường hợp đặc biệt (the poor, ngày lễ không mạo từ, an honest). Truyện Stingy Jack dùng “a bad spirit” (từ SGK) thay cho “the Devil” để nhẹ nhàng hơn.'});
+
+/* ---------- render + navigation ---------- */
+(function(){
+let {P,NM,CL}=BOOK;
+if(window.MODE==='student'){const k=NM.indexOf('Giáo viên');if(k>=0){P=P.slice(0,k);NM=NM.slice(0,k);CL=CL.slice(0,k)}}
+const book=document.getElementById('book'),dots=document.getElementById('dots'),pg=document.getElementById('pg');
+book.innerHTML=P.map((h,i)=>`<section class="sheet far ${CL[i]}" aria-label="${NM[i]}"><div class="paper">${h}</div></section>`).join('');
+dots.innerHTML=P.map((_,i)=>`<button data-go="${i}" title="${NM[i]}" aria-label="${NM[i]}"></button>`).join('');
+let cur=0;
+function show(n){
+  cur=Math.max(0,Math.min(P.length-1,n));
+  [...book.children].forEach((s,j)=>{s.className='sheet '+(CL[j]||'')+' '+(j<cur?'past':j===cur?'cur':j===cur+1?'next':'far');s.setAttribute('aria-hidden',j===cur?'false':'true')});
+  [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===cur));
+  pg.textContent=(cur+1)+' / '+P.length+' · '+NM[cur];
+}
+window.show=show;show(0);
+document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('prev').onclick=()=>show(cur-1);
+dots.onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.go)};
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+let sx=0,sy=0,sOk=false;
+book.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;sOk=!e.target.closest('input,textarea,.ml,.tile')},{passive:true});
+
+document.getElementById('fs').onclick=()=>{try{const d=document,e=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement){const r=(d.exitFullscreen||d.webkitExitFullscreen).call(d);r&&r.catch&&r.catch(()=>{})}else{const r=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);r&&r.catch&&r.catch(()=>{})}}catch(_){}};
+})();
+/* ---------- exercise logic ---------- */
+function score(el){const ex=el.closest('.ex');if(!ex)return;const all=ex.querySelectorAll('.q,.build').length,done=ex.querySelectorAll('.q.done,.build.done').length;ex.querySelector('.sc').textContent=done+' / '+all}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.opts button');
+  if(b){const q=b.closest('.q');if(q.classList.contains('done')||b.classList.contains('no'))return;const fb=q.querySelector('.fb');
+    if(+b.dataset.k===+q.dataset.a){q.classList.add('done');b.classList.add('ok');fb.className='fb good';fb.textContent='✔ '+q.dataset.why}
+    else{b.classList.add('no');fb.className='fb bad';fb.textContent='✘ Chưa đúng, thử lại nhé!'}
+    score(q);return}
+  const t=e.target.closest('.tile');
+  if(t){const bd=t.closest('.build');if(bd.classList.contains('done'))return;
+    const slots=bd.querySelector('.slots'),pool=bd.querySelector('.pool'),fb=bd.querySelector('.fb');
+    if(t.parentNode===pool)slots.appendChild(t);else pool.appendChild(t);
+    if(!pool.children.length){const got=[...slots.children].map(x=>x.textContent).join(bd.dataset.join);
+      if(got===bd.dataset.ans){bd.classList.add('done');fb.className='fb good';fb.textContent='✔ '+bd.dataset.ans}
+      else{fb.className='fb bad';fb.textContent='✘ Chưa đúng, bấm vào ô để bỏ ra rồi xếp lại.'}}
+    else{fb.textContent='';fb.className='fb'}
+    score(bd)}
+});
+(function(){
+ const NS='http://www.w3.org/2000/svg';
+ const P=(el,box,side)=>{const r=el.getBoundingClientRect();return [(side==='r'?r.right:r.left)-box.left,r.top+r.height/2-box.top]};
+ const mk=(ex,x1,y1,x2,y2,cls)=>{const l=document.createElementNS(NS,'line');l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);l.setAttribute('class',cls);ex.querySelector('.lines').appendChild(l);return l};
+ function check(ex,a,b){
+  if(a.dataset.w===b.dataset.w){
+   const box=ex.querySelector('.mt').getBoundingClientRect();const [x1,y1]=P(a,box,'r'),[x2,y2]=P(b,box,'l');
+   mk(ex,x1,y1,x2,y2,'ln ok');a.classList.remove('sel');a.classList.add('ok');b.classList.add('ok');
+   const tot=ex.querySelectorAll('.mr').length,n=ex.querySelectorAll('.mr.ok').length;
+   ex.querySelector('.sc').textContent=n+' / '+tot;const fb=ex.querySelector('.fb');fb.className='fb good';fb.textContent=n===tot?'✔ Giỏi lắm! Nối đúng hết.':'';
+  }else{b.classList.add('no');a.classList.add('no');setTimeout(()=>{b.classList.remove('no');a.classList.remove('no')},450)}
+ }
+ let drag=null;
+ document.addEventListener('pointerdown',e=>{const a=e.target.closest('.ml');if(!a||a.classList.contains('ok'))return;const ex=a.closest('.mex');
+  ex.querySelectorAll('.ml.sel').forEach(x=>x.classList.remove('sel'));a.classList.add('sel');
+  const box=ex.querySelector('.mt').getBoundingClientRect();const [x1,y1]=P(a,box,'r');drag={ex,a,l:mk(ex,x1,y1,x1,y1,'ln tmp'),box,moved:false}});
+ document.addEventListener('pointermove',e=>{if(!drag)return;drag.moved=true;drag.l.setAttribute('x2',e.clientX-drag.box.left);drag.l.setAttribute('y2',e.clientY-drag.box.top)});
+ const end=(e,cancel)=>{if(!drag)return;const d=drag;drag=null;d.l.remove();if(cancel||!d.moved)return;
+  const t=document.elementFromPoint(e.clientX,e.clientY),b=t&&t.closest('.mr');if(b&&d.ex.contains(b)&&!b.classList.contains('ok'))check(d.ex,d.a,b)};
+ document.addEventListener('pointerup',e=>end(e,false));document.addEventListener('pointercancel',e=>end(e,true));
+ document.addEventListener('click',e=>{const b=e.target.closest('.mr');if(!b||b.classList.contains('ok'))return;const ex=b.closest('.mex'),a=ex&&ex.querySelector('.ml.sel');if(a)check(ex,a,b)});
+})();
+
+(()=>{if(window.__imm)return;window.__imm=1;
+const SEL='button,a,input,textarea,select,label,canvas,svg a,.ml,.mr,.tile,.build,.q,.ex,.mex,.opts,.card,.chip,.clr,.gb,.line,.match,.slot,.tb,.w,.yrow,.read,.reset,.pc,#sheet,#nav,nav';
+const st=document.createElement('style');st.textContent='body.imm #nav,body.imm nav.bar,body.imm #fs,body.imm #note{display:none!important}body.imm .paper{padding-bottom:16px!important}#immTip{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:300;background:#000b;color:#fff;font:600 14px system-ui,sans-serif;padding:8px 14px;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .3s}#immTip.on{opacity:1}';document.head.appendChild(st);
+const tip=document.createElement('div');tip.id='immTip';document.body.appendChild(tip);let tt;
+document.addEventListener('click',e=>{if(e.target.closest(SEL))return;const s=window.getSelection&&String(getSelection());if(s)return;
+const on=document.body.classList.toggle('imm');tip.textContent='Chạm 1 lần để hiện lại nút';tip.classList.toggle('on',on);clearTimeout(tt);tt=setTimeout(()=>tip.classList.remove('on'),1600);
+try{const d=document,de=d.documentElement,fe=d.fullscreenElement||d.webkitFullscreenElement;let r;if(on&&!fe){const f=de.requestFullscreen||de.webkitRequestFullscreen;r=f&&f.call(de)}else if(!on&&fe){const x=d.exitFullscreen||d.webkitExitFullscreen;r=x&&x.call(d)}r&&r.catch&&r.catch(()=>{})}catch(_){}});})();
+(()=>{const W=document.createTreeWalker(document.body,4);let n;while(n=W.nextNode()){const v=n.nodeValue;if(v.indexOf('Vuốt')<0)continue;n.nodeValue=v.replace('Vuốt sang trái hoặc bấm ▶ để lật trang','Bấm ▶ để lật trang · chạm 1 lần để ẩn nút').replace('Vuốt sang trái để lật trang.','Bấm › để lật trang, chạm 1 lần để ẩn nút.')}})();
+</script><a id="homeBtn" href="../index.html" aria-label="Mục lục">☰</a><style>#homeBtn{position:fixed;top:calc(8px + env(safe-area-inset-top));left:8px;z-index:250;width:40px;height:40px;border-radius:12px;background:#12163fcc;color:#fff;font:20px/40px system-ui;text-align:center;text-decoration:none}body.imm #homeBtn{display:none}</style></body></html>

@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lớp 9 · Unit 1 – Local Community (Pollyanna · The Last Leaf · Grace Darling)</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap"><style>:root{--ink:#2a2140;--paper:#fff8e8;--gold:#e9a820;--indigo:#232a63;--teal:#1f8a8a;--rose:#c75b8a;--hl:#ffe27a;--g:#ffd1e3;--w:#c8efe3}
+html,body{margin:0;height:100%;background:#12163f;overflow:hidden;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:'Baloo 2','Nunito',system-ui,sans-serif;margin:0;line-height:1.15}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#book{position:fixed;inset:0;perspective:2800px;background:#12163f}
+.sheet{position:absolute;inset:0;transform-origin:left center;backface-visibility:hidden;will-change:transform}
+.sheet.cur{transform:none;opacity:1;z-index:10;transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity 0s;box-shadow:0 0 40px #0008}
+.sheet.next{transform:none;opacity:1;z-index:5;pointer-events:none}
+.sheet.past{transform:rotateY(-112deg);opacity:0;z-index:30;pointer-events:none;transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .25s ease .65s;box-shadow:14px 0 50px #000a}
+.sheet.far{opacity:0;visibility:hidden;z-index:1;pointer-events:none}
+.paper{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:16px 20px calc(78px + env(safe-area-inset-bottom));background:var(--paper);background-image:linear-gradient(90deg,#0002 0,#0000 14px)}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:100;display:flex;align-items:center;gap:10px;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#12163fe6;backdrop-filter:blur(6px)}
+#nav button{background:#ffffff1f;color:#fff;border:0;border-radius:12px;min-width:48px;height:42px;font-size:20px}
+#nav button:active{background:#ffffff40}
+#dots{display:flex;gap:5px;align-items:center;flex-wrap:wrap;max-width:60vw;justify-content:center}
+#dots button{min-width:0;width:11px;height:11px;border-radius:50%;padding:0;background:#ffffff44}
+#dots button.on{background:var(--gold);transform:scale(1.35)}
+#pg{color:#fff;font-weight:800;font-size:14px;min-width:120px;text-align:center}
+@media (max-width:640px){#dots{display:none}}
+.ph{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ph h2{font-size:clamp(24px,3.4vw,38px);color:var(--indigo)}
+.ph .pn{font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--rose)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-weight:800;font-size:14px;margin:0 0 12px}
+.legend span{padding:3px 10px;border-radius:99px}
+.lg{background:var(--g)}.lw{background:var(--w)}
+.cover{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;margin:-16px -20px;padding:20px 20px 80px;background:radial-gradient(ellipse at 50% 30%,#3b4399,#171b4a 70%)}
+.cover svg{width:min(72vw,520px)}
+.cover h1{font-size:clamp(34px,6vw,64px);color:#ffd24a;text-shadow:0 3px 0 #0006}
+.cover .sub{font-size:clamp(16px,2.2vw,24px);margin-top:6px;opacity:.92}
+.cover .hint{margin-top:18px;font-size:15px;opacity:.75}
+.cover .tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.cover .tags b{padding:5px 14px;border-radius:99px;font-size:15px}
+.keys{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-bottom:16px}
+.key{border-radius:20px;padding:16px 18px;box-shadow:0 3px 12px #0002}
+.key.g{background:var(--g)}.key.w{background:var(--w)}
+.key .big{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:clamp(24px,3.6vw,40px);font-weight:800}
+.key .use{font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+.key .eg{font-size:clamp(16px,2vw,21px);margin-top:6px}
+.words{display:grid;gap:10px;grid-template-columns:repeat(6,1fr)}
+.word{background:#fff;border-radius:16px;padding:8px 6px 10px;text-align:center;box-shadow:0 2px 8px #0002}
+.word svg{width:64px;height:64px}
+.word b{display:block;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:clamp(16px,2vw,22px)}
+.word span{font-size:clamp(13px,1.5vw,16px);opacity:.8}
+.recall{margin-top:16px;background:#fff3c4;border:2px dashed var(--gold);border-radius:16px;padding:10px 14px;font-size:clamp(15px,1.8vw,19px)}
+@media (max-width:760px){.keys{grid-template-columns:1fr}.words{grid-template-columns:repeat(3,1fr)}}
+.story{display:grid;gap:14px;grid-template-columns:1fr}
+.scene{background:#fff;border-radius:18px;box-shadow:0 3px 14px #0002;overflow:hidden;display:flex;flex-direction:column}
+.scene svg{width:100%;display:block;background:#bfe6f5}
+.scene .tx{padding:6px 14px 12px}
+.scene p{margin:5px 0;font-size:clamp(15px,1.78vw,20px);line-height:1.42}
+.scene mark{padding:1px 4px;border-radius:6px;font-weight:800}
+mark.g{background:var(--g)}mark.w{background:var(--w)}
+mark.sg{background:transparent!important;color:#0b57b8;font-weight:800;border-bottom:3px solid #2f8cf0;border-radius:0;padding:0 1px}
+.scene .qq{font-size:clamp(14px,1.6vw,17px);background:#eef0ff;border-radius:12px;padding:6px 10px;font-weight:700;color:var(--indigo)}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--indigo);color:#fff;font-weight:800;font-size:15px;margin-right:6px}
+@media (orientation:landscape) and (min-width:820px){.story{grid-template-columns:repeat(3,1fr)}}
+@media (orientation:portrait) and (min-width:600px){.scene{flex-direction:row}.scene svg{width:46%;flex:none;height:auto}.scene .tx{flex:1;align-self:center}}
+.chant{background:linear-gradient(135deg,#fff,#fff3d6);border-radius:22px;padding:18px 22px;box-shadow:0 3px 14px #0002}
+.chant p{margin:8px 0;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:600;font-size:clamp(20px,3vw,32px)}
+.chant em{font-family:'Nunito',system-ui,sans-serif;font-style:normal;font-size:14px;opacity:.65;font-weight:700;margin-left:8px}
+.chant .g{color:var(--rose)}.chant .w{color:var(--teal)}
+.two{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-top:16px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 3px 12px #0002}
+.card ol{margin:6px 0 0;padding-left:24px;font-size:clamp(16px,1.9vw,20px);line-height:1.6}
+.gr{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media (max-width:760px){.gr{grid-template-columns:1fr}}
+.gc{border-radius:20px;padding:14px 18px;box-shadow:0 3px 12px #0002}
+.gc.g{background:var(--g)}.gc.w{background:var(--w)}
+.gc h3{font-size:clamp(22px,3vw,32px)}
+.gc .tg{font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.gc ul{margin:8px 0 0;padding-left:20px;font-size:clamp(15px,1.8vw,19px);line-height:1.55}
+.gc li{margin-bottom:6px}
+.rule{margin:14px 0;background:var(--indigo);color:#fff;border-radius:16px;padding:12px 18px;font-size:clamp(16px,2vw,21px);font-weight:700}
+.rule b{color:#ffd24a}
+table.ft{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px #0002;font-size:clamp(15px,1.8vw,19px)}
+table.ft th,table.ft td{padding:8px 12px;border-bottom:1px solid #eadfc3;text-align:left}
+table.ft th{background:#efe6cc}
+.bad{color:#b3261e}.good{color:#1c7a3d}
+.ex{background:#fff;border-radius:20px;padding:14px 18px 18px;margin-bottom:16px;box-shadow:0 3px 12px #0002}
+.ex h3{font-size:clamp(20px,2.6vw,28px);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 4px;border-radius:10px;background:var(--indigo);color:#fff;font-size:20px}
+.sc{margin-left:auto;font-family:'Nunito',system-ui,sans-serif;font-size:15px;font-weight:800;background:#eef0ff;border-radius:99px;padding:2px 12px;color:var(--indigo)}
+.ins{margin:4px 0 10px;opacity:.8;font-size:15px}
+.q{padding:10px 0;border-top:1px dashed #d8cdb0;font-size:clamp(16px,1.9vw,20px)}
+.q p{margin:0 0 8px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{border:2px solid #d9cfe9;background:#faf7ff;border-radius:12px;padding:8px 14px;color:var(--ink);font-weight:700;min-height:44px}
+.opts button.ok{background:#c8efd2;border-color:#2e9a54}
+.opts button.no{background:#ffd9d6;border-color:#d1493f;opacity:.6}
+.fb{min-height:20px;font-size:15px;font-weight:700;margin-top:6px}
+.fb.good{color:#1c7a3d}.fb.bad{color:#b3261e}
+.build{padding:10px 0;border-top:1px dashed #d8cdb0;display:grid;grid-template-columns:190px 1fr;column-gap:14px;align-items:center}
+.bh{grid-row:1/3}.build .slots,.build .pool,.build .fb{grid-column:2}
+@media (max-width:640px){.build{grid-template-columns:1fr}.bh{grid-row:auto}.build .slots,.build .pool,.build .fb{grid-column:1}}
+.bh{display:flex;align-items:center;gap:10px;font-weight:700}
+.bh svg{width:44px;height:44px}
+.slots,.pool{display:flex;gap:6px;flex-wrap:wrap;min-height:48px;align-items:center}
+.slots{border-bottom:3px solid var(--gold);margin-bottom:8px;padding-bottom:4px}
+.tile{border:0;background:var(--indigo);color:#fff;border-radius:10px;padding:8px 13px;font-weight:800;font-size:clamp(16px,2vw,21px);min-height:44px;min-width:40px;box-shadow:0 3px 0 #0005}
+.slots .tile{background:var(--teal)}
+.build.done .slots .tile{background:#2e9a54}
+.tc h3{margin:18px 0 6px;color:var(--indigo)}
+.tc{font-size:clamp(15px,1.8vw,19px);line-height:1.55}
+.tc table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #0002;margin:6px 0}
+.tc td,.tc th{padding:6px 10px;border-bottom:1px solid #eadfc3;text-align:left;vertical-align:top}
+.tc th{background:#efe6cc;white-space:nowrap}
+.vi{font-size:clamp(13px,1.5vw,16px);color:#6b6480;font-style:italic;margin:2px 0 8px;line-height:1.4}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:70px;position:relative}.mcol{display:grid;gap:7px;align-content:start}
+.mt button{border:2px solid #d9cfe9;background:#faf7ff;border-radius:12px;padding:8px 12px;color:var(--ink);font-weight:700;font-size:clamp(13px,1.55vw,17px);min-height:44px;text-align:left}
+.mt button.sel{border-color:#7a4fd0;background:#ece3ff}.mt button.ok{background:#c8efd2;border-color:#2e9a54}.mt button.no{background:#ffd9d6;border-color:#d1493f}
+.mt b{opacity:.6;margin-right:4px}
+.mt .lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.ln{stroke-width:5;stroke-linecap:round;fill:none}.ln.ok{stroke:#2e9a54;opacity:.85;stroke-dasharray:600;animation:dr .35s ease-out}.ln.tmp{stroke:#7a4fd0;opacity:.8}
+@keyframes dr{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+.mt .ml{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.mt .ml.s1{border-left:7px solid #1f8a8a}.mt .ml.s2{border-left:7px solid #c75b8a}.mt .ml.s3{border-left:7px solid #e9a820}
+.mt .ml.ok,.mt .mr.ok{background:#c8efd2;border-color:#2e9a54}
+.choose .opts{flex-direction:column;align-items:stretch}.choose .opts button{text-align:left}
+.recap{border:2px dashed #b9a7e0;background:#faf7ff;border-radius:14px;padding:8px 14px;margin:8px 0;font-size:clamp(14px,1.7vw,18px)}.recap b{color:#6a3fb5}
+.stg{display:block;font-size:11px;opacity:.7;font-style:normal;margin-top:2px}
+.bonus{border:2px solid #e9a820}.bonus .tag{background:#e9a820;color:#3a2b00}
+.moral{margin:10px 4px 2px;padding:10px 16px;border-radius:16px;background:#fff3c4;border:2px dashed #e0a800;font-weight:800;font-size:1.12em;text-align:center;color:#6b4a00;break-inside:avoid}
+.saying{margin:10px 4px 0;padding:10px 14px;border-radius:14px;background:#eaf6ff;border:2px solid #bfe0f7;font-size:.95em;line-height:1.6}.saying b{color:#1f6aa5}
+.sgk{margin:10px 4px 0;padding:10px 14px;border-radius:14px;background:#eef5ff;border:2px solid #bcd6fa;font-size:.95em;line-height:1.7}.sgk>b{color:#0b57b8}
+.read{background:#fff;border-radius:20px;padding:16px 22px;box-shadow:0 3px 12px #0002;margin-bottom:16px;display:grid;grid-template-columns:1fr 34%;gap:18px;align-items:start}
+.read p{font-size:clamp(16px,1.9vw,20px);line-height:1.65;margin:0 0 10px;text-indent:1.4em}
+.read svg{width:100%;border-radius:14px;background:#bfe6f5}
+.read .fact{background:#f2f7ff;border-radius:12px;padding:8px 12px;font-size:clamp(14px,1.6vw,17px);margin-top:10px}
+@media (max-width:760px){.read{grid-template-columns:1fr}}
+.gl{font-size:clamp(14px,1.6vw,17px);color:#4a4466;margin-top:6px}.gl b{color:#0b57b8}
+</style><style>@media print{
+ @page{size:A4;margin:10mm}
+ html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #nav{display:none!important}
+ #book{position:static!important;perspective:none!important;background:none!important}
+ .sheet{position:relative!important;inset:auto!important;opacity:1!important;visibility:visible!important;transform:none!important;box-shadow:none!important;transition:none!important;page-break-after:always;break-after:page;will-change:auto!important;backface-visibility:visible!important}
+ .sheet:last-child{page-break-after:auto!important}
+ .paper{height:auto!important;overflow:visible!important;padding:0!important;background:#fff!important}
+ .cover{margin:0!important;min-height:250mm;background:#fff8e8!important;color:#232a63!important;padding:10mm!important}
+ .cover svg{background:#232a63;border-radius:24px;padding:8px}
+ .cover h1{color:#c75b8a!important;text-shadow:none!important}
+ .scene,.ex,.card,.key,.gc,.word,.read{box-shadow:none!important;border:1.5px solid #cfc3a3}
+ .scene{break-inside:avoid}.q,.build{break-inside:avoid}
+ .opts button::before{content:"○ "}
+ .opts button{background:#fff!important;border:1.5px solid #888!important}
+ .tile{background:#fff!important;color:#222!important;border:1.5px solid #555!important;box-shadow:none!important}
+ .slots{min-height:42px!important;border-bottom:1.5px solid #555!important}
+ .sc{display:none!important}.fb{display:none!important}
+ .ph h2{font-size:28px}.ph{break-after:avoid;page-break-after:avoid}
+ .story{gap:5mm!important}
+ .scene{flex-direction:row!important}.scene svg{width:46%!important;flex:none}.scene .tx{flex:1;align-self:center}
+ .scene p{font-size:17px!important}.scene .qq{font-size:14px!important}
+ .story{grid-template-columns:1fr!important}
+ .ex{break-inside:avoid!important;margin-bottom:5mm;padding:8px 14px!important}
+ .words{gap:10px}.word svg{width:70px;height:70px}.word b{font-size:20px}.word span{font-size:14px}
+ .q{display:flex!important;flex-wrap:wrap;align-items:center;gap:2px 14px;padding:3px 0!important}
+ .q>p{flex:1 1 50%;margin:2px 0!important}.opts{flex:0 1 auto}
+ .opts button{min-height:28px!important;padding:2px 10px!important;font-size:15px}
+ .choose .q{display:block!important}.choose .opts{flex-direction:column;align-items:flex-start}
+ .mt .lines{display:none}.mt{gap:36px}.mt button{font-size:14px!important;min-height:28px!important;padding:2px 8px!important;background:#fff!important;border:1.5px solid #888!important}.mcol{gap:3px!important}
+ .mt .ml::after{content:"  ○";float:right}.mt .mr::before{content:"○  "}
+ .build{padding:2px 0!important}.slots{min-height:26px!important}.bh svg{width:34px!important;height:34px!important}
+ .bonus{break-inside:avoid}
+ .read{grid-template-columns:1fr 30%!important;box-shadow:none!important}.read p{font-size:16px!important}
+ .zx .paper{zoom:.78}.zs .paper{zoom:.9}
+}
+</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Classic Tales"><link rel="apple-touch-icon" href="../icon.png"></head><body>
+<div id="book"></div><nav id="nav"><button id="prev" aria-label="Trang trước">◀</button><div id="dots"></div><span id="pg"></span><button id="next" aria-label="Trang sau">▶</button><button id="fs" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></nav>
+<script>window.MODE="all";
+/* ===== Classic Tales lớp 8 – shared library (same engine as lớp 6–7) ===== */
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const G=(x,y,s,i,f)=>`<g transform="translate(${x} ${y}) scale(${f?-s:s} ${s})">${i}</g>`;
+const SH=`<ellipse rx="24" ry="5" fill="#0003"/>`;
+const spark=(x,y,r=7,c='#ffd24a')=>`<path d="M${x} ${y-r}L${x+r*.3} ${y-r*.3}L${x+r} ${y}L${x+r*.3} ${y+r*.3}L${x} ${y+r}L${x-r*.3} ${y+r*.3}L${x-r} ${y}L${x-r*.3} ${y-r*.3}Z" fill="${c}"/>`;
+const svg=(w,h,i)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${i}</svg>`;
+/* caption on picture (white box so it is readable on any background) */
+const cap=(t,c='#2a2140')=>{const f=t.length>34?13:t.length>26?15:17,w=Math.min(380,t.length*f*.52+24);return `<rect x="10" y="10" width="${w}" height="${f+14}" rx="9" fill="#fffffff0"/><text x="22" y="${f+17}" font-family="Nunito,sans-serif" font-size="${f}" font-weight="800" fill="${c}">${esc(t)}</text>`};
+const say=(x,y,t,c='#2a2140')=>{const w=t.length*7.4+20;return `<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-16" width="${w}" height="26" rx="13" fill="#fff" stroke="${c}" stroke-width="2"/><text y="3" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" font-weight="800" fill="${c}">${esc(t)}</text></g>`};
+/* ---------- people (origin = feet) ---------- */
+const SKIN='#e3a273';
+const man=(c,hat='',hair='#4a3a2a',skin=SKIN,legs='#4a3a2a')=>`${SH}<rect x="-13" y="-42" width="11" height="40" rx="5" fill="${legs}"/><rect x="2" y="-42" width="11" height="40" rx="5" fill="${legs}"/><rect x="-15" y="-5" width="14" height="7" rx="3.5" fill="#2b1f14"/><rect x="1" y="-5" width="14" height="7" rx="3.5" fill="#2b1f14"/><rect x="-18" y="-80" width="36" height="42" rx="12" fill="${c}"/><rect x="-29" y="-76" width="11" height="32" rx="5.5" fill="${skin}"/><rect x="18" y="-76" width="11" height="32" rx="5.5" fill="${skin}"/><circle cy="-94" r="17" fill="${skin}"/><path d="M-17 -96a17 17 0 0 1 34 0q-17 -9 -34 0z" fill="${hair}"/><circle cx="-6" cy="-95" r="2" fill="#2b1b17"/><circle cx="6" cy="-95" r="2" fill="#2b1b17"/><path d="M-6 -88q6 5 12 0" stroke="#7a3b1e" stroke-width="2" fill="none" stroke-linecap="round"/>${hat}`;
+const woman=(c,h,skin=SKIN)=>`${SH}<path d="M-22 -2L-15 -74h30L22 -2z" fill="${c}"/><path d="M-12 -2L-8 -52h16l4 50z" fill="#fff" opacity=".35"/><rect x="-27" y="-72" width="10" height="30" rx="5" fill="${skin}"/><rect x="17" y="-72" width="10" height="30" rx="5" fill="${skin}"/><circle cy="-90" r="16" fill="${skin}"/><path d="M-19 -90a19 19 0 0 1 38 0v8q-19 -14 -38 0z" fill="${h}"/><rect x="-20" y="-92" width="8" height="28" rx="4" fill="${h}"/><rect x="12" y="-92" width="8" height="28" rx="4" fill="${h}"/><circle cx="-5" cy="-88" r="2" fill="#2b1b17"/><circle cx="5" cy="-88" r="2" fill="#2b1b17"/><path d="M-6 -81q6 6 12 0" stroke="#7a3b1e" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+const beard=(c='#e4e4ea',l=26)=>`<path d="M-13 -88q13 ${l} 26 0q-13 7 -26 0z" fill="${c}"/>`;
+const kidB=(c,hair='#4a3a2a',hat='')=>`<g transform="scale(.74)">${man(c,hat,hair)}</g>`;
+const kidG=(c,hair='#6b3a1e')=>`<g transform="scale(.74)">${woman(c,hair)}</g>`;
+const crownStr='<path d="M-14 -106l4 -14l6 8l4 -10l4 10l6 -8l4 14z" fill="#ffd24a"/>';
+const tiara='<path d="M-10 -104l2 -12l6 7l2 -9l2 9l6 -7l2 12z" fill="#ffd24a"/>';
+const oldMan=(c='#7a6a5a',hat='')=>man(c,hat,'#dddddd')+beard();
+const oldWoman=(c='#8a5aa0')=>woman(c,'#e4e4ea');
+const king=(c='#7a2a8a')=>man(c,crownStr,'#cfcfcf')+beard('#cfcfcf',18);
+const emperor=(c='#b8322a')=>man(c,crownStr,'#2a2a2a');
+const queen=(c='#7a2a8a')=>woman(c,'#2a2a2a')+tiara;
+const prince=(c='#2a5db0')=>man(c,'<path d="M-12 -108l3 -11l5 7l4 -9l4 9l5 -7l3 11z" fill="#ffd24a"/>','#f0c24a');
+const princess=(c='#f2c14a',h='#e8a23a')=>woman(c,h)+tiara;
+const guard=(c='#c0392b')=>man(c,'<path d="M-18 -106h36l-4 -12h-28z" fill="#2a2a2a"/>','#2a2a2a');
+const capHat=(c)=>`<path d="M-18 -104h36l-4 -14h-28z" fill="${c}"/>`;
+const wizHat=(c)=>`<path d="M-16 -104l16 -40l16 40z" fill="${c}"/>`;
+const greek=(c='#f4f0e6',band='#c9a02a')=>man(c,`<rect x="-17" y="-106" width="34" height="5" rx="2.5" fill="${band}"/>`,'#3a2a1a','#d99a6a','#d99a6a');
+/* ---------- animals ---------- */
+const fox=()=>`${SH}<ellipse cx="-2" cy="-32" rx="34" ry="18" fill="#e8742a"/><rect x="-28" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="-8" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="14" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="26" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><path d="M-34 -38q-30 -10 -34 -34q20 4 36 24z" fill="#e8742a"/><path d="M-66 -70q8 6 6 14l-8 -6z" fill="#fff"/><circle cx="34" cy="-50" r="17" fill="#e8742a"/><path d="M22 -62l-2 -20l14 10zM40 -64l6 -18l8 16z" fill="#b8541a"/><path d="M42 -48l24 6q4 8 -4 10l-20 -2z" fill="#fff3e0"/><circle cx="68" cy="-42" r="3" fill="#222"/><circle cx="38" cy="-54" r="4" fill="#fff"/><circle cx="39" cy="-54" r="2" fill="#222"/>`;
+const cat=(c='#d98a3a')=>`${SH}<ellipse cx="0" cy="-30" rx="32" ry="28" fill="${c}"/><path d="M28 -14q34 -6 30 -40" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="-6" cy="-72" r="22" fill="${c}"/><path d="M-26 -84l2 -24l15 13zM14 -84l-2 -24l-15 13z" fill="${c}"/><circle cx="-14" cy="-74" r="3" fill="#222"/><circle cx="2" cy="-74" r="3" fill="#222"/><path d="M-10 -66q4 4 8 0" stroke="#7a3b1e" stroke-width="2" fill="none"/>`;
+const dog=(c='#8a5a2b')=>`${SH}<ellipse cx="0" cy="-34" rx="40" ry="22" fill="${c}"/><rect x="-30" y="-26" width="9" height="26" rx="4" fill="#6b4226"/><rect x="18" y="-26" width="9" height="26" rx="4" fill="#6b4226"/><path d="M-38 -44q-18 -10 -22 -28l14 4z" fill="${c}"/><circle cx="40" cy="-52" r="17" fill="${c}"/><ellipse cx="30" cy="-62" rx="7" ry="13" fill="#6b4226"/><path d="M48 -48l18 4q3 8 -4 9l-14 -2z" fill="#f2d9b0"/><circle cx="66" cy="-44" r="3" fill="#222"/><circle cx="44" cy="-56" r="3" fill="#222"/>`;
+const rabbit=(c='#f4f4f4',coat='')=>`${SH}<ellipse cx="0" cy="-26" rx="22" ry="24" fill="${coat||c}"/><ellipse cx="-8" cy="-86" rx="7" ry="22" fill="${c}"/><ellipse cx="9" cy="-86" rx="7" ry="22" fill="${c}"/><circle cy="-52" r="18" fill="${c}"/><circle cx="-7" cy="-55" r="2.6" fill="#222"/><circle cx="7" cy="-55" r="2.6" fill="#222"/><circle cy="-48" r="3" fill="#f27a9a"/>`;
+const bird=(c='#9a6a3a')=>`${SH}<ellipse cx="0" cy="-30" rx="22" ry="16" fill="${c}"/><circle cx="18" cy="-42" r="11" fill="${c}"/><path d="M27 -42l12 3l-12 4z" fill="#e8a23a"/><circle cx="21" cy="-45" r="2" fill="#222"/><path d="M-20 -32l-22 -6l6 14z" fill="${c}"/><path d="M-4 -30q-10 -14 6 -22" stroke="#00000033" stroke-width="5" fill="none"/>`;
+const robin=()=>bird('#8a5a3a')+`<ellipse cx="10" cy="-30" rx="10" ry="9" fill="#e8542a"/>`;
+const pigeon=(c='#9aa4b4')=>`<ellipse cx="0" cy="-26" rx="24" ry="15" fill="${c}"/><circle cx="20" cy="-40" r="10" fill="#7a8494"/><path d="M29 -40l9 3l-9 3z" fill="#e8a23a"/><circle cx="22" cy="-43" r="2" fill="#e86a2a"/><path d="M-22 -28l-20 -4l8 12z" fill="#7a8494"/><path d="M-6 -30q4 -22 22 -26q-4 18 -22 26z" fill="#c8ced8"/><path d="M-4 -12v10M6 -12v10" stroke="#e86a6a" stroke-width="3"/>`;
+const horse=(c='#8a5a2b',m='#3a2414')=>`${SH}<ellipse cx="0" cy="-44" rx="44" ry="20" fill="${c}"/><rect x="-34" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="-16" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="12" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="28" y="-34" width="9" height="34" rx="4" fill="${c}"/><path d="M30 -56l16 -34l20 8l-10 34z" fill="${c}"/><path d="M46 -90l26 6q6 10 -4 14l-18 -2z" fill="${c}"/><path d="M34 -60l10 -30" stroke="${m}" stroke-width="8"/><path d="M-44 -50q-16 8 -10 32" stroke="${m}" stroke-width="7" fill="none"/><circle cx="58" cy="-86" r="2.6" fill="#222"/>`;
+const fish=(c='#ffb020')=>`<path d="M-26 0q26 -24 50 0q-24 24 -50 0z" fill="${c}"/><path d="M-26 0l-16 -14v28z" fill="${c}"/><circle cx="12" cy="-4" r="3" fill="#222"/>${spark(20,-18,5)}`;
+const hummingbird=()=>`<ellipse cx="0" cy="0" rx="16" ry="8" fill="#2fae7a"/><circle cx="14" cy="-6" r="7" fill="#2fae7a"/><path d="M20 -6l20 2l-20 2z" fill="#333"/><path d="M-2 -4q-10 -26 10 -30q4 16 -10 30z" fill="#7fd9b8"/><path d="M-16 0l-12 6l2 -10z" fill="#1f7a5a"/><circle cx="16" cy="-8" r="1.6" fill="#222"/><ellipse cx="6" cy="2" rx="6" ry="4" fill="#e84a6a"/>`;
+const elephant=()=>`${SH}<ellipse cx="0" cy="-46" rx="46" ry="30" fill="#9aa0aa"/><rect x="-34" y="-30" width="14" height="30" rx="6" fill="#9aa0aa"/><rect x="18" y="-30" width="14" height="30" rx="6" fill="#9aa0aa"/><circle cx="44" cy="-62" r="22" fill="#9aa0aa"/><path d="M60 -56q14 20 4 40" stroke="#9aa0aa" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="34" cy="-62" rx="12" ry="16" fill="#878d97"/><circle cx="52" cy="-68" r="2.6" fill="#222"/>`;
+const deer=()=>`${SH}<ellipse cx="0" cy="-40" rx="32" ry="14" fill="#c08a4a"/><rect x="-24" y="-32" width="6" height="32" fill="#a8743a"/><rect x="18" y="-32" width="6" height="32" fill="#a8743a"/><path d="M24 -48l10 -24" stroke="#c08a4a" stroke-width="10"/><circle cx="36" cy="-76" r="9" fill="#c08a4a"/><path d="M32 -84l-6 -14M40 -84l6 -14" stroke="#7a5a2a" stroke-width="3"/>`;
+/* ---------- scenery ---------- */
+const sky=c=>`<rect width="400" height="260" fill="${c}"/>`;
+const ground=(c='#e5c487',y=205)=>`<rect y="${y}" width="400" height="${260-y}" fill="${c}"/>`;
+const sun=`<circle cx="340" cy="46" r="24" fill="#ffd24a"/>`;
+const tree=(c='#4fa05a')=>`<rect x="-4" y="-34" width="8" height="34" fill="#8a5a2b"/><circle cy="-48" r="22" fill="${c}"/><circle cx="-12" cy="-40" r="14" fill="${c}"/><circle cx="12" cy="-40" r="14" fill="${c}"/>`;
+const bigTree=(x,y,s=1.7,c='#2a6a3a')=>`<g transform="translate(${x} ${y}) scale(${s})">${tree(c)}</g>`;
+const cloudS=(x,y,s=1,c='#fff')=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><circle cx="0" cy="0" r="18"/><circle cx="22" cy="-6" r="22"/><circle cx="46" cy="2" r="16"/></g>`;
+const hillB=()=>sky('#bfe6f5')+sun+`<path d="M-20 205Q100 100 220 205z" fill="#8fc56f"/><path d="M180 205Q300 110 430 205z" fill="#7bb862"/>`+ground('#9ccf7a',205);
+const roadB=()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+`<path d="M-10 238q160 -34 420 -8" stroke="#d9c08a" stroke-width="30" fill="none"/>`;
+const nightB=(g='#3a4a3a')=>`<rect width="400" height="260" fill="#1f2a4a"/>${spark(60,40,4,'#fff')}${spark(150,70,3,'#fff')}${spark(300,36,4,'#fff')}${spark(350,90,3,'#fff')}<circle cx="320" cy="50" r="20" fill="#f5eeb8"/>`+ground(g,205);
+const forestB=()=>`<rect width="400" height="260" fill="#2f4a3a"/>`+[40,120,200,280,360].map((x,i)=>`<g transform="translate(${x} ${215-i%2*8}) scale(1.5)">${tree('#2a6a3a')}</g>`).join('')+`<rect y="215" width="400" height="45" fill="#3a5a3a"/>`;
+const gardenB=()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205);
+const roomB=(wall='#f6e3bc',floor='#b8844a')=>`<rect width="400" height="260" fill="${wall}"/><rect y="205" width="400" height="55" fill="${floor}"/>`;
+const winS=(x=36,y=46,c='#bfe6f5')=>`<rect x="${x}" y="${y}" width="76" height="70" fill="${c}" stroke="#8a5a2b" stroke-width="6"/><path d="M${x+38} ${y}v70M${x} ${y+35}h76" stroke="#8a5a2b" stroke-width="4"/>`;
+const tableS=(x,y,w=120)=>`<rect x="${x}" y="${y}" width="${w}" height="14" fill="#c9a77a"/><rect x="${x+10}" y="${y+14}" width="8" height="${205-y-14}" fill="#a8855a"/><rect x="${x+w-18}" y="${y+14}" width="8" height="${205-y-14}" fill="#a8855a"/>`;
+const bedS=(x,y,c='#d6372b',h=16)=>`<g transform="translate(${x} ${y})"><rect width="90" height="16" fill="#8a5a2b"/><rect x="3" y="-14" width="84" height="14" rx="5" fill="${c}"/><rect x="3" y="-20" width="26" height="8" rx="4" fill="#fff"/></g>`;
+const houseS=(x,y=100,w=110,c='#e8c88a',r='#8a5a2b')=>`<g transform="translate(${x} ${y})"><rect y="40" width="${w}" height="68" fill="${c}"/><path d="M-10 42L${w/2} -8L${w+10} 42z" fill="${r}"/><rect x="${w/2-11}" y="68" width="22" height="40" rx="11" fill="#5a3a1a"/><rect x="14" y="58" width="22" height="20" fill="#bfe6f5"/><rect x="${w-36}" y="58" width="22" height="20" fill="#bfe6f5"/></g>`;
+const hutS=(x,y=120,c='#c9a06a')=>`<g transform="translate(${x} ${y})"><rect y="30" width="90" height="56" fill="${c}"/><path d="M-12 32L45 -14L102 32z" fill="#a8843a"/><rect x="34" y="50" width="22" height="36" fill="#5a3a1a"/></g>`;
+const castleB=(sk='#e8d6f2')=>`<rect width="400" height="260" fill="${sk}"/><rect y="205" width="400" height="55" fill="#b89ad0"/><rect x="40" y="60" width="60" height="145" fill="#a88ac0"/><rect x="300" y="60" width="60" height="145" fill="#a88ac0"/><path d="M34 62l36 -40l36 40zM294 62l36 -40l36 40z" fill="#7a5a9a"/><rect x="100" y="110" width="200" height="95" fill="#c8aae0"/><rect x="175" y="140" width="50" height="65" rx="25" fill="#5a3a7a"/>`;
+const hallB=(w='#e8d6f2',f='#b89ad0')=>`<rect width="400" height="260" fill="${w}"/><rect y="205" width="400" height="55" fill="${f}"/><rect x="250" y="40" width="110" height="80" fill="#00000014"/><path d="M40 205V60M90 205V60" stroke="#ffffff88" stroke-width="10"/>`;
+const throne=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-30" y="-100" width="60" height="100" rx="8" fill="#c0392b"/><rect x="-36" y="-50" width="72" height="14" fill="#ffd24a"/><circle cy="-104" r="8" fill="#ffd24a"/></g>`;
+const seaB=()=>sky('#bfe6f5')+sun+`<rect y="170" width="400" height="90" fill="#4a98d8"/><path d="M0 182q20 -8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0" stroke="#bfe6f5" stroke-width="3" fill="none"/>`;
+const shipT=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-70 -20h140l-20 28h-100z" fill="#6a4a2a"/><rect x="-4" y="-90" width="6" height="72" fill="#5a3a1a"/><path d="M2 -88l50 36h-50z" fill="#fff"/><path d="M-4 -80l-40 28h40z" fill="#f4f4f4"/></g>`;
+const riverB=`<path d="M0 195Q100 180 200 197T400 192V260H0z" fill="#5aa8e0"/>`;
+const caveW=()=>`<rect width="400" height="260" fill="#6a5a4a"/><path d="M-10 205Q60 60 200 50Q340 60 410 205z" fill="#3a2a1a"/><rect y="205" width="400" height="55" fill="#5a4a3a"/>`;
+const townB=(sk='#bfe6f5')=>sky(sk)+`<rect x="20" y="110" width="70" height="95" fill="#d8b890"/><path d="M14 112l41 -34l41 34z" fill="#8a5a2b"/><rect x="110" y="96" width="60" height="109" fill="#c9b0a0"/><path d="M104 98l36 -30l36 30z" fill="#6a4a2b"/><rect x="290" y="100" width="80" height="105" fill="#c9a888"/><path d="M284 102l46 -38l46 38z" fill="#7a4a2b"/>`+[[40,130],[130,120],[150,150],[310,130],[345,130]].map(([x,y])=>`<rect x="${x}" y="${y}" width="14" height="16" fill="#bfe6f5"/>`).join('')+ground('#b8b0a0',205);
+const shopB=(w='#fbe3c8')=>`<rect width="400" height="260" fill="${w}"/><rect y="205" width="400" height="55" fill="#a8744a"/><rect x="20" y="70" width="360" height="10" fill="#8a5a2b"/><rect x="20" y="130" width="360" height="10" fill="#8a5a2b"/>`+[40,90,140,190,240,290,340].map((x,i)=>`<rect x="${x}" y="${48-i%2*6}" width="22" height="${22+i%2*6}" rx="3" fill="${['#d6372b','#4a8ad8','#e9a820','#4fa05a'][i%4]}"/><rect x="${x+4}" y="${108-i%3*4}" width="18" height="${22+i%3*4}" rx="3" fill="${['#c75b8a','#1f8a8a','#e8742a'][i%3]}"/>`).join('');
+const marketB=()=>sky('#bfe6f5')+sun+ground('#d8c8a0',205)+stallS(30,205,'#d6372b')+stallS(150,205,'#4a8ad8')+stallS(270,205,'#e9a820');
+const stallS=(x,y,c='#d6372b')=>`<g transform="translate(${x} ${y})"><rect x="0" y="-70" width="6" height="70" fill="#8a5a2b"/><rect x="94" y="-70" width="6" height="70" fill="#8a5a2b"/><path d="M-8 -70h116l-10 -22h-96z" fill="${c}"/><rect x="0" y="-30" width="100" height="30" fill="#c9a77a"/><circle cx="18" cy="-36" r="6" fill="#ff8a2a"/><circle cx="38" cy="-36" r="6" fill="#ffd24a"/><circle cx="58" cy="-36" r="6" fill="#d6372b"/><circle cx="78" cy="-36" r="6" fill="#4fa05a"/></g>`;
+const hrtS=(x,y,s=1,c="#ff5c8a")=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 8C-14 -2 -12 -14 -5 -14Q0 -14 0 -8Q0 -14 5 -14C12 -14 14 -2 0 8z" fill="${c}"/>`;
+const flower=(x,y,c='#ff7aa8',s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-2" y="-30" width="4" height="30" fill="#4fa05a"/>${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-42" rx="6" ry="10" fill="${c}" transform="rotate(${a} 0 -34)"/>`).join('')}<circle cy="-34" r="6" fill="#ffd24a"/></g>`;
+const coin=(x,y,r=9)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffd24a" stroke="#c9a23a" stroke-width="2"/>`;
+const coins=(x,y)=>coin(x,y)+coin(x+16,y+4)+coin(x+8,y-12);
+const bagS=(x,y,s=1,c='#c9a050')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-18 0q-6 -26 4 -34h28q10 8 4 34z" fill="${c}"/><rect x="-10" y="-38" width="20" height="8" fill="#8a6a2a"/></g>`;
+const fireS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-22 0q-8 -40 14 -60q-2 22 10 26q4 -26 18 -40q14 30 2 74z" fill="#ff7a1a"/><path d="M-10 0q-2 -22 10 -30q4 14 12 14q2 8 -4 16z" fill="#ffd24a"/></g>`;
+const smokeS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#8a8a8a" opacity=".75"><circle r="16"/><circle cx="18" cy="-16" r="20"/><circle cx="-6" cy="-36" r="18"/><circle cx="22" cy="-50" r="24"/></g>`;
+const moonS=(x,y,r=40)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f3efc2"/><circle cx="${x-r*.35}" cy="${y-r*.3}" r="${r*.18}" fill="#ddd8a5"/><circle cx="${x+r*.3}" cy="${y+r*.25}" r="${r*.22}" fill="#ddd8a5"/>`;
+const stars=()=>[[30,30],[90,60],[150,24],[210,70],[260,20],[330,64],[370,30],[60,110],[180,120]].map(([x,y])=>spark(x,y,4,'#fff')).join('');
+const spaceB=()=>`<rect width="400" height="260" fill="#0f1438"/>`+stars();
+const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}" font-family="Nunito,sans-serif">${t}</text>`;
+const arrowR=(x,y,c='#c0392b')=>`<path d="M${x} ${y}h40l-10 -10M${x+40} ${y}l-10 10" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+const w74=(f,s=.8,tx=40,ty=76)=>`<g transform="translate(${tx} ${ty}) scale(${s})">${f}</g>`;
+
+/* ---------- exercise widgets ---------- */
+const IC={};
+const icon=n=>svg(80,80,IC[n]||'');
+const Q=(n,p,o,a,why)=>`<div class="q" data-a="${a}" data-why="${esc(why||'')}"><p><b>${n}.</b> ${p}</p><div class="opts">${o.map((x,k)=>`<button data-k="${k}">${x}</button>`).join('')}</div><div class="fb"></div></div>`;
+let SEED=7;const rnd=()=>{SEED=(SEED*9301+49297)%233280;return SEED/233280};
+const shuf=(arr,orig)=>{let a=[...arr],t=0;do{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}t++}while(a.join('')===orig&&a.length>1&&t<20);return a};
+const B=(ans,join,hint)=>{const toks=shuf(ans.split(join),ans.split(join).join(''));return `<div class="build" data-ans="${esc(ans)}" data-join="${join}"><div class="bh">${hint}</div><div class="slots"></div><div class="pool">${toks.map(t=>`<button class="tile">${esc(t)}</button>`).join('')}</div><div class="fb"></div></div>`};
+const EX=(tag,title,ins,body,count)=>`<div class="ex"><h3><span class="tag">${tag}</span>${title}<span class="sc">0 / ${count}</span></h3><p class="ins">${ins}</p>${body}</div>`;
+const T2=['True','False'];
+const mkQ=(items)=>items.map(([p,o,a,w],i)=>Q(i+1,p,o,a,w)).join('');
+const ex=(tag,title,ins,items)=>EX(tag,title,ins,mkQ(items),items.length);
+const rot=(items)=>items.map(([p,o,a,w],i)=>{if(o===T2)return [p,o,a,w];const n=o.length,k=(i*2+1)%n;return [p,o.map((_,j)=>o[(j+k)%n]),(a-k+n)%n,w]});
+const exr=(t,ti,ins,items)=>ex(t,ti,ins,rot(items));
+const mc=(q,right,w1,w2,why)=>[q,[right,w1,w2],0,why];
+const tf=(q,ans,why)=>[q,T2,ans?0:1,why];
+const ch3=(a,b,c,why)=>['',[a,b,c],0,why];
+const ak=(items)=>items.map((r,i)=>(i+1)+' '+(r[1]===T2?T2[r[2]]:r[1][r[2]])).join(' · ');
+const kc=(items)=>rot(items).map((r,i)=>(i+1)+' '+'abc'[r[2]]).join(' · ');
+const pm=n=>{const k=[5,7,3,11].find(k=>{let g=(a,b)=>b?g(b,a%b):a;return g(k,n)===1});return [...Array(n)].map((_,j)=>(j*k+2)%n)};
+const keyOf=(perm)=>perm.map((_,i)=>(i+1)+' '+'abcdefghijkl'[perm.indexOf(i)]).join(' · ');
+const matchEx=(tag,title,qa,perm,ins)=>{
+ const L=qa.map((x,i)=>`<button class="ml s${x[2]||0}" data-w="${i}"><b>${i+1}.</b> ${x[0]}</button>`).join('');
+ const R=perm.map((k,j)=>`<button class="mr" data-w="${k}"><b>${'abcdefghijkl'[j]}.</b> ${qa[k][1]}</button>`).join('');
+ return `<div class="ex mex"><h3><span class="tag">${tag}</span>${title}<span class="sc">0 / ${qa.length}</span></h3><p class="ins">${ins||'Kéo từ câu hỏi bên trái sang câu trả lời đúng bên phải (hoặc bấm câu hỏi rồi bấm đáp án). Bản in: nối bằng bút chì.'}</p><div class="mt"><svg class="lines" aria-hidden="true"></svg><div class="mcol">${L}</div><div class="mcol">${R}</div></div><div class="fb"></div></div>`};
+const IV=(w,vi)=>`${icon(w)}<span>${vi}</span>`;
+const bonusWrap=s=>s.replace('class="ex"','class="ex bonus"');
+const unsc=(tag,items)=>bonusWrap(EX('⭐ '+tag,'Unscramble the word','Bấm các chữ cái theo đúng thứ tự để xếp thành từ.',items.map(([w,vi])=>B(w,'',IV(w,vi))).join(''),items.length));
+const mksent=(tag,sents)=>bonusWrap(EX('⭐ '+tag,'Make the sentence','Bấm các từ theo đúng thứ tự để xếp thành câu.',sents.map((s,i)=>B(s,' ',`<span>${i+1}. Sắp xếp thành câu</span>`)).join(''),sents.length));
+const choose=(tag,items)=>EX('⭐ '+tag,'Choose the correct sentence','Mỗi nhóm chỉ có 1 câu đúng. Chọn câu đúng.',mkQ(items),items.length).replace('class="ex"','class="ex bonus choose"');
+const orderB=(tag,lines)=>bonusWrap(EX('⭐ '+tag,'Put the events in order','Bấm các câu theo đúng thứ tự trong truyện.',lines.map(([t,s])=>B(s,' → ',`<span>${t}</span>`)).join(''),lines.length));
+const hd=(pn,t)=>`<div class="ph"><span class="pn">${pn}</span><h2>${t}</h2></div>`;
+const ep=(title,badge,T,SCs,recall,legend)=>`<div class="ph"><span class="pn">${badge}</span><h2>${title}</h2></div>
+${recall?`<div class="recap"><b>Remember:</b> ${recall}</div>`:''}${legend?`<div class="legend">${legend}</div>`:''}
+<div class="story">${T.map((t,i)=>`<div class="scene">${svg(400,260,SCs[i]())}<div class="tx"><p><span class="num">${t[2]}</span>${t[0]}</p><div class="qq">❓ ${t[1]}</div></div></div>`).join('')}</div>`;
+const epp=(title,badge,T,A,recall,legend,per=3)=>{if(T.length!==A.length)throw new Error(title+': text '+T.length+' vs art '+A.length);const n=Math.ceil(T.length/per),o=[];for(let k=0;k<n;k++){o.push(ep(title,badge+' · '+(k+1)+'/'+n,T.slice(k*per,k*per+per).map((t,j)=>[t[0],t[1],k*per+j+1]),A.slice(k*per,k*per+per),k?null:recall,legend))}return o};
+const coverPage=(art,title,sub,tags)=>`<div class="cover">${svg(400,280,art)}<h1>${title}</h1><div class="sub">${sub}</div><div class="tags">${tags.map(([t,c])=>`<b style="background:${c}">${t}</b>`).join('')}</div><div class="hint">Bấm ▶ để lật trang · chạm 1 lần để ẩn nút</div></div>`;
+
+/* ---------- G8 builder ---------- */
+const G8={};
+const S=w=>`<mark class="sg">${w}</mark>`;
+const IF=w=>`<mark class="g">${w}</mark>`;
+const WL=w=>`<mark class="w">${w}</mark>`;
+G8.ex=(s)=>{
+ const n=s.n,rows=[],mcs=a=>a.map(r=>mc(...r)),PM=pm(s.QA.length);
+ const A=matchEx('A',`Match: questions about ${s.title}`,s.QA,PM);rows.push([n+'A',keyOf(PM)]);
+ let Bx,bi;const b=s.b;
+ if(b.type==='tf'){bi=b.items.map(([q,v,w])=>tf(q,v,w));Bx=exr('B','True or False?','Đúng hay sai? Chọn True hoặc False.',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='who'){bi=mcs(b.items);Bx=exr('B','Who said it?','Ai nói / làm việc này? Chọn nhân vật.',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='odd'){Bx=ex('B','Odd one out','Chọn từ khác loại với ba từ còn lại.',b.items);rows.push([n+'B',b.items.map((r,i)=>(i+1)+' '+r[1][r[2]]).join(' · ')])}
+ else if(b.type==='vocab'){bi=mcs(b.items);Bx=exr('B','Words in a new context','Chọn từ đúng (từ trong truyện, câu mới).',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='why'){bi=mcs(b.items);Bx=exr('B','Why? Think about the story','Vì sao? Chọn lí do đúng.',bi);rows.push([n+'B',ak(bi)])}
+ const gi=mcs(s.g),C=exr('C',s.gt,s.gi,gi);rows.push([n+'C',ak(gi)]);
+ const rv=mcs(s.rv);let D='',E='';
+ if(s.g2){const g2=mcs(s.g2);D=exr('D',s.g2t||s.gt,s.g2i||'Chọn dạng đúng.',g2);rows.push([n+'D',ak(g2)]);E=exr('E',s.rt,s.ri,rv);rows.push([n+'E',ak(rv)])}
+ else{D=exr('D',s.rt,s.ri,rv);rows.push([n+'D',ak(rv)])}
+ const bon=s.bonus.map(([t,d],i)=>{const L='FGH'[i];
+  if(t==='unsc'){rows.push([n+' ⭐'+L,d.map(x=>x[0]).join(' · ')]);return unsc(L,d)}
+  if(t==='sent'){rows.push([n+' ⭐'+L,d.join(' · ')]);return mksent(L,d.map(x=>x.replace(/[.,!?]/g,'')))}
+  if(t==='order'){rows.push([n+' ⭐'+L,d.map(x=>x[1]).join(' / ')]);return orderB(L,d)}
+  const it=d.map(x=>ch3(...x));rows.push([n+' ⭐'+L,kc(it)]);return choose(L,rot(it))}).join('');
+ const t=s.title,N=s.n;
+ const pages=s.g2?[hd(`Story ${N} · ${t} · Exercises 1`,s.h1)+A+Bx,hd(`Story ${N} · ${t} · Exercises 2`,s.h2)+C+D+E,hd(`Story ${N} · ${t} · ⭐ Bonus`,'Làm một mình khi xong sớm')+bon]
+  :[hd(`Story ${N} · ${t} · Exercises`,s.h1)+A+Bx+C+D,hd(`Story ${N} · ${t} · ⭐ Bonus`,'Làm một mình khi xong sớm')+bon];
+ return {pages,rows};
+};
+G8.gram=(s)=>`<div class="ph"><span class="pn">Grammar · Story ${s.n}</span><h2>${s.h}</h2></div>
+<div class="gr"><div class="gc g"><div class="tg">${s.gh}</div><h3>${s.gt}</h3><ul>${s.gl.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div class="gc w"><div class="tg">${s.wh}</div><h3>${s.wt}</h3><ul>${s.wl.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+${s.extra||''}<div class="rule">${s.rule}</div>
+<div class="recap"><b>Look back at the story:</b> ${s.recap}</div>
+<div class="recall"><b>Again:</b> ${s.recall}</div>`;
+G8.reading=(r,unit)=>{
+ const tfI=r.tf.map(([q,v,w])=>tf(q,v,w)),qI=r.q.map(x=>mc(...x));
+ const page=hd(`Unit ${unit} · Reading`,r.title)+`<div class="read"><div>${r.paras.map(p=>`<p>${p}</p>`).join('')}<div class="gl"><b>Glossary:</b> ${r.gloss}</div></div><div>${svg(400,260,r.art)}<div class="fact">💡 ${r.fact}</div></div></div>`+
+  exr('R1','True or False?','Đọc bài rồi chọn True hoặc False.',tfI)+exr('R2','Read and choose','Chọn câu trả lời đúng theo bài đọc.',qI);
+ return {page,rows:[['Reading R1',ak(tfI)],['Reading R2',ak(rot(qI))]]};
+};
+G8.words=(s)=>`<div class="ph"><span class="pn">Unit ${s.unit} · Today</span><h2>Key sentences and new words</h2></div>
+<div class="keys">${s.keys.map(([c,use,big,eg])=>`<div class="key ${c}"><div class="use">${use}</div><div class="big">${big}</div><div class="eg">${eg}</div></div>`).join('')}</div>
+<div class="words">${s.voc.map(([w,v,st])=>`<div class="word">${icon(w)}<b>${w}</b><span>${v}</span><i class="stg">${st==='123'?'★ in all 3 stories':'Story '+st}</i></div>`).join('')}</div>
+<div class="recall"><b>Again:</b> ${s.again}</div>
+<div class="sgk"><b>Từ SGK Unit ${s.unit} – ${s.topic} (gạch chân xanh trong truyện):</b> ${s.sgk.map(([w,v])=>`<b>${w}</b> ${v}`).join(' · ')}<br><b>Ôn từ unit trước:</b> ${s.prev}</div>
+<div class="saying"><b>Bài học cuối mỗi truyện:</b> ${s.morals.map(([e,v])=>`<b>${e}</b> = ${v}`).join(' · ')}</div>`;
+G8.teacher=(rows,sess,rot)=>`<div class="ph"><span class="pn">Teacher only</span><h2>Trang giáo viên</h2></div><div class="tc"><h3>Đáp án</h3><table>${rows.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>
+<h3>Các buổi của unit (90 phút / buổi)</h3><table>${sess.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>
+<h3>Xoay tua và ghi chú</h3><p>${rot}</p></div>`;
+/* assemble a whole unit */
+G8.unit=(U)=>{
+ const P=[],NM=[],CL=[];const add=(h,nm,cl='')=>{P.push(h);NM.push(nm);CL.push(cl)};
+ add(U.cover,'Bìa');add(G8.words(U.wordsSpec),'Từ mới','zs');
+ const rows=[];
+ U.stories.forEach((st,k)=>{
+  const pages=epp(st.title,`Story ${k+1}`+(k?' · Short story':''),st.T,st.A,st.recall,U.legend);
+  pages.forEach((p,i)=>add(p+(i===pages.length-1?`<div class="moral">💡 ${st.moral}</div>`:''),`Truyện ${k+1} (${i+1}/${pages.length})`));
+  add(typeof st.gram==='string'?st.gram:G8.gram(st.gram),`Ngữ pháp ${k+1}`);
+  const X=st.ex.pages?st.ex:G8.ex(st.ex);X.pages.forEach((p,i)=>add(p,i===X.pages.length-1?`Bài ⭐ truyện ${k+1}`:`Bài tập truyện ${k+1}`,'zx'));rows.push(...X.rows);
+ });
+ const R=G8.reading(U.reading,U.unit);add(R.page,'Bài đọc thông tin','zx');rows.push(...R.rows);
+ if(U.plus)U.plus.forEach((q,i)=>{const it=q.items.map(r=>mc(...r));add(G8.gram(Object.assign({n:'+'},q.gram)).replace('Grammar · Story +','Grammar plus').replace('Look back at the story:','Example:'),'Ngữ pháp thêm');add(hd(`Unit ${U.unit} · Grammar plus`,q.title)+exr('P'+(i+1),q.title,q.ins,it),'Bài tập thêm','zx');rows.push(['Plus '+(i+1),ak(it)])});
+ add(U.chant,'Chant');
+ const QR=U.review,PMR=pm(QR.length);
+ add(hd(`Unit ${U.unit} · Review`,'All 3 stories')+matchEx('★','Match: all 3 stories',QR,PMR,'Kéo từ câu hỏi bên trái sang đáp án đúng bên phải. Màu viền = truyện 1, 2, 3.')+EX('★','Put the stories in order','Bấm các câu theo đúng thứ tự của truyện.',U.order.map(([t,s])=>B(s,' → ',`<span>${t}</span>`)).join(''),U.order.length),'Ôn cả unit','zx');
+ rows.push(['Review ★',keyOf(PMR)],['Order',U.order.map(x=>x[1]).join(' / ')]);
+ add(G8.teacher(rows,U.sessions,U.rotNote),'Giáo viên');
+ return {P,NM,CL};
+};
+
+/* lớp 9 shared helpers */
+const eye=(x,y,r=2.4)=>`<circle cx="${x}" cy="${y}" r="${r+1.2}" fill="#fff"/><circle cx="${x+.4}" cy="${y}" r="${r*.6}" fill="#1d1410"/>`;
+const P=(x,f,s=1,fl)=>G(x,246,s,f,fl);
+const ship2=(x,y,s=1,c='#6a4a2a')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-60 0h120l-18 26h-84z" fill="${c}"/><rect x="-4" y="-70" width="6" height="70" fill="#5a3a1a"/><path d="M2 -66l40 30h-40z" fill="#f4f0e6"/><path d="M-4 -60l-36 26h36z" fill="#e8e0d0"/></g>`;
+const rockS=(x,y,s=1,c='#6a6a6a')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M-40 0l14 -30l20 -10l22 14l24 26z" fill="${c}"/>`;
+const lighthouse=(x,y=60,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-16 0h32l10 140h-52z" fill="#f4f4f4"/><path d="M-13 40h26l3 30h-32zM-9 100h18" fill="#c0392b"/><rect x="-14" y="-24" width="28" height="24" fill="#ffd24a"/><path d="M-18 -24l18 -16l18 16z" fill="#2a2a2a"/></g>`;
+const stormS=()=>`<rect width="400" height="260" fill="#3a4258"/><rect y="170" width="400" height="90" fill="#2a4a6a"/>`+[0,60,120,180,240,300,360].map(x=>`<path d="M${x} 180q15 -16 30 0t30 0" stroke="#bcd" stroke-width="3" fill="none"/>`).join('')+[30,110,190,270,350].map(x=>`<path d="M${x} 20l-10 50" stroke="#9ab" stroke-width="2"/>`).join('');
+const leafS=(x,y,s=1,c='#4a8a3a')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0q14 -14 0 -30q-14 16 0 30z" fill="${c}"/>`;
+const wallIvy=(n)=>`<rect width="400" height="260" fill="#b8a48a"/>`+[...Array(8)].map((_,i)=>`<rect x="${i*50}" y="0" width="48" height="260" fill="none" stroke="#a08a70"/>`).join('')+`<path d="M200 260q-40 -80 10 -150q40 -60 -10 -100" stroke="#5a4a2a" stroke-width="4" fill="none"/>`+[[180,200],[225,170],[190,140],[220,110],[195,80],[215,50],[200,30]].slice(0,n).map(([x,y])=>leafS(x,y,1.1)).join('');
+const bookS=(x,y,c='#2a5db0',s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-14" y="-18" width="28" height="22" rx="2" fill="${c}"/><path d="M0 -18v22" stroke="#fff" stroke-width="2"/></g>`;
+const potS=(x,y,s=1,c='#b8642a')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M-12 0q-14 -18 -4 -34h32q10 16 -4 34z" fill="${c}"/>`;
+const bottleS=(x,y,s=1,c='#5aa86a')=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-8" y="-24" width="16" height="24" rx="4" fill="${c}"/><rect x="-3" y="-32" width="6" height="9" fill="${c}"/></g>`;
+const bulbS=(x,y,s=1,on=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cy="-14" r="14" fill="${on?'#ffe46a':'#ddd'}"/><rect x="-6" y="-2" width="12" height="10" fill="#888"/>${on?spark(0,-14,22,'#fff3a0'):''}</g>`;
+const phoneOld=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-14" y="-40" width="28" height="40" fill="#5a3a1a"/><circle cy="-30" r="7" fill="#222"/><rect x="-4" y="-56" width="8" height="18" fill="#222"/></g>`;
+const broomS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0v-70" stroke="#8a5a2b" stroke-width="5"/><path d="M-12 0l4 24h16l4 -24z" fill="#d8b04a"/></g>`;
+const bucketS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 -24h28l-4 24h-20z" fill="#8a8a9a"/><path d="M-14 -24q14 -16 28 0" stroke="#555" stroke-width="2" fill="none"/></g>`;
+const iceB=()=>`<rect width="400" height="260" fill="#cfe6f8"/><rect y="200" width="400" height="60" fill="#f4fbff"/>`+[[60,200,40],[150,200,30],[300,200,50]].map(([x,y,h])=>`<path d="M${x-30} ${y}l30 -${h*2}l30 ${h*2}z" fill="#e4f2fc"/>`).join('');
+const palaceIce=()=>iceB()+`<path d="M120 200v-90l20 -30l20 30v-20l40 -50l40 50v20l20 -30l20 30v90z" fill="#bfe0f6" stroke="#8ab8d8"/>`;
+const shellS=(x,y,s=1)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0l-16 -20q16 -14 32 0z" fill="#f4c0a0"/>`;
+const turtle=(s=1)=>`<g transform="scale(${s})"><ellipse rx="34" ry="20" cy="-20" fill="#4a8a5a"/><circle cx="36" cy="-24" r="10" fill="#6aaa6a"/>${eye(39,-26,1.6)}<ellipse cx="-24" cy="-4" rx="10" ry="5" fill="#6aaa6a"/><ellipse cx="22" cy="-4" rx="10" ry="5" fill="#6aaa6a"/></g>`;
+const boxS=(x,y,s=1,c='#8a5a2b')=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-26" y="-34" width="52" height="34" fill="${c}"/><rect x="-28" y="-40" width="56" height="10" fill="#6a3a1a"/><circle cy="-18" r="4" fill="#ffd24a"/></g>`;
+const mtB=(c='#8a9aa8')=>sky('#bfe6f5')+`<path d="M0 205l90 -130l70 80l80 -120l90 110l70 -60v120z" fill="${c}"/>`+ground('#9ccf7a',205);
+const volcB=()=>sky('#e8b080')+`<path d="M60 205l110 -130h60l110 130z" fill="#6a4a3a"/><path d="M170 75q30 -40 60 0" fill="#e8542a"/>`+smokeS(200,50,1)+ground('#8a6a4a',205);
+const caveIn=(c='#3a3030')=>`<rect width="400" height="260" fill="${c}"/><path d="M0 0h400v40q-200 40 -400 0z" fill="#2a2020"/>`+[[60,40],[140,50],[260,45],[340,38]].map(([x,h])=>`<path d="M${x-10} 30l10 ${h}l10 -${h}z" fill="#5a4a40"/>`).join('')+`<rect y="205" width="400" height="55" fill="#4a3a30"/>`;
+const ufall=()=>sky('#bfe6f5')+`<rect x="0" y="80" width="400" height="40" fill="#5aa8e0"/><rect x="0" y="120" width="400" height="140" fill="#cfe8f4"/>`+[...Array(12)].map((_,i)=>`<path d="M${i*34} 120v140" stroke="#9ad0ec" stroke-width="6"/>`).join('');
+const barrel=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-20" y="-44" width="40" height="44" rx="10" fill="#9a6a3a"/><path d="M-20 -32h40M-20 -12h40" stroke="#5a3a1a" stroke-width="3"/></g>`;
+const goose=(s=1,c='#f4f4f4')=>`<g transform="scale(${s})"><ellipse cy="-20" rx="26" ry="16" fill="${c}"/><path d="M18 -26q14 -30 4 -40" stroke="${c}" stroke-width="9" fill="none"/><circle cx="22" cy="-66" r="7" fill="${c}"/>${eye(24,-68,1.4)}<path d="M28 -66l10 3l-10 3z" fill="#e8a020"/></g>`;
+const boatS=(x,y,s=1,c='#8a5a2b')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-50 0h100l-14 18h-72z" fill="${c}"/></g>`;
+const trainS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-70" y="-40" width="60" height="40" fill="#2a2a3a"/><rect x="-10" y="-30" width="60" height="30" fill="#c0392b"/><rect x="50" y="-30" width="50" height="30" fill="#2a5db0"/><circle cx="-50" cy="4" r="8"/><circle cx="20" cy="4" r="8"/><circle cx="75" cy="4" r="8"/>${smokeS(-60,-50,.6)}</g>`;
+const globeS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle r="30" fill="#4a98d8"/><path d="M-20 -14q10 -8 18 0q4 10 -6 16q-12 0 -12 -16zM8 6q12 -6 16 6q-6 12 -16 6z" fill="#5ab84a"/></g>`;
+const dictS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-24" y="-40" width="48" height="40" fill="#7a2a2a"/><rect x="-20" y="-36" width="40" height="4" fill="#ffd24a"/><text y="-14" text-anchor="middle" font-size="9" fill="#ffd24a" font-weight="800">A–Z</text></g>`;
+const pumpS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-10" y="-60" width="20" height="60" fill="#5a5a6a"/><path d="M-10 -50h-24v8" stroke="#5a5a6a" stroke-width="6" fill="none"/><path d="M10 -56l24 -14" stroke="#5a5a6a" stroke-width="5"/></g>`;
+const subB=()=>`<rect width="400" height="260" fill="#0f3a5a"/>`+[...Array(14)].map((_,i)=>`<circle cx="${(i*67)%400}" cy="${(i*41)%240}" r="3" fill="#5a9ac8"/>`).join('')+`<path d="M0 230q60 -20 120 0t120 0t160 -10v40h-400z" fill="#c8b070"/>`;
+const nautilus=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="110" ry="24" fill="#4a5a6a"/><rect x="-20" y="-40" width="40" height="20" rx="6" fill="#4a5a6a"/>${[-60,-20,20,60].map(x=>`<circle cx="${x}" cy="0" r="7" fill="#ffe46a"/>`).join('')}<path d="M110 0l20 -14v28z" fill="#3a4a5a"/></g>`;
+const octo=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${[-30,-15,0,15,30].map(d=>`<path d="M${d} 0q${d/2} 30 ${d} 50" stroke="#a84a7a" stroke-width="8" fill="none"/>`).join('')}<ellipse cy="-14" rx="32" ry="28" fill="#c85a8a"/>${eye(-10,-16,3)}${eye(10,-16,3)}</g>`;
+const columns=()=>sky('#bfe6f5')+sun+ground('#e5d4a7',205)+[70,140,260,330].map(x=>`<rect x="${x-10}" y="90" width="20" height="115" fill="#f4f0e6"/>`).join('')+`<rect x="50" y="80" width="300" height="14" fill="#f4f0e6"/><path d="M50 80l150 -40l150 40z" fill="#e8e0d0"/>`;
+const desk=(x,y=205)=>`<rect x="${x}" y="${y-60}" width="120" height="10" fill="#8a5a2b"/><rect x="${x+8}" y="${y-50}" width="8" height="50" fill="#6a3a1a"/><rect x="${x+104}" y="${y-50}" width="8" height="50" fill="#6a3a1a"/>`;
+const feather=(x,y,s=1,c='#e8e0c0')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0q-10 -30 6 -60q10 30 -6 60z" fill="${c}"/>`;
+const lab=()=>roomB('#e4eaf0','#8a8a9a')+desk(130)+[150,180,210].map((x,i)=>bottleS(x,145,1,['#5aa86a','#5ab8e8','#c75b8a'][i])).join('');
+/* auto teacher sessions */
+const SESS=(t,gr,rd,say)=>[['Buổi 1',`${t[0]} → ${gr[0]} → bài tập.`],['Buổi 2',`Gọi nhớ truyện 1. ${t[1]} → ${gr[1]} → bài tập.`],['Buổi 3',`Gọi nhớ truyện 1–2. ${t[2]} → ${gr[2]} → bài tập.`],['Buổi 4',`Bài đọc ${rd} + R1, R2. Chant và hỏi đáp.`],['Buổi 5','Review cả unit.'],['90 phút','0–5 gọi nhớ · 5–45 đọc truyện · 45–80 bài tập · 80–90 ⭐.'],['Ôn giãn cách',say]];
+const CHANT=(title,lines,qa,think)=>`<div class="ph"><span class="pn">Chant</span><h2>${title}</h2></div><div class="chant">${lines.map(l=>`<p>${l}</p>`).join('')}</div><div class="two"><div class="card"><h3>🎭 Ask and answer</h3><ol>${qa.map(x=>`<li>${x}</li>`).join('')}</ol></div><div class="card"><h3>💬 Think and say</h3><ol>${think.map(x=>`<li>${x}</li>`).join('')}</ol></div></div>`;
+const rat=()=>`<ellipse rx="16" ry="3" fill="#0002"/><path d="M-18 -8q-20 0 -24 -14" stroke="#c88" stroke-width="2" fill="none"/><ellipse cy="-10" rx="20" ry="10" fill="#6a6a6a"/><circle cx="18" cy="-14" r="8" fill="#6a6a6a"/><circle cx="14" cy="-22" r="4" fill="#8a8a8a"/>${eye(21,-16,1.4)}`;
+const bowlS=(x,y)=>`<path d="M${x-14} ${y}h28q0 14 -14 14q-14 0 -14 -14z" fill="#d8d0c0"/>`;
+const lantern=(x,y)=>`<rect x="${x-8}" y="${y-18}" width="16" height="20" fill="#ffd24a" stroke="#555" stroke-width="2"/>`;
+const desert=()=>sky('#f8e0b0')+sun+`<path d="M0 205q100 -50 200 0t200 0v55h-400z" fill="#e8c070"/>`+ground('#e5c487',225);
+const camel=(s=1)=>`<g transform="scale(${s})"><ellipse cy="-50" rx="40" ry="18" fill="#c9a060"/><ellipse cx="-8" cy="-66" rx="16" ry="12" fill="#c9a060"/><path d="M36 -56q14 -30 20 -36" stroke="#c9a060" stroke-width="10"/><circle cx="58" cy="-94" r="8" fill="#c9a060"/>${[-28,-12,14,28].map(x=>`<rect x="${x}" y="-36" width="6" height="36" fill="#b8904a"/>`).join('')}</g>`;
+
+// TITLE: Lớp 9 · Unit 1 – Local Community (Pollyanna · The Last Leaf · Grace Darling)
+/* ===== art ===== */
+const polly=()=>kidG('#d8443a','#e0a040')+`<path transform="scale(.74)" d="M-20 -104q20 -20 40 0z" fill="#c0392b"/>`;
+const auntP=()=>woman('#3a3a4a','#5a4a3a');
+const nancyM=()=>woman('#5a7aa8','#7a4a2a');
+const mrsSnow=()=>oldWoman('#8a7aa0');
+const pend=()=>man('#3a3a3a','','#7a7a7a');
+const doc=()=>man('#e8e8f0','','#4a3a2a');
+const bigHouse=()=>sky('#bfe6f5')+houseS(150,70,170,'#e8dcc8','#5a4a4a')+ground('#9ccf7a',205);
+const atticR=()=>roomB('#e8d4b0','#9a7448')+`<path d="M0 0L200 -60L400 0V30L200 -30L0 30z" fill="#8a6a4a"/>`+winS(170,60);
+const townU=()=>townB();
+const prism=(x,y)=>`<path d="M${x} ${y}l10 -18l10 18z" fill="#cfe8ff" stroke="#8ab"/>`+[0,1,2,3].map(i=>`<path d="M${x+20} ${y-6}l60 ${-20+i*10}" stroke="${['#e33','#fb0','#3c3','#36f'][i]}" stroke-width="3"/>`).join('');
+const hospital=()=>sky('#bfe6f5')+`<rect x="100" y="70" width="200" height="135" fill="#f4f4f4"/><rect x="185" y="85" width="30" height="10" fill="#c0392b"/><rect x="195" y="75" width="10" height="30" fill="#c0392b"/>`+[120,160,240,280].map(x=>`<rect x="${x-10}" y="120" width="20" height="20" fill="#bfe6f5"/>`).join('')+ground('#9ccf7a',205);
+const sue=()=>woman('#3a7a8a','#3a2a1a');
+const johnsy=()=>woman('#e8e0f0','#c98a3a');
+const behr=()=>oldMan('#6a5a4a');
+const studio=()=>roomB('#e8e0d0','#8a6a4a')+`<rect x="250" y="40" width="110" height="110" fill="#b8a48a" stroke="#6a4a2a" stroke-width="6"/><path d="M305 150q-10 -40 4 -70q10 -20 -4 -40" stroke="#5a4a2a" stroke-width="3" fill="none"/>`;
+const grace=()=>woman('#4a6a8a','#c9a050');
+const william=()=>oldMan('#2a3a5a');
+const scope=(x,y)=>`<rect x="${x}" y="${y}" width="36" height="8" rx="3" fill="#8a6a2a" transform="rotate(-15 ${x} ${y})"/>`;
+const isle=()=>seaB()+rockS(260,200,2.4,'#7a7a72')+lighthouse(270,60,.9);
+/* Story 1 (15) */
+const A1=[
+ ()=>sky('#bfe6f5')+trainS(200,200,1.2)+ground('#9ccf7a',205)+P(330,polly(),1)+cap('Pollyanna goes to live with her aunt.'),
+ ()=>atticR()+P(140,polly(),1)+P(270,auntP(),1,true)+say(140,90,'What a lovely view!','#d8443a')+cap('A small room in the attic.'),
+ ()=>roomB()+P(140,polly(),1)+P(260,nancyM(),1,true)+`<rect x="180" y="190" width="30" height="20" fill="#c9a06a"/>`+cap('“Let me teach you the Glad Game.”'),
+ ()=>roomB('#f6e3bc')+P(150,polly(),1)+P(250,nancyM(),1,true)+hrtS(200,90,1.2)+cap('Nancy starts to play the game too.'),
+ ()=>townU()+P(110,polly(),1)+P(220,man('#5a8a5a',capHat('#3a6a3a')),1,true)+P(320,oldMan(),1,true)+cap('She talks to everyone in town.'),
+ ()=>roomB('#efe2d4')+bedS(240,205)+G(260,180,.8,`<g transform="rotate(-80)">${mrsSnow()}</g>`)+P(120,polly(),1)+cap('Mrs Snow complains about everything.'),
+ ()=>roomB('#efe2d4')+winS(40,40,'#ffe9a0')+P(160,polly(),1)+P(260,mrsSnow(),1,true)+`<rect x="290" y="140" width="20" height="28" fill="#cfe8ff" stroke="#888"/>`+cap('Mrs Snow smiles again.'),
+ ()=>forestB()+G(250,230,.9,`<g transform="rotate(-80)">${pend()}</g>`)+P(120,polly(),1)+say(120,90,'I’ll get help!','#d8443a')+cap('Mr Pendleton breaks his leg.'),
+ ()=>roomB('#d8ccb8','#7a5a3a')+prism(60,80)+P(150,polly(),1)+P(270,pend(),1,true)+cap('Rainbows on the walls.'),
+ ()=>sky('#bfe6f5')+houseS(220,90,140,'#c8b8a8')+winS(240,140)+ground('#9ccf7a',205)+P(120,pend(),1)+cap('Mr Pendleton opens his windows.'),
+ ()=>townU()+`<rect x="230" y="190" width="90" height="30" rx="8" fill="#2a2a2a"/><circle cx="250" cy="222" r="8"/><circle cx="300" cy="222" r="8"/>`+G(170,236,.9,`<g transform="rotate(-80)">${polly()}</g>`)+cap('A car hits Pollyanna.'),
+ ()=>bigHouse()+[100,150,200,250,310].map((x,i)=>P(x,[mrsSnow(),pend(),man('#5a8a5a'),woman('#c75b8a','#3a2a1a'),kidB('#3a7bd5')][i],1)).join('')+cap('The whole town comes to visit.'),
+ ()=>roomB('#f6e3bc')+bedS(220,205)+G(240,180,.8,`<g transform="rotate(-80)">${polly()}</g>`)+P(120,auntP(),1)+hrtS(170,90,1.3)+cap('“I’m glad I have you.”'),
+ ()=>hospital()+P(150,polly(),1)+P(250,woman('#f4f4f4','#3a2a1a'),1,true)+cap('Months in hospital.'),
+ ()=>bigHouse()+P(130,polly(),1)+P(220,auntP(),1,true)+hrtS(175,90,1.4)+spark(300,60,10)+cap('“I can walk!”')
+];
+const ST1=[
+ [`Pollyanna was eleven. Her father, a poor priest, died, and she had no family except her mother's sister, Aunt Polly. So she took a long train journey to a small town to live with her rich, strict aunt.`,`Who did Pollyanna go to live with?`],
+ [`Aunt Polly lived in a big house on a hill, but she was cold and serious. She gave Pollyanna a small, hot room in the attic. At first Pollyanna didn't know ${IF('what to say')}. Then she smiled. "What a lovely view!"`,`Where was Pollyanna's room?`],
+ [`Nancy, the maid, was surprised. "How can you be happy up here?" Pollyanna told her about the Glad Game. "Once I wanted a doll for Christmas, but I got crutches. Father showed me ${IF('how to be')} glad: I was glad I didn't need them!"`,`What did Pollyanna get for Christmas?`],
+ [`"The game is to find something good in everything," she said. "The harder it is, the more fun it is." Nancy laughed. Soon she was playing the game too, even on busy Monday mornings full of washing.`,`What is the Glad Game?`],
+ [`Pollyanna loved to ${WL('look around')} the town. She talked to everyone: the milkman, the ${S('delivery person')}, the old men in the park. People in the ${S('community')} started to smile when they saw the cheerful girl in the red hat.`,`Who did Pollyanna talk to?`],
+ [`Mrs Snow was ill in bed and complained about everything. Her daughter never knew ${IF('what to cook')} for her. "I wanted lamb, not chicken!" So Pollyanna brought her lamb, chicken and soup. Then she opened the curtains and did her hair.`,`What did Mrs Snow do all the time?`],
+ [`Mrs Snow looked in the mirror and smiled for the first time in years. "I'm glad you can see the sunshine," said Pollyanna. Little by little, the Glad Game began to ${WL('cheer up')} the whole town.`,`What began to cheer up the town?`],
+ [`Mr Pendleton lived alone in a dark house and spoke to nobody. One day Pollyanna found him on the ground in the woods with a broken leg. He didn't know ${IF('how to get')} home. She ran for help, and the doctor came quickly.`,`What happened to Mr Pendleton?`],
+ [`After that, she visited him often. His windows were full of glass prisms that made rainbows on the walls. One day he asked her to come and live with him. Pollyanna ${WL('turned down')} his offer kindly. "Aunt Polly needs me."`,`What made rainbows on the walls?`],
+ [`Mr Pendleton wasn't angry. He ${WL('found out')} that being glad was easy with a friend. He began to open his windows, plant flowers and say hello to his neighbours. The dark house was dark no more.`,`How did Mr Pendleton change?`],
+ [`Then something terrible happened. Pollyanna was crossing the street when a car hit her. She woke up in bed and could not move her legs. "I don't know ${IF('how to play')} the game now," she cried.`,`What hit Pollyanna?`],
+ [`The news spread quickly. Every day, people came to Aunt Polly's door: Mrs Snow, Mr Pendleton, the milkman, mothers and children. "Tell her she taught us ${IF('how to be')} glad," they said. Aunt Polly listened and cried.`,`Who came to Aunt Polly's door?`],
+ [`For the first time, Aunt Polly understood ${IF('what to do')}. She sat by the bed and held Pollyanna's hand. "I'm glad too," she said. "I'm glad I have you." Pollyanna smiled through her tears.`,`What was Aunt Polly glad about?`],
+ [`Pollyanna went to a hospital far away. The doctors and nurses ${WL('took care of')} her for many months. It was slow and painful, but she never stopped playing the game. Every small step was something to be glad about.`,`Who took care of Pollyanna in hospital?`],
+ [`At last she wrote a letter home: "I can walk! Today I walked from my bed to the window!" The whole town was glad. Pollyanna came home, and the town was a friendlier, happier place than before.`,`What could Pollyanna do at last?`]
+];
+/* Story 2 (12) */
+const A2=[
+ ()=>studio()+P(130,sue(),1)+P(230,johnsy(),1,true)+cap('Two young artists share a studio.'),
+ ()=>studio()+bedS(110,205)+G(130,180,.8,`<g transform="rotate(-80)">${johnsy()}</g>`)+P(330,doc(),.9,true)+cap('Johnsy is very ill.'),
+ ()=>studio()+bedS(110,205)+G(130,180,.8,`<g transform="rotate(-80)">${johnsy()}</g>`)+P(230,sue(),1)+say(130,90,'Nine, eight…','#8a6aa0')+cap('Johnsy is counting.'),
+ ()=>wallIvy(5)+[[120,120],[290,180],[90,210]].map(([x,y])=>leafS(x,y,1,'#a88a3a')).join('')+cap('“When the last leaf falls…”'),
+ ()=>roomB('#d8ccb8','#7a5a3a')+`<rect x="230" y="60" width="110" height="90" fill="#fff" stroke="#8a5a2b" stroke-width="5"/>`+P(150,behr(),1)+cap('Old Behrman never painted his masterpiece.'),
+ ()=>studio()+P(130,sue(),1)+P(240,behr(),1,true)+say(240,80,'What nonsense!','#6a5a4a')+cap('Behrman is angry, then quiet.'),
+ ()=>stormS()+cap('A terrible storm all night.','#2a2140'),
+ ()=>wallIvy(1)+cap('One leaf is still there!'),
+ ()=>studio()+bedS(110,205)+G(130,180,.8,`<g transform="rotate(-80)">${johnsy()}</g>`)+P(240,sue(),1,true)+say(130,90,'I was wrong.','#8a6aa0')+cap('The leaf stays another night.'),
+ ()=>studio()+P(120,johnsy(),1)+P(220,sue(),1)+P(320,doc(),.9,true)+cap('“She’s going to get better.”'),
+ ()=>roomB('#d8ccb8','#7a5a3a')+`<rect x="80" y="170" width="80" height="20" fill="#5a4a3a"/>`+[250,280,310].map(x=>`<rect x="${x}" y="150" width="14" height="40" fill="#5aa8e0"/>`).join('')+bucketS(150,205)+cap('Behrman is ill too.'),
+ ()=>wallIvy(1)+`<rect x="40" y="200" width="22" height="50" fill="#8a5a2b"/><path d="M46 200l-14 -60" stroke="#8a5a2b" stroke-width="5"/>`+`<circle cx="330" cy="70" r="14" fill="#e8542a"/>`+cap('His masterpiece: the last leaf.')
+];
+const ST2=[
+ [`In a small street in New York lived two young artists, Sue and Johnsy. They shared a studio at the top of an old brick building. One cold winter, a terrible illness called pneumonia came to the ${S('neighbourhood')}.`,`What did Sue and Johnsy share?`],
+ [`Johnsy became very ill. She lay in bed and looked out of the window at an old ivy plant on the brick wall opposite. The doctor told Sue, "She wants to ${WL('give up')}. She must find a reason to live."`,`What did Johnsy look at from her bed?`],
+ [`Sue didn't know ${IF('what to do')}. She sat by the window and drew pictures for a magazine. Johnsy was counting quietly. "Twelve, eleven, ten… nine, eight." "What are you counting?" asked Sue.`,`What was Sue doing by the window?`],
+ [`"The leaves on the ivy," said Johnsy. "When the last one falls, I'll die too." "Don't be silly," said Sue. "You will get better." But Johnsy just watched the leaves falling in the cold wind.`,`What did Johnsy believe about the last leaf?`],
+ [`Downstairs lived old Behrman, a painter over sixty. For forty years he talked about painting a masterpiece, but he never knew ${IF('where to start')}. He was rude, but he liked to ${WL('look after')} the two young women.`,`What did Behrman always talk about?`],
+ [`Sue told Behrman about the leaves. "What nonsense!" he shouted. "People don't die because leaves fall!" But he came upstairs and looked at the ivy for a long time without a word.`,`What did Behrman shout?`],
+ [`That night a terrible storm came. Rain and snow beat against the window, and a cold wind blew until morning. Sue pulled down the blind. "Tomorrow there will be no leaves left," she thought sadly.`,`What happened that night?`],
+ [`In the morning Johnsy said, "${WL('Pull up')} the blind. I want to see." Sue was afraid. But on the wall there was still one leaf, dark green with yellow edges. It hung bravely in the wind.`,`What was still on the wall?`],
+ [`All day the leaf stayed. That night there was another storm, but in the morning the leaf was still there. Johnsy looked at it for a long time. "I was wrong, Sue. It's wrong to want to die."`,`What did Johnsy say about her wish to die?`],
+ [`"Bring me some soup," she said, "and a mirror. One day I want to paint the sea in Italy." The doctor came and smiled. "She's going to get better. Now she just needs good food and rest."`,`What did the doctor say about Johnsy?`],
+ [`Then the doctor said something else. "Old Behrman is ill too. They found him in his room two days ago. His shoes and clothes were wet and icy cold. Nobody knew where he went that night." Behrman died in hospital.`,`How were Behrman's shoes and clothes?`],
+ [`Sue sat on Johnsy's bed. "Look at the last leaf," she said. "Why doesn't it move in the wind? Behrman painted it there on the wall on the night the real leaf fell. It was his masterpiece."`,`Who painted the last leaf?`]
+];
+/* Story 3 (12) */
+const A3=[
+ ()=>isle()+P(120,grace(),.9)+P(180,william(),.9)+cap('Grace lives in a lighthouse.'),
+ ()=>seaB()+boatS(200,200,1.2)+P(170,grace(),.7)+P(230,william(),.7)+cap('Her father teaches her to row.'),
+ ()=>stormS()+ship2(200,190,1.2,'#3a3a3a')+smokeS(200,100,.8)+cap('A steamship in a great storm.','#2a2140'),
+ ()=>stormS()+rockS(200,210,3,'#4a4a4a')+G(160,186,.5,man('#555'))+G(200,180,.5,woman('#777','#333'))+G(240,186,.5,man('#666'))+cap('The ship breaks on the rocks.','#2a2140'),
+ ()=>roomB('#e8e0d0','#8a6a4a')+winS(60,40,'#7a8aa8')+scope(150,100)+P(150,grace(),1)+P(270,william(),1,true)+say(150,80,'There are people out there!','#4a6a8a')+cap('Grace sees people on the rock.'),
+ ()=>roomB('#e8e0d0','#8a6a4a')+P(150,grace(),1)+P(260,william(),1,true)+say(260,80,'It’s too dangerous!','#2a3a5a')+cap('What should they do?'),
+ ()=>stormS()+boatS(200,200,1.2)+P(170,grace(),.7)+P(230,william(),.7)+cap('They row through huge waves.','#2a2140'),
+ ()=>stormS()+rockS(270,215,2.6,'#4a4a4a')+boatS(110,205,1)+P(110,grace(),.6)+[240,270,300].map(x=>G(x,180,.5,man('#666'))).join('')+cap('Nine people are still alive.','#2a2140'),
+ ()=>roomB('#f0e4d0','#8a6a4a')+fireS(330,205,.6)+P(110,grace(),1)+P(180,woman('#7a6a8a','#ccc'),1)+[240,280].map(x=>P(x,man('#666'),.9,true)).join('')+cap('They take care of the survivors.'),
+ ()=>townB()+`<rect x="130" y="80" width="140" height="100" fill="#f4ecd8" stroke="#888"/><text x="200" y="110" text-anchor="middle" font-size="14" font-weight="800">BRAVE GRACE</text><path d="M150 130h100M150 145h100M150 160h70" stroke="#999" stroke-width="3"/>`+cap('Everyone hears about Grace.'),
+ ()=>isle()+P(120,grace(),.9)+say(140,100,'Anyone could do it.','#4a6a8a')+cap('Grace stays at home.'),
+ ()=>seaB()+boatS(200,205,1.4,'#e8542a')+`<text x="200" y="222" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">GRACE DARLING</text>`+cap('Lifeboats still carry her name.')
+];
+const ST3=[
+ [`Grace Darling lived in a lighthouse on a small rocky island near the coast of England. Her father, William, was the lighthouse keeper. Every night Grace helped him ${WL('look after')} the big lamp, so ships could find their way.`,`Where did Grace Darling live?`],
+ [`Life on the island was quiet. There were no shops and no schools, so her father taught her at home. He also showed her ${IF('how to row')} a boat and ${IF('how to read')} the weather from the clouds and the waves.`,`What did her father teach her?`],
+ [`One night in September 1838, a terrible storm blew. A steamship called the Forfarshire was carrying about sixty people along the coast. Its engine broke, and the strong wind pushed the ship towards the rocks.`,`What broke on the ship?`],
+ [`At about four in the morning, the ship hit a big rock and broke in two. Half of it sank at once. A few people climbed onto the rock in the dark. They were cold and wet, and the waves were getting higher.`,`What happened when the ship hit the rock?`],
+ [`At dawn, Grace looked out of the lighthouse window with a telescope. She saw people on the rock. "Father, there are people out there!" But the sea was too rough for the big lifeboat from the town.`,`What did Grace see through the telescope?`],
+ [`William didn't know ${IF('whether to go')}. "It's too dangerous," he said. But Grace begged him. "If we don't go, they will die." At last they decided ${IF('what to do')}. They pushed out their small rowing boat.`,`What did Grace say to her father?`],
+ [`Grace and her father rowed for over a kilometre through huge waves. They knew ${IF('which way to go')}: behind the rocks, where the waves were smaller. Their arms hurt, but they didn't stop.`,`How far did they row?`],
+ [`At the rock they found nine people still alive. The boat was too small for everyone. Grace held the boat steady with the oars while her father helped five people in, one by one.`,`How many people were still alive?`],
+ [`They rowed back to the lighthouse. Then William and two men went back for the other four. Grace and her mother ${WL('took care of')} the survivors. They gave them dry clothes, blankets and hot food.`,`What did Grace and her mother give the survivors?`],
+ [`Soon the news spread across the country. Newspapers wrote about the brave young woman. People sent her letters, money and gifts, and artists came to paint her picture. Even Queen Victoria sent her fifty pounds.`,`What did Queen Victoria send?`],
+ [`Grace was surprised. "I don't know ${IF('what to say')}," she said. "Anyone could do it." She ${WL('turned down')} many offers to travel and be famous. She stayed on the island and kept helping her father with the lamp.`,`What did Grace turn down?`],
+ [`Sadly, Grace died young, only four years later. But people never forgot her. Today there is a small museum about her in her village, and many lifeboats still carry the name Grace Darling.`,`What still carries Grace's name today?`]
+];
+Object.assign(IC,{
+ attic:`<path d="M10 70L40 14L70 70z" fill="#8a6a4a"/><rect x="30" y="40" width="20" height="18" fill="#bfe6f5"/>`, mirror:`<ellipse cx="40" cy="36" rx="20" ry="26" fill="#cfe8ff" stroke="#c9a06a" stroke-width="5"/><rect x="36" y="60" width="8" height="14" fill="#c9a06a"/>`, prism:prism(20,60), hospital:`<rect x="12" y="20" width="56" height="50" fill="#f4f4f4" stroke="#aaa"/><rect x="34" y="28" width="12" height="28" fill="#c0392b"/><rect x="26" y="36" width="28" height="12" fill="#c0392b"/>`,
+ leaf:leafS(40,60,1.6), storm:`<path d="M14 40q0 -18 18 -16q6 -14 22 -6q16 0 12 18z" fill="#6a7a8a"/><path d="M40 44l-8 14h8l-6 14" stroke="#ffd24a" stroke-width="4" fill="none"/>`, artist:w74(sue(),.45,40,76), blind:`<rect x="14" y="10" width="52" height="60" fill="#e8d8b0" stroke="#8a5a2b" stroke-width="3"/><path d="M14 22h52M14 34h52M14 46h52M14 58h52" stroke="#c9b080"/>`,
+ lighthouse:lighthouse(40,24,.36), telescope:`<rect x="14" y="36" width="52" height="12" rx="4" fill="#8a6a2a" transform="rotate(-20 40 42)"/>`, rock:rockS(40,64,1), waves:`<path d="M6 40q10 -12 20 0t20 0t20 0t10 0M6 58q10 -12 20 0t20 0t20 0t10 0" stroke="#4a98d8" stroke-width="5" fill="none"/>`
+});
+const GT='Wh- + to V và cụm động từ',GI='Từ để hỏi + to V: what to do, where to go, how to be, which way to go. Dùng sau know, decide, show, learn, ask… để nói “nên làm gì / làm thế nào”.';
+const X1=G8.ex({n:1,title:'Pollyanna',
+ QA:[['Who did Pollyanna live with?','Aunt Polly.'],['Where was her room?','In the attic.'],['What did she get for Christmas?','Crutches.'],['What is the Glad Game?','Finding something good in everything.'],['Who complained about everything?','Mrs Snow.'],['What happened to Mr Pendleton?','He broke his leg.'],['What made rainbows?','Glass prisms.'],['What hit Pollyanna?','A car.'],['What could she do at last?','Walk.']],
+ b:{type:'who',items:[['“What a lovely view!”','Pollyanna','Aunt Polly','Nancy','Pollyanna nói.'],['“How can you be happy up here?”','Nancy','Mrs Snow','Mr Pendleton','Nancy nói.'],['“I wanted lamb, not chicken!”','Mrs Snow','Aunt Polly','Pollyanna','Mrs Snow nói.'],['“I’m glad I have you.”','Aunt Polly','Nancy','Mr Pendleton','Aunt Polly nói.']]},
+ gt:GT,gi:GI,h1:'Questions · Who said it · Wh- + to V · Review',
+ g:[['She didn’t know ______ say.','what to','what','to what','what + to V.'],['Father showed me how ______ glad.','to be','be','being','how + to V.'],['Her daughter never knew what ______ for her.','to cook','cooking','cooks','what to cook.'],['He didn’t know how ______ home.','to get','get','got','how to get.'],['Aunt Polly understood ______ to do.','what','how','where','what to do = nên làm gì.']],
+ rt:'Review: lớp 8 – reported speech',ri:'Ôn câu tường thuật lớp 8.',rv:[['Pollyanna said she ______ glad.','was','is','be','is → was.'],['Nancy asked how she ______ be happy.','could','can','could be','can → could.'],['Mrs Snow said she ______ lamb.','wanted','wants','want','want → wanted.'],['The doctor said she ______ walk again.','would','will','is','will → would.']],
+ bonus:[['unsc',[['attic','gác mái'],['mirror','cái gương'],['hospital','bệnh viện']]],['sent',['She didn’t know what to say.','The game began to cheer up the town.','The nurses took care of her.']],['ch',[['I don’t know where to go.','I don’t know where go.','I don’t know where going.','where + to V'],['He turned down the offer.','He turned the down offer.','He down turned the offer.','turn down + N'],['Tell me how to play.','Tell me how play.','Tell me how playing.','how + to V']]]]});
+const X2=G8.ex({n:2,title:'The Last Leaf',
+ QA:[['Who were Sue and Johnsy?','Two young artists.'],['What illness came?','Pneumonia.'],['What did Johnsy count?','The leaves on the ivy.'],['Who lived downstairs?','Old Behrman.'],['What did Behrman want to paint?','A masterpiece.'],['What came that night?','A terrible storm.'],['What was still on the wall?','One leaf.'],['Why were Behrman’s clothes wet?','He was out in the storm.'],['Who painted the last leaf?','Behrman.']],
+ b:{type:'why',items:[['Why did Johnsy count the leaves?','She thought she would die with the last one.','She liked numbers.','She was drawing them.','Cảnh 4.'],['Why did Johnsy want to live again?','The last leaf stayed in the storm.','The doctor gave her medicine.','Sue sang to her.','Cảnh 9.'],['Why didn’t the leaf move in the wind?','It was painted on the wall.','It was made of metal.','There was no wind.','Cảnh 12.'],['Why did Behrman get ill?','He worked all night in the storm.','He ate bad food.','He was very old.','Cảnh 11.']]},
+ gt:GT,gi:GI,h1:'Questions · Why? · Wh- + to V · Review',
+ g:[['Sue didn’t know what ______.','to do','do','doing','what to do.'],['He never knew where ______.','to start','start','starting','where to start.'],['Nobody knew ______ he went that night.','where','where to','what to','Ở đây có chủ ngữ “he” nên không dùng to V.'],['Can you show me how ______ this?','to paint','paint','painted','how to paint.'],['She wants to ______ up. She is so tired.','give','take','look','give up = bỏ cuộc.']],
+ rt:'Review: Story 1',ri:'Ôn truyện 1.',rv:[['Pollyanna loved to look ______ the town.','around','after','up','look around.'],['The game began to ______ up the town.','cheer','turn','give','cheer up.'],['She turned ______ his offer.','down','up','on','turn down = từ chối.'],['Mr Pendleton found ______ that being glad was easy.','out','up','down','find out.']],
+ bonus:[['order',[['The Last Leaf','Johnsy counted the leaves → A storm came → One leaf stayed → Behrman painted the leaf']]],['ch',[['She didn’t know which leaf to watch.','She didn’t know which leaf watch.','She didn’t know which to leaf watch.','which + N + to V'],['Pull up the blind, please.','Pull the up blind, please.','Pull blind up the, please.','pull up + N'],['Don’t give up!','Don’t give out!','Don’t give on!','give up = bỏ cuộc']]]]});
+const X3=G8.ex({n:3,title:'Grace Darling',
+ QA:[['Where did Grace live?','In a lighthouse.'],['Who was the keeper?','Her father, William.'],['What was the ship called?','The Forfarshire.'],['When did the ship hit the rock?','At about four in the morning.'],['What did Grace use to see the people?','A telescope.'],['How many people were alive?','Nine.'],['Who took care of the survivors?','Grace and her mother.'],['What did Queen Victoria send?','Fifty pounds.'],['What carries her name today?','Lifeboats.']],
+ b:{type:'tf',items:[['Grace went to a big school in town.',0,'Sai. Her father taught her at home.'],['The ship’s engine broke.',1,'Đúng.'],['The big lifeboat from the town came first.',0,'Sai. The sea was too rough for it.'],['Grace and her father rowed a small boat.',1,'Đúng.'],['Grace travelled around the country to be famous.',0,'Sai. She turned down the offers.']]},
+ gt:GT,gi:GI,h1:'Questions · True/False · Wh- + to V · Review',
+ g:[['He showed her how ______ a boat.','to row','row','rowing','how to row.'],['William didn’t know whether ______.','to go','go','going','whether + to V.'],['They knew which way ______.','to go','go','going','which way to go.'],['They decided ______ to do.','what','how','where','what to do.'],['Grace helped him look ______ the lamp.','after','for','up','look after = trông nom.']],
+ rt:'Review: Stories 1–2',ri:'Ôn truyện 1 và 2.',rv:[['Sue didn’t know what ______. (Story 2)','to do','do','did','what to do.'],['“Pull ______ the blind.”','up','on','off','pull up.'],['Father showed me how ______ glad. (Story 1)','to be','be','being','how to be.'],['The doctor said, “She wants to give ______.”','up','in','on','give up.']],
+ bonus:[['unsc',[['lighthouse','ngọn hải đăng'],['telescope','kính viễn vọng'],['waves','sóng']]],['sent',['They knew which way to go.','Grace took care of the survivors.','She turned down many offers.']]]});
+const g1=G8.gram({n:1,h:'Wh- + to V',gh:'know / learn / show',gt:'+ từ để hỏi + to V',gl:['She didn’t know <mark class="g">what to say</mark>.','Father showed me <mark class="g">how to be</mark> glad.','I don’t know <mark class="g">how to play</mark> the game now.'],wh:'Cụm động từ',wt:'phrasal verbs',wl:['<mark class="w">look around</mark> = đi xem quanh','<mark class="w">cheer up</mark> = làm vui lên','<mark class="w">turn down</mark> = từ chối','<mark class="w">find out</mark> = phát hiện ra','<mark class="w">take care of</mark> = chăm sóc'],
+ extra:`<table class="ft"><tr><th>what to…</th><th>how to…</th><th>where / when / which…</th></tr><tr><td>what to say, what to cook</td><td>how to be, how to get home</td><td>where to go, when to start, which way to go</td></tr></table>`,
+ rule:'Sau từ để hỏi dùng <b>to V</b>, không chia động từ: <span class="bad">✗ I don’t know what I do.</span> <span class="good">✓ I don’t know what to do.</span> Riêng <b>why</b> không đi với to V.',
+ recap:'“At first Pollyanna didn’t know <b>what to say</b>.” · The game began to <b>cheer up</b> the town.',recall:'Lớp 8: Pollyanna said she <b>was</b> glad.'});
+const g2=G8.gram({n:2,h:'Wh- + to V (2)',gh:'Wh- + to V',gt:'khi chủ ngữ là cùng một người',gl:['Sue didn’t know <mark class="g">what to do</mark>.','He never knew <mark class="g">where to start</mark>.'],wh:'Wh- + S + V',wt:'khi có chủ ngữ mới',wl:['Nobody knew <mark class="w">where he went</mark> that night.'],
+ rule:'Cụm động từ của truyện: <b>give up</b> (bỏ cuộc) · <b>look after</b> (trông nom) · <b>pull up</b> (kéo lên).',
+ recap:'“Sue didn’t know <b>what to do</b>.”',recall:'Story 1: She <b>turned down</b> his offer kindly.'});
+const g3=G8.gram({n:3,h:'whether / which + to V',gh:'whether + to V',gt:'có nên… hay không',gl:['William didn’t know <mark class="g">whether to go</mark>.'],wh:'which + N + to V',wt:'chọn cái nào',wl:['They knew <mark class="w">which way to go</mark>.'],
+ rule:'<span class="bad">✗ He didn’t know if to go.</span> <span class="good">✓ He didn’t know whether to go.</span> Với to V chỉ dùng <b>whether</b>, không dùng if.',
+ recap:'“At last they decided <b>what to do</b>.”',recall:'Story 2: The doctor said, “She wants to <b>give up</b>.”'});
+const READ={title:'Craft Villages in Viet Nam',
+ paras:[`Viet Nam has more than two thousand ${S('craft villages')}. In these villages, ${S('artisans')} make ${S('handicrafts')} by hand, such as ${S('pottery')}, silk, baskets and paintings. Many families have done the same work for hundreds of years.`,
+ `Bat Trang, near Ha Noi, is famous for its pottery. Children learn how to shape the clay from their parents and grandparents. The skills are ${S('passed down')} from one generation to the next. Van Phuc village is famous for its beautiful silk.`,
+ `Today, craft villages are also popular tourist ${S('attractions')}. Visitors come to ${S('look around')} the workshops, try to make a bowl themselves and buy souvenirs. This brings money to the local ${S('community')}.`,
+ `However, some young people don't want to do the old crafts. They move to the cities to find better jobs. To keep the villages alive, some families have ${S('set up')} online shops and teach classes for tourists.`],
+ gloss:'<b>clay</b> đất sét · <b>generation</b> thế hệ · <b>workshop</b> xưởng · <b>souvenir</b> quà lưu niệm',
+ fact:'Bat Trang pottery village is more than 500 years old.',
+ art:sky('#bfe6f5')+sun+ground('#e5c487',205)+houseS(40,100,110,'#e8c88a')+[200,240,280,320].map((x,i)=>potS(x,205,1.4,['#b8642a','#2a5db0','#c0392b','#e9a820'][i])).join('')+P(130,man('#5a7a5a'),.9),
+ tf:[['Viet Nam has more than two thousand craft villages.',1,'Đúng.'],['Artisans make handicrafts by machine.',0,'Sai. By hand.'],['Bat Trang is famous for silk.',0,'Sai. For pottery.'],['Visitors can try to make a bowl.',1,'Đúng.'],['Some families have set up online shops.',1,'Đúng.']],
+ q:[['How are the skills kept?','They are passed down to the next generation.','They are written in books.','They are sold to tourists.','Đoạn 2.'],['What is Van Phuc famous for?','Silk.','Pottery.','Baskets.','Đoạn 2.'],['What brings money to the community?','Tourists.','Factories.','Cities.','Đoạn 3.'],['Why do some young people leave?','To find better jobs in the cities.','To study pottery.','To visit tourists.','Đoạn 4.']]};
+const coverArt=`<rect width="400" height="280" fill="#bfe6f5"/><rect y="200" width="400" height="80" fill="#4a98d8"/>${lighthouse(330,70,.9)}${G(70,262,.9,polly())}${G(150,262,1,sue())}${G(220,262,1,behr())}${G(290,262,1,grace())}`;
+const PLUS=[];
+PLUS.push({"title": "Tenses review", "ins": "Chọn đáp án đúng.", "gram": {"h": "Tenses: the big picture", "gh": "Hiện tại", "gt": "HTĐ · HTTD · HTHT · HTHTTD", "gl": ["She <mark class=\"g\">helps</mark> people. (thói quen)", "She <mark class=\"g\">is helping</mark> now.", "She <mark class=\"g\">has helped</mark> a lot. · She <mark class=\"g\">has been helping</mark> since 9."], "wh": "Quá khứ · tương lai", "wt": "QKĐ · QKTD · QKHT · will · be going to", "wl": ["She <mark class=\"w\">helped</mark> yesterday. · She <mark class=\"w\">was helping</mark> when…", "She <mark class=\"w\">had helped</mark> before he came.", "She <mark class=\"w\">will help</mark>. · She <mark class=\"w\">is going to help</mark>."], "extra": "<table class=\"ft\"><tr><th>Dấu hiệu</th><th>Thì</th></tr><tr><td>always, every day</td><td>HTĐ</td></tr><tr><td>now, at the moment, Look!</td><td>HTTD</td></tr><tr><td>since, for, just, already, ever, yet</td><td>HTHT</td></tr><tr><td>yesterday, ago, last…</td><td>QKĐ</td></tr><tr><td>while, at 8 p.m. yesterday</td><td>QKTD</td></tr><tr><td>before, after, by the time + QKĐ</td><td>QKHT</td></tr><tr><td>tomorrow, next…, soon</td><td>will / be going to</td></tr></table>", "rule": "Đề thi hay cho dấu hiệu, hãy tìm dấu hiệu trước rồi mới chia động từ.", "recap": "Pollyanna <b>has played</b> the Glad Game for years.", "recall": "Lớp 8: <b>was …ing</b> (QKTD)"}, "items": [["She ______ the Glad Game every day.", "plays", "is playing", "played", "every day → HTĐ."], ["Look! The children ______ in the snow.", "are playing", "play", "played", "Look! → HTTD."], ["I ______ him since 2020.", "have known", "know", "knew", "since → HTHT."], ["We ______ TV when the lights went out.", "were watching", "watched", "are watching", "QKTD bị ngắt."], ["By the time we arrived, the film ______.", "had started", "has started", "starts", "By the time + QKĐ → QKHT."], ["Look at the clouds! It ______ rain.", "is going to", "will", "rains", "Có dấu hiệu → going to."]]});
+PLUS.push({"title": "Subject–verb agreement", "ins": "Chọn đáp án đúng.", "gram": {"h": "Subject–verb agreement", "gh": "Động từ số ít", "gt": "each, every, everyone, nobody…", "gl": ["<mark class=\"g\">Every</mark> student <mark class=\"g\">has</mark> a book.", "<mark class=\"g\">Each of</mark> the girls <mark class=\"g\">is</mark> kind.", "<mark class=\"g\">The number of</mark> tourists <mark class=\"g\">is</mark> growing."], "wh": "Động từ số nhiều", "wt": "both, a number of…", "wl": ["<mark class=\"w\">Both</mark> Tom and Ann <mark class=\"w\">are</mark> here.", "<mark class=\"w\">A number of</mark> people <mark class=\"w\">are</mark> waiting.", "Either Tom or his <b>friends are</b> coming. (theo chủ ngữ gần)"], "extra": "<table class=\"ft\"><tr><th>Chủ ngữ</th><th>Động từ</th></tr><tr><td>every / each / no one / someone</td><td>số ít</td></tr><tr><td>the number of + N</td><td>số ít</td></tr><tr><td>a number of + N</td><td>số nhiều</td></tr><tr><td>either A or B · neither A nor B</td><td>theo B</td></tr><tr><td>A as well as B · A with B</td><td>theo A</td></tr></table>", "rule": "<span class=\"bad\">✗ Everyone are happy.</span> <span class=\"good\">✓ Everyone is happy.</span>", "recap": "<b>Everyone</b> in the town <b>loves</b> Pollyanna.", "recall": "Unit 1: phrasal verbs"}, "items": [["Everyone in the town ______ Pollyanna.", "loves", "love", "are loving", "Everyone → số ít."], ["The number of visitors ______ increasing.", "is", "are", "were", "The number of → số ít."], ["A number of students ______ absent.", "are", "is", "has", "A number of → số nhiều."], ["Neither Tom nor his sisters ______ here.", "are", "is", "was", "Theo chủ ngữ gần (sisters)."], ["Each of the boys ______ a bike.", "has", "have", "are", "Each of → số ít."], ["The teacher, with her students, ______ coming.", "is", "are", "were", "Theo chủ ngữ đầu (teacher)."]]});
+PLUS.push({"title": "Negative prefixes", "ins": "Chọn đáp án đúng.", "gram": {"h": "Word formation: negative prefixes", "gh": "Tiền tố", "gt": "un- · dis- · im- · in- · ir- · il-", "gl": ["happy → <mark class=\"g\">un</mark>happy · kind → <mark class=\"g\">un</mark>kind", "like → <mark class=\"g\">dis</mark>like · agree → <mark class=\"g\">dis</mark>agree", "possible → <mark class=\"g\">im</mark>possible · polite → <mark class=\"g\">im</mark>polite"], "wh": "Quy tắc dễ nhớ", "wt": "im- trước p/m · ir- trước r · il- trước l", "wl": ["<mark class=\"w\">im</mark>patient, <mark class=\"w\">im</mark>mature", "<mark class=\"w\">ir</mark>regular, <mark class=\"w\">ir</mark>responsible", "<mark class=\"w\">il</mark>legal · <mark class=\"w\">in</mark>correct, <mark class=\"w\">in</mark>dependent"], "extra": "<table class=\"ft\"><tr><th>Từ</th><th>Phủ định</th></tr><tr><td>honest</td><td>dishonest</td></tr><tr><td>possible</td><td>impossible</td></tr><tr><td>legal</td><td>illegal</td></tr><tr><td>regular</td><td>irregular</td></tr><tr><td>expensive</td><td>inexpensive</td></tr><tr><td>comfortable</td><td>uncomfortable</td></tr></table>", "rule": "Đề dạng từ hay cho nghĩa trái ngược: đọc kỹ câu xem cần nghĩa <b>tốt</b> hay <b>xấu</b>.", "recap": "Pollyanna was never <b>unhappy</b> for long.", "recall": "Lớp 8 8B: hậu tố -tion, -ful, -ly"}, "items": [["It is ______ to swim across the sea. (possible)", "impossible", "unpossible", "dispossible", "im- trước p."], ["Don’t be ______. Wait your turn. (patient)", "impatient", "unpatient", "dispatient", "im- trước p."], ["Parking here is ______. (legal)", "illegal", "unlegal", "inlegal", "il- trước l."], ["I ______ with you. (agree)", "disagree", "unagree", "imagree", "dis- + agree."], ["These shoes are very ______. (comfortable)", "uncomfortable", "discomfortable", "incomfortable", "un- + comfortable."], ["That answer is ______. (correct)", "incorrect", "uncorrect", "discorrect", "in- + correct."]]});
+var BOOK=G8.unit({plus:PLUS,unit:1,
+ cover:coverPage(coverArt,'Local Community','Classic Tales · Lớp 9 · Unit 1 · 3 stories + reading',[['1 Pollyanna','#d8443a'],['2 The Last Leaf','#4a8a3a'],['3 Grace Darling','#4a6a8a']]),
+ legend:`<span class="lg">what to do (Wh- + to V)</span><span class="lw">cheer up (cụm động từ)</span>`,
+ wordsSpec:{unit:1,topic:'Local community',keys:[['g','Wh- + to V','nên làm gì / làm thế nào','I don’t know <mark class="g">what to do</mark>.'],['w','Cụm động từ','phrasal verbs','The game began to <mark class="w">cheer up</mark> the town.']],
+  voc:[['attic','gác mái','1'],['mirror','cái gương','1'],['prism','lăng kính','1'],['hospital','bệnh viện','1'],['leaf','chiếc lá','2'],['storm','cơn bão','2'],['artist','họa sĩ','2'],['blind','rèm cửa','2'],['lighthouse','ngọn hải đăng','3'],['telescope','kính viễn vọng','3'],['rock','tảng đá','3'],['waves','sóng','3']],
+  again:'Lớp 8: câu tường thuật (She said she <b>was</b> glad).',
+  sgk:[['community','cộng đồng'],['delivery person','người giao hàng'],['neighbourhood','khu phố'],['craft village','làng nghề'],['artisan','nghệ nhân'],['handicraft','đồ thủ công'],['pottery','đồ gốm'],['attraction','điểm tham quan'],['pass down','truyền lại'],['look around','đi xem quanh'],['set up','thành lập'],['take care of','chăm sóc'],['turn down','từ chối'],['cheer up','làm vui lên'],['find out','phát hiện ra']],
+  prev:'Lớp 8 Unit 12: reported questions, planets',
+  morals:[['Look for something good in every day.','Hãy tìm điều tốt trong mỗi ngày.'],['A small act of love can save a life.','Một việc làm nhỏ vì yêu thương có thể cứu một mạng người.'],['Brave people help when others need them.','Người dũng cảm giúp đỡ khi người khác cần.']]},
+ stories:[
+  {title:'Pollyanna',T:ST1,A:A1,recall:'Lớp 8: Pollyanna said she <b>was</b> glad.',moral:'Look for something good in every day.',gram:g1,ex:X1},
+  {title:'The Last Leaf',T:ST2,A:A2,recall:'Story 1: She didn’t know <b>what to say</b>.',moral:'A small act of love can save a life.',gram:g2,ex:X2},
+  {title:'Grace Darling and the Lighthouse',T:ST3,A:A3,recall:'Story 2: Sue didn’t know <b>what to do</b>.',moral:'Brave people help when others need them.',gram:g3,ex:X3}],
+ reading:READ,
+ chant:CHANT('What to do?',[`<span class="g">What to do? Where to go?</span> <em>(nhún vai)</em>`,`<span class="g">How to help?</span> <span class="w">Find out! Find out!</span> <em>(chỉ tay)</em>`,`<span class="w">Cheer up, cheer up,</span> don’t give up! <em>(giơ hai tay)</em>`,`<span class="w">Look after</span> your town, <span class="w">look around!</span> <em>(nhìn quanh)</em>`],['A: What can you do to help your community?','B: I can …','A: Do you know where to buy pottery in our town?','B: Yes, … / No, I don’t know where to …'],['Finish: I don’t know how to …','Finish: My mum showed me how to …','Name 3 community helpers.','What makes you feel glad today?']),
+ review:[['What is the Glad Game?','Finding something good in everything.',1],['Who was cold and strict?','Aunt Polly.',1],['Who broke his leg?','Mr Pendleton.',1],['What could Pollyanna do at last?','Walk.',1],['What did Johnsy count?','Ivy leaves.',2],['Who was the old painter?','Behrman.',2],['What came that night?','A storm.',2],['What was Behrman’s masterpiece?','The last leaf.',2],['Where did Grace live?','In a lighthouse.',3],['What hit the rock?','A steamship.',3],['How many people did they save?','Nine.',3],['What carries her name?','Lifeboats.',3]],
+ order:[['Pollyanna','She moved to Aunt Polly’s → She taught the Glad Game → A car hit her → She walked again'],['The Last Leaf','Johnsy got ill → She counted the leaves → One leaf stayed → Behrman painted it'],['Grace Darling','The ship hit the rock → Grace saw the people → They rowed out → Everyone heard about her']],
+ sessions:SESS(['Pollyanna (15 cảnh)','The Last Leaf (12)','Grace Darling (12)'],['Wh- + to V + cụm động từ','Wh- + to V và Wh- + S + V','whether / which + to V'],'Craft Villages in Viet Nam','Cuối buổi: mỗi bạn nói 1 câu “I don’t know what to…”. Đầu buổi sau: 5 cụm động từ. Sau 1 tuần: viết 4 câu về khu phố. Sau 3–4 tuần: Review.'),
+ rotNote:'Unit này dùng Who said it, Why?, True/False. Cụm động từ SGK (look around, cheer up, turn down, find out, take care of, look after, give up) cài trong cả 3 truyện. The Last Leaf có kết bất ngờ: dừng ở cảnh 11 cho học sinh đoán vì sao lá không rơi.'});
+
+/* ---------- render + navigation ---------- */
+(function(){
+let {P,NM,CL}=BOOK;
+if(window.MODE==='student'){const k=NM.indexOf('Giáo viên');if(k>=0){P=P.slice(0,k);NM=NM.slice(0,k);CL=CL.slice(0,k)}}
+const book=document.getElementById('book'),dots=document.getElementById('dots'),pg=document.getElementById('pg');
+book.innerHTML=P.map((h,i)=>`<section class="sheet far ${CL[i]}" aria-label="${NM[i]}"><div class="paper">${h}</div></section>`).join('');
+dots.innerHTML=P.map((_,i)=>`<button data-go="${i}" title="${NM[i]}" aria-label="${NM[i]}"></button>`).join('');
+let cur=0;
+function show(n){
+  cur=Math.max(0,Math.min(P.length-1,n));
+  [...book.children].forEach((s,j)=>{s.className='sheet '+(CL[j]||'')+' '+(j<cur?'past':j===cur?'cur':j===cur+1?'next':'far');s.setAttribute('aria-hidden',j===cur?'false':'true')});
+  [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===cur));
+  pg.textContent=(cur+1)+' / '+P.length+' · '+NM[cur];
+}
+window.show=show;show(0);
+document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('prev').onclick=()=>show(cur-1);
+dots.onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.go)};
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+let sx=0,sy=0,sOk=false;
+book.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;sOk=!e.target.closest('input,textarea,.ml,.tile')},{passive:true});
+
+document.getElementById('fs').onclick=()=>{try{const d=document,e=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement){const r=(d.exitFullscreen||d.webkitExitFullscreen).call(d);r&&r.catch&&r.catch(()=>{})}else{const r=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);r&&r.catch&&r.catch(()=>{})}}catch(_){}};
+})();
+/* ---------- exercise logic ---------- */
+function score(el){const ex=el.closest('.ex');if(!ex)return;const all=ex.querySelectorAll('.q,.build').length,done=ex.querySelectorAll('.q.done,.build.done').length;ex.querySelector('.sc').textContent=done+' / '+all}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.opts button');
+  if(b){const q=b.closest('.q');if(q.classList.contains('done')||b.classList.contains('no'))return;const fb=q.querySelector('.fb');
+    if(+b.dataset.k===+q.dataset.a){q.classList.add('done');b.classList.add('ok');fb.className='fb good';fb.textContent='✔ '+q.dataset.why}
+    else{b.classList.add('no');fb.className='fb bad';fb.textContent='✘ Chưa đúng, thử lại nhé!'}
+    score(q);return}
+  const t=e.target.closest('.tile');
+  if(t){const bd=t.closest('.build');if(bd.classList.contains('done'))return;
+    const slots=bd.querySelector('.slots'),pool=bd.querySelector('.pool'),fb=bd.querySelector('.fb');
+    if(t.parentNode===pool)slots.appendChild(t);else pool.appendChild(t);
+    if(!pool.children.length){const got=[...slots.children].map(x=>x.textContent).join(bd.dataset.join);
+      if(got===bd.dataset.ans){bd.classList.add('done');fb.className='fb good';fb.textContent='✔ '+bd.dataset.ans}
+      else{fb.className='fb bad';fb.textContent='✘ Chưa đúng, bấm vào ô để bỏ ra rồi xếp lại.'}}
+    else{fb.textContent='';fb.className='fb'}
+    score(bd)}
+});
+(function(){
+ const NS='http://www.w3.org/2000/svg';
+ const P=(el,box,side)=>{const r=el.getBoundingClientRect();return [(side==='r'?r.right:r.left)-box.left,r.top+r.height/2-box.top]};
+ const mk=(ex,x1,y1,x2,y2,cls)=>{const l=document.createElementNS(NS,'line');l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);l.setAttribute('class',cls);ex.querySelector('.lines').appendChild(l);return l};
+ function check(ex,a,b){
+  if(a.dataset.w===b.dataset.w){
+   const box=ex.querySelector('.mt').getBoundingClientRect();const [x1,y1]=P(a,box,'r'),[x2,y2]=P(b,box,'l');
+   mk(ex,x1,y1,x2,y2,'ln ok');a.classList.remove('sel');a.classList.add('ok');b.classList.add('ok');
+   const tot=ex.querySelectorAll('.mr').length,n=ex.querySelectorAll('.mr.ok').length;
+   ex.querySelector('.sc').textContent=n+' / '+tot;const fb=ex.querySelector('.fb');fb.className='fb good';fb.textContent=n===tot?'✔ Giỏi lắm! Nối đúng hết.':'';
+  }else{b.classList.add('no');a.classList.add('no');setTimeout(()=>{b.classList.remove('no');a.classList.remove('no')},450)}
+ }
+ let drag=null;
+ document.addEventListener('pointerdown',e=>{const a=e.target.closest('.ml');if(!a||a.classList.contains('ok'))return;const ex=a.closest('.mex');
+  ex.querySelectorAll('.ml.sel').forEach(x=>x.classList.remove('sel'));a.classList.add('sel');
+  const box=ex.querySelector('.mt').getBoundingClientRect();const [x1,y1]=P(a,box,'r');drag={ex,a,l:mk(ex,x1,y1,x1,y1,'ln tmp'),box,moved:false}});
+ document.addEventListener('pointermove',e=>{if(!drag)return;drag.moved=true;drag.l.setAttribute('x2',e.clientX-drag.box.left);drag.l.setAttribute('y2',e.clientY-drag.box.top)});
+ const end=(e,cancel)=>{if(!drag)return;const d=drag;drag=null;d.l.remove();if(cancel||!d.moved)return;
+  const t=document.elementFromPoint(e.clientX,e.clientY),b=t&&t.closest('.mr');if(b&&d.ex.contains(b)&&!b.classList.contains('ok'))check(d.ex,d.a,b)};
+ document.addEventListener('pointerup',e=>end(e,false));document.addEventListener('pointercancel',e=>end(e,true));
+ document.addEventListener('click',e=>{const b=e.target.closest('.mr');if(!b||b.classList.contains('ok'))return;const ex=b.closest('.mex'),a=ex&&ex.querySelector('.ml.sel');if(a)check(ex,a,b)});
+})();
+
+(()=>{if(window.__imm)return;window.__imm=1;
+const SEL='button,a,input,textarea,select,label,canvas,svg a,.ml,.mr,.tile,.build,.q,.ex,.mex,.opts,.card,.chip,.clr,.gb,.line,.match,.slot,.tb,.w,.yrow,.read,.reset,.pc,#sheet,#nav,nav';
+const st=document.createElement('style');st.textContent='body.imm #nav,body.imm nav.bar,body.imm #fs,body.imm #note{display:none!important}body.imm .paper{padding-bottom:16px!important}#immTip{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:300;background:#000b;color:#fff;font:600 14px system-ui,sans-serif;padding:8px 14px;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .3s}#immTip.on{opacity:1}';document.head.appendChild(st);
+const tip=document.createElement('div');tip.id='immTip';document.body.appendChild(tip);let tt;
+document.addEventListener('click',e=>{if(e.target.closest(SEL))return;const s=window.getSelection&&String(getSelection());if(s)return;
+const on=document.body.classList.toggle('imm');tip.textContent='Chạm 1 lần để hiện lại nút';tip.classList.toggle('on',on);clearTimeout(tt);tt=setTimeout(()=>tip.classList.remove('on'),1600);
+try{const d=document,de=d.documentElement,fe=d.fullscreenElement||d.webkitFullscreenElement;let r;if(on&&!fe){const f=de.requestFullscreen||de.webkitRequestFullscreen;r=f&&f.call(de)}else if(!on&&fe){const x=d.exitFullscreen||d.webkitExitFullscreen;r=x&&x.call(d)}r&&r.catch&&r.catch(()=>{})}catch(_){}});})();
+(()=>{const W=document.createTreeWalker(document.body,4);let n;while(n=W.nextNode()){const v=n.nodeValue;if(v.indexOf('Vuốt')<0)continue;n.nodeValue=v.replace('Vuốt sang trái hoặc bấm ▶ để lật trang','Bấm ▶ để lật trang · chạm 1 lần để ẩn nút').replace('Vuốt sang trái để lật trang.','Bấm › để lật trang, chạm 1 lần để ẩn nút.')}})();
+</script><a id="homeBtn" href="../index.html" aria-label="Mục lục">☰</a><style>#homeBtn{position:fixed;top:calc(8px + env(safe-area-inset-top));left:8px;z-index:250;width:40px;height:40px;border-radius:12px;background:#12163fcc;color:#fff;font:20px/40px system-ui;text-align:center;text-decoration:none}body.imm #homeBtn{display:none}</style></body></html>
