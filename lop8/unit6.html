@@ -132,6 +132,15 @@ table.ft th{background:#efe6cc}
 .read .fact{background:#f2f7ff;border-radius:12px;padding:8px 12px;font-size:clamp(14px,1.6vw,17px);margin-top:10px}
 @media (max-width:760px){.read{grid-template-columns:1fr}}
 .gl{font-size:clamp(14px,1.6vw,17px);color:#4a4466;margin-top:6px}.gl b{color:#0b57b8}
+
+.lv{display:inline-block;margin-left:8px;font-size:12px;font-weight:800;padding:2px 8px;border-radius:10px;vertical-align:middle;background:#eef;color:#445}
+.lv.l1{background:#e3f4e8;color:#1f6a3a}.lv.l2{background:#e5f0fb;color:#1f4f8a}.lv.l3{background:#fdf0dc;color:#8a5a12}.lv.l4{background:#f6e6f4;color:#7a2a70}.lv.l5{background:#fde3e1;color:#9a2a22}
+.wbox{display:flex;flex-wrap:wrap;gap:6px 14px;border:2px dashed #c9bde0;border-radius:12px;padding:8px 12px;margin:4px 0 8px;background:#fbf9ff}
+.q.err .opts{gap:6px}.q.err .opts button{padding:6px 10px;min-height:40px;font-weight:600}
+.wl{margin:8px 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.wl textarea{flex:1 1 220px;min-height:40px;border:2px solid #d9cfe9;border-radius:10px;padding:6px 10px;font:inherit}.wl .line{display:none}
+.sec{font-weight:800;color:#5a3a9a;margin:6px 0 2px}
+.lv.hw{background:#fff3c4;color:#7a5a00}
+.ex .tile{white-space:normal;text-align:left}
 </style><style>@media print{
  @page{size:A4;margin:10mm}
  html,body{height:auto!important;overflow:visible!important;background:#fff!important}
@@ -169,6 +178,8 @@ table.ft th{background:#efe6cc}
  .read{grid-template-columns:1fr 30%!important;box-shadow:none!important}.read p{font-size:16px!important}
  .zx .paper{zoom:.78}.zs .paper{zoom:.9}
 }
+
+@media print{.wl textarea{display:none}.wl .line{display:inline-block;flex:1 1 60%;border-bottom:1.5px solid #888;height:22px}}
 </style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Classic Tales"><link rel="apple-touch-icon" href="../icon.png"></head><body>
 <div id="book"></div><nav id="nav"><button id="prev" aria-label="Trang trước">◀</button><div id="dots"></div><span id="pg"></span><button id="next" aria-label="Trang sau">▶</button><button id="fs" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></nav>
 <script>window.MODE="all";
@@ -294,6 +305,7 @@ ${recall?`<div class="recap"><b>Remember:</b> ${recall}</div>`:''}${legend?`<div
 const epp=(title,badge,T,A,recall,legend,per=3)=>{if(T.length!==A.length)throw new Error(title+': text '+T.length+' vs art '+A.length);const n=Math.ceil(T.length/per),o=[];for(let k=0;k<n;k++){o.push(ep(title,badge+' · '+(k+1)+'/'+n,T.slice(k*per,k*per+per).map((t,j)=>[t[0],t[1],k*per+j+1]),A.slice(k*per,k*per+per),k?null:recall,legend))}return o};
 const coverPage=(art,title,sub,tags)=>`<div class="cover">${svg(400,280,art)}<h1>${title}</h1><div class="sub">${sub}</div><div class="tags">${tags.map(([t,c])=>`<b style="background:${c}">${t}</b>`).join('')}</div><div class="hint">Bấm ▶ để lật trang · chạm 1 lần để ẩn nút</div></div>`;
 
+
 /* ---------- G8 builder ---------- */
 const G8={};
 const S=w=>`<mark class="sg">${w}</mark>`;
@@ -344,6 +356,27 @@ G8.teacher=(rows,sess,rot)=>`<div class="ph"><span class="pn">Teacher only</span
 <h3>Các buổi của unit (90 phút / buổi)</h3><table>${sess.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>
 <h3>Xoay tua và ghi chú</h3><p>${rot}</p></div>`;
 /* assemble a whole unit */
+/* ---------- practice block (EG-style ladder) + vocab review + context clues ---------- */
+const LV=['','Bậc 1 · Nhận biết','Bậc 2 · Điền có khuôn','Bậc 3 · Tự sắp xếp / sửa lỗi','Bậc 4 · Tự viết','Bậc 5 · Dạng đề'];
+const lvTag=l=>!l?'':`<span class="lv l${l}">${LV[l]}</span>`;
+const mc4=(q,right,w1,w2,w3,why)=>[q,[right,w1,w2,w3],0,why];
+const errQ=(n,chunks,k,why)=>`<div class="q err" data-a="${k}" data-why="${esc(why)}"><p><b>${n}.</b> <i>Bấm vào phần sai.</i></p><div class="opts">${chunks.map((c,j)=>`<button data-k="${j}">${c}</button>`).join('')}</div><div class="fb"></div></div>`;
+const writeL=(n,stem)=>`<div class="wl"><b>${n}.</b> ${stem} <span class="line"></span><textarea rows="1" aria-label="answer ${n}"></textarea></div>`;
+G8.practice=(s,unit)=>{
+ const rows=[],out=[];let L=0;const tag=()=>'L'+(++L);
+ const blk=s.items.map(b=>{const t=tag(),h=`${b.title} ${lvTag(b.level)}${b.home?'<span class="lv hw">🏠 Về nhà</span>':''}`;
+  if(b.type==='mc'){const it=b.items.map(r=>mc(...r));rows.push([t,ak(rot(it))]);return exr(t,h,b.ins,it)}
+  if(b.type==='mc4'){const it=b.items.map(r=>mc4(...r));rows.push([t,ak(rot(it)).replace(/(\d+) /g,'$1 ')]);return exr(t,h,b.ins,it)}
+  if(b.type==='order'){rows.push([t,b.items.map((x,i)=>(i+1)+') '+x.join(' / ')).join(' · ')]);return EX(t,h,b.ins,b.items.map((x,i)=>B(x.join(' → '),' → ',`<span>${i+1}. Sắp xếp thành hội thoại / đoạn văn</span>`)).join(''),b.items.length)}
+  if(b.type==='box'){const it=b.items.map(r=>mc(...r));rows.push([t,ak(rot(it))]);return exr(t,h,b.ins,it).replace('<p class="ins">',`<div class="wbox">${b.box.map(w=>`<b>${w}</b>`).join('')}</div><p class="ins">`)}
+  if(b.type==='build'){rows.push([t,b.items.join(' · ')]);return EX(t,h,b.ins,b.items.map((x,i)=>B(x.replace(/[.,!?]/g,''),' ',`<span>${i+1}.</span>`)).join(''),b.items.length)}
+  if(b.type==='err'){rows.push([t,b.items.map((r,i)=>(i+1)+' '+r[0][r[1]]+' → '+r[2]).join(' · ')]);return EX(t,h,b.ins,b.items.map((r,i)=>errQ(i+1,r[0],r[1],r[0][r[1]]+' → '+r[2])).join(''),b.items.length)}
+  if(b.type==='write'){rows.push([t,'Bài tự viết – chữa riêng']);return `<div class="ex wr"><h3><span class="tag">${t}</span>${h}</h3><p class="ins">${b.ins}</p>${b.items.map((x,i)=>writeL(i+1,x)).join('')}</div>`}
+ });
+ s.pages.forEach(([title,sub,from,to])=>out.push(hd(`Unit ${unit} · ${title}`,sub)+blk.slice(from,to).join('')));
+ return {pages:out,rows};
+};
+
 G8.unit=(U)=>{
  const P=[],NM=[],CL=[];const add=(h,nm,cl='')=>{P.push(h);NM.push(nm);CL.push(cl)};
  add(U.cover,'Bìa');add(G8.words(U.wordsSpec),'Từ mới','zs');
@@ -355,6 +388,7 @@ G8.unit=(U)=>{
   const X=st.ex.pages?st.ex:G8.ex(st.ex);X.pages.forEach((p,i)=>add(p,i===X.pages.length-1?`Bài ⭐ truyện ${k+1}`:`Bài tập truyện ${k+1}`,'zx'));rows.push(...X.rows);
  });
  const R=G8.reading(U.reading,U.unit);add(R.page,'Bài đọc thông tin','zx');rows.push(...R.rows);
+ if(U.practice){const PR=G8.practice(U.practice,U.unit);PR.pages.forEach((p,i)=>add(p,U.practice.pages[i][0],'zx'));rows.push(...PR.rows)}
  if(U.plus)U.plus.forEach((q,i)=>{const it=q.items.map(r=>mc(...r));add(G8.gram(Object.assign({n:'+'},q.gram)).replace('Grammar · Story +','Grammar plus').replace('Look back at the story:','Example:'),'Ngữ pháp thêm');add(hd(`Unit ${U.unit} · Grammar plus`,q.title)+exr('P'+(i+1),q.title,q.ins,it),'Bài tập thêm','zx');rows.push(['Plus '+(i+1),ak(it)])});
  add(U.chant,'Chant');
  const QR=U.review,PMR=pm(QR.length);
@@ -407,23 +441,23 @@ const A1=[
  ()=>seaMood(0)+hutS(150,150,.9)+G(90,246,1.0,fisher())+G(300,246,1.0,wife(),true)+cap('They are back in their old hut.')
 ];
 const ST1=[
- [`Once there was a poor fisherman who lived with his wife in an old hut by the sea. The hut was so small that it looked like a pigsty. Every day the fisherman went fishing. He was ${S('in the habit of')} sitting on the rocks for hours.`,`Where did the fisherman live?`],
+ [`Once there was a poor fisherman who lived with his wife in an old hut by the sea. The hut was so small that it looked like a pigsty. He fished every day from sunrise to sunset. He was ${S('in the habit of')} sitting on the rocks for hours.`,`Where did the fisherman live?`],
  [`One day he felt something heavy on his line. He pulled it up. It was a big golden fish with bright eyes. Suddenly the fish spoke! The fisherman almost dropped his rod.`,`What did the fisherman catch?`],
  [`“Please let me go,” said the fish. “I am not a real fish. I am an enchanted prince. ${IF('If you let me go')}, I ${WL('will help')} you one day.” “I don't need anything,” said the fisherman. “Swim away!”`,`What did the fish say it was?`],
  [`The fisherman put the fish back into the clear water. It swam down to the bottom and left a long line of bubbles behind it. The fisherman went home with empty hands.`,`What did the fisherman do with the fish?`],
  [`He told his wife about the fish. “You fool!” she shouted. “Why didn't you ask for something? Go back! ${IF('If you ask')} for a nice cottage, it ${WL('will give')} us one.” The fisherman did not want to go, but he went.`,`What did the wife want first?`],
  [`The sea was green and yellow now, not clear. He called, “Fish, fish in the sea, ${IF('if you hear')} me, please come to me!” The fish came. “What does she want?” it asked. “A little cottage,” said the fisherman. “Go home. She already has it.”`,`What colour was the sea?`],
- [`At home, there was a pretty cottage with a kitchen, a bedroom and a garden full of vegetables and chickens. “Now we ${WL('will be')} happy,” said the fisherman. “We'll see,” said his wife.`,`What did the cottage have?`],
+ [`At home, there was a pretty cottage with a kitchen, a bedroom and a garden full of vegetables and chickens. Behind it was a small field of crops. “Now we ${WL('will be')} happy,” said the fisherman. “We'll see,” said his wife.`,`What did the cottage have?`],
  [`Two weeks later, the wife said, “This cottage is too small. Go and ask the fish for a big stone castle.” “${IF('If I ask')} again, the fish ${WL('will be')} angry,” said the fisherman. “Go!” said his wife.`,`What did the wife want next?`],
  [`The sea was dark purple and grey now. The fisherman called the fish again and told it the wish. “Go home,” said the fish. “She is standing at the door of her castle.”`,`What colour was the sea the second time?`],
  [`The wife now lived in a stone castle with servants, golden chairs and beautiful carpets. She wore silk dresses. She changed her ${S('lifestyle')} completely. But the next morning she woke up and looked out at the land.`,`What did the castle have?`],
  [`“I want to be queen of all this land,” she said. “${IF("If you don\'t go")}, I ${WL('will go')} myself!” The poor fisherman walked slowly to the sea. His heart was heavy.`,`What did the wife want to be?`],
  [`The sea was black and rough. The wind was cold. “What does she want now?” asked the fish. “She wants to be queen,” said the fisherman sadly. “Go home. She is queen already.”`,`What was the sea like?`],
- [`The castle became a huge palace. Soldiers stood at the gates, and drums were playing. His wife sat on a tall throne with a gold crown. “Now you are queen,” he said. “${WL('Will')} you be happy now?”`,`What did his wife wear?`],
+ [`The castle became a huge palace. Soldiers stood at the gates, drums were playing, and hundreds of lanterns lit the halls. His wife sat on a tall throne with a gold crown. “Now you are queen,” he said. “${WL('Will')} you be happy now?”`,`What did his wife wear?`],
  [`But she could not ${S('maintain')} her happiness for long. “Queen is not enough,” she said. “I want to be empress!” “The fish can't do that,” he cried. “It can,” she said. “Go!”`,`What did she want after being queen?`],
  [`He went back. The sea was boiling and black. The fish made her empress. Now she had a golden throne two kilometres high. Kings and princes knelt before her. But she still was not satisfied.`,`Who knelt before the empress?`],
  [`One night she could not sleep. She saw the moon rise and the sun come up. “Why can't I control them?” she thought. “Husband! Go and tell the fish: I want to rule the sun and the moon. ${IF("If I can\'t control")} the sun and the moon, I ${WL("won\'t be")} happy!”`,`What did she want to control?`],
- [`A terrible storm came. Trees fell and houses shook. Huge black waves crashed against the rocks. The fisherman screamed his wish into the wind. “Go home,” said the fish. “She is waiting for you.”`,`What was the weather like?`],
+ [`A terrible storm came – the worst storm in a hundred years. Trees fell and houses shook. Huge black waves crashed against the rocks. The fisherman screamed his wish into the wind. “Go home,” said the fish. “She is waiting for you.”`,`What was the weather like?`],
  [`When he got home, the palace was gone. His wife was sitting in their old, small hut by the sea. And there they live to this day. Wanting too much can make you lose everything.`,`Where was his wife at the end?`]
 ];
 /* Story 2: King Midas (12) */
@@ -447,13 +481,13 @@ const ST2=[
  [`One day, Midas found an old man asleep in his garden. He was Silenus, a friend and teacher of Dionysus, a powerful god. Midas was kind to him. He gave him food and a soft bed for ten days.`,`Who did Midas find in the garden?`],
  [`Dionysus was very happy. “You helped my old friend,” he said. “I will give you one wish. Think carefully! ${IF('If you choose')} badly, you ${WL('will be')} sorry.”`,`How many wishes did the god give Midas?`],
  [`Midas did not think long. “I wish that everything I touch ${WL('will turn')} to gold!” he said. Dionysus looked sad. “Are you sure?” “Yes!” said Midas. “Then from tomorrow, it ${WL('will be')} so.”`,`What did Midas wish for?`],
- [`The next morning, Midas touched his bed. It turned to gold! He ran into the garden and touched a tree, a stone and a rose. Gold, gold, gold! “I am the richest man in the world!” he laughed.`,`What happened when he touched the rose?`],
+ [`The next morning, Midas touched his bed. It turned to gold! He ran into the garden and touched a tree, a stone statue and a rose. Gold, gold, gold! “I am the richest man in the world!” he laughed.`,`What happened when he touched the rose?`],
  [`Midas was hungry, so he sat down for breakfast. He picked up some bread. It became hard, cold gold. He lifted a cup of water to his lips. The water turned into gold too.`,`What happened to his bread?`],
  [`Midas sat at the table and looked at the golden food. “${IF("If I can\'t eat")}, I ${WL('will die')},” he thought. For the first time, he was afraid. All his gold could not buy him a piece of bread.`,`Why was Midas afraid?`],
  [`Just then, Marigold ran into the room. She was crying because her roses were hard and yellow. “Father, what happened to my flowers?” she cried, and she threw her arms around him.`,`Why was Marigold crying?`],
  [`At that moment she stopped moving. Her face, her hair and her dress turned to gold. Marigold was now a golden statue. Midas cried out. “Take back my wish! I don't want gold. I want my daughter!”`,`What happened to Marigold?`],
  [`Dionysus felt sorry for him. “Go to the River Pactolus,” he said. “${IF('If you wash')} in the river, the gold touch ${WL('will go')} away.” Midas ran to the river and jumped in. The sand of the river turned to gold.`,`Where did Midas wash?`],
- [`Midas ran home and threw water on Marigold. Her cheeks became pink again, and she smiled. From that day, Midas ${S('maintained')} a simple ${S('lifestyle')}. He gave his gold to the poor and spent his time in the garden with his daughter.`,`How did Midas live after that?`]
+ [`Midas ran home and threw water on Marigold. Her cheeks became pink again, and she smiled. From that day, Midas ${S('maintained')} a simple ${S('lifestyle')}. He gave his gold to poor farmers, helped them harvest their crops and spent his time in the garden with his daughter.`,`How did Midas live after that?`]
 ];
 /* Story 3: Diogenes (12) */
 const A3=[
@@ -471,15 +505,15 @@ const A3=[
  ()=>agoraB()+G(150,246,1.0,alex())+G(250,246,.9,guard())+say(150,60,'I would be Diogenes!','#c0392b')+cap('Alexander smiles.')
 ];
 const ST3=[
- [`More than 2,300 years ago, a man called Diogenes lived in Athens. He was a philosopher, a person who thinks about life. But he had a very strange ${S('lifestyle')}. People came from far away to see him.`,`What was Diogenes?`],
+ [`More than 2,300 years ago, a man called Diogenes lived in Athens. He was a philosopher, a person who thinks about life. But he had a very strange ${S('lifestyle')}. Meeting him was a strange ${S('experience')} for visitors.`,`What was Diogenes?`],
  [`Diogenes did not live in a house. He lived in a big clay barrel in the market. He slept on the ground and wore only an old cloak. “I don't need a house,” he said. “${IF('If I have')} a house, I ${WL('will worry')} about it all the time.”`,`Where did Diogenes live?`],
  [`He owned almost nothing: a cloak, a bag, and a cup. He ate simple food that people gave him. His only friends were the dogs in the market. “Dogs live simply,” he said. “They are happy.”`,`What did Diogenes own?`],
- [`One day he saw a boy at a fountain. The boy had no cup, so he drank water from his hands. Diogenes watched him carefully. He was surprised and then he smiled.`,`How did the boy drink?`],
+ [`One day he saw a tiny boy at a fountain. The boy had no cup, so he drank water from his hands. Diogenes watched him carefully. He was surprised and then he smiled.`,`How did the boy drink?`],
  [`Diogenes took his cup and threw it away. “A child is wiser than me!” he said. “I still had one thing I didn't need.” He believed that we ${WL('will be')} free ${IF('if we need')} very little.`,`What did Diogenes throw away?`],
  [`Sometimes Diogenes walked through the busy market in the middle of the day with a lamp in his hand. The sun was shining brightly. People laughed. “Why do you need a lamp, old man?”`,`What did Diogenes carry in the day?`],
- [`“I am looking for an honest man,” he answered. “But I can't find one!” He wanted people to think about their lives. Did they really need so much money and so many things?`,`What was Diogenes looking for?`],
+ [`He held up his lamp. “I am looking for an honest man,” he answered. “But I can't find one!” He wanted people to think about their lives. Did they really need so much money and so many things?`,`What was Diogenes looking for?`],
  [`Later, Diogenes moved to the city of Corinth. One day a famous young king arrived there. He was Alexander the Great. He was only twenty years old, but he ruled a huge empire. Everyone wanted to meet him.`,`Who arrived in Corinth?`],
- [`Everyone came to greet Alexander, but Diogenes didn't. So Alexander went to see him. Diogenes was lying in the sun next to his barrel. He did not stand up.`,`What was Diogenes doing?`],
+ [`It was the custom to greet a king, and everyone came to greet Alexander. But Diogenes didn't. So Alexander went to see him. Diogenes was lying in the sun next to his barrel. He did not stand up.`,`What was Diogenes doing?`],
  [`“I am Alexander, the king,” said Alexander. “I have heard about you. ${IF('If you ask')} me for anything, I ${WL('will give')} it to you. Gold, a house, servants – anything!”`,`What did Alexander offer Diogenes?`],
  [`Diogenes looked up at him. “Yes, there is one thing,” he said. “Please move a little. You are standing between me and the sun.” The soldiers were shocked. No one ever spoke to the king like that!`,`What did Diogenes ask for?`],
  [`But Alexander laughed. As he walked away, he told his friends, “${IF('If I am')} not Alexander, I ${WL('will be')} Diogenes.” He understood that the old man was free and happy with nothing.`,`What did Alexander say?`]
@@ -525,14 +559,89 @@ const g3=G8.gram({n:3,h:'will: offers, promises, predictions',gh:'Lời đề ng
  recap:'“<b>If I am</b> not Alexander, I <b>will be</b> Diogenes.”',recall:'Story 2: <b>If you wash</b> in the river, the gold touch <b>will go</b> away.'});
 const READ={title:'Lifestyles Around the World',
  paras:[`People around the world have very different ${S('lifestyles')}. In the Arctic, some Inuit families still go hunting on the ice. In the past, they built ${S('igloos')}, houses made of snow, for short hunting trips. They travelled by ${S('dogsled')}, a sledge pulled by strong dogs.`,
- `In Mongolia, many families are ${S('nomadic')}. They move from place to place with their animals. They live in round tents called gers. A ger is easy to take down and put up again. Their ${S('staple')} food is meat and milk products.`,
+ `In Mongolia, many families are ${S('nomadic')}. They move from place to place with their animals. They live in round tents called gers. A ger is easy to take down and put up again. Their ${S('staple')} food is meat and milk products. ${S('Nomadic')} life is hard in winter, but they are free.`,
  `In Viet Nam, rice is the ${S('staple')} food. Many people are ${S('in the habit of')} eating ${S('street food')} like phở or bánh mì for breakfast. Tourists love to ${S('experience')} this busy and friendly lifestyle.`,
- `Today, technology is changing lifestyles. Many young people spend hours online. But face-to-face ${S('interaction')} is still important. If we want to ${S('maintain')} our traditions, we will need to teach them to the next generation.`],
+ `Today, technology is changing lifestyles. Many young people spend hours online. But face-to-face ${S('interaction')} is still important, and family meals are a good time for it. If we want to ${S('maintain')} our traditions, we will need to teach them to the next generation.`],
  gloss:'<b>Arctic</b> Bắc Cực · <b>sledge</b> xe trượt · <b>generation</b> thế hệ',
  fact:'A Mongolian ger can be taken down in about one hour.',
  art:sky('#e8f4fb')+`<rect y="170" width="400" height="90" fill="#f4f8fb"/><path d="M60 200a60 60 0 0 1 120 0z" fill="#fff" stroke="#bcd" stroke-width="2"/><path d="M100 200a20 20 0 0 1 40 0z" fill="#9ab"/>`+`<g transform="translate(220 200)"><path d="M0 0h90l20 -20h-110z" fill="#a86a3a"/>${G(70,-6,.5,dog('#ddd'))}${G(30,-6,.5,dog('#bbb'))}</g>`,
  tf:[['Igloos are houses made of snow.',1,'Đúng.'],['Mongolian nomads live in stone houses.',0,'Sai. They live in gers.'],['A ger is easy to take down.',1,'Đúng.'],['Bread is the staple food in Viet Nam.',0,'Sai. Rice is.'],['Face-to-face interaction is still important.',1,'Đúng.']],
  q:[['How did the Inuit travel?','By dogsled.','By plane.','By boat only.','Đoạn 1.'],['What does “nomadic” mean?','Moving from place to place.','Living in a city.','Eating a lot.','Đoạn 2.'],['What do many Vietnamese eat for breakfast?','Street food.','Only bread.','Nothing.','Đoạn 3.'],['What will we need to maintain our traditions?','Teach them to the next generation.','Buy more phones.','Move to the Arctic.','Đoạn 4.']]};
+const PRACT={
+ pages:[['Luyện ngữ pháp 1/3','Will · Câu điều kiện loại 1 — từ dễ đến khó',0,3],['Luyện ngữ pháp 2/3','Sửa lỗi · Dạng đề',3,5],['Luyện ngữ pháp 3/3','Sắp xếp hội thoại · Về nhà',5,7],['Ôn từ · Đoán từ Unit 7','Từ Unit 6 · từ Unit 2, 4, 5 · từ mới Unit 7',7,10]],
+ items:[
+ {type:'mc',level:1,title:'will or won’t?',ins:'Chọn will hoặc won’t cho hợp nghĩa.',items:[
+  ['The fish is kind. It ___ help the fisherman.','will','won’t','is','Cá tốt bụng → sẽ giúp.'],
+  ['The wife is never happy. She ___ stop asking.','won’t','will','doesn’t','Không bao giờ vui → sẽ không dừng.'],
+  ['Diogenes doesn’t need money. He ___ take the king’s gold.','won’t','will','isn’t','Không cần tiền → sẽ không nhận.'],
+  ['Midas is hungry. He ___ try to eat some bread.','will','won’t','does','Đói → sẽ cố ăn.'],
+  ['It’s very cold in the Arctic. Igloo families ___ wear warm clothes.','will','won’t','are','Lạnh → sẽ mặc ấm.'],
+  ['Don’t worry. I ___ forget your birthday.','won’t','will','don’t','Lời hứa phủ định: won’t.'],
+  ['Look at the black clouds! There ___ be a storm.','will','won’t','is','Dự đoán: will be.'],
+  ['Nomadic families move a lot. They ___ stay in one place for long.','won’t','will','aren’t','Du mục → sẽ không ở lâu.']]},
+ {type:'box',level:2,title:'Hoàn thành câu với từ trong khung',box:['ask','won’t eat','wash','will give','don’t go','will be','will try','goes'],ins:'Chọn cụm đúng trong khung để hoàn thành câu điều kiện loại 1.',items:[
+  ['If you ___ the fish for a cottage, it will give you one.','ask','will ask','asked','Mệnh đề If: hiện tại đơn.'],
+  ['If Midas touches the bread, he ___ it.','won’t eat','doesn’t eat','not eat','Mệnh đề chính: will/won’t + V.'],
+  ['If you ___ in the river, the gold touch will go away.','wash','will wash','washes','Mệnh đề If: hiện tại đơn (you → wash).'],
+  ['If you help my friend, I ___ you one wish.','will give','give','gave','Mệnh đề chính: will + V.'],
+  ['If I ___, the fish will be angry with you.','don’t go','won’t go','not go','Mệnh đề If phủ định: don’t + V.'],
+  ['If she becomes queen, she ___ happy for a short time.','will be','is being','be','will + be.'],
+  ['If we eat street food in Ha Noi, we ___ a lot of new dishes.','will try','try','tried','will + V.'],
+  ['If the Inuit family ___ hunting, they will build an igloo.','goes','will go','go','Chủ ngữ số ít (family) → goes.']]},
+ {type:'build',level:3,title:'Sắp xếp từ thành câu',ins:'Bấm các từ theo đúng thứ tự.',items:[
+  'If you let me go I will help you.',
+  'She will be angry if he says no.',
+  'If we need very little we will be free.',
+  'The gold touch will go away if you wash in the river.',
+  'If I have more gold I will be happier.',
+  'You won’t be happy if you want too much.']},
+ {type:'err',level:3,title:'Tìm và sửa lỗi',ins:'Mỗi câu có 1 phần sai. Bấm vào phần sai (đáp án sửa hiện ra sau khi chọn).',items:[
+  [['If you','will ask','the fish,','it will help you.'],1,'ask'],
+  [['If Midas','touches','the rose,','it turns to gold tomorrow.'],3,'it will turn'],
+  [['If she','don’t get','a castle,','she will be angry.'],1,'doesn’t get'],
+  [['I will','to give','you anything','if you ask.'],1,'give'],
+  [['If it','rains,','we won’t','going to the beach.'],3,'go to the beach'],
+  [['Nomadic families','will moves','if the grass','is gone.'],1,'will move']]},
+ {type:'mc4',level:5,title:'Dạng đề · Chọn đáp án A, B, C hoặc D',ins:'Chọn đáp án đúng. Có cả câu ôn ngữ pháp Unit 3–5.',items:[
+  ['If you ___ hard, you will pass the exam.','study','will study','studied','studies','If + hiện tại đơn.'],
+  ['We ___ late if we don’t hurry.','will be','are','were','be','Mệnh đề chính: will + V.'],
+  ['If it ___ tomorrow, we will stay at home.','rains','will rain','rain','rained','it → rains.'],
+  ['“I promise I ___ tell anyone.” – “Thanks!”','won’t','don’t','am not','didn’t','Lời hứa: won’t.'],
+  ['Diogenes lived in ___ old barrel in the market.','an','a','the','some','old bắt đầu bằng nguyên âm → an (ôn Unit 5).'],
+  ['___ did Midas find in his garden? – An old man.','Who','Where','When','How','Hỏi người → Who (ôn Unit 4).'],
+  ['The wife wanted a castle, ___ the fish gave her one.','so','but','because','or','Kết quả → so (ôn Unit 3).'],
+  ['Unless you ___ the fish go, it won’t help you.','let','will let','lets','don’t let','Unless = If … not, đi với hiện tại khẳng định.'],
+  ['If people ___ in the habit of eating street food, they will love Ha Noi.','are','will be','be','is','people số nhiều → are.'],
+  ['Many young people ___ hours online every day.','spend','will spending','spends','spending','Thói quen → hiện tại đơn.']]},
+ {type:'order',level:5,title:'Dạng đề · Sắp xếp câu thành hội thoại / đoạn văn',ins:'Bấm các câu theo đúng thứ tự để tạo hội thoại hoặc đoạn văn hợp lí.',items:[
+  ['Mai: What will you do this weekend?','Nam: If it’s sunny, I’ll go fishing with my dad.','Mai: And if it rains?','Nam: Then I’ll stay at home and read a book.'],
+  ['Midas loved gold more than anything.','So he asked a god for the golden touch.','But soon he could not eat or drink.','In the end, he learned that gold cannot buy happiness.'],
+  ['The fisherman caught a magic fish.','He let it go, but his wife was angry.','She asked for a cottage, then a castle, then a palace.','Finally, she lost everything because she wanted too much.']]},
+ {type:'write',level:4,home:true,title:'Viết về bản thân',ins:'Về nhà: hoàn thành câu nói về em (đúng sai do giáo viên chữa).',items:[
+  'If I have free time this weekend, I','If it rains tomorrow, I','If I find a magic fish, I','If I get good marks this term, my parents','I will be happy if']},
+ {type:'mc',title:'Từ mới Unit 6 trong ngữ cảnh mới',ins:'Chọn từ đúng. Câu mới, từ của Unit 6.',items:[
+  ['Rice is the ___ food in many Asian countries.','staple','nomadic','golden','staple – thức ăn chính.'],
+  ['In the Arctic, a ___ pulled by dogs is faster than walking on the ice.','dogsled','barrel','statue','dogsled – xe chó kéo.'],
+  ['My grandpa is ___ walking in the park every morning.','in the habit of','afraid of','full of','in the habit of – có thói quen.'],
+  ['Travelling alone was a great ___ for me. I learned a lot.','experience','interaction','storm','experience – trải nghiệm.'],
+  ['Online games can reduce face-to-face ___ between friends.','interaction','experience','lifestyle','interaction – sự tương tác.'],
+  ['The ___ broke the windows, and the boats could not go out.','storm','lamp','statue','storm – cơn bão.'],
+  ['There is a big ___ of a famous king in the city square.','statue','barrel','igloo','statue – bức tượng.'],
+  ['Thai street food is a fun ___ for tourists, and it is the staple of many workers’ lunch.','experience','interaction','dogsled','experience – trải nghiệm.']]},
+ {type:'mc',title:'Ôn từ cũ (Unit 2, 4, 5)',ins:'Chọn từ đúng. Các từ này đã học ở unit trước.',items:[
+  ['The fisherman fished every day from ___ to sunset.','sunrise','storm','hammer','Unit 2: sunrise – bình minh.'],
+  ['Midas counted his gold ___ every night.','coins','turnips','boots','Unit 5: coin – đồng xu.'],
+  ['The palace was lit by hundreds of ___.','lanterns','mushrooms','tunnels','Unit 5: lantern – đèn lồng.'],
+  ['After that, Midas helped poor farmers ___ their crops.','harvest','weave','decorate','Unit 2: harvest – thu hoạch.'],
+  ['A ___ boy drank water from his hands.','tiny','vast','toxic','Unit 4: tiny – tí hon.'],
+  ['Eating phở for breakfast is a ___ in Viet Nam.','custom','riddle','railway','Unit 5: custom – phong tục.']]},
+ {type:'mc',title:'Đoán nghĩa từ mới Unit 7 qua ngữ cảnh',ins:'Đọc câu, đoán nghĩa từ in đậm. Gặp lại các từ này ở Unit 7.',items:[
+  ['Mary opened the old door with a small <b>key</b>.','chìa khoá','cái búa','bức tường','Mở cửa bằng … → chìa khoá.'],
+  ['The farmer put the <b>seeds</b> in the ground, and soon small plants came up.','hạt giống','đá','cỏ dại','Gieo xuống đất rồi mọc cây → hạt giống.'],
+  ['Black <b>smoke</b> came out of the factory chimney.','khói','nước','bụi vàng','Bay ra từ ống khói → khói.'],
+  ['Plastic rubbish in the sea causes <b>pollution</b>.','sự ô nhiễm','lễ hội','trải nghiệm','Rác nhựa gây ra … → ô nhiễm.'],
+  ['We must <b>protect</b> the forests and the animals in them.','bảo vệ','phá huỷ','bán','Phải … rừng → bảo vệ.']]}
+ ]};
 const coverArt=`${GLD}<rect width="400" height="280" fill="#bfe6f5"/><rect y="170" width="400" height="110" fill="#4a98d8"/>${flounder(110,200,1.1)}${G(60,262,.8,fisher())}${G(200,262,.9,midas())}${goldTint(roseS(240,260))}${barrel(330,262,.8)}${G(290,262,.8,diog())}`;
 var BOOK=G8.unit({unit:6,
  cover:coverPage(coverArt,'Lifestyles','Classic Tales · Lớp 8 · Unit 6 · 3 stories + reading',[['1 The Fisherman and His Wife','#4a7aa8'],['2 King Midas','#c9a02a'],['3 Diogenes and Alexander','#a86a3a']]),
@@ -548,13 +657,14 @@ var BOOK=G8.unit({unit:6,
   {title:'King Midas',T:ST2,A:A2,recall:'Story 1: <b>If you let me go</b>, I <b>will help</b> you.',moral:'Gold can\'t buy happiness.',gram:g2,ex:X2},
   {title:'Diogenes and Alexander',T:ST3,A:A3,recall:'Story 2: <b>If you wash</b> in the river, the gold <b>will go</b> away.',moral:'Need less, live more.',gram:g3,ex:X3}],
  reading:READ,
+ practice:PRACT,
  chant:`<div class="ph"><span class="pn">Chant</span><h2>If… will…</h2></div>
 <div class="chant"><p class="g">If it rains, <span class="w">I will stay.</span> <em>(tay làm mưa)</em></p><p class="g">If it's sunny, <span class="w">I will play.</span> <em>(nhảy)</em></p><p class="g">If you ask, <span class="w">I will help.</span> <em>(bắt tay)</em></p><p class="g">If you're greedy, <span class="w">you'll lose it all!</span> <em>(dang tay)</em></p></div>
 <div class="two"><div class="card"><h3>🎭 Ask and answer</h3><ol><li>A: What will you do if it rains tomorrow?</li><li>B: If it rains, I will …</li><li>A: What will you eat if you go to Ha Noi?</li><li>B: I will try …</li></ol></div>
 <div class="card"><h3>💬 Think and say</h3><ol><li>If I find a magic fish, I will …</li><li>If everything I touch turns to gold, …</li><li>If I live like Diogenes, …</li><li>Describe a lifestyle you like.</li></ol></div></div>`,
  review:[['What did the fisherman catch?','A magic fish.',1],['What did the wife want first?','A cottage.',1],['What did she want to be?','Queen, then empress.',1],['Where did she end up?','In the old hut.',1],['What did Midas love?','Gold.',2],['What was his wish?','The golden touch.',2],['What happened to Marigold?','She became gold.',2],['How did he lose the touch?','He washed in a river.',2],['Where did Diogenes live?','In a barrel.',3],['Why did he carry a lamp?','To find an honest man.',3],['Who visited him?','Alexander the Great.',3],['What did Diogenes ask for?','Sunlight.',3]],
  order:[['The Fisherman','He caught a magic fish → His wife wanted a cottage → She became queen → They lost everything'],['King Midas','Midas made a wish → His food turned to gold → His daughter became a statue → He washed in the river'],['Diogenes','He lived in a barrel → He threw away his cup → Alexander visited him → He asked for sunlight']],
- sessions:[['Buổi 1','The Fisherman and His Wife (18 cảnh) → Conditional 1 → bài tập.'],['Buổi 2','Gọi nhớ truyện 1. King Midas (12) → If ở cuối câu → bài tập.'],['Buổi 3','Gọi nhớ truyện 1–2. Diogenes and Alexander (12) → will (hứa, dự đoán) → bài tập.'],['Buổi 4','Bài đọc Lifestyles Around the World + R1, R2. Chant và hỏi đáp.'],['Buổi 5','Review cả unit.'],['90 phút','0–5 gọi nhớ · 5–45 đọc truyện · 45–80 bài tập · 80–90 ⭐.'],['Ôn giãn cách','Cuối buổi: mỗi bạn nói 1 câu If. Đầu buổi sau: 5 câu chia động từ. Sau 1 tuần: viết 3 câu “If I find a magic fish…”. Sau 3–4 tuần: Review.']],
+ sessions:[['Buổi 1','The Fisherman and His Wife (18 cảnh) → Conditional 1 → bài tập.'],['Buổi 2','Gọi nhớ truyện 1. King Midas (12) → If ở cuối câu → bài tập.'],['Buổi 3','Gọi nhớ truyện 1–2. Diogenes and Alexander (12) → will (hứa, dự đoán) → bài tập.'],['Buổi 4','Bài đọc Lifestyles Around the World + R1, R2. Chant và hỏi đáp.'],['Buổi 5','Luyện ngữ pháp L1–L6 (bậc 1→5, ~45 câu): L1–L3 trên lớp, L4–L6 trên lớp hoặc giao về. Ôn từ cũ + đoán từ Unit 7 (10 phút). L7 viết về nhà.'],['Buổi 6','Review cả unit.'],['90 phút','0–5 gọi nhớ · 5–45 đọc truyện · 45–80 bài tập · 80–90 ⭐.'],['Ôn giãn cách','Cuối buổi: mỗi bạn nói 1 câu If. Đầu buổi sau: 5 câu chia động từ. Sau 1 tuần: viết 3 câu “If I find a magic fish…”. Sau 3–4 tuần: Review.']],
  rotNote:'Unit này dùng Odd one out, Why?, Who said it. Truyện 1 kể theo nhịp lặp (cottage → castle → queen → empress), học sinh dễ đoán trước, tạo cơ hội dùng câu If tự nhiên.'});
 
 /* ---------- render + navigation ---------- */
