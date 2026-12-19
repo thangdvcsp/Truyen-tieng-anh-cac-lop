@@ -141,6 +141,15 @@ table.ft th{background:#efe6cc}
 .sec{font-weight:800;color:#5a3a9a;margin:6px 0 2px}
 .lv.hw{background:#fff3c4;color:#7a5a00}
 .ex .tile{white-space:normal;text-align:left}
+
+.say,.rec,.play{border:0;border-radius:18px;min-width:34px;height:34px;margin-left:6px;padding:0 8px;font-size:16px;vertical-align:middle;cursor:pointer;background:#e7efff;color:#234}
+.say.on{background:#ffd76a}.rec{background:#ffe3e0}.rec.on{background:#e8453c;color:#fff}.play{background:#e3f4e8;font-size:13px;font-weight:700}.rec.err{opacity:.4}
+.say.big{height:38px;font-weight:800;font-size:14px;margin:0 6px 0 0}
+.pintro{background:#fff8e6;border-radius:12px;padding:8px 12px;margin:6px 0;line-height:1.5}
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.pcard{border:2px solid #d9cfe9;border-radius:14px;padding:10px;background:#fbf9ff}.psym{font:800 28px/1 system-ui;color:#5a3a9a;margin-bottom:4px}
+.phow{font-size:14px;line-height:1.45;margin-bottom:6px}.pw{display:flex;flex-wrap:wrap;gap:4px 10px}.pwi{white-space:nowrap;font-weight:700}
+.rep{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:6px 0}.rep span{flex:1 1 60%}
 </style><style>@media print{
  @page{size:A4;margin:10mm}
  html,body{height:auto!important;overflow:visible!important;background:#fff!important}
@@ -180,6 +189,8 @@ table.ft th{background:#efe6cc}
 }
 
 @media print{.wl textarea{display:none}.wl .line{display:inline-block;flex:1 1 60%;border-bottom:1.5px solid #888;height:22px}}
+
+@media print{.say,.rec,.play{display:none!important}.say.lq{display:inline!important;background:none;padding:0;margin:0}.say.lq::before{content:"🎧"}.say.lq{font-size:0}.say.lq::before{font-size:14px}}
 </style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Classic Tales"><link rel="apple-touch-icon" href="../icon.png"></head><body>
 <div id="book"></div><nav id="nav"><button id="prev" aria-label="Trang trước">◀</button><div id="dots"></div><span id="pg"></span><button id="next" aria-label="Trang sau">▶</button><button id="fs" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></nav>
 <script>window.MODE="all";
@@ -377,6 +388,29 @@ G8.practice=(s,unit)=>{
  return {pages:out,rows};
 };
 
+
+/* ---------- phát âm + luyện nghe ---------- */
+const sayB=(t,cls='',lab='🔊')=>`<button type="button" class="say ${cls}" data-say="${esc(t)}">${lab}</button>`;
+const recB=()=>`<button type="button" class="rec" aria-label="Ghi âm">🎙</button>`;
+const lq=(t,q)=>`${sayB(t,'lq')} ${q}`;
+G8.pron=(P,unit)=>{
+ const rows=[];let L=0;const tag=()=>'N'+(++L);
+ const card=(k,c)=>`<div class="pcard"><div class="psym">${k}</div><div class="phow">${c.how}</div><div class="pw">${c.words.map(w=>`<span class="pwi">${w} ${sayB(w)}</span>`).join('')}</div></div>`;
+ const page1=hd(`Unit ${unit} · Pronunciation`,`Phát âm ${P.title}`)+
+  `<div class="pintro">${P.intro}</div><div class="pcards">${Object.entries(P.sounds).map(([k,c])=>card(k,c)).join('')}</div>`+
+  `<div class="ex"><h3><span class="tag">A</span>Nghe – nhắc lại – ghi âm</h3><p class="ins">Bấm 🔊 nghe, 🐢 nghe chậm, 🎙 ghi âm giọng em rồi nghe lại để so sánh.</p>${P.repeat.map((t,i)=>`<div class="rep"><b>${i+1}.</b> <span>${t}</span> ${sayB(t)}${sayB(t,'slow','🐢')}${recB()}</div>`).join('')}</div>`+
+  (()=>{const t='B',it=P.pick.map(([w,o,why])=>[lq(w,'Em nghe thấy từ nào?'),[w,o],0,why]);rows.push(['Phát âm B',ak(rot(it))]);return exr(t,'Nghe và chọn từ đúng','Bấm 🔊, nghe rồi chọn từ em nghe thấy.',it)})()+
+  (()=>{const t='C',ks=Object.keys(P.sounds),it=P.which.map(([w,k])=>[lq(w,'Âm đầu là âm nào?'),ks.slice(),ks.indexOf(k),w+' → '+k]);rows.push(['Phát âm C',ak(rot(it))]);return exr(t,`Âm ${ks.join(' hay ')}?`,'Nghe từ rồi chọn âm em nghe thấy.',it)})();
+ const LP=P.listen.map(b=>{const t=tag();
+  if(b.type==='tf'){const it=b.items.map(([q,v,w])=>tf(q,v,w));rows.push([t+' (lời đọc)',b.audio.replace(/\|/g,' / ')],[t,ak(it)]);return ex(t,b.title,`${sayB(b.audio,'big','🔊 Nghe')}${sayB(b.audio,'slow big','🐢 Chậm')} ${b.ins}`,it)}
+  if(b.type==='mc'&&b.audio){const it=b.items.map(r=>mc(...r));rows.push([t+' (lời đọc)',b.audio.replace(/\|/g,' / ')],[t,ak(rot(it))]);return exr(t,b.title,`${sayB(b.audio,'big','🔊 Nghe')}${sayB(b.audio,'slow big','🐢 Chậm')} ${b.ins}`,it)}
+  if(b.type==='mc'){const it=b.items.map(([a,q,...r])=>mc(lq(a,q),...r));rows.push([t+' (lời đọc)',b.items.map((r,i)=>(i+1)+'. '+r[0]).join(' ')],[t,ak(rot(it))]);return exr(t,b.title,b.ins,it)}
+  if(b.type==='speak'){rows.push([t,'Nói tự do – GV nghe, sửa']);return `<div class="ex"><h3><span class="tag">${t}</span>${b.title}</h3><p class="ins">${b.ins}</p>${b.items.map((q,i)=>`<div class="rep"><b>${i+1}.</b> <span>${q}</span> ${sayB(q)}${recB()}</div>`).join('')}</div>`}
+ });
+ const pages=[[page1,'Phát âm']];
+ P.lpages.forEach(([sub,a,b2],i)=>pages.push([hd(`Unit ${unit} · Listening & Speaking`,sub)+LP.slice(a,b2).join(''),'Nghe – nói '+(i+1)]));
+ return {pages,rows};
+};
 G8.unit=(U)=>{
  const P=[],NM=[],CL=[];const add=(h,nm,cl='')=>{P.push(h);NM.push(nm);CL.push(cl)};
  add(U.cover,'Bìa');add(G8.words(U.wordsSpec),'Từ mới','zs');
@@ -388,6 +422,7 @@ G8.unit=(U)=>{
   const X=st.ex.pages?st.ex:G8.ex(st.ex);X.pages.forEach((p,i)=>add(p,i===X.pages.length-1?`Bài ⭐ truyện ${k+1}`:`Bài tập truyện ${k+1}`,'zx'));rows.push(...X.rows);
  });
  const R=G8.reading(U.reading,U.unit);add(R.page,'Bài đọc thông tin','zx');rows.push(...R.rows);
+ if(U.pron){const PN=G8.pron(U.pron,U.unit);PN.pages.forEach(([p,n])=>add(p,n,'zx'));rows.push(...PN.rows)}
  if(U.practice){const PR=G8.practice(U.practice,U.unit);PR.pages.forEach((p,i)=>add(p,U.practice.pages[i][0],'zx'));rows.push(...PR.rows)}
  if(U.plus)U.plus.forEach((q,i)=>{const it=q.items.map(r=>mc(...r));add(G8.gram(Object.assign({n:'+'},q.gram)).replace('Grammar · Story +','Grammar plus').replace('Look back at the story:','Example:'),'Ngữ pháp thêm');add(hd(`Unit ${U.unit} · Grammar plus`,q.title)+exr('P'+(i+1),q.title,q.ins,it),'Bài tập thêm','zx');rows.push(['Plus '+(i+1),ak(it)])});
  add(U.chant,'Chant');
@@ -567,6 +602,31 @@ const READ={title:'Lifestyles Around the World',
  art:sky('#e8f4fb')+`<rect y="170" width="400" height="90" fill="#f4f8fb"/><path d="M60 200a60 60 0 0 1 120 0z" fill="#fff" stroke="#bcd" stroke-width="2"/><path d="M100 200a20 20 0 0 1 40 0z" fill="#9ab"/>`+`<g transform="translate(220 200)"><path d="M0 0h90l20 -20h-110z" fill="#a86a3a"/>${G(70,-6,.5,dog('#ddd'))}${G(30,-6,.5,dog('#bbb'))}</g>`,
  tf:[['Igloos are houses made of snow.',1,'Đúng.'],['Mongolian nomads live in stone houses.',0,'Sai. They live in gers.'],['They can build a ger in one hour.',1,'Đúng.'],['Bread is the staple food in Viet Nam.',0,'Sai. Rice is.'],['Face-to-face interaction is still important.',1,'Đúng.']],
  q:[['How did the hunting families travel in the past?','By dogsled.','By plane.','By boat.','Đoạn 1.'],['What does “nomadic” mean?','Moving from place to place.','Living in a city.','Eating a lot.','Đoạn 2.'],['What do many Vietnamese eat for breakfast?','Street food.','Only bread.','Nothing.','Đoạn 3.'],['How can we maintain our old customs?','Teach them to our children.','Buy more phones.','Move to the far north.','Đoạn 4.']]};
+const PRON={title:'/br/ và /pr/',
+ intro:'SGK Unit 6 luyện hai cụm phụ âm <b>/br/</b> và <b>/pr/</b>. Lỗi hay gặp: chèn thêm “ơ” vào giữa, đọc <i>bread</i> thành “bơ-rét”, <i>prince</i> thành “pơ-rin”. Cách sửa: môi bật âm đầu, lưỡi vào ngay tư thế /r/, rồi đọc liền thành một tiếng.',
+ sounds:{
+  '/br/':{how:'Mím hai môi, bật <b>/b/</b> (cổ họng rung), lưỡi cong lên ngay thành <b>/r/</b>, lưỡi không chạm lợi. Đặt tay ở cổ, em thấy rung.',words:['bread','bring','brave','brown','brother','breakfast','broke']},
+  '/pr/':{how:'Mím hai môi, bật <b>/p/</b> có luồng hơi mạnh (cổ họng không rung), rồi vào <b>/r/</b> ngay. Để tờ giấy trước miệng, giấy sẽ rung.',words:['prince','price','pretty','present','pray','problem','proud']}},
+ repeat:['bread – prince','My brother brings a present.','The proud prince eats brown bread for breakfast.','What’s the price of this bread?','The fisherman’s wife prays for a big palace.','Brave Brian brings bread; proud Pru prays for prawns.'],
+ pick:[['bride','pride','Âm đầu /br/.'],['pride','bride','Âm đầu /pr/.'],['brays','prays','Âm đầu /br/.'],['prays','brays','Âm đầu /pr/.'],['brown','proud','Âm đầu /br/.'],['price','bright','Âm đầu /pr/.']],
+ which:[['bread','/br/'],['present','/pr/'],['brave','/br/'],['problem','/pr/'],['breakfast','/br/'],['pretty','/pr/']],
+ lpages:[['Nghe và chọn · Nghe hội thoại',0,2],['Nghe Đúng/Sai · Nói về em',2,4]],
+ listen:[
+ {type:'mc',title:'Nghe câu rồi trả lời',ins:'Bấm 🔊 ở từng câu, nghe rồi chọn câu trả lời. (Dùng bản in: GV đọc câu ở trang giáo viên.)',items:[
+  ['The fisherman lives in a small hut by the sea.','Where does the fisherman live?','In a small hut.','In a castle.','In a palace.','“a small hut by the sea”.'],
+  ['Midas touched the rose, and it turned to gold.','What did Midas touch?','The rose.','The bread.','His daughter.','“touched the rose”.'],
+  ['Diogenes lived in a big barrel in the market.','Where did Diogenes live?','In a barrel.','In a hut.','In a tent.','“in a big barrel”.'],
+  ['In Mongolia, many families live in round tents called gers.','What is a ger?','A round tent.','A house of snow.','A boat.','“round tents called gers”.'],
+  ['If it rains tomorrow, we will stay at home.','What will they do if it rains?','Stay at home.','Go fishing.','Go to school.','“we will stay at home”.']]},
+ {type:'mc',title:'Nghe hội thoại: Nam và Mai',audio:'Mai: What do you usually eat for breakfast, Nam?|Nam: I usually eat bánh mì. Sometimes I have phở.|Mai: Do you eat at home?|Nam: No. I am in the habit of eating street food with my dad.|Mai: That sounds fun! If I visit Ha Noi, I will try it.',ins:'Nghe cả đoạn 1–2 lần rồi trả lời.',items:[
+  ['What does Nam usually eat for breakfast?','Bánh mì.','Rice.','Bread and milk.','“I usually eat bánh mì.”'],
+  ['Who does Nam eat with?','His dad.','His mum.','Mai.','“with my dad”.'],
+  ['Where does Nam eat?','On the street.','At home.','At school.','“No… street food”.'],
+  ['What will Mai do if she visits Ha Noi?','Try street food.','Buy a ger.','Ride a dogsled.','“I will try it.”']]},
+ {type:'tf',title:'Nghe hội thoại: Lan và Tom',audio:'Lan: Look at this picture. It is an igloo.|Tom: What is an igloo?|Lan: It is a small house of snow. In the past, people in the far north built igloos for their hunting trips.|Tom: Was it cold inside?|Lan: No, it was quite warm! And they travelled by dogsled.',ins:'Nghe rồi chọn True hoặc False.',items:[
+  ['An igloo is a small house of snow.',1,'Đúng.'],['People built igloos for school trips.',0,'Sai. For hunting trips.'],['It was very cold inside an igloo.',0,'Sai. It was quite warm.'],['They travelled by dogsled.',1,'Đúng.']]},
+ {type:'speak',title:'Nói về em',ins:'Bấm 🔊 nghe câu hỏi, 🎙 ghi âm câu trả lời của em (2–3 câu), rồi nghe lại.',items:['What do you usually eat for breakfast?','Do you like street food? Why or why not?','If you have free time this weekend, what will you do?','Would you like to live in a ger? Why?']}
+ ]};
 const PRACT={
  pages:[['Luyện ngữ pháp 1/3','Will · Câu điều kiện loại 1 — từ dễ đến khó',0,3],['Luyện ngữ pháp 2/3','Sửa lỗi · Dạng đề',3,5],['Luyện ngữ pháp 3/3','Sắp xếp hội thoại · Về nhà',5,7],['Ôn từ · Đoán từ Unit 7','Từ Unit 6 · từ Unit 2, 4, 5 · từ mới Unit 7',7,10]],
  items:[
@@ -657,6 +717,7 @@ var BOOK=G8.unit({unit:6,
   {title:'King Midas',T:ST2,A:A2,recall:'Story 1: <b>If you let me go</b>, I <b>will help</b> you.',moral:'Gold can\'t buy happiness.',gram:g2,ex:X2},
   {title:'Diogenes and Alexander',T:ST3,A:A3,recall:'Story 2: <b>If you wash</b> in the river, the gold <b>will go</b> away.',moral:'Need less, live more.',gram:g3,ex:X3}],
  reading:READ,
+ pron:PRON,
  practice:PRACT,
  chant:`<div class="ph"><span class="pn">Chant</span><h2>If… will…</h2></div>
 <div class="chant"><p class="g">If it rains, <span class="w">I will stay.</span> <em>(tay làm mưa)</em></p><p class="g">If it's sunny, <span class="w">I will play.</span> <em>(nhảy)</em></p><p class="g">If you ask, <span class="w">I will help.</span> <em>(bắt tay)</em></p><p class="g">If you're greedy, <span class="w">you'll lose it all!</span> <em>(dang tay)</em></p></div>
@@ -740,4 +801,36 @@ document.addEventListener('click',e=>{if(e.target.closest(SEL))return;const s=wi
 const on=document.body.classList.toggle('imm');tip.textContent='Chạm 1 lần để hiện lại nút';tip.classList.toggle('on',on);clearTimeout(tt);tt=setTimeout(()=>tip.classList.remove('on'),1600);
 try{const d=document,de=d.documentElement,fe=d.fullscreenElement||d.webkitFullscreenElement;let r;if(on&&!fe){const f=de.requestFullscreen||de.webkitRequestFullscreen;r=f&&f.call(de)}else if(!on&&fe){const x=d.exitFullscreen||d.webkitExitFullscreen;r=x&&x.call(d)}r&&r.catch&&r.catch(()=>{})}catch(_){}});})();
 (()=>{const W=document.createTreeWalker(document.body,4);let n;while(n=W.nextNode()){const v=n.nodeValue;if(v.indexOf('Vuốt')<0)continue;n.nodeValue=v.replace('Vuốt sang trái hoặc bấm ▶ để lật trang','Bấm ▶ để lật trang · chạm 1 lần để ẩn nút').replace('Vuốt sang trái để lật trang.','Bấm › để lật trang, chạm 1 lần để ẩn nút.')}})();
+
+/* ---------- audio: nghe (giọng iPad) + ghi âm ---------- */
+(function(){
+const SS=window.speechSynthesis;
+let V=[];const pick=()=>{if(!SS)return;const vs=SS.getVoices().filter(v=>/^en/i.test(v.lang));const gb=vs.filter(v=>/GB/i.test(v.lang));const pref=/Daniel|Serena|Kate|Arthur|Martha|Stephanie|Google UK/i;
+ const a=gb.filter(v=>pref.test(v.name)).concat(gb,vs);V=[...new Set(a)];};
+pick();if(SS)SS.onvoiceschanged=pick;
+const clean=el=>{const c=el.cloneNode(true);c.querySelectorAll('.num,.say,.rec,.play').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+function speak(text,btn,slow){if(!SS){btn&&(btn.title='Máy này chưa có giọng đọc');return}SS.cancel();
+ const segs=String(text).split('|').map(x=>x.trim()).filter(Boolean),who=[];
+ segs.forEach((sg,i)=>{let sp='',tx=sg;const m=sg.match(/^([A-Z][\w ]{0,15}):\s*(.*)$/);if(m){sp=m[1];tx=m[2]}let k=who.indexOf(sp);if(k<0){who.push(sp);k=who.length-1}
+  const u=new SpeechSynthesisUtterance(tx);const v=V[k%Math.max(1,Math.min(V.length,2))]||V[0];if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';
+  u.rate=slow?0.6:0.88;if(btn){if(i===0)u.onstart=()=>btn.classList.add('on');if(i===segs.length-1)u.onend=u.onerror=()=>btn.classList.remove('on')}SS.speak(u)})}
+window.sayEN=speak;
+document.querySelectorAll('.scene .tx p, .read > div > p, .rep span').forEach(p=>{if(p.closest('.rep'))return;const b=document.createElement('button');b.type='button';b.className='say';b.textContent='🔊';p.appendChild(b)});
+let mr=null,cur=null;
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('.say');
+ if(b){e.stopPropagation();speak(b.dataset.say||clean(b.parentElement),b,b.classList.contains('slow'));return}
+ const r=e.target.closest('.rec');if(!r)return;e.stopPropagation();
+ if(mr&&mr.state==='recording'){mr.stop();return}
+ if(!(navigator.mediaDevices&&window.MediaRecorder)){r.title='Máy này không ghi âm được';r.classList.add('err');return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const ch=[];mr=new MediaRecorder(st);cur=r;
+  mr.ondataavailable=x=>{if(x.data&&x.data.size)ch.push(x.data)};
+  mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());cur.classList.remove('on');cur.textContent='🎙';
+   const url=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||'audio/mp4'}));let pl=cur.nextElementSibling;
+   if(!pl||!pl.classList.contains('play')){pl=document.createElement('button');pl.type='button';pl.className='play';cur.after(pl)}
+   pl.textContent='▶ Nghe lại';pl.onclick=ev=>{ev.stopPropagation();new Audio(url).play()}};
+  mr.start();r.classList.add('on');r.textContent='⏹';
+ }catch(err){r.title='Chưa cho phép micro';r.classList.add('err')}
+},true);
+})();
 </script><a id="homeBtn" href="../index.html" aria-label="Mục lục">☰</a><style>#homeBtn{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:10px;z-index:250;width:44px;height:44px;border-radius:12px;background:#2a2f5c;color:#fff;font:22px/44px system-ui;text-align:center;text-decoration:none}body.imm #homeBtn{display:none}</style><script>(function(){var d=document.documentElement,fs=document.getElementById("fs");if(fs&&(!(d.requestFullscreen||d.webkitRequestFullscreen)||navigator.standalone||matchMedia("(display-mode: standalone)").matches))fs.style.display="none"})();</script></body></html>
