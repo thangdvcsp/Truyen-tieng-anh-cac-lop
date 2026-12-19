@@ -391,14 +391,14 @@ G8.practice=(s,unit)=>{
 
 /* ---------- phát âm + luyện nghe ---------- */
 const sayB=(t,cls='',lab='🔊')=>`<button type="button" class="say ${cls}" data-say="${esc(t)}">${lab}</button>`;
-const recB=()=>`<button type="button" class="rec" aria-label="Ghi âm">🎙</button>`;
+const recB=()=>'';
 const lq=(t,q)=>`${sayB(t,'lq')} ${q}`;
 G8.pron=(P,unit)=>{
  const rows=[];let L=0;const tag=()=>'N'+(++L);
  const card=(k,c)=>`<div class="pcard"><div class="psym">${k}</div><div class="phow">${c.how}</div><div class="pw">${c.words.map(w=>`<span class="pwi">${w} ${sayB(w)}</span>`).join('')}</div></div>`;
  const page1=hd(`Unit ${unit} · Pronunciation`,`Phát âm ${P.title}`)+
-  `<div class="pintro">${P.intro}</div><div class="pcards">${Object.entries(P.sounds).map(([k,c])=>card(k,c)).join('')}</div>`+
-  `<div class="ex"><h3><span class="tag">A</span>Nghe – nhắc lại – ghi âm</h3><p class="ins">Bấm 🔊 nghe, 🐢 nghe chậm, 🎙 ghi âm giọng em rồi nghe lại để so sánh.</p>${P.repeat.map((t,i)=>`<div class="rep"><b>${i+1}.</b> <span>${t}</span> ${sayB(t)}${sayB(t,'slow','🐢')}${recB()}</div>`).join('')}</div>`+
+  `${P.intro?`<div class="pintro">${P.intro}</div>`:''}<div class="pcards">${Object.entries(P.sounds).map(([k,c])=>card(k,c)).join('')}</div>`+
+  `<div class="ex"><h3><span class="tag">A</span>Nghe và nhắc lại</h3><p class="ins">Bấm 🔊 để nghe, 🐢 để nghe chậm, rồi đọc theo.</p>${P.repeat.map((t,i)=>`<div class="rep"><b>${i+1}.</b> <span>${t}</span> ${sayB(t)}${sayB(t,'slow','🐢')}${recB()}</div>`).join('')}</div>`+
   (()=>{const t='B',it=P.pick.map(([w,o,why])=>[lq(w,'Em nghe thấy từ nào?'),[w,o],0,why]);rows.push(['Phát âm B',ak(rot(it))]);return exr(t,'Nghe và chọn từ đúng','Bấm 🔊, nghe rồi chọn từ em nghe thấy.',it)})()+
   (()=>{const t='C',ks=Object.keys(P.sounds),it=P.which.map(([w,k])=>[lq(w,'Âm đầu là âm nào?'),ks.slice(),ks.indexOf(k),w+' → '+k]);rows.push(['Phát âm C',ak(rot(it))]);return exr(t,`Âm ${ks.join(' hay ')}?`,'Nghe từ rồi chọn âm em nghe thấy.',it)})();
  const LP=P.listen.map(b=>{const t=tag();
@@ -603,10 +603,10 @@ const READ={title:'Lifestyles Around the World',
  tf:[['Igloos are houses made of snow.',1,'Đúng.'],['Mongolian nomads live in stone houses.',0,'Sai. They live in gers.'],['They can build a ger in one hour.',1,'Đúng.'],['Bread is the staple food in Viet Nam.',0,'Sai. Rice is.'],['Face-to-face interaction is still important.',1,'Đúng.']],
  q:[['How did the hunting families travel in the past?','By dogsled.','By plane.','By boat.','Đoạn 1.'],['What does “nomadic” mean?','Moving from place to place.','Living in a city.','Eating a lot.','Đoạn 2.'],['What do many Vietnamese eat for breakfast?','Street food.','Only bread.','Nothing.','Đoạn 3.'],['How can we maintain our old customs?','Teach them to our children.','Buy more phones.','Move to the far north.','Đoạn 4.']]};
 const PRON={title:'/br/ và /pr/',
- intro:'SGK Unit 6 luyện hai cụm phụ âm <b>/br/</b> và <b>/pr/</b>. Lỗi hay gặp: chèn thêm “ơ” vào giữa, đọc <i>bread</i> thành “bơ-rét”, <i>prince</i> thành “pơ-rin”. Cách sửa: môi bật âm đầu, lưỡi vào ngay tư thế /r/, rồi đọc liền thành một tiếng.',
+ intro:'',
  sounds:{
-  '/br/':{how:'Mím hai môi, bật <b>/b/</b> (cổ họng rung), lưỡi cong lên ngay thành <b>/r/</b>, lưỡi không chạm lợi. Đặt tay ở cổ, em thấy rung.',words:['bread','bring','brave','brown','brother','breakfast','broke']},
-  '/pr/':{how:'Mím hai môi, bật <b>/p/</b> có luồng hơi mạnh (cổ họng không rung), rồi vào <b>/r/</b> ngay. Để tờ giấy trước miệng, giấy sẽ rung.',words:['prince','price','pretty','present','pray','problem','proud']}},
+  '/br/':{how:'Bật /b/ (cổ rung) rồi vào ngay /r/, đọc liền một tiếng.',words:['bread','bring','brave','brown','brother','breakfast','broke']},
+  '/pr/':{how:'Bật /p/ có hơi mạnh (cổ không rung) rồi vào ngay /r/.',words:['prince','price','pretty','present','pray','problem','proud']}},
  repeat:['bread – prince','My brother brings a present.','The proud prince eats brown bread for breakfast.','What’s the price of this bread?','The fisherman’s wife prays for a big palace.','Brave Brian brings bread; proud Pru prays for prawns.'],
  pick:[['bride','pride','Âm đầu /br/.'],['pride','bride','Âm đầu /pr/.'],['brays','prays','Âm đầu /br/.'],['prays','brays','Âm đầu /pr/.'],['brown','proud','Âm đầu /br/.'],['price','bright','Âm đầu /pr/.']],
  which:[['bread','/br/'],['present','/pr/'],['brave','/br/'],['problem','/pr/'],['breakfast','/br/'],['pretty','/pr/']],
@@ -625,7 +625,7 @@ const PRON={title:'/br/ và /pr/',
   ['What will Mai do if she visits Ha Noi?','Try street food.','Buy a ger.','Ride a dogsled.','“I will try it.”']]},
  {type:'tf',title:'Nghe hội thoại: Lan và Tom',audio:'Lan: Look at this picture. It is an igloo.|Tom: What is an igloo?|Lan: It is a small house of snow. In the past, people in the far north built igloos for their hunting trips.|Tom: Was it cold inside?|Lan: No, it was quite warm! And they travelled by dogsled.',ins:'Nghe rồi chọn True hoặc False.',items:[
   ['An igloo is a small house of snow.',1,'Đúng.'],['People built igloos for school trips.',0,'Sai. For hunting trips.'],['It was very cold inside an igloo.',0,'Sai. It was quite warm.'],['They travelled by dogsled.',1,'Đúng.']]},
- {type:'speak',title:'Nói về em',ins:'Bấm 🔊 nghe câu hỏi, 🎙 ghi âm câu trả lời của em (2–3 câu), rồi nghe lại.',items:['What do you usually eat for breakfast?','Do you like street food? Why or why not?','If you have free time this weekend, what will you do?','Would you like to live in a ger? Why?']}
+ {type:'speak',title:'Nói về em',ins:'Bấm 🔊 nghe câu hỏi rồi trả lời bằng 2–3 câu.',items:['What do you usually eat for breakfast?','Do you like street food? Why or why not?','If you have free time this weekend, what will you do?','Would you like to live in a ger? Why?']}
  ]};
 const PRACT={
  pages:[['Luyện ngữ pháp 1/3','Will · Câu điều kiện loại 1 — từ dễ đến khó',0,3],['Luyện ngữ pháp 2/3','Sửa lỗi · Dạng đề',3,5],['Luyện ngữ pháp 3/3','Sắp xếp hội thoại · Về nhà',5,7],['Ôn từ · Đoán từ Unit 7','Từ Unit 6 · từ Unit 2, 4, 5 · từ mới Unit 7',7,10]],
@@ -807,13 +807,15 @@ try{const d=document,de=d.documentElement,fe=d.fullscreenElement||d.webkitFullsc
 const SS=window.speechSynthesis;
 let V=[];const pick=()=>{if(!SS)return;const vs=SS.getVoices().filter(v=>/^en/i.test(v.lang));const gb=vs.filter(v=>/GB/i.test(v.lang));const pref=/Daniel|Serena|Kate|Arthur|Martha|Stephanie|Google UK/i;
  const a=gb.filter(v=>pref.test(v.name)).concat(gb,vs);V=[...new Set(a)];};
-pick();if(SS)SS.onvoiceschanged=pick;
+let GBOK=true;pick();if(SS)SS.onvoiceschanged=()=>{pick();GBOK=!V.length||V.some(v=>/GB/i.test(v.lang))};
 const clean=el=>{const c=el.cloneNode(true);c.querySelectorAll('.num,.say,.rec,.play').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
-function speak(text,btn,slow){if(!SS){btn&&(btn.title='Máy này chưa có giọng đọc');return}SS.cancel();
+function speak(text,btn,slow){if(!SS){btn&&(btn.title='Máy này chưa có giọng đọc');return}
+ if(SS.speaking||SS.pending)SS.cancel();try{SS.resume()}catch(_){}
  const segs=String(text).split('|').map(x=>x.trim()).filter(Boolean),who=[];
  segs.forEach((sg,i)=>{let sp='',tx=sg;const m=sg.match(/^([A-Z][\w ]{0,15}):\s*(.*)$/);if(m){sp=m[1];tx=m[2]}let k=who.indexOf(sp);if(k<0){who.push(sp);k=who.length-1}
-  const u=new SpeechSynthesisUtterance(tx);const v=V[k%Math.max(1,Math.min(V.length,2))]||V[0];if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';
-  u.rate=slow?0.6:0.88;if(btn){if(i===0)u.onstart=()=>btn.classList.add('on');if(i===segs.length-1)u.onend=u.onerror=()=>btn.classList.remove('on')}SS.speak(u)})}
+  const u=new SpeechSynthesisUtterance(tx);u.lang='en-GB';const v=V.find(x=>x.localService!==false&&x.default)||null;if(GBOK)u.lang='en-GB';else u.lang='en-US';
+  u.pitch=k%2?1.3:1;u.rate=slow?0.6:0.9;u.volume=1;
+  if(btn){if(i===0)u.onstart=()=>btn.classList.add('on');if(i===segs.length-1)u.onend=u.onerror=()=>btn.classList.remove('on')}SS.speak(u)})}
 window.sayEN=speak;
 document.querySelectorAll('.scene .tx p, .read > div > p, .rep span').forEach(p=>{if(p.closest('.rep'))return;const b=document.createElement('button');b.type='button';b.className='say';b.textContent='🔊';p.appendChild(b)});
 let mr=null,cur=null;
