@@ -816,12 +816,20 @@ function speak(text,btn,slow){if(!SS){btn&&(btn.title='Máy này chưa có giọ
   const u=new SpeechSynthesisUtterance(tx);u.lang='en-GB';const v=V.find(x=>x.localService!==false&&x.default)||null;if(GBOK)u.lang='en-GB';else u.lang='en-US';
   u.pitch=k%2?1.3:1;u.rate=slow?0.6:0.9;u.volume=1;
   if(btn){if(i===0)u.onstart=()=>btn.classList.add('on');if(i===segs.length-1)u.onend=u.onerror=()=>btn.classList.remove('on')}SS.speak(u)})}
-window.sayEN=speak;
+const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
+const AB=document.documentElement.dataset.aud||'../audio/';let AU=null,AB_OFF=false;
+function play(text,btn,slow){if(AU){AU.pause();AU=null}document.querySelectorAll('.say.on').forEach(x=>x.classList.remove('on'));
+ if(AB_OFF)return speak(text,btn,slow);
+ const a=new Audio(AB+fnv(text)+'.mp3');AU=a;a.preservesPitch=true;a.webkitPreservesPitch=true;a.defaultPlaybackRate=a.playbackRate=slow?0.75:1;
+ if(btn){btn.classList.add('on');a.onended=a.onpause=()=>btn.classList.remove('on')}
+ let fell=false;const fb=()=>{if(fell)return;fell=true;btn&&btn.classList.remove('on');speak(text,btn,slow)};
+ a.onerror=fb;const p=a.play();if(p&&p.catch)p.catch(err=>{if(err&&err.name!=='AbortError')fb()})}
+window.sayEN=play;
 document.querySelectorAll('.scene .tx p, .read > div > p, .rep span').forEach(p=>{if(p.closest('.rep'))return;const b=document.createElement('button');b.type='button';b.className='say';b.textContent='🔊';p.appendChild(b)});
 let mr=null,cur=null;
 document.addEventListener('click',async e=>{
  const b=e.target.closest('.say');
- if(b){e.stopPropagation();speak(b.dataset.say||clean(b.parentElement),b,b.classList.contains('slow'));return}
+ if(b){e.stopPropagation();play(b.dataset.say||clean(b.parentElement),b,b.classList.contains('slow'));return}
  const r=e.target.closest('.rec');if(!r)return;e.stopPropagation();
  if(mr&&mr.state==='recording'){mr.stop();return}
  if(!(navigator.mediaDevices&&window.MediaRecorder)){r.title='Máy này không ghi âm được';r.classList.add('err');return}
