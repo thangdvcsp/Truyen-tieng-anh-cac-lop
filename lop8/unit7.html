@@ -132,6 +132,15 @@ table.ft th{background:#efe6cc}
 .read .fact{background:#f2f7ff;border-radius:12px;padding:8px 12px;font-size:clamp(14px,1.6vw,17px);margin-top:10px}
 @media (max-width:760px){.read{grid-template-columns:1fr}}
 .gl{font-size:clamp(14px,1.6vw,17px);color:#4a4466;margin-top:6px}.gl b{color:#0b57b8}
+
+.lv{display:inline-block;margin-left:8px;font-size:12px;font-weight:800;padding:2px 8px;border-radius:10px;vertical-align:middle;background:#eef;color:#445}
+.lv.l1{background:#e3f4e8;color:#1f6a3a}.lv.l2{background:#e5f0fb;color:#1f4f8a}.lv.l3{background:#fdf0dc;color:#8a5a12}.lv.l4{background:#f6e6f4;color:#7a2a70}.lv.l5{background:#fde3e1;color:#9a2a22}
+.wbox{display:flex;flex-wrap:wrap;gap:6px 14px;border:2px dashed #c9bde0;border-radius:12px;padding:8px 12px;margin:4px 0 8px;background:#fbf9ff}
+.q.err .opts{gap:6px}.q.err .opts button{padding:6px 10px;min-height:40px;font-weight:600}
+.wl{margin:8px 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.wl textarea{flex:1 1 220px;min-height:40px;border:2px solid #d9cfe9;border-radius:10px;padding:6px 10px;font:inherit}.wl .line{display:none}
+.sec{font-weight:800;color:#5a3a9a;margin:6px 0 2px}
+.lv.hw{background:#fff3c4;color:#7a5a00}
+.ex .tile{white-space:normal;text-align:left}
 </style><style>@media print{
  @page{size:A4;margin:10mm}
  html,body{height:auto!important;overflow:visible!important;background:#fff!important}
@@ -169,6 +178,8 @@ table.ft th{background:#efe6cc}
  .read{grid-template-columns:1fr 30%!important;box-shadow:none!important}.read p{font-size:16px!important}
  .zx .paper{zoom:.78}.zs .paper{zoom:.9}
 }
+
+@media print{.wl textarea{display:none}.wl .line{display:inline-block;flex:1 1 60%;border-bottom:1.5px solid #888;height:22px}}
 </style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Classic Tales"><link rel="apple-touch-icon" href="../icon.png"></head><body>
 <div id="book"></div><nav id="nav"><button id="prev" aria-label="Trang trước">◀</button><div id="dots"></div><span id="pg"></span><button id="next" aria-label="Trang sau">▶</button><button id="fs" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></nav>
 <script>window.MODE="all";
@@ -294,6 +305,7 @@ ${recall?`<div class="recap"><b>Remember:</b> ${recall}</div>`:''}${legend?`<div
 const epp=(title,badge,T,A,recall,legend,per=3)=>{if(T.length!==A.length)throw new Error(title+': text '+T.length+' vs art '+A.length);const n=Math.ceil(T.length/per),o=[];for(let k=0;k<n;k++){o.push(ep(title,badge+' · '+(k+1)+'/'+n,T.slice(k*per,k*per+per).map((t,j)=>[t[0],t[1],k*per+j+1]),A.slice(k*per,k*per+per),k?null:recall,legend))}return o};
 const coverPage=(art,title,sub,tags)=>`<div class="cover">${svg(400,280,art)}<h1>${title}</h1><div class="sub">${sub}</div><div class="tags">${tags.map(([t,c])=>`<b style="background:${c}">${t}</b>`).join('')}</div><div class="hint">Bấm ▶ để lật trang · chạm 1 lần để ẩn nút</div></div>`;
 
+
 /* ---------- G8 builder ---------- */
 const G8={};
 const S=w=>`<mark class="sg">${w}</mark>`;
@@ -344,6 +356,27 @@ G8.teacher=(rows,sess,rot)=>`<div class="ph"><span class="pn">Teacher only</span
 <h3>Các buổi của unit (90 phút / buổi)</h3><table>${sess.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>
 <h3>Xoay tua và ghi chú</h3><p>${rot}</p></div>`;
 /* assemble a whole unit */
+/* ---------- practice block (EG-style ladder) + vocab review + context clues ---------- */
+const LV=['','Bậc 1 · Nhận biết','Bậc 2 · Điền có khuôn','Bậc 3 · Tự sắp xếp / sửa lỗi','Bậc 4 · Tự viết','Bậc 5 · Dạng đề'];
+const lvTag=l=>!l?'':`<span class="lv l${l}">${LV[l]}</span>`;
+const mc4=(q,right,w1,w2,w3,why)=>[q,[right,w1,w2,w3],0,why];
+const errQ=(n,chunks,k,why)=>`<div class="q err" data-a="${k}" data-why="${esc(why)}"><p><b>${n}.</b> <i>Bấm vào phần sai.</i></p><div class="opts">${chunks.map((c,j)=>`<button data-k="${j}">${c}</button>`).join('')}</div><div class="fb"></div></div>`;
+const writeL=(n,stem)=>`<div class="wl"><b>${n}.</b> ${stem} <span class="line"></span><textarea rows="1" aria-label="answer ${n}"></textarea></div>`;
+G8.practice=(s,unit)=>{
+ const rows=[],out=[];let L=0;const tag=()=>'L'+(++L);
+ const blk=s.items.map(b=>{const t=tag(),h=`${b.title} ${lvTag(b.level)}${b.home?'<span class="lv hw">🏠 Về nhà</span>':''}`;
+  if(b.type==='mc'){const it=b.items.map(r=>mc(...r));rows.push([t,ak(rot(it))]);return exr(t,h,b.ins,it)}
+  if(b.type==='mc4'){const it=b.items.map(r=>mc4(...r));rows.push([t,ak(rot(it)).replace(/(\d+) /g,'$1 ')]);return exr(t,h,b.ins,it)}
+  if(b.type==='order'){rows.push([t,b.items.map((x,i)=>(i+1)+') '+x.join(' / ')).join(' · ')]);return EX(t,h,b.ins,b.items.map((x,i)=>B(x.join(' → '),' → ',`<span>${i+1}. Sắp xếp thành hội thoại / đoạn văn</span>`)).join(''),b.items.length)}
+  if(b.type==='box'){const it=b.items.map(r=>mc(...r));rows.push([t,ak(rot(it))]);return exr(t,h,b.ins,it).replace('<p class="ins">',`<div class="wbox">${b.box.map(w=>`<b>${w}</b>`).join('')}</div><p class="ins">`)}
+  if(b.type==='build'){rows.push([t,b.items.join(' · ')]);return EX(t,h,b.ins,b.items.map((x,i)=>B(x.replace(/[.,!?]/g,''),' ',`<span>${i+1}.</span>`)).join(''),b.items.length)}
+  if(b.type==='err'){rows.push([t,b.items.map((r,i)=>(i+1)+' '+r[0][r[1]]+' → '+r[2]).join(' · ')]);return EX(t,h,b.ins,b.items.map((r,i)=>errQ(i+1,r[0],r[1],r[0][r[1]]+' → '+r[2])).join(''),b.items.length)}
+  if(b.type==='write'){rows.push([t,'Bài tự viết – chữa riêng']);return `<div class="ex wr"><h3><span class="tag">${t}</span>${h}</h3><p class="ins">${b.ins}</p>${b.items.map((x,i)=>writeL(i+1,x)).join('')}</div>`}
+ });
+ s.pages.forEach(([title,sub,from,to])=>out.push(hd(`Unit ${unit} · ${title}`,sub)+blk.slice(from,to).join('')));
+ return {pages:out,rows};
+};
+
 G8.unit=(U)=>{
  const P=[],NM=[],CL=[];const add=(h,nm,cl='')=>{P.push(h);NM.push(nm);CL.push(cl)};
  add(U.cover,'Bìa');add(G8.words(U.wordsSpec),'Từ mới','zs');
@@ -355,6 +388,7 @@ G8.unit=(U)=>{
   const X=st.ex.pages?st.ex:G8.ex(st.ex);X.pages.forEach((p,i)=>add(p,i===X.pages.length-1?`Bài ⭐ truyện ${k+1}`:`Bài tập truyện ${k+1}`,'zx'));rows.push(...X.rows);
  });
  const R=G8.reading(U.reading,U.unit);add(R.page,'Bài đọc thông tin','zx');rows.push(...R.rows);
+ if(U.practice){const PR=G8.practice(U.practice,U.unit);PR.pages.forEach((p,i)=>add(p,U.practice.pages[i][0],'zx'));rows.push(...PR.rows)}
  if(U.plus)U.plus.forEach((q,i)=>{const it=q.items.map(r=>mc(...r));add(G8.gram(Object.assign({n:'+'},q.gram)).replace('Grammar · Story +','Grammar plus').replace('Look back at the story:','Example:'),'Ngữ pháp thêm');add(hd(`Unit ${U.unit} · Grammar plus`,q.title)+exr('P'+(i+1),q.title,q.ins,it),'Bài tập thêm','zx');rows.push(['Plus '+(i+1),ak(it)])});
  add(U.chant,'Chant');
  const QR=U.review,PMR=pm(QR.length);
@@ -523,15 +557,15 @@ const g3=G8.gram({n:3,h:'until / as soon as / while',gh:'while + V-ing',gt:'đan
  rule:'<b>not … until</b>: mãi đến khi … mới. She didn\'t stop until she was tired.',
  recap:'“<b>As soon as they smelt</b> the smoke, they ran.”',recall:'Story 2: I cooked the seeds <b>before I gave</b> them to you.'});
 const READ={title:'Protecting Our Environment',
- paras:[`Our planet is in danger. Air ${S('pollution')} from cars and factories makes people ill. ${S('Toxic')} chemicals go into rivers and kill fish. Every year, millions of tonnes of ${S('plastic rubbish')} end up in the ocean.`,
- `When forests are cut down, animals lose their ${S('habitats')}. Many ${S('species')}, like the tiger and the saola in Viet Nam, are ${S('endangered')}. If we don't act, they will face ${S('extinction')}. Every species is important to the ${S('ecosystem')}.`,
- `What can teenagers do? First, remember the ${S('3Rs')}: Reduce, Reuse and Recycle. Bring your own bottle and bag. Before you throw something away, think: can I use it again? Turn off the lights when you leave a room.`,
- `You can also reduce your ${S('carbon footprint')}. Walk or cycle to school instead of going by motorbike. Join a group to ${S('plant trees')} or clean up a beach. Small actions, like the hummingbird's drops of water, can ${S('protect')} our planet.`],
- gloss:'<b>chemical</b> hoá chất · <b>reduce</b> giảm · <b>recycle</b> tái chế · <b>saola</b> sao la',
+ paras:[`Our planet is in danger. Cars and factories make the air dirty, and this air ${S('pollution')} makes people ill. ${S('Toxic')} chemicals – poisons – go into rivers and kill fish. Every year, millions of tonnes of ${S('plastic rubbish')} go into the sea.`,
+ `People cut down forests, so animals lose their ${S('habitats')} – their homes. Many ${S('species')}, or kinds of animals, are ${S('endangered')}. The tiger and the saola in Viet Nam are two of them. If we don't help them, they will die out. This is called ${S('extinction')}. Every species is important to the ${S('ecosystem')}, the world of plants and animals.`,
+ `What can teenagers do? First, remember the ${S('3Rs')}: Reduce, Reuse and Recycle. Use less, use things again, and make old things into new things. Bring your own bottle and bag. Before you throw something away, ask: Can I use it again? Turn off the lights when you leave a room.`,
+ `You can also make your ${S('carbon footprint')} smaller. Walk or cycle to school. Don't go by motorbike. Join a group to ${S('plant trees')} or clean a beach. Small actions are like the hummingbird's drops of water. Together, they can ${S('protect')} our planet.`],
+ gloss:'<b>chemical</b> hoá chất · <b>tonne</b> tấn · <b>saola</b> sao la',
  fact:'The saola was discovered in Viet Nam in 1992. It is one of the rarest animals on Earth.',
  art:gardenB()+[80,140].map(x=>bigTree(x,210,1.1,'#3f9a4a')).join('')+G(240,246,.9,kidB('#4a8ad8'))+G(320,246,.9,kidG('#c75b8a'))+`<path d="M220 180l-10 20" stroke="#6a4a2a" stroke-width="4"/>`+`<g transform="translate(330 140)"><path d="M-10 0l10 -20l10 20z" fill="#4fa05a"/><path d="M-8 -4l-6 -4M8 -4l6 -4" stroke="#4fa05a" stroke-width="3"/></g>`,
- tf:[['Plastic rubbish ends up in the ocean.',1,'Đúng.'],['The saola is an endangered species.',1,'Đúng.'],['The 3Rs are Read, Rest and Run.',0,'Sai. Reduce, Reuse, Recycle.'],['Going by motorbike reduces your carbon footprint.',0,'Sai. Walking or cycling does.'],['Small actions can protect our planet.',1,'Đúng.']],
- q:[['What happens when forests are cut down?','Animals lose their habitats.','More fish live.','The air gets cleaner.','Đoạn 2.'],['What should you do before you throw something away?','Think if you can use it again.','Burn it.','Buy a new one.','Đoạn 3.'],['How can you reduce your carbon footprint?','Walk or cycle to school.','Use more plastic.','Leave the lights on.','Đoạn 4.'],['Which animal is endangered in Viet Nam?','The saola.','The chicken.','The cat.','Đoạn 2.']]};
+ tf:[['Plastic rubbish goes into the sea.',1,'Đúng.'],['The saola is an endangered species.',1,'Đúng.'],['The 3Rs are Read, Rest and Run.',0,'Sai. Reduce, Reuse, Recycle.'],['Going by motorbike reduces your carbon footprint.',0,'Sai. Walking or cycling does.'],['Small actions can protect our planet.',1,'Đúng.']],
+ q:[['What happens when people cut down forests?','Animals lose their habitats.','More fish live.','The air gets cleaner.','Đoạn 2.'],['What should you do before you throw something away?','Think if you can use it again.','Burn it.','Buy a new one.','Đoạn 3.'],['How can you reduce your carbon footprint?','Walk or cycle to school.','Use more plastic.','Leave the lights on.','Đoạn 4.'],['Which animal is endangered in Viet Nam?','The saola.','The chicken.','The cat.','Đoạn 2.']]};
 const coverArt=`<rect width="400" height="280" fill="#d8f0d8"/><rect y="215" width="400" height="65" fill="#9ccf7a"/>${bigTree(60,230,1.3,'#3f9a4a')}${G(130,262,.8,mary())}${G(180,180,.9,robin())}${potS(240,262,.9)}${G(280,262,.8,ping(0,0))}${hb(350,110,1.3)}${fireS(350,262,.6)}`;
 var BOOK=G8.unit({unit:7,
  cover:coverPage(coverArt,'Environmental Protection','Classic Tales · Lớp 8 · Unit 7 · 3 stories + reading',[['1 The Secret Garden','#3f9a4a'],['2 The Empty Pot','#c9743a'],['3 The Hummingbird and the Forest Fire','#2fae7a']]),
