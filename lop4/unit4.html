@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lớp 4 · Unit 4 – My Birthday Party (The Twelve Months)</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap"><style>:root{--ink:#2a2140;--paper:#fff8e8;--gold:#e9a820;--indigo:#232a63;--teal:#1f8a8a;--rose:#c75b8a;--hl:#ffe27a;--g:#ffd1e3;--w:#c8efe3}
+html,body{margin:0;height:100%;background:#12163f;overflow:hidden;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:'Baloo 2','Nunito',system-ui,sans-serif;margin:0;line-height:1.15}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#book{position:fixed;inset:0;perspective:2800px;background:#12163f}
+.sheet{position:absolute;inset:0;transform-origin:left center;backface-visibility:hidden;will-change:transform}
+.sheet.cur{transform:none;opacity:1;z-index:10;transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity 0s;box-shadow:0 0 40px #0008}
+.sheet.next{transform:none;opacity:1;z-index:5;pointer-events:none}
+.sheet.past{transform:rotateY(-112deg);opacity:0;z-index:30;pointer-events:none;transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .25s ease .65s;box-shadow:14px 0 50px #000a}
+.sheet.far{opacity:0;visibility:hidden;z-index:1;pointer-events:none}
+.paper{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:16px 20px calc(78px + env(safe-area-inset-bottom));background:var(--paper);background-image:linear-gradient(90deg,#0002 0,#0000 14px)}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:100;display:flex;align-items:center;gap:10px;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#12163fe6;backdrop-filter:blur(6px)}
+#nav button{background:#ffffff1f;color:#fff;border:0;border-radius:12px;min-width:48px;height:42px;font-size:20px}
+#nav button:active{background:#ffffff40}
+#dots{display:flex;gap:5px;align-items:center;flex-wrap:wrap;max-width:60vw;justify-content:center}
+#dots button{min-width:0;width:11px;height:11px;border-radius:50%;padding:0;background:#ffffff44}
+#dots button.on{background:var(--gold);transform:scale(1.35)}
+#pg{color:#fff;font-weight:800;font-size:14px;min-width:120px;text-align:center}
+@media (max-width:640px){#dots{display:none}}
+.ph{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ph h2{font-size:clamp(24px,3.4vw,38px);color:var(--indigo)}
+.ph .pn{font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--rose)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-weight:800;font-size:14px;margin:0 0 12px}
+.legend span{padding:3px 10px;border-radius:99px}
+.lg{background:var(--g)}.lw{background:var(--w)}
+.cover{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;margin:-16px -20px;padding:20px 20px 80px;background:radial-gradient(ellipse at 50% 30%,#3b4399,#171b4a 70%)}
+.cover svg{width:min(72vw,520px)}
+.cover h1{font-size:clamp(34px,6vw,64px);color:#ffd24a;text-shadow:0 3px 0 #0006}
+.cover .sub{font-size:clamp(16px,2.2vw,24px);margin-top:6px;opacity:.92}
+.cover .hint{margin-top:18px;font-size:15px;opacity:.75}
+.cover .tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.cover .tags b{padding:5px 14px;border-radius:99px;font-size:15px}
+.keys{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-bottom:16px}
+.key{border-radius:20px;padding:16px 18px;box-shadow:0 3px 12px #0002}
+.key.g{background:var(--g)}.key.w{background:var(--w)}
+.key .big{font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:clamp(24px,3.6vw,40px);font-weight:800}
+.key .use{font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+.key .eg{font-size:clamp(16px,2vw,21px);margin-top:6px}
+.words{display:grid;gap:10px;grid-template-columns:repeat(6,1fr)}
+.word{background:#fff;border-radius:16px;padding:8px 6px 10px;text-align:center;box-shadow:0 2px 8px #0002}
+.word svg{width:64px;height:64px}
+.word b{display:block;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-size:clamp(16px,2vw,22px)}
+.word span{font-size:clamp(13px,1.5vw,16px);opacity:.8}
+.recall{margin-top:16px;background:#fff3c4;border:2px dashed var(--gold);border-radius:16px;padding:10px 14px;font-size:clamp(15px,1.8vw,19px)}
+@media (max-width:760px){.keys{grid-template-columns:1fr}.words{grid-template-columns:repeat(3,1fr)}}
+.story{display:grid;gap:14px;grid-template-columns:1fr}
+.scene{background:#fff;border-radius:18px;box-shadow:0 3px 14px #0002;overflow:hidden;display:flex;flex-direction:column}
+.scene svg{width:100%;display:block;background:#bfe6f5}
+.scene .tx{padding:6px 14px 12px}
+.scene p{margin:8px 0;font-size:clamp(16px,1.85vw,21px);line-height:1.5}
+.scene mark{padding:1px 4px;border-radius:6px;font-weight:800}
+mark.g{background:var(--g)}mark.w{background:var(--w)}
+mark.sg{background:transparent!important;color:#0b57b8;font-weight:800;border-bottom:3px solid #2f8cf0;border-radius:0;padding:0 1px}
+.scene .qq{font-size:clamp(14px,1.6vw,17px);background:#eef0ff;border-radius:12px;padding:6px 10px;font-weight:700;color:var(--indigo)}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--indigo);color:#fff;font-weight:800;font-size:15px;margin-right:6px}
+@media (orientation:landscape) and (min-width:820px){.story{grid-template-columns:repeat(3,1fr)}}
+@media (orientation:portrait) and (min-width:600px){.scene{flex-direction:row}.scene svg{width:46%;flex:none;height:auto}.scene .tx{flex:1;align-self:center}}
+.chant{background:linear-gradient(135deg,#fff,#fff3d6);border-radius:22px;padding:18px 22px;box-shadow:0 3px 14px #0002}
+.chant p{margin:8px 0;font-family:'Baloo 2','Nunito',system-ui,sans-serif;font-weight:600;font-size:clamp(20px,3vw,32px)}
+.chant em{font-family:'Nunito',system-ui,sans-serif;font-style:normal;font-size:14px;opacity:.65;font-weight:700;margin-left:8px}
+.chant .g{color:var(--rose)}.chant .w{color:var(--teal)}
+.two{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-top:16px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 3px 12px #0002}
+.card ol{margin:6px 0 0;padding-left:24px;font-size:clamp(16px,1.9vw,20px);line-height:1.6}
+.gr{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media (max-width:760px){.gr{grid-template-columns:1fr}}
+.gc{border-radius:20px;padding:14px 18px;box-shadow:0 3px 12px #0002}
+.gc.g{background:var(--g)}.gc.w{background:var(--w)}
+.gc h3{font-size:clamp(22px,3vw,32px)}
+.gc .tg{font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.gc ul{margin:8px 0 0;padding-left:20px;font-size:clamp(15px,1.8vw,19px);line-height:1.55}
+.gc li{margin-bottom:6px}
+.rule{margin:14px 0;background:var(--indigo);color:#fff;border-radius:16px;padding:12px 18px;font-size:clamp(16px,2vw,21px);font-weight:700}
+.rule b{color:#ffd24a}
+table.ft{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px #0002;font-size:clamp(15px,1.8vw,19px)}
+table.ft th,table.ft td{padding:8px 12px;border-bottom:1px solid #eadfc3;text-align:left}
+table.ft th{background:#efe6cc}
+.bad{color:#b3261e}.good{color:#1c7a3d}
+.ex{background:#fff;border-radius:20px;padding:14px 18px 18px;margin-bottom:16px;box-shadow:0 3px 12px #0002}
+.ex h3{font-size:clamp(20px,2.6vw,28px);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 4px;border-radius:10px;background:var(--indigo);color:#fff;font-size:20px}
+.sc{margin-left:auto;font-family:'Nunito',system-ui,sans-serif;font-size:15px;font-weight:800;background:#eef0ff;border-radius:99px;padding:2px 12px;color:var(--indigo)}
+.ins{margin:4px 0 10px;opacity:.8;font-size:15px}
+.q{padding:10px 0;border-top:1px dashed #d8cdb0;font-size:clamp(16px,1.9vw,20px)}
+.q p{margin:0 0 8px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{border:2px solid #d9cfe9;background:#faf7ff;border-radius:12px;padding:8px 14px;color:var(--ink);font-weight:700;min-height:44px}
+.opts button.ok{background:#c8efd2;border-color:#2e9a54}
+.opts button.no{background:#ffd9d6;border-color:#d1493f;opacity:.6}
+.fb{min-height:20px;font-size:15px;font-weight:700;margin-top:6px}
+.fb.good{color:#1c7a3d}.fb.bad{color:#b3261e}
+.build{padding:10px 0;border-top:1px dashed #d8cdb0;display:grid;grid-template-columns:190px 1fr;column-gap:14px;align-items:center}
+.bh{grid-row:1/3}.build .slots,.build .pool,.build .fb{grid-column:2}
+@media (max-width:640px){.build{grid-template-columns:1fr}.bh{grid-row:auto}.build .slots,.build .pool,.build .fb{grid-column:1}}
+.bh{display:flex;align-items:center;gap:10px;font-weight:700}
+.bh svg{width:44px;height:44px}
+.slots,.pool{display:flex;gap:6px;flex-wrap:wrap;min-height:48px;align-items:center}
+.slots{border-bottom:3px solid var(--gold);margin-bottom:8px;padding-bottom:4px}
+.tile{border:0;background:var(--indigo);color:#fff;border-radius:10px;padding:8px 13px;font-weight:800;font-size:clamp(16px,2vw,21px);min-height:44px;min-width:40px;box-shadow:0 3px 0 #0005}
+.slots .tile{background:var(--teal)}
+.build.done .slots .tile{background:#2e9a54}
+.tc h3{margin:18px 0 6px;color:var(--indigo)}
+.tc{font-size:clamp(15px,1.8vw,19px);line-height:1.55}
+.tc table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #0002;margin:6px 0}
+.tc td,.tc th{padding:6px 10px;border-bottom:1px solid #eadfc3;text-align:left;vertical-align:top}
+.tc th{background:#efe6cc;white-space:nowrap}
+.vi{font-size:clamp(13px,1.5vw,16px);color:#6b6480;font-style:italic;margin:2px 0 8px;line-height:1.4}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:70px;position:relative}.mcol{display:grid;gap:7px;align-content:start}
+.mt button{border:2px solid #d9cfe9;background:#faf7ff;border-radius:12px;padding:8px 12px;color:var(--ink);font-weight:700;font-size:clamp(13px,1.55vw,17px);min-height:44px;text-align:left}
+.mt button.sel{border-color:#7a4fd0;background:#ece3ff}.mt button.ok{background:#c8efd2;border-color:#2e9a54}.mt button.no{background:#ffd9d6;border-color:#d1493f}
+.mt b{opacity:.6;margin-right:4px}
+.mt .lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.ln{stroke-width:5;stroke-linecap:round;fill:none}.ln.ok{stroke:#2e9a54;opacity:.85;stroke-dasharray:600;animation:dr .35s ease-out}.ln.tmp{stroke:#7a4fd0;opacity:.8}
+@keyframes dr{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+.mt .ml{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.mt .ml.s1{border-left:7px solid #1f8a8a}.mt .ml.s2{border-left:7px solid #c75b8a}.mt .ml.s3{border-left:7px solid #e9a820}
+.mt .ml.ok,.mt .mr.ok{background:#c8efd2;border-color:#2e9a54}
+.choose .opts{flex-direction:column;align-items:stretch}.choose .opts button{text-align:left}
+.recap{border:2px dashed #b9a7e0;background:#faf7ff;border-radius:14px;padding:8px 14px;margin:8px 0;font-size:clamp(14px,1.7vw,18px)}.recap b{color:#6a3fb5}
+.stg{display:block;font-size:11px;opacity:.7;font-style:normal;margin-top:2px}
+.bonus{border:2px solid #e9a820}.bonus .tag{background:#e9a820;color:#3a2b00}
+.moral{margin:10px 4px 2px;padding:10px 16px;border-radius:16px;background:#fff3c4;border:2px dashed #e0a800;font-weight:800;font-size:1.12em;text-align:center;color:#6b4a00;break-inside:avoid}
+.saying{margin:10px 4px 0;padding:10px 14px;border-radius:14px;background:#eaf6ff;border:2px solid #bfe0f7;font-size:.95em;line-height:1.6}.saying b{color:#1f6aa5}
+.sgk{margin:10px 4px 0;padding:10px 14px;border-radius:14px;background:#eef5ff;border:2px solid #bcd6fa;font-size:.95em;line-height:1.7}.sgk>b{color:#0b57b8}
+.read{background:#fff;border-radius:20px;padding:16px 22px;box-shadow:0 3px 12px #0002;margin-bottom:16px;display:grid;grid-template-columns:1fr 34%;gap:18px;align-items:start}
+.read p{font-size:clamp(16px,1.9vw,20px);line-height:1.65;margin:0 0 10px;text-indent:1.4em}
+.read svg{width:100%;border-radius:14px;background:#bfe6f5}
+.read .fact{background:#f2f7ff;border-radius:12px;padding:8px 12px;font-size:clamp(14px,1.6vw,17px);margin-top:10px}
+@media (max-width:760px){.read{grid-template-columns:1fr}}
+.gl{font-size:clamp(14px,1.6vw,17px);color:#4a4466;margin-top:6px}.gl b{color:#0b57b8}
+.say{border:0;border-radius:18px;min-width:34px;height:34px;margin-left:6px;padding:0 8px;font-size:16px;vertical-align:middle;cursor:pointer;background:#e7efff;color:#234}.say.on{background:#ffd76a}
+</style><style>@media print{
+ @page{size:A4;margin:10mm}
+ html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #nav{display:none!important}
+ #book{position:static!important;perspective:none!important;background:none!important}
+ .sheet{position:relative!important;inset:auto!important;opacity:1!important;visibility:visible!important;transform:none!important;box-shadow:none!important;transition:none!important;page-break-after:always;break-after:page;will-change:auto!important;backface-visibility:visible!important}
+ .sheet:last-child{page-break-after:auto!important}
+ .paper{height:auto!important;overflow:visible!important;padding:0!important;background:#fff!important}
+ .cover{margin:0!important;min-height:250mm;background:#fff8e8!important;color:#232a63!important;padding:10mm!important}
+ .cover svg{background:#232a63;border-radius:24px;padding:8px}
+ .cover h1{color:#c75b8a!important;text-shadow:none!important}
+ .scene,.ex,.card,.key,.gc,.word,.read{box-shadow:none!important;border:1.5px solid #cfc3a3}
+ .scene{break-inside:avoid}.q,.build{break-inside:avoid}
+ .opts button::before{content:"○ "}
+ .opts button{background:#fff!important;border:1.5px solid #888!important}
+ .tile{background:#fff!important;color:#222!important;border:1.5px solid #555!important;box-shadow:none!important}
+ .slots{min-height:42px!important;border-bottom:1.5px solid #555!important}
+ .sc{display:none!important}.fb{display:none!important}
+ .ph h2{font-size:28px}.ph{break-after:avoid;page-break-after:avoid}
+ .story{gap:5mm!important}
+ .scene{flex-direction:row!important}.scene svg{width:46%!important;flex:none}.scene .tx{flex:1;align-self:center}
+ .scene p{font-size:17px!important}.scene .qq{font-size:14px!important}
+ .story{grid-template-columns:1fr!important}
+ .ex{break-inside:avoid!important;margin-bottom:5mm;padding:8px 14px!important}
+ .words{gap:10px}.word svg{width:70px;height:70px}.word b{font-size:20px}.word span{font-size:14px}
+ .q{display:flex!important;flex-wrap:wrap;align-items:center;gap:2px 14px;padding:3px 0!important}
+ .q>p{flex:1 1 50%;margin:2px 0!important}.opts{flex:0 1 auto}
+ .opts button{min-height:28px!important;padding:2px 10px!important;font-size:15px}
+ .choose .q{display:block!important}.choose .opts{flex-direction:column;align-items:flex-start}
+ .mt .lines{display:none}.mt{gap:36px}.mt button{font-size:14px!important;min-height:28px!important;padding:2px 8px!important;background:#fff!important;border:1.5px solid #888!important}.mcol{gap:3px!important}
+ .mt .ml::after{content:"  ○";float:right}.mt .mr::before{content:"○  "}
+ .build{padding:2px 0!important}.slots{min-height:26px!important}.bh svg{width:34px!important;height:34px!important}
+ .bonus{break-inside:avoid}
+ .read{grid-template-columns:1fr 30%!important;box-shadow:none!important}.read p{font-size:16px!important}
+ .zx .paper{zoom:.78}.zs .paper{zoom:.9}
+}
+@media print{.say{display:none!important}}
+</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Classic Tales"><link rel="apple-touch-icon" href="../icon.png"></head><body>
+<div id="book"></div><nav id="nav"><button id="prev" aria-label="Trang trước">◀</button><div id="dots"></div><span id="pg"></span><button id="next" aria-label="Trang sau">▶</button><button id="fs" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></nav>
+<script>window.MODE="all";
+/* ===== Classic Tales lớp 8 – shared library (same engine as lớp 6–7) ===== */
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const G=(x,y,s,i,f)=>`<g transform="translate(${x} ${y}) scale(${f?-s:s} ${s})">${i}</g>`;
+const SH=`<ellipse rx="24" ry="5" fill="#0003"/>`;
+const spark=(x,y,r=7,c='#ffd24a')=>`<path d="M${x} ${y-r}L${x+r*.3} ${y-r*.3}L${x+r} ${y}L${x+r*.3} ${y+r*.3}L${x} ${y+r}L${x-r*.3} ${y+r*.3}L${x-r} ${y}L${x-r*.3} ${y-r*.3}Z" fill="${c}"/>`;
+const svg=(w,h,i)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${i}</svg>`;
+/* caption on picture (white box so it is readable on any background) */
+const cap=(t,c='#2a2140')=>{const f=t.length>34?13:t.length>26?15:17,w=Math.min(380,t.length*f*.52+24);return `<rect x="10" y="10" width="${w}" height="${f+14}" rx="9" fill="#fffffff0"/><text x="22" y="${f+17}" font-family="Nunito,sans-serif" font-size="${f}" font-weight="800" fill="${c}">${esc(t)}</text>`};
+const say=(x,y,t,c='#2a2140')=>{const w=t.length*7.4+20;return `<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-16" width="${w}" height="26" rx="13" fill="#fff" stroke="${c}" stroke-width="2"/><text y="3" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" font-weight="800" fill="${c}">${esc(t)}</text></g>`};
+/* ---------- people (origin = feet) ---------- */
+const SKIN='#e3a273';
+const man=(c,hat='',hair='#4a3a2a',skin=SKIN,legs='#4a3a2a')=>`${SH}<rect x="-13" y="-42" width="11" height="40" rx="5" fill="${legs}"/><rect x="2" y="-42" width="11" height="40" rx="5" fill="${legs}"/><rect x="-15" y="-5" width="14" height="7" rx="3.5" fill="#2b1f14"/><rect x="1" y="-5" width="14" height="7" rx="3.5" fill="#2b1f14"/><rect x="-18" y="-80" width="36" height="42" rx="12" fill="${c}"/><rect x="-29" y="-76" width="11" height="32" rx="5.5" fill="${skin}"/><rect x="18" y="-76" width="11" height="32" rx="5.5" fill="${skin}"/><circle cy="-94" r="17" fill="${skin}"/><path d="M-17 -96a17 17 0 0 1 34 0q-17 -9 -34 0z" fill="${hair}"/><circle cx="-6" cy="-95" r="2" fill="#2b1b17"/><circle cx="6" cy="-95" r="2" fill="#2b1b17"/><path d="M-6 -88q6 5 12 0" stroke="#7a3b1e" stroke-width="2" fill="none" stroke-linecap="round"/>${hat}`;
+const woman=(c,h,skin=SKIN)=>`${SH}<path d="M-22 -2L-15 -74h30L22 -2z" fill="${c}"/><path d="M-12 -2L-8 -52h16l4 50z" fill="#fff" opacity=".35"/><rect x="-27" y="-72" width="10" height="30" rx="5" fill="${skin}"/><rect x="17" y="-72" width="10" height="30" rx="5" fill="${skin}"/><circle cy="-90" r="16" fill="${skin}"/><path d="M-19 -90a19 19 0 0 1 38 0v8q-19 -14 -38 0z" fill="${h}"/><rect x="-20" y="-92" width="8" height="28" rx="4" fill="${h}"/><rect x="12" y="-92" width="8" height="28" rx="4" fill="${h}"/><circle cx="-5" cy="-88" r="2" fill="#2b1b17"/><circle cx="5" cy="-88" r="2" fill="#2b1b17"/><path d="M-6 -81q6 6 12 0" stroke="#7a3b1e" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+const beard=(c='#e4e4ea',l=26)=>`<path d="M-13 -88q13 ${l} 26 0q-13 7 -26 0z" fill="${c}"/>`;
+const kidB=(c,hair='#4a3a2a',hat='')=>`<g transform="scale(.74)">${man(c,hat,hair)}</g>`;
+const kidG=(c,hair='#6b3a1e')=>`<g transform="scale(.74)">${woman(c,hair)}</g>`;
+const crownStr='<path d="M-14 -106l4 -14l6 8l4 -10l4 10l6 -8l4 14z" fill="#ffd24a"/>';
+const tiara='<path d="M-10 -104l2 -12l6 7l2 -9l2 9l6 -7l2 12z" fill="#ffd24a"/>';
+const oldMan=(c='#7a6a5a',hat='')=>man(c,hat,'#dddddd')+beard();
+const oldWoman=(c='#8a5aa0')=>woman(c,'#e4e4ea');
+const king=(c='#7a2a8a')=>man(c,crownStr,'#cfcfcf')+beard('#cfcfcf',18);
+const emperor=(c='#b8322a')=>man(c,crownStr,'#2a2a2a');
+const queen=(c='#7a2a8a')=>woman(c,'#2a2a2a')+tiara;
+const prince=(c='#2a5db0')=>man(c,'<path d="M-12 -108l3 -11l5 7l4 -9l4 9l5 -7l3 11z" fill="#ffd24a"/>','#f0c24a');
+const princess=(c='#f2c14a',h='#e8a23a')=>woman(c,h)+tiara;
+const guard=(c='#c0392b')=>man(c,'<path d="M-18 -106h36l-4 -12h-28z" fill="#2a2a2a"/>','#2a2a2a');
+const capHat=(c)=>`<path d="M-18 -104h36l-4 -14h-28z" fill="${c}"/>`;
+const wizHat=(c)=>`<path d="M-16 -104l16 -40l16 40z" fill="${c}"/>`;
+const greek=(c='#f4f0e6',band='#c9a02a')=>man(c,`<rect x="-17" y="-106" width="34" height="5" rx="2.5" fill="${band}"/>`,'#3a2a1a','#d99a6a','#d99a6a');
+/* ---------- animals ---------- */
+const fox=()=>`${SH}<ellipse cx="-2" cy="-32" rx="34" ry="18" fill="#e8742a"/><rect x="-28" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="-8" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="14" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><rect x="26" y="-24" width="8" height="24" rx="4" fill="#b8541a"/><path d="M-34 -38q-30 -10 -34 -34q20 4 36 24z" fill="#e8742a"/><path d="M-66 -70q8 6 6 14l-8 -6z" fill="#fff"/><circle cx="34" cy="-50" r="17" fill="#e8742a"/><path d="M22 -62l-2 -20l14 10zM40 -64l6 -18l8 16z" fill="#b8541a"/><path d="M42 -48l24 6q4 8 -4 10l-20 -2z" fill="#fff3e0"/><circle cx="68" cy="-42" r="3" fill="#222"/><circle cx="38" cy="-54" r="4" fill="#fff"/><circle cx="39" cy="-54" r="2" fill="#222"/>`;
+const cat=(c='#d98a3a')=>`${SH}<ellipse cx="0" cy="-30" rx="32" ry="28" fill="${c}"/><path d="M28 -14q34 -6 30 -40" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="-6" cy="-72" r="22" fill="${c}"/><path d="M-26 -84l2 -24l15 13zM14 -84l-2 -24l-15 13z" fill="${c}"/><circle cx="-14" cy="-74" r="3" fill="#222"/><circle cx="2" cy="-74" r="3" fill="#222"/><path d="M-10 -66q4 4 8 0" stroke="#7a3b1e" stroke-width="2" fill="none"/>`;
+const dog=(c='#8a5a2b')=>`${SH}<ellipse cx="0" cy="-34" rx="40" ry="22" fill="${c}"/><rect x="-30" y="-26" width="9" height="26" rx="4" fill="#6b4226"/><rect x="18" y="-26" width="9" height="26" rx="4" fill="#6b4226"/><path d="M-38 -44q-18 -10 -22 -28l14 4z" fill="${c}"/><circle cx="40" cy="-52" r="17" fill="${c}"/><ellipse cx="30" cy="-62" rx="7" ry="13" fill="#6b4226"/><path d="M48 -48l18 4q3 8 -4 9l-14 -2z" fill="#f2d9b0"/><circle cx="66" cy="-44" r="3" fill="#222"/><circle cx="44" cy="-56" r="3" fill="#222"/>`;
+const rabbit=(c='#f4f4f4',coat='')=>`${SH}<ellipse cx="0" cy="-26" rx="22" ry="24" fill="${coat||c}"/><ellipse cx="-8" cy="-86" rx="7" ry="22" fill="${c}"/><ellipse cx="9" cy="-86" rx="7" ry="22" fill="${c}"/><circle cy="-52" r="18" fill="${c}"/><circle cx="-7" cy="-55" r="2.6" fill="#222"/><circle cx="7" cy="-55" r="2.6" fill="#222"/><circle cy="-48" r="3" fill="#f27a9a"/>`;
+const bird=(c='#9a6a3a')=>`${SH}<ellipse cx="0" cy="-30" rx="22" ry="16" fill="${c}"/><circle cx="18" cy="-42" r="11" fill="${c}"/><path d="M27 -42l12 3l-12 4z" fill="#e8a23a"/><circle cx="21" cy="-45" r="2" fill="#222"/><path d="M-20 -32l-22 -6l6 14z" fill="${c}"/><path d="M-4 -30q-10 -14 6 -22" stroke="#00000033" stroke-width="5" fill="none"/>`;
+const robin=()=>bird('#8a5a3a')+`<ellipse cx="10" cy="-30" rx="10" ry="9" fill="#e8542a"/>`;
+const pigeon=(c='#9aa4b4')=>`<ellipse cx="0" cy="-26" rx="24" ry="15" fill="${c}"/><circle cx="20" cy="-40" r="10" fill="#7a8494"/><path d="M29 -40l9 3l-9 3z" fill="#e8a23a"/><circle cx="22" cy="-43" r="2" fill="#e86a2a"/><path d="M-22 -28l-20 -4l8 12z" fill="#7a8494"/><path d="M-6 -30q4 -22 22 -26q-4 18 -22 26z" fill="#c8ced8"/><path d="M-4 -12v10M6 -12v10" stroke="#e86a6a" stroke-width="3"/>`;
+const horse=(c='#8a5a2b',m='#3a2414')=>`${SH}<ellipse cx="0" cy="-44" rx="44" ry="20" fill="${c}"/><rect x="-34" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="-16" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="12" y="-34" width="9" height="34" rx="4" fill="${c}"/><rect x="28" y="-34" width="9" height="34" rx="4" fill="${c}"/><path d="M30 -56l16 -34l20 8l-10 34z" fill="${c}"/><path d="M46 -90l26 6q6 10 -4 14l-18 -2z" fill="${c}"/><path d="M34 -60l10 -30" stroke="${m}" stroke-width="8"/><path d="M-44 -50q-16 8 -10 32" stroke="${m}" stroke-width="7" fill="none"/><circle cx="58" cy="-86" r="2.6" fill="#222"/>`;
+const fish=(c='#ffb020')=>`<path d="M-26 0q26 -24 50 0q-24 24 -50 0z" fill="${c}"/><path d="M-26 0l-16 -14v28z" fill="${c}"/><circle cx="12" cy="-4" r="3" fill="#222"/>${spark(20,-18,5)}`;
+const hummingbird=()=>`<ellipse cx="0" cy="0" rx="16" ry="8" fill="#2fae7a"/><circle cx="14" cy="-6" r="7" fill="#2fae7a"/><path d="M20 -6l20 2l-20 2z" fill="#333"/><path d="M-2 -4q-10 -26 10 -30q4 16 -10 30z" fill="#7fd9b8"/><path d="M-16 0l-12 6l2 -10z" fill="#1f7a5a"/><circle cx="16" cy="-8" r="1.6" fill="#222"/><ellipse cx="6" cy="2" rx="6" ry="4" fill="#e84a6a"/>`;
+const elephant=()=>`${SH}<ellipse cx="0" cy="-46" rx="46" ry="30" fill="#9aa0aa"/><rect x="-34" y="-30" width="14" height="30" rx="6" fill="#9aa0aa"/><rect x="18" y="-30" width="14" height="30" rx="6" fill="#9aa0aa"/><circle cx="44" cy="-62" r="22" fill="#9aa0aa"/><path d="M60 -56q14 20 4 40" stroke="#9aa0aa" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="34" cy="-62" rx="12" ry="16" fill="#878d97"/><circle cx="52" cy="-68" r="2.6" fill="#222"/>`;
+const deer=()=>`${SH}<ellipse cx="0" cy="-40" rx="32" ry="14" fill="#c08a4a"/><rect x="-24" y="-32" width="6" height="32" fill="#a8743a"/><rect x="18" y="-32" width="6" height="32" fill="#a8743a"/><path d="M24 -48l10 -24" stroke="#c08a4a" stroke-width="10"/><circle cx="36" cy="-76" r="9" fill="#c08a4a"/><path d="M32 -84l-6 -14M40 -84l6 -14" stroke="#7a5a2a" stroke-width="3"/>`;
+/* ---------- scenery ---------- */
+const sky=c=>`<rect width="400" height="260" fill="${c}"/>`;
+const ground=(c='#e5c487',y=205)=>`<rect y="${y}" width="400" height="${260-y}" fill="${c}"/>`;
+const sun=`<circle cx="340" cy="46" r="24" fill="#ffd24a"/>`;
+const tree=(c='#4fa05a')=>`<rect x="-4" y="-34" width="8" height="34" fill="#8a5a2b"/><circle cy="-48" r="22" fill="${c}"/><circle cx="-12" cy="-40" r="14" fill="${c}"/><circle cx="12" cy="-40" r="14" fill="${c}"/>`;
+const bigTree=(x,y,s=1.7,c='#2a6a3a')=>`<g transform="translate(${x} ${y}) scale(${s})">${tree(c)}</g>`;
+const cloudS=(x,y,s=1,c='#fff')=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><circle cx="0" cy="0" r="18"/><circle cx="22" cy="-6" r="22"/><circle cx="46" cy="2" r="16"/></g>`;
+const hillB=()=>sky('#bfe6f5')+sun+`<path d="M-20 205Q100 100 220 205z" fill="#8fc56f"/><path d="M180 205Q300 110 430 205z" fill="#7bb862"/>`+ground('#9ccf7a',205);
+const roadB=()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+`<path d="M-10 238q160 -34 420 -8" stroke="#d9c08a" stroke-width="30" fill="none"/>`;
+const nightB=(g='#3a4a3a')=>`<rect width="400" height="260" fill="#1f2a4a"/>${spark(60,40,4,'#fff')}${spark(150,70,3,'#fff')}${spark(300,36,4,'#fff')}${spark(350,90,3,'#fff')}<circle cx="320" cy="50" r="20" fill="#f5eeb8"/>`+ground(g,205);
+const forestB=()=>`<rect width="400" height="260" fill="#2f4a3a"/>`+[40,120,200,280,360].map((x,i)=>`<g transform="translate(${x} ${215-i%2*8}) scale(1.5)">${tree('#2a6a3a')}</g>`).join('')+`<rect y="215" width="400" height="45" fill="#3a5a3a"/>`;
+const gardenB=()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205);
+const roomB=(wall='#f6e3bc',floor='#b8844a')=>`<rect width="400" height="260" fill="${wall}"/><rect y="205" width="400" height="55" fill="${floor}"/>`;
+const winS=(x=36,y=46,c='#bfe6f5')=>`<rect x="${x}" y="${y}" width="76" height="70" fill="${c}" stroke="#8a5a2b" stroke-width="6"/><path d="M${x+38} ${y}v70M${x} ${y+35}h76" stroke="#8a5a2b" stroke-width="4"/>`;
+const tableS=(x,y,w=120)=>`<rect x="${x}" y="${y}" width="${w}" height="14" fill="#c9a77a"/><rect x="${x+10}" y="${y+14}" width="8" height="${205-y-14}" fill="#a8855a"/><rect x="${x+w-18}" y="${y+14}" width="8" height="${205-y-14}" fill="#a8855a"/>`;
+const bedS=(x,y,c='#d6372b',h=16)=>`<g transform="translate(${x} ${y})"><rect width="90" height="16" fill="#8a5a2b"/><rect x="3" y="-14" width="84" height="14" rx="5" fill="${c}"/><rect x="3" y="-20" width="26" height="8" rx="4" fill="#fff"/></g>`;
+const houseS=(x,y=100,w=110,c='#e8c88a',r='#8a5a2b')=>`<g transform="translate(${x} ${y})"><rect y="40" width="${w}" height="68" fill="${c}"/><path d="M-10 42L${w/2} -8L${w+10} 42z" fill="${r}"/><rect x="${w/2-11}" y="68" width="22" height="40" rx="11" fill="#5a3a1a"/><rect x="14" y="58" width="22" height="20" fill="#bfe6f5"/><rect x="${w-36}" y="58" width="22" height="20" fill="#bfe6f5"/></g>`;
+const hutS=(x,y=120,c='#c9a06a')=>`<g transform="translate(${x} ${y})"><rect y="30" width="90" height="56" fill="${c}"/><path d="M-12 32L45 -14L102 32z" fill="#a8843a"/><rect x="34" y="50" width="22" height="36" fill="#5a3a1a"/></g>`;
+const castleB=(sk='#e8d6f2')=>`<rect width="400" height="260" fill="${sk}"/><rect y="205" width="400" height="55" fill="#b89ad0"/><rect x="40" y="60" width="60" height="145" fill="#a88ac0"/><rect x="300" y="60" width="60" height="145" fill="#a88ac0"/><path d="M34 62l36 -40l36 40zM294 62l36 -40l36 40z" fill="#7a5a9a"/><rect x="100" y="110" width="200" height="95" fill="#c8aae0"/><rect x="175" y="140" width="50" height="65" rx="25" fill="#5a3a7a"/>`;
+const hallB=(w='#e8d6f2',f='#b89ad0')=>`<rect width="400" height="260" fill="${w}"/><rect y="205" width="400" height="55" fill="${f}"/><rect x="250" y="40" width="110" height="80" fill="#00000014"/><path d="M40 205V60M90 205V60" stroke="#ffffff88" stroke-width="10"/>`;
+const throne=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-30" y="-100" width="60" height="100" rx="8" fill="#c0392b"/><rect x="-36" y="-50" width="72" height="14" fill="#ffd24a"/><circle cy="-104" r="8" fill="#ffd24a"/></g>`;
+const seaB=()=>sky('#bfe6f5')+sun+`<rect y="170" width="400" height="90" fill="#4a98d8"/><path d="M0 182q20 -8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0" stroke="#bfe6f5" stroke-width="3" fill="none"/>`;
+const shipT=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-70 -20h140l-20 28h-100z" fill="#6a4a2a"/><rect x="-4" y="-90" width="6" height="72" fill="#5a3a1a"/><path d="M2 -88l50 36h-50z" fill="#fff"/><path d="M-4 -80l-40 28h40z" fill="#f4f4f4"/></g>`;
+const riverB=`<path d="M0 195Q100 180 200 197T400 192V260H0z" fill="#5aa8e0"/>`;
+const caveW=()=>`<rect width="400" height="260" fill="#6a5a4a"/><path d="M-10 205Q60 60 200 50Q340 60 410 205z" fill="#3a2a1a"/><rect y="205" width="400" height="55" fill="#5a4a3a"/>`;
+const townB=(sk='#bfe6f5')=>sky(sk)+`<rect x="20" y="110" width="70" height="95" fill="#d8b890"/><path d="M14 112l41 -34l41 34z" fill="#8a5a2b"/><rect x="110" y="96" width="60" height="109" fill="#c9b0a0"/><path d="M104 98l36 -30l36 30z" fill="#6a4a2b"/><rect x="290" y="100" width="80" height="105" fill="#c9a888"/><path d="M284 102l46 -38l46 38z" fill="#7a4a2b"/>`+[[40,130],[130,120],[150,150],[310,130],[345,130]].map(([x,y])=>`<rect x="${x}" y="${y}" width="14" height="16" fill="#bfe6f5"/>`).join('')+ground('#b8b0a0',205);
+const shopB=(w='#fbe3c8')=>`<rect width="400" height="260" fill="${w}"/><rect y="205" width="400" height="55" fill="#a8744a"/><rect x="20" y="70" width="360" height="10" fill="#8a5a2b"/><rect x="20" y="130" width="360" height="10" fill="#8a5a2b"/>`+[40,90,140,190,240,290,340].map((x,i)=>`<rect x="${x}" y="${48-i%2*6}" width="22" height="${22+i%2*6}" rx="3" fill="${['#d6372b','#4a8ad8','#e9a820','#4fa05a'][i%4]}"/><rect x="${x+4}" y="${108-i%3*4}" width="18" height="${22+i%3*4}" rx="3" fill="${['#c75b8a','#1f8a8a','#e8742a'][i%3]}"/>`).join('');
+const marketB=()=>sky('#bfe6f5')+sun+ground('#d8c8a0',205)+stallS(30,205,'#d6372b')+stallS(150,205,'#4a8ad8')+stallS(270,205,'#e9a820');
+const stallS=(x,y,c='#d6372b')=>`<g transform="translate(${x} ${y})"><rect x="0" y="-70" width="6" height="70" fill="#8a5a2b"/><rect x="94" y="-70" width="6" height="70" fill="#8a5a2b"/><path d="M-8 -70h116l-10 -22h-96z" fill="${c}"/><rect x="0" y="-30" width="100" height="30" fill="#c9a77a"/><circle cx="18" cy="-36" r="6" fill="#ff8a2a"/><circle cx="38" cy="-36" r="6" fill="#ffd24a"/><circle cx="58" cy="-36" r="6" fill="#d6372b"/><circle cx="78" cy="-36" r="6" fill="#4fa05a"/></g>`;
+const hrtS=(x,y,s=1,c="#ff5c8a")=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 8C-14 -2 -12 -14 -5 -14Q0 -14 0 -8Q0 -14 5 -14C12 -14 14 -2 0 8z" fill="${c}"/>`;
+const flower=(x,y,c='#ff7aa8',s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-2" y="-30" width="4" height="30" fill="#4fa05a"/>${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-42" rx="6" ry="10" fill="${c}" transform="rotate(${a} 0 -34)"/>`).join('')}<circle cy="-34" r="6" fill="#ffd24a"/></g>`;
+const coin=(x,y,r=9)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffd24a" stroke="#c9a23a" stroke-width="2"/>`;
+const coins=(x,y)=>coin(x,y)+coin(x+16,y+4)+coin(x+8,y-12);
+const bagS=(x,y,s=1,c='#c9a050')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-18 0q-6 -26 4 -34h28q10 8 4 34z" fill="${c}"/><rect x="-10" y="-38" width="20" height="8" fill="#8a6a2a"/></g>`;
+const fireS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-22 0q-8 -40 14 -60q-2 22 10 26q4 -26 18 -40q14 30 2 74z" fill="#ff7a1a"/><path d="M-10 0q-2 -22 10 -30q4 14 12 14q2 8 -4 16z" fill="#ffd24a"/></g>`;
+const smokeS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#8a8a8a" opacity=".75"><circle r="16"/><circle cx="18" cy="-16" r="20"/><circle cx="-6" cy="-36" r="18"/><circle cx="22" cy="-50" r="24"/></g>`;
+const moonS=(x,y,r=40)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f3efc2"/><circle cx="${x-r*.35}" cy="${y-r*.3}" r="${r*.18}" fill="#ddd8a5"/><circle cx="${x+r*.3}" cy="${y+r*.25}" r="${r*.22}" fill="#ddd8a5"/>`;
+const stars=()=>[[30,30],[90,60],[150,24],[210,70],[260,20],[330,64],[370,30],[60,110],[180,120]].map(([x,y])=>spark(x,y,4,'#fff')).join('');
+const spaceB=()=>`<rect width="400" height="260" fill="#0f1438"/>`+stars();
+const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}" font-family="Nunito,sans-serif">${t}</text>`;
+const arrowR=(x,y,c='#c0392b')=>`<path d="M${x} ${y}h40l-10 -10M${x+40} ${y}l-10 10" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+const w74=(f,s=.8,tx=40,ty=76)=>`<g transform="translate(${tx} ${ty}) scale(${s})">${f}</g>`;
+
+/* ---------- exercise widgets ---------- */
+const IC={};
+const icon=n=>svg(80,80,IC[n]||'');
+const Q=(n,p,o,a,why)=>`<div class="q" data-a="${a}" data-why="${esc(why||'')}"><p><b>${n}.</b> ${p}</p><div class="opts">${o.map((x,k)=>`<button data-k="${k}">${x}</button>`).join('')}</div><div class="fb"></div></div>`;
+let SEED=7;const rnd=()=>{SEED=(SEED*9301+49297)%233280;return SEED/233280};
+const shuf=(arr,orig)=>{let a=[...arr],t=0;do{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}t++}while(a.join('')===orig&&a.length>1&&t<20);return a};
+const B=(ans,join,hint)=>{const toks=shuf(ans.split(join),ans.split(join).join(''));return `<div class="build" data-ans="${esc(ans)}" data-join="${join}"><div class="bh">${hint}</div><div class="slots"></div><div class="pool">${toks.map(t=>`<button class="tile">${esc(t)}</button>`).join('')}</div><div class="fb"></div></div>`};
+const EX=(tag,title,ins,body,count)=>`<div class="ex"><h3><span class="tag">${tag}</span>${title}<span class="sc">0 / ${count}</span></h3><p class="ins">${ins}</p>${body}</div>`;
+const T2=['True','False'];
+const mkQ=(items)=>items.map(([p,o,a,w],i)=>Q(i+1,p,o,a,w)).join('');
+const ex=(tag,title,ins,items)=>EX(tag,title,ins,mkQ(items),items.length);
+const rot=(items)=>items.map(([p,o,a,w],i)=>{if(o===T2)return [p,o,a,w];const n=o.length,k=(i*2+1)%n;return [p,o.map((_,j)=>o[(j+k)%n]),(a-k+n)%n,w]});
+const exr=(t,ti,ins,items)=>ex(t,ti,ins,rot(items));
+const mc=(q,right,w1,w2,why)=>[q,[right,w1,w2],0,why];
+const tf=(q,ans,why)=>[q,T2,ans?0:1,why];
+const ch3=(a,b,c,why)=>['',[a,b,c],0,why];
+const ak=(items)=>items.map((r,i)=>(i+1)+' '+(r[1]===T2?T2[r[2]]:r[1][r[2]])).join(' · ');
+const kc=(items)=>rot(items).map((r,i)=>(i+1)+' '+'abc'[r[2]]).join(' · ');
+const pm=n=>{const k=[5,7,3,11].find(k=>{let g=(a,b)=>b?g(b,a%b):a;return g(k,n)===1});return [...Array(n)].map((_,j)=>(j*k+2)%n)};
+const keyOf=(perm)=>perm.map((_,i)=>(i+1)+' '+'abcdefghijkl'[perm.indexOf(i)]).join(' · ');
+const matchEx=(tag,title,qa,perm,ins)=>{
+ const L=qa.map((x,i)=>`<button class="ml s${x[2]||0}" data-w="${i}"><b>${i+1}.</b> ${x[0]}</button>`).join('');
+ const R=perm.map((k,j)=>`<button class="mr" data-w="${k}"><b>${'abcdefghijkl'[j]}.</b> ${qa[k][1]}</button>`).join('');
+ return `<div class="ex mex"><h3><span class="tag">${tag}</span>${title}<span class="sc">0 / ${qa.length}</span></h3><p class="ins">${ins||'Kéo từ câu hỏi bên trái sang câu trả lời đúng bên phải (hoặc bấm câu hỏi rồi bấm đáp án). Bản in: nối bằng bút chì.'}</p><div class="mt"><svg class="lines" aria-hidden="true"></svg><div class="mcol">${L}</div><div class="mcol">${R}</div></div><div class="fb"></div></div>`};
+const IV=(w,vi)=>`${icon(w)}<span>${vi}</span>`;
+const bonusWrap=s=>s.replace('class="ex"','class="ex bonus"');
+const unsc=(tag,items)=>bonusWrap(EX('⭐ '+tag,'Unscramble the word','Bấm các chữ cái theo đúng thứ tự để xếp thành từ.',items.map(([w,vi])=>B(w,'',IV(w,vi))).join(''),items.length));
+const mksent=(tag,sents)=>bonusWrap(EX('⭐ '+tag,'Make the sentence','Bấm các từ theo đúng thứ tự để xếp thành câu.',sents.map((s,i)=>B(s,' ',`<span>${i+1}. Sắp xếp thành câu</span>`)).join(''),sents.length));
+const choose=(tag,items)=>EX('⭐ '+tag,'Choose the correct sentence','Mỗi nhóm chỉ có 1 câu đúng. Chọn câu đúng.',mkQ(items),items.length).replace('class="ex"','class="ex bonus choose"');
+const orderB=(tag,lines)=>bonusWrap(EX('⭐ '+tag,'Put the events in order','Bấm các câu theo đúng thứ tự trong truyện.',lines.map(([t,s])=>B(s,' → ',`<span>${t}</span>`)).join(''),lines.length));
+const hd=(pn,t)=>`<div class="ph"><span class="pn">${pn}</span><h2>${t}</h2></div>`;
+const ep=(title,badge,T,SCs,recall,legend)=>`<div class="ph"><span class="pn">${badge}</span><h2>${title}</h2></div>
+${recall?`<div class="recap"><b>Remember:</b> ${recall}</div>`:''}${legend?`<div class="legend">${legend}</div>`:''}
+<div class="story">${T.map((t,i)=>`<div class="scene">${svg(400,260,SCs[i]())}<div class="tx"><p><span class="num">${t[2]}</span>${t[0]}</p><div class="qq">❓ ${t[1]}</div></div></div>`).join('')}</div>`;
+const epp=(title,badge,T,A,recall,legend,per=3)=>{if(T.length!==A.length)throw new Error(title+': text '+T.length+' vs art '+A.length);const n=Math.ceil(T.length/per),o=[];for(let k=0;k<n;k++){o.push(ep(title,badge+' · '+(k+1)+'/'+n,T.slice(k*per,k*per+per).map((t,j)=>[t[0],t[1],k*per+j+1]),A.slice(k*per,k*per+per),k?null:recall,legend))}return o};
+const coverPage=(art,title,sub,tags)=>`<div class="cover">${svg(400,280,art)}<h1>${title}</h1><div class="sub">${sub}</div><div class="tags">${tags.map(([t,c])=>`<b style="background:${c}">${t}</b>`).join('')}</div><div class="hint">Bấm ▶ để lật trang · chạm 1 lần để ẩn nút</div></div>`;
+
+/* ---------- G8 builder ---------- */
+const G8={};
+const S=w=>`<mark class="sg">${w}</mark>`;
+const IF=w=>`<mark class="g">${w}</mark>`;
+const WL=w=>`<mark class="w">${w}</mark>`;
+G8.ex=(s)=>{
+ const n=s.n,rows=[],mcs=a=>a.map(r=>mc(...r)),PM=pm(s.QA.length);
+ const A=matchEx('A',`Match: questions about ${s.title}`,s.QA,PM);rows.push([n+'A',keyOf(PM)]);
+ let Bx,bi;const b=s.b;
+ if(b.type==='tf'){bi=b.items.map(([q,v,w])=>tf(q,v,w));Bx=exr('B','True or False?','Đúng hay sai? Chọn True hoặc False.',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='who'){bi=mcs(b.items);Bx=exr('B','Who said it?','Ai nói / làm việc này? Chọn nhân vật.',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='odd'){Bx=ex('B','Odd one out','Chọn từ khác loại với ba từ còn lại.',b.items);rows.push([n+'B',b.items.map((r,i)=>(i+1)+' '+r[1][r[2]]).join(' · ')])}
+ else if(b.type==='vocab'){bi=mcs(b.items);Bx=exr('B','Words in a new context','Chọn từ đúng (từ trong truyện, câu mới).',bi);rows.push([n+'B',ak(bi)])}
+ else if(b.type==='why'){bi=mcs(b.items);Bx=exr('B','Why? Think about the story','Vì sao? Chọn lí do đúng.',bi);rows.push([n+'B',ak(bi)])}
+ const gi=mcs(s.g),C=exr('C',s.gt,s.gi,gi);rows.push([n+'C',ak(gi)]);
+ const rv=mcs(s.rv);let D='',E='';
+ if(s.g2){const g2=mcs(s.g2);D=exr('D',s.g2t||s.gt,s.g2i||'Chọn dạng đúng.',g2);rows.push([n+'D',ak(g2)]);E=exr('E',s.rt,s.ri,rv);rows.push([n+'E',ak(rv)])}
+ else{D=exr('D',s.rt,s.ri,rv);rows.push([n+'D',ak(rv)])}
+ const bon=s.bonus.map(([t,d],i)=>{const L='FGH'[i];
+  if(t==='unsc'){rows.push([n+' ⭐'+L,d.map(x=>x[0]).join(' · ')]);return unsc(L,d)}
+  if(t==='sent'){rows.push([n+' ⭐'+L,d.join(' · ')]);return mksent(L,d.map(x=>x.replace(/[.,!?]/g,'')))}
+  if(t==='order'){rows.push([n+' ⭐'+L,d.map(x=>x[1]).join(' / ')]);return orderB(L,d)}
+  const it=d.map(x=>ch3(...x));rows.push([n+' ⭐'+L,kc(it)]);return choose(L,rot(it))}).join('');
+ const t=s.title,N=s.n;
+ const pages=s.g2?[hd(`Story ${N} · ${t} · Exercises 1`,s.h1)+A+Bx,hd(`Story ${N} · ${t} · Exercises 2`,s.h2)+C+D+E,hd(`Story ${N} · ${t} · ⭐ Bonus`,'Làm một mình khi xong sớm')+bon]
+  :[hd(`Story ${N} · ${t} · Exercises`,s.h1)+A+Bx+C+D,hd(`Story ${N} · ${t} · ⭐ Bonus`,'Làm một mình khi xong sớm')+bon];
+ return {pages,rows};
+};
+G8.gram=(s)=>`<div class="ph"><span class="pn">Grammar · Story ${s.n}</span><h2>${s.h}</h2></div>
+<div class="gr"><div class="gc g"><div class="tg">${s.gh}</div><h3>${s.gt}</h3><ul>${s.gl.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div class="gc w"><div class="tg">${s.wh}</div><h3>${s.wt}</h3><ul>${s.wl.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+${s.extra||''}<div class="rule">${s.rule}</div>
+<div class="recap"><b>Look back at the story:</b> ${s.recap}</div>
+<div class="recall"><b>Again:</b> ${s.recall}</div>`;
+G8.reading=(r,unit)=>{
+ const tfI=r.tf.map(([q,v,w])=>tf(q,v,w)),qI=r.q.map(x=>mc(...x));
+ const page=hd(`Unit ${unit} · Reading`,r.title)+`<div class="read"><div>${r.paras.map(p=>`<p>${p}</p>`).join('')}<div class="gl"><b>Glossary:</b> ${r.gloss}</div></div><div>${svg(400,260,r.art)}<div class="fact">💡 ${r.fact}</div></div></div>`+
+  exr('R1','True or False?','Đọc bài rồi chọn True hoặc False.',tfI)+exr('R2','Read and choose','Chọn câu trả lời đúng theo bài đọc.',qI);
+ return {page,rows:[['Reading R1',ak(tfI)],['Reading R2',ak(rot(qI))]]};
+};
+G8.words=(s)=>`<div class="ph"><span class="pn">Unit ${s.unit} · Today</span><h2>Key sentences and new words</h2></div>
+<div class="keys">${s.keys.map(([c,use,big,eg])=>`<div class="key ${c}"><div class="use">${use}</div><div class="big">${big}</div><div class="eg">${eg}</div></div>`).join('')}</div>
+<div class="words">${s.voc.map(([w,v,st])=>`<div class="word">${icon(w)}<b>${w}</b><span>${v}</span><i class="stg">${st==='123'?'★ in all 3 stories':'Story '+st}</i></div>`).join('')}</div>
+<div class="recall"><b>Again:</b> ${s.again}</div>
+<div class="sgk"><b>Từ SGK Unit ${s.unit} – ${s.topic} (gạch chân xanh trong truyện):</b> ${s.sgk.map(([w,v])=>`<b>${w}</b> ${v}`).join(' · ')}<br><b>Ôn từ unit trước:</b> ${s.prev}</div>
+<div class="saying"><b>Bài học cuối mỗi truyện:</b> ${s.morals.map(([e,v])=>`<b>${e}</b> = ${v}`).join(' · ')}</div>`;
+G8.teacher=(rows,sess,rot)=>`<div class="ph"><span class="pn">Teacher only</span><h2>Trang giáo viên</h2></div><div class="tc"><h3>Đáp án</h3><table>${rows.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>
+<h3>Các buổi của unit (90 phút / buổi)</h3><table>${sess.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>
+<h3>Xoay tua và ghi chú</h3><p>${rot}</p></div>`;
+/* assemble a whole unit */
+G8.unit=(U)=>{
+ const P=[],NM=[],CL=[];const add=(h,nm,cl='')=>{P.push(h);NM.push(nm);CL.push(cl)};
+ add(U.cover,'Bìa');add(G8.words(U.wordsSpec),'Từ mới','zs');
+ const rows=[];
+ U.stories.forEach((st,k)=>{
+  const pages=epp(st.title,`Story ${k+1}`+(k?' · Short story':''),st.T,st.A,st.recall,U.legend);
+  pages.forEach((p,i)=>add(p+(i===pages.length-1?`<div class="moral">💡 ${st.moral}</div>`:''),`Truyện ${k+1} (${i+1}/${pages.length})`));
+  add(typeof st.gram==='string'?st.gram:G8.gram(st.gram),`Ngữ pháp ${k+1}`);
+  const X=st.ex.pages?st.ex:G8.ex(st.ex);X.pages.forEach((p,i)=>add(p,i===X.pages.length-1?`Bài ⭐ truyện ${k+1}`:`Bài tập truyện ${k+1}`,'zx'));rows.push(...X.rows);
+ });
+ const R=G8.reading(U.reading,U.unit);add(R.page,'Bài đọc thông tin','zx');rows.push(...R.rows);
+ if(U.plus)U.plus.forEach((q,i)=>{const it=q.items.map(r=>mc(...r));add(G8.gram(Object.assign({n:'+'},q.gram)).replace('Grammar · Story +','Grammar plus').replace('Look back at the story:','Example:'),'Ngữ pháp thêm');add(hd(`Unit ${U.unit} · Grammar plus`,q.title)+exr('P'+(i+1),q.title,q.ins,it),'Bài tập thêm','zx');rows.push(['Plus '+(i+1),ak(it)])});
+ add(U.chant,'Chant');
+ const QR=U.review,PMR=pm(QR.length);
+ add(hd(`Unit ${U.unit} · Review`,'All 3 stories')+matchEx('★','Match: all 3 stories',QR,PMR,'Kéo từ câu hỏi bên trái sang đáp án đúng bên phải. Màu viền = truyện 1, 2, 3.')+EX('★','Put the stories in order','Bấm các câu theo đúng thứ tự của truyện.',U.order.map(([t,s])=>B(s,' → ',`<span>${t}</span>`)).join(''),U.order.length),'Ôn cả unit','zx');
+ rows.push(['Review ★',keyOf(PMR)],['Order',U.order.map(x=>x[1]).join(' / ')]);
+ add(G8.teacher(rows,U.sessions,U.rotNote),'Giáo viên');
+ return {P,NM,CL};
+};
+
+/* lớp 9 shared helpers */
+const eye=(x,y,r=2.4)=>`<circle cx="${x}" cy="${y}" r="${r+1.2}" fill="#fff"/><circle cx="${x+.4}" cy="${y}" r="${r*.6}" fill="#1d1410"/>`;
+const P=(x,f,s=1,fl)=>G(x,246,s,f,fl);
+const ship2=(x,y,s=1,c='#6a4a2a')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-60 0h120l-18 26h-84z" fill="${c}"/><rect x="-4" y="-70" width="6" height="70" fill="#5a3a1a"/><path d="M2 -66l40 30h-40z" fill="#f4f0e6"/><path d="M-4 -60l-36 26h36z" fill="#e8e0d0"/></g>`;
+const rockS=(x,y,s=1,c='#6a6a6a')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M-40 0l14 -30l20 -10l22 14l24 26z" fill="${c}"/>`;
+const lighthouse=(x,y=60,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-16 0h32l10 140h-52z" fill="#f4f4f4"/><path d="M-13 40h26l3 30h-32zM-9 100h18" fill="#c0392b"/><rect x="-14" y="-24" width="28" height="24" fill="#ffd24a"/><path d="M-18 -24l18 -16l18 16z" fill="#2a2a2a"/></g>`;
+const stormS=()=>`<rect width="400" height="260" fill="#3a4258"/><rect y="170" width="400" height="90" fill="#2a4a6a"/>`+[0,60,120,180,240,300,360].map(x=>`<path d="M${x} 180q15 -16 30 0t30 0" stroke="#bcd" stroke-width="3" fill="none"/>`).join('')+[30,110,190,270,350].map(x=>`<path d="M${x} 20l-10 50" stroke="#9ab" stroke-width="2"/>`).join('');
+const leafS=(x,y,s=1,c='#4a8a3a')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0q14 -14 0 -30q-14 16 0 30z" fill="${c}"/>`;
+const wallIvy=(n)=>`<rect width="400" height="260" fill="#b8a48a"/>`+[...Array(8)].map((_,i)=>`<rect x="${i*50}" y="0" width="48" height="260" fill="none" stroke="#a08a70"/>`).join('')+`<path d="M200 260q-40 -80 10 -150q40 -60 -10 -100" stroke="#5a4a2a" stroke-width="4" fill="none"/>`+[[180,200],[225,170],[190,140],[220,110],[195,80],[215,50],[200,30]].slice(0,n).map(([x,y])=>leafS(x,y,1.1)).join('');
+const bookS=(x,y,c='#2a5db0',s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-14" y="-18" width="28" height="22" rx="2" fill="${c}"/><path d="M0 -18v22" stroke="#fff" stroke-width="2"/></g>`;
+const potS=(x,y,s=1,c='#b8642a')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M-12 0q-14 -18 -4 -34h32q10 16 -4 34z" fill="${c}"/>`;
+const bottleS=(x,y,s=1,c='#5aa86a')=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-8" y="-24" width="16" height="24" rx="4" fill="${c}"/><rect x="-3" y="-32" width="6" height="9" fill="${c}"/></g>`;
+const bulbS=(x,y,s=1,on=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cy="-14" r="14" fill="${on?'#ffe46a':'#ddd'}"/><rect x="-6" y="-2" width="12" height="10" fill="#888"/>${on?spark(0,-14,22,'#fff3a0'):''}</g>`;
+const phoneOld=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-14" y="-40" width="28" height="40" fill="#5a3a1a"/><circle cy="-30" r="7" fill="#222"/><rect x="-4" y="-56" width="8" height="18" fill="#222"/></g>`;
+const broomS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0v-70" stroke="#8a5a2b" stroke-width="5"/><path d="M-12 0l4 24h16l4 -24z" fill="#d8b04a"/></g>`;
+const bucketS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 -24h28l-4 24h-20z" fill="#8a8a9a"/><path d="M-14 -24q14 -16 28 0" stroke="#555" stroke-width="2" fill="none"/></g>`;
+const iceB=()=>`<rect width="400" height="260" fill="#cfe6f8"/><rect y="200" width="400" height="60" fill="#f4fbff"/>`+[[60,200,40],[150,200,30],[300,200,50]].map(([x,y,h])=>`<path d="M${x-30} ${y}l30 -${h*2}l30 ${h*2}z" fill="#e4f2fc"/>`).join('');
+const palaceIce=()=>iceB()+`<path d="M120 200v-90l20 -30l20 30v-20l40 -50l40 50v20l20 -30l20 30v90z" fill="#bfe0f6" stroke="#8ab8d8"/>`;
+const shellS=(x,y,s=1)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0l-16 -20q16 -14 32 0z" fill="#f4c0a0"/>`;
+const turtle=(s=1)=>`<g transform="scale(${s})"><ellipse rx="34" ry="20" cy="-20" fill="#4a8a5a"/><circle cx="36" cy="-24" r="10" fill="#6aaa6a"/>${eye(39,-26,1.6)}<ellipse cx="-24" cy="-4" rx="10" ry="5" fill="#6aaa6a"/><ellipse cx="22" cy="-4" rx="10" ry="5" fill="#6aaa6a"/></g>`;
+const boxS=(x,y,s=1,c='#8a5a2b')=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-26" y="-34" width="52" height="34" fill="${c}"/><rect x="-28" y="-40" width="56" height="10" fill="#6a3a1a"/><circle cy="-18" r="4" fill="#ffd24a"/></g>`;
+const mtB=(c='#8a9aa8')=>sky('#bfe6f5')+`<path d="M0 205l90 -130l70 80l80 -120l90 110l70 -60v120z" fill="${c}"/>`+ground('#9ccf7a',205);
+const volcB=()=>sky('#e8b080')+`<path d="M60 205l110 -130h60l110 130z" fill="#6a4a3a"/><path d="M170 75q30 -40 60 0" fill="#e8542a"/>`+smokeS(200,50,1)+ground('#8a6a4a',205);
+const caveIn=(c='#3a3030')=>`<rect width="400" height="260" fill="${c}"/><path d="M0 0h400v40q-200 40 -400 0z" fill="#2a2020"/>`+[[60,40],[140,50],[260,45],[340,38]].map(([x,h])=>`<path d="M${x-10} 30l10 ${h}l10 -${h}z" fill="#5a4a40"/>`).join('')+`<rect y="205" width="400" height="55" fill="#4a3a30"/>`;
+const ufall=()=>sky('#bfe6f5')+`<rect x="0" y="80" width="400" height="40" fill="#5aa8e0"/><rect x="0" y="120" width="400" height="140" fill="#cfe8f4"/>`+[...Array(12)].map((_,i)=>`<path d="M${i*34} 120v140" stroke="#9ad0ec" stroke-width="6"/>`).join('');
+const barrel=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-20" y="-44" width="40" height="44" rx="10" fill="#9a6a3a"/><path d="M-20 -32h40M-20 -12h40" stroke="#5a3a1a" stroke-width="3"/></g>`;
+const goose=(s=1,c='#f4f4f4')=>`<g transform="scale(${s})"><ellipse cy="-20" rx="26" ry="16" fill="${c}"/><path d="M18 -26q14 -30 4 -40" stroke="${c}" stroke-width="9" fill="none"/><circle cx="22" cy="-66" r="7" fill="${c}"/>${eye(24,-68,1.4)}<path d="M28 -66l10 3l-10 3z" fill="#e8a020"/></g>`;
+const boatS=(x,y,s=1,c='#8a5a2b')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-50 0h100l-14 18h-72z" fill="${c}"/></g>`;
+const trainS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-70" y="-40" width="60" height="40" fill="#2a2a3a"/><rect x="-10" y="-30" width="60" height="30" fill="#c0392b"/><rect x="50" y="-30" width="50" height="30" fill="#2a5db0"/><circle cx="-50" cy="4" r="8"/><circle cx="20" cy="4" r="8"/><circle cx="75" cy="4" r="8"/>${smokeS(-60,-50,.6)}</g>`;
+const globeS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle r="30" fill="#4a98d8"/><path d="M-20 -14q10 -8 18 0q4 10 -6 16q-12 0 -12 -16zM8 6q12 -6 16 6q-6 12 -16 6z" fill="#5ab84a"/></g>`;
+const dictS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-24" y="-40" width="48" height="40" fill="#7a2a2a"/><rect x="-20" y="-36" width="40" height="4" fill="#ffd24a"/><text y="-14" text-anchor="middle" font-size="9" fill="#ffd24a" font-weight="800">A–Z</text></g>`;
+const pumpS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-10" y="-60" width="20" height="60" fill="#5a5a6a"/><path d="M-10 -50h-24v8" stroke="#5a5a6a" stroke-width="6" fill="none"/><path d="M10 -56l24 -14" stroke="#5a5a6a" stroke-width="5"/></g>`;
+const subB=()=>`<rect width="400" height="260" fill="#0f3a5a"/>`+[...Array(14)].map((_,i)=>`<circle cx="${(i*67)%400}" cy="${(i*41)%240}" r="3" fill="#5a9ac8"/>`).join('')+`<path d="M0 230q60 -20 120 0t120 0t160 -10v40h-400z" fill="#c8b070"/>`;
+const nautilus=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="110" ry="24" fill="#4a5a6a"/><rect x="-20" y="-40" width="40" height="20" rx="6" fill="#4a5a6a"/>${[-60,-20,20,60].map(x=>`<circle cx="${x}" cy="0" r="7" fill="#ffe46a"/>`).join('')}<path d="M110 0l20 -14v28z" fill="#3a4a5a"/></g>`;
+const octo=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${[-30,-15,0,15,30].map(d=>`<path d="M${d} 0q${d/2} 30 ${d} 50" stroke="#a84a7a" stroke-width="8" fill="none"/>`).join('')}<ellipse cy="-14" rx="32" ry="28" fill="#c85a8a"/>${eye(-10,-16,3)}${eye(10,-16,3)}</g>`;
+const columns=()=>sky('#bfe6f5')+sun+ground('#e5d4a7',205)+[70,140,260,330].map(x=>`<rect x="${x-10}" y="90" width="20" height="115" fill="#f4f0e6"/>`).join('')+`<rect x="50" y="80" width="300" height="14" fill="#f4f0e6"/><path d="M50 80l150 -40l150 40z" fill="#e8e0d0"/>`;
+const desk=(x,y=205)=>`<rect x="${x}" y="${y-60}" width="120" height="10" fill="#8a5a2b"/><rect x="${x+8}" y="${y-50}" width="8" height="50" fill="#6a3a1a"/><rect x="${x+104}" y="${y-50}" width="8" height="50" fill="#6a3a1a"/>`;
+const feather=(x,y,s=1,c='#e8e0c0')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0q-10 -30 6 -60q10 30 -6 60z" fill="${c}"/>`;
+const lab=()=>roomB('#e4eaf0','#8a8a9a')+desk(130)+[150,180,210].map((x,i)=>bottleS(x,145,1,['#5aa86a','#5ab8e8','#c75b8a'][i])).join('');
+/* auto teacher sessions */
+const SESS=(t,gr,rd,say)=>[['Buổi 1',`${t[0]} → ${gr[0]} → bài tập.`],['Buổi 2',`Gọi nhớ truyện 1. ${t[1]} → ${gr[1]} → bài tập.`],['Buổi 3',`Gọi nhớ truyện 1–2. ${t[2]} → ${gr[2]} → bài tập.`],['Buổi 4',`Bài đọc ${rd} + R1, R2. Chant và hỏi đáp.`],['Buổi 5','Review cả unit.'],['90 phút','0–5 gọi nhớ · 5–45 đọc truyện · 45–80 bài tập · 80–90 ⭐.'],['Ôn giãn cách',say]];
+const CHANT=(title,lines,qa,think)=>`<div class="ph"><span class="pn">Chant</span><h2>${title}</h2></div><div class="chant">${lines.map(l=>`<p>${l}</p>`).join('')}</div><div class="two"><div class="card"><h3>🎭 Ask and answer</h3><ol>${qa.map(x=>`<li>${x}</li>`).join('')}</ol></div><div class="card"><h3>💬 Think and say</h3><ol>${think.map(x=>`<li>${x}</li>`).join('')}</ol></div></div>`;
+const rat=()=>`<ellipse rx="16" ry="3" fill="#0002"/><path d="M-18 -8q-20 0 -24 -14" stroke="#c88" stroke-width="2" fill="none"/><ellipse cy="-10" rx="20" ry="10" fill="#6a6a6a"/><circle cx="18" cy="-14" r="8" fill="#6a6a6a"/><circle cx="14" cy="-22" r="4" fill="#8a8a8a"/>${eye(21,-16,1.4)}`;
+const bowlS=(x,y)=>`<path d="M${x-14} ${y}h28q0 14 -14 14q-14 0 -14 -14z" fill="#d8d0c0"/>`;
+const lantern=(x,y)=>`<rect x="${x-8}" y="${y-18}" width="16" height="20" fill="#ffd24a" stroke="#555" stroke-width="2"/>`;
+const desert=()=>sky('#f8e0b0')+sun+`<path d="M0 205q100 -50 200 0t200 0v55h-400z" fill="#e8c070"/>`+ground('#e5c487',225);
+const camel=(s=1)=>`<g transform="scale(${s})"><ellipse cy="-50" rx="40" ry="18" fill="#c9a060"/><ellipse cx="-8" cy="-66" rx="16" ry="12" fill="#c9a060"/><path d="M36 -56q14 -30 20 -36" stroke="#c9a060" stroke-width="10"/><circle cx="58" cy="-94" r="8" fill="#c9a060"/>${[-28,-12,14,28].map(x=>`<rect x="${x}" y="-36" width="6" height="36" fill="#b8904a"/>`).join('')}</g>`;
+
+// TITLE: Lớp 4 · Unit 4 – My Birthday Party (The Twelve Months)
+/* ===== art ===== */
+const maru=()=>kidG('#3a8ad8','#6b3a1e');
+const hole=()=>kidG('#e86a8a','#e8a23a');
+const stepM=()=>woman('#5a3a6a','#2a1a2a');
+const snowT=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-5" y="-20" width="10" height="20" fill="#6a4a2a"/><path d="M0 -90L-30 -20h60z" fill="#2a6a4a"/><path d="M0 -90L-14 -58h28z" fill="#fff"/><path d="M-24 -32h48" stroke="#fff" stroke-width="5"/></g>`;
+const flakes=(n=14)=>[...Array(n)].map((_,i)=>`<circle cx="${(i*67)%400}" cy="${(i*41)%190+8}" r="${2+i%3}" fill="#fff" opacity=".9"/>`).join('');
+const snowB=()=>sky('#c8d8e8')+ground('#f4f8fb',205)+[40,100,320,370].map((x,i)=>snowT(x,205,.9+(i%2)*.2)).join('')+flakes();
+const springB=()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+[40,370].map(x=>G(x,205,1,tree())).join('');
+const homeIn=()=>roomB('#f2e2c0','#b8844a')+winS(300,40);
+const monthMan=(lab,c,old)=>`${old?oldMan('#e4e4ea'):man(c)}<rect x="-20" y="-148" width="40" height="20" rx="6" fill="#fff" stroke="#2a2140" stroke-width="1.5"/><text y="-133" font-size="13" font-weight="800" text-anchor="middle" fill="#2a2140">${lab}</text>`;
+const fireHill=()=>sky('#2a2f5a')+stars()+`<path d="M0 205Q200 140 400 205V260H0z" fill="#e8eef4"/>`+fireS(200,200,1.3);
+const straw=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -14q-12 0 -10 10q4 14 10 16q6 -2 10 -16q2 -10 -10 -10z" fill="#e8402a"/><path d="M-6 -14l6 -6l6 6" stroke="#3ab84a" stroke-width="3" fill="none"/></g>`;
+const apple=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle r="11" fill="#d8302a"/><path d="M0 -10q2 -8 6 -10" stroke="#5a3a1a" stroke-width="2" fill="none"/><ellipse cx="6" cy="-14" rx="5" ry="3" fill="#3ab84a"/></g>`;
+const grapes=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${[[-8,-8],[0,-8],[8,-8],[-4,0],[4,0],[0,8]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="5" fill="#7ab83a"/>`).join('')}<path d="M0 -14v-6" stroke="#5a3a1a" stroke-width="2"/></g>`;
+const basket=(x,y,s=1,fill='')=>`<g transform="translate(${x} ${y}) scale(${s})">${fill}<path d="M-30 -20h60l-8 22h-44z" fill="#c9a050"/><path d="M-24 -20q24 -40 48 0" stroke="#8a6a2a" stroke-width="4" fill="none"/></g>`;
+const juice=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-10 -30h20l-3 30h-14z" fill="#ffb020" stroke="#c9802a" stroke-width="2"/><path d="M4 -30l6 -10" stroke="#3a8ad8" stroke-width="3"/></g>`;
+const chips=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 0l-4 -28h36l-4 28z" fill="#e8402a"/>${[-8,0,8].map(a=>`<rect x="${a-2}" y="-38" width="5" height="14" fill="#f2c64a"/>`).join('')}</g>`;
+const cake4=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-36" y="-36" width="72" height="36" rx="6" fill="#f6c0d0"/><rect x="-36" y="-36" width="72" height="10" fill="#fff"/>${[-20,-6,8,22].map(x=>`<rect x="${x-2}" y="-52" width="4" height="16" fill="#3a8ad8"/><path d="M${x} -58q-4 -4 0 -8q4 4 0 8z" fill="#ffb020"/>`).join('')}</g>`;
+const balloons4=(x,y)=>[['#e8402a',0],['#3a8ad8',22],['#ffb020',44]].map(([c,d])=>`<path d="M${x+d} ${y}v40" stroke="#888"/><ellipse cx="${x+d}" cy="${y-12}" rx="11" ry="14" fill="${c}"/>`).join('');
+const stick=(x,y)=>`<path d="M${x} ${y}l26 -40" stroke="#8a5a2a" stroke-width="5" stroke-linecap="round"/>`+spark(x+28,y-44,8);
+const vio=(n,y=212)=>[...Array(n)].map((_,i)=>flower(30+i*(340/(n-1)),y+(i%2)*8,['#8a5ad8','#ff7aa8','#ffd24a'][i%3],.9)).join('');
+/* Story (12) */
+const A1=[
+ ()=>homeIn()+G(90,246,1,maru())+broomS(130,240)+G(240,246,1,stepM(),true)+G(320,246,1,hole(),true)+cap('Marushka works. Holena does nothing.'),
+ ()=>homeIn()+G(110,246,1,maru())+G(280,246,1,hole(),true)+say(270,64,'It’s in January. It’s today!','#c0392b')+say(110,100,'When is your birthday?','#3a8ad8')+cap('Holena’s birthday.'),
+ ()=>snowB()+G(200,246,1,maru())+say(200,64,'Flowers? In January?','#3a8ad8')+cap('Into the snowy forest.','#2a2140'),
+ ()=>fireHill()+[[40,'FEB','#5a8ad8'],[100,'MAR','#3ab84a'],[150,'APR','#e86a8a'],[250,'JUN','#e8b020'],[300,'SEP','#c0602a']].map(([x,l,c])=>G(x,226,.7,monthMan(l,c))).join('')+G(370,246,.7,maru(),true)+cap('The twelve months!'),
+ ()=>fireHill()+G(140,236,1,monthMan('JAN','',1))+G(290,236,.9,maru(),true)+say(150,60,'When is your birthday?','#2a2140')+say(290,100,'It’s in May.','#3a8ad8')+cap('Old January.'),
+ ()=>springB()+vio(9)+G(150,246,1,monthMan('MAR','#3ab84a'))+stick(170,150)+G(290,246,.9,maru(),true)+cap('Flowers everywhere!'),
+ ()=>homeIn()+basket(140,200,1,vio(0)+[-16,0,16].map((a,i)=>flower(a,-24,['#8a5ad8','#ff7aa8','#ffd24a'][i],.7)).join(''))+G(280,246,1,hole(),true)+say(260,64,'I want some strawberries!','#c0392b')+cap('More, more, more!'),
+ ()=>springB()+[...Array(8)].map((_,i)=>straw(40+i*45,222+(i%2)*10,1)).join('')+G(120,246,1,monthMan('JUN','#e8b020'))+G(290,246,.9,maru(),true)+basket(250,236,.8)+cap('Red strawberries in the grass.'),
+ ()=>sky('#f4d8a8')+ground('#c9a06a',205)+G(80,205,1.1,tree('#c0602a'))+apple(60,130)+apple(95,150)+G(200,246,1,monthMan('SEP','#c0602a'))+basket(300,236,.9,apple(-10,-26,.8)+apple(10,-26,.8)+grapes(0,-34,.7))+cap('Apples and grapes.'),
+ ()=>snowB()+flakes(30)+G(150,246,1,monthMan('JAN','',1))+stick(170,150)+G(300,246,1,hole(),true)+say(290,70,'Give me juice and chips!','#c0392b')+cap('A big snowstorm!'),
+ ()=>homeIn()+fireS(320,205,.8)+G(130,246,1,maru())+G(240,246,1,hole(),true)+say(220,64,'I’m sorry, Marushka.','#c0392b')+cap('Holena is cold and sad.'),
+ ()=>springB()+balloons4(30,80)+tableS(110,170,200)+cake4(200,170,.9)+juice(150,170)+grapes(250,160)+chips(290,170,.8)+G(70,246,.8,monthMan('MAY','#3ab84a'))+G(350,246,.9,maru(),true)+cap('Happy birthday, Marushka!')
+];
+const ST1=[
+ [`Marushka lives with her stepmother and her stepsister, Holena. Marushka works all day. She cleans and cooks. Holena does nothing. She is lazy and rude.`,`Who works all day?`],
+ [`“${IF('When is your birthday')}, Holena?” asks Marushka. “${IF('It’s in January')}. It’s today!” says Holena. “I want a party. ${WL('I want some')} flowers for my party!”`,`When is Holena’s birthday?`],
+ [`“Flowers? In January?” says Marushka. “There is snow everywhere!” “Go!” says the stepmother. “Find some flowers!” Marushka walks into the snowy forest. It is very cold.`,`Why is it hard to find flowers?`],
+ [`On a hill, Marushka sees a big fire. Twelve men sit around it. They are the twelve months: January, February, March, April, May, June… and December!`,`How many men sit around the fire?`],
+ [`An old man with a long white beard stands up. “I am January. ${IF('When is your birthday')}, little girl?” “${IF('It’s in May')},” says Marushka. She tells him about the flowers.`,`When is Marushka’s birthday?`],
+ [`January gives his magic stick to a young man. “Brother March, please help!” March waves the stick. The snow melts. Blue and pink flowers come up everywhere! “Thank you!”`,`Who makes the flowers come up?`],
+ [`Holena takes the flowers. She doesn’t say thank you. Then she says, “${WL('I want some')} strawberries!” Strawberries in January! Marushka goes back to the hill.`,`What does Holena want now?`],
+ [`“Brother June, please help!” June waves the stick. The sun is hot. There are red strawberries in the green grass. Marushka picks a basket of strawberries.`,`Who helps Marushka now?`],
+ [`“${WL('What do you want')} now, Holena?” “${WL('I want some')} apples and grapes!” Brother September helps Marushka. She brings home red apples and green grapes.`,`What does September give?`],
+ [`Holena wants more. She goes to the hill. She doesn’t say hello or please. “Give me some juice and chips and cake!” January is angry. He waves his stick. A big snowstorm comes!`,`Why is January angry?`],
+ [`Holena runs home. She is cold and wet. She sits by the fire and cries. “I’m sorry, Marushka. You are kind. I am not. Please help me.” Marushka gives her some hot milk.`,`What does Marushka give Holena?`],
+ [`“${IF('When is your birthday')}, Marushka?” “${IF('It’s in May')}!” In May, the twelve months come to her party. There is cake, ${S('juice')}, ${S('grapes')} and ${S('chips')}. Holena says “please” and “thank you” now.`,`Who comes to Marushka’s party?`]
+];
+Object.assign(IC,{
+ snow:`<rect width="80" height="80" fill="#c8d8e8"/>${[...Array(9)].map((_,i)=>`<circle cx="${(i*29)%76+4}" cy="${(i*23)%70+6}" r="${2+i%3}" fill="#fff"/>`).join('')}`, forest:snowT(40,76,.8), fire:fireS(40,70,.9), months:`<rect x="8" y="10" width="64" height="60" rx="6" fill="#fff" stroke="#c0392b" stroke-width="3"/><rect x="8" y="10" width="64" height="16" fill="#c0392b"/><text x="40" y="56" font-size="20" font-weight="800" text-anchor="middle" fill="#2a2140">12</text>`,
+ beard:G(40,76,.45,oldMan('#e4e4ea')), stick:stick(26,66), flowers:[0,1,2].map(i=>flower(18+i*22,60,['#8a5ad8','#ff7aa8','#ffd24a'][i],.9)).join(''), strawberry:straw(40,46,2), apple:apple(40,44,2), basket:basket(40,60,.9), party:balloons4(18,46), cake:cake4(40,64,.75)
+});
+const GT='When is your birthday? · What do you want to eat / drink?',GI='When is your birthday? – It’s in May. (in + tháng). What do you want to eat? – I want some chips. What do you want to drink? – I want some juice.';
+const X1=G8.ex({n:1,title:'The Twelve Months',
+ QA:[['Who works all day?','Marushka.'],['When is Holena’s birthday?','In January.'],['What does Holena want first?','Some flowers.'],['How many men sit around the fire?','Twelve.'],['When is Marushka’s birthday?','In May.'],['Who makes the flowers come up?','March.'],['Who gives the strawberries?','June.'],['What does September give?','Apples and grapes.'],['Why is January angry?','Holena is rude.']],
+ b:{type:'tf',items:[['Holena’s birthday is in January.',1,'Đúng.'],['Marushka’s birthday is in June.',0,'Sai. In May.'],['There are twelve men around the fire.',1,'Đúng.'],['Holena says please to January.',0,'Sai. She doesn’t say please.'],['At the end, Holena says thank you.',1,'Đúng.']]},
+ gt:GT,gi:GI,h1:'Questions · True/False · When…? I want some… · Review',
+ g:[['______ is your birthday? – It’s in May.','When','What','Where','When = khi nào.'],['My birthday is ______ January.','in','on','at','in + tháng.'],['What do you want to eat? – I want some ______.','chips','juice','water','eat → chips.'],['What do you want to ______? – I want some juice.','drink','eat','make','juice → drink.'],['Tháng Tám là ______.','August','October','April','August = tháng 8.'],['I want ______ grapes.','some','a','an','some + số nhiều.']],
+ rt:'Review: Unit 3',ri:'Ôn Unit 3 (My week).',rv:[['What ______ is it today? – It’s Monday.','day','time','month','What day…?'],['What do you do ______ Sundays?','on','in','at','on + thứ.'],['I ______ housework on Saturdays.','do','make','go','do housework.'],['Thứ Năm là ______.','Thursday','Tuesday','Thirsday','Thursday.']],
+ bonus:[['unsc',[['snow','tuyết'],['fire','ngọn lửa'],['basket','cái giỏ']]],['sent',['When is your birthday?','It is in May.','I want some grapes.']],['ch',[['It’s in March.','It’s on March.','It in March.','in + tháng'],['I want some juice.','I want a juice some.','I wants some juice.','I want + some'],['What do you want to eat?','What you want to eat?','What do you want eat?','do you want to + V']]]]});
+const g1=G8.gram({n:1,h:'When is your birthday? · I want some…',gh:'Hỏi sinh nhật',gt:'When is your birthday? – It’s in May.',gl:['<mark class="g">When is your birthday</mark>?','<mark class="g">It’s in January</mark>. · <mark class="g">It’s in May</mark>.','January · February · March · April · May · June · July · August · September · October · November · December'],wh:'Muốn ăn, uống gì',wt:'What do you want to eat / drink? – I want some…',wl:['<mark class="w">What do you want</mark> to eat?','<mark class="w">I want some</mark> chips.','<mark class="w">I want some</mark> juice / water / milk.'],
+ extra:`<table class="ft"><tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><td>January</td><td>February</td><td>March</td><td>April</td><td>May</td><td>June</td></tr><tr><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr><tr><td>July</td><td>August</td><td>September</td><td>October</td><td>November</td><td>December</td></tr></table>`,
+ rule:'Tháng đi với <b>in</b> và luôn <b>viết hoa</b>. <span class="bad">✗ on may</span> <span class="good">✓ in May</span>',
+ recap:'“<b>When is your birthday</b>?” – “<b>It’s in May</b>.” · “<b>I want some</b> strawberries!”',recall:'Unit 3: <b>What day is it today?</b> – It’s Monday.'});
+const READ={title:'Lan’s Birthday Party',
+ paras:[`Hi! I’m Lan. My ${S('birthday')} is in ${S('October')}. I’m ten today!`,`I have a ${S('party')} at home. My friends Mai, Nam and Tom come. Tom is from Australia. His birthday is in July.`,`We eat cake, ${S('chips')} and ${S('grapes')}. Mai wants some ${S('juice')}. Nam wants some ${S('water')}. I want some milk.`,`We sing “Happy Birthday” and play games. When is your birthday? What do you want for your party?`],
+ gloss:'<b>today</b> hôm nay · <b>friends</b> các bạn · <b>sing</b> hát · <b>games</b> trò chơi',
+ fact:'In Viet Nam, many children have a birthday party with a cake and candles, just like in England!',
+ art:roomB('#f8e8f0','#c9a888')+balloons4(30,70)+tableS(120,170,170)+cake4(205,170,.9)+juice(155,170)+grapes(260,160)+G(340,246,1,kidG('#e8402a','#2a1a1a'),true),
+ tf:[['Lan’s birthday is in October.',1,'Đúng.'],['She is nine today.',0,'Sai. She is ten.'],['Tom is from Australia.',1,'Đúng.'],['Nam wants some juice.',0,'Sai. He wants some water.'],['They sing “Happy Birthday”.',1,'Đúng.']],
+ q:[['Where is the party?','At home.','At school.','In the park.','Đoạn 2.'],['When is Tom’s birthday?','In July.','In October.','In May.','Đoạn 2.'],['What does Mai want?','Some juice.','Some water.','Some milk.','Đoạn 3.'],['What do they eat?','Cake, chips and grapes.','Bread and jam.','Strawberries.','Đoạn 3.']]};
+const coverArt=`<rect width="400" height="280" fill="#2a2f5a"/>${stars()}<path d="M0 220Q200 150 400 220V280H0z" fill="#e8eef4"/>${fireS(200,215,1.4)}${G(80,250,.85,oldMan('#e4e4ea'))}${G(320,250,.85,man('#3ab84a'),true)}${G(150,250,.8,maru())}${basket(250,240,.8,straw(-12,-24,.9)+straw(10,-24,.9))}`;
+var BOOK=G8.unit({unit:4,
+ cover:coverPage(coverArt,'The Twelve Months','Classic Tales · Lớp 4 · Unit 4 – My birthday party',[['When is your birthday?','#3a8ad8'],['I want some…','#e8402a']]),
+ legend:`<span class="lg">When is your birthday? – It’s in May.</span><span class="lw">What do you want? – I want some…</span>`,
+ wordsSpec:{unit:4,topic:'My birthday party',keys:[['g','When is your birthday?','Sinh nhật bạn vào khi nào?','<mark class="g">It’s in May</mark>.'],['w','What do you want to eat?','Bạn muốn ăn gì?','<mark class="g">I want some</mark> chips.']],
+  voc:[['stepmother','mẹ kế','1'],['snow','tuyết','1'],['forest','khu rừng','1'],['fire','ngọn lửa','1'],['month','tháng','1'],['beard','râu','1'],['stick','cây gậy','1'],['flower','bông hoa','1'],['strawberry','quả dâu tây','1'],['apple','quả táo','1'],['basket','cái giỏ','1'],['rude','hỗn, vô lễ','1']],
+  again:'Unit 3: <b>What day is it today?</b> – <b>It’s Monday.</b>',
+  sgk:[['January … December','tháng Một … tháng Mười Hai'],['birthday','sinh nhật'],['party','bữa tiệc'],['chips','khoai tây chiên'],['jam','mứt'],['juice','nước ép'],['grapes','quả nho'],['water','nước']],
+  prev:'Unit 3: Monday … Sunday, do housework, go to school',
+  morals:[['Be kind and polite, and good things will come.','Hãy tốt bụng và lễ phép, điều tốt sẽ đến.']]},
+ stories:[{title:'The Twelve Months',T:ST1,A:A1,recall:'Unit 3: What day is it today? – It’s Monday.',moral:'Be kind and polite, and good things will come.',gram:g1,ex:X1}],
+ reading:READ,
+ chant:CHANT('When is your birthday?',[`<span class="g">When is your birthday?</span> <em>(chỉ vào bạn)</em>`,`<span class="g">It’s in May! It’s in May!</span> <em>(vỗ tay)</em>`,`<span class="w">What do you want?</span> <em>(dang tay)</em>`,`<span class="w">I want some cake!</span> Yummy, yummy, yay! <em>(xoa bụng)</em>`],['A: When is your birthday?','B: It’s in …','A: What do you want to eat?','B: I want some …'],['Make a class birthday chart: Who is in January? Who is in May?','Act the story: Marushka and January.','Why is January angry with Holena?','Plan your party: What do you want to eat and drink?']),
+ review:[['Who is lazy and rude?','Holena.',1],['When is Holena’s birthday?','In January.',1],['Where does Marushka go?','Into the snowy forest.',1],['Who is the old man?','January.',1],['Who gives the flowers?','March.',1],['Who gives the strawberries?','June.',1],['What happens to Holena on the hill?','A big snowstorm comes.',1],['When is Marushka’s party?','In May.',1]],
+ order:[['The Twelve Months','Holena wants flowers → Marushka meets the twelve months → March gives flowers → June gives strawberries → January makes a snowstorm → A party in May']],
+ sessions:[['Buổi 1','Truyện (12 cảnh) → ngữ pháp → bài tập A, B, C.'],['Buổi 2','Bài đọc + R1, R2. Chant, bài ⭐. Làm bảng sinh nhật cả lớp: “When is your birthday?”'],['90 phút','0–5 gọi nhớ · 5–40 đọc truyện · 40–80 bài tập · 80–90 xếp hàng theo tháng sinh.'],['Ôn giãn cách','Cuối buổi: mỗi bạn nói “My birthday is in… I want some…”. Đầu buổi sau: đọc 12 tháng.']],
+ rotNote:'Truyện dân gian Slavơ “The Twelve Months” (bản của Božena Němcová), viết lại nhẹ nhàng cho lớp 4: Holena chỉ bị lạnh rồi biết hối lỗi. Dừng ở cảnh 4 cho học sinh đoán 12 người là ai.'});
+BOOK.P=BOOK.P.map(p=>p.replace('All 3 stories','The story').replace('Màu viền = truyện 1, 2, 3.','').replace('Match: all 3 stories','Match: the story').replace('Put the stories in order','Put the story in order'));
+
+/* ---------- render + navigation ---------- */
+(function(){
+let {P,NM,CL}=BOOK;
+if(window.MODE==='student'){const k=NM.indexOf('Giáo viên');if(k>=0){P=P.slice(0,k);NM=NM.slice(0,k);CL=CL.slice(0,k)}}
+const book=document.getElementById('book'),dots=document.getElementById('dots'),pg=document.getElementById('pg');
+book.innerHTML=P.map((h,i)=>`<section class="sheet far ${CL[i]}" aria-label="${NM[i]}"><div class="paper">${h}</div></section>`).join('');
+dots.innerHTML=P.map((_,i)=>`<button data-go="${i}" title="${NM[i]}" aria-label="${NM[i]}"></button>`).join('');
+let cur=0;
+function show(n){
+  cur=Math.max(0,Math.min(P.length-1,n));
+  [...book.children].forEach((s,j)=>{s.className='sheet '+(CL[j]||'')+' '+(j<cur?'past':j===cur?'cur':j===cur+1?'next':'far');s.setAttribute('aria-hidden',j===cur?'false':'true')});
+  [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===cur));
+  pg.textContent=(cur+1)+' / '+P.length+' · '+NM[cur];
+}
+window.show=show;show(0);
+document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('prev').onclick=()=>show(cur-1);
+dots.onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.go)};
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+let sx=0,sy=0,sOk=false;
+book.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;sOk=!e.target.closest('input,textarea,.ml,.tile')},{passive:true});
+
+document.getElementById('fs').onclick=()=>{try{const d=document,e=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement){const r=(d.exitFullscreen||d.webkitExitFullscreen).call(d);r&&r.catch&&r.catch(()=>{})}else{const r=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);r&&r.catch&&r.catch(()=>{})}}catch(_){}};
+})();
+/* ---------- exercise logic ---------- */
+function score(el){const ex=el.closest('.ex');if(!ex)return;const all=ex.querySelectorAll('.q,.build').length,done=ex.querySelectorAll('.q.done,.build.done').length;ex.querySelector('.sc').textContent=done+' / '+all}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.opts button');
+  if(b){const q=b.closest('.q');if(q.classList.contains('done')||b.classList.contains('no'))return;const fb=q.querySelector('.fb');
+    if(+b.dataset.k===+q.dataset.a){q.classList.add('done');b.classList.add('ok');fb.className='fb good';fb.textContent='✔ '+q.dataset.why}
+    else{b.classList.add('no');fb.className='fb bad';fb.textContent='✘ Chưa đúng, thử lại nhé!'}
+    score(q);return}
+  const t=e.target.closest('.tile');
+  if(t){const bd=t.closest('.build');if(bd.classList.contains('done'))return;
+    const slots=bd.querySelector('.slots'),pool=bd.querySelector('.pool'),fb=bd.querySelector('.fb');
+    if(t.parentNode===pool)slots.appendChild(t);else pool.appendChild(t);
+    if(!pool.children.length){const got=[...slots.children].map(x=>x.textContent).join(bd.dataset.join);
+      if(got===bd.dataset.ans){bd.classList.add('done');fb.className='fb good';fb.textContent='✔ '+bd.dataset.ans}
+      else{fb.className='fb bad';fb.textContent='✘ Chưa đúng, bấm vào ô để bỏ ra rồi xếp lại.'}}
+    else{fb.textContent='';fb.className='fb'}
+    score(bd)}
+});
+(function(){
+ const NS='http://www.w3.org/2000/svg';
+ const P=(el,box,side)=>{const r=el.getBoundingClientRect();return [(side==='r'?r.right:r.left)-box.left,r.top+r.height/2-box.top]};
+ const mk=(ex,x1,y1,x2,y2,cls)=>{const l=document.createElementNS(NS,'line');l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);l.setAttribute('class',cls);ex.querySelector('.lines').appendChild(l);return l};
+ function check(ex,a,b){
+  if(a.dataset.w===b.dataset.w){
+   const box=ex.querySelector('.mt').getBoundingClientRect();const [x1,y1]=P(a,box,'r'),[x2,y2]=P(b,box,'l');
+   mk(ex,x1,y1,x2,y2,'ln ok');a.classList.remove('sel');a.classList.add('ok');b.classList.add('ok');
+   const tot=ex.querySelectorAll('.mr').length,n=ex.querySelectorAll('.mr.ok').length;
+   ex.querySelector('.sc').textContent=n+' / '+tot;const fb=ex.querySelector('.fb');fb.className='fb good';fb.textContent=n===tot?'✔ Giỏi lắm! Nối đúng hết.':'';
+  }else{b.classList.add('no');a.classList.add('no');setTimeout(()=>{b.classList.remove('no');a.classList.remove('no')},450)}
+ }
+ let drag=null;
+ document.addEventListener('pointerdown',e=>{const a=e.target.closest('.ml');if(!a||a.classList.contains('ok'))return;const ex=a.closest('.mex');
+  ex.querySelectorAll('.ml.sel').forEach(x=>x.classList.remove('sel'));a.classList.add('sel');
+  const box=ex.querySelector('.mt').getBoundingClientRect();const [x1,y1]=P(a,box,'r');drag={ex,a,l:mk(ex,x1,y1,x1,y1,'ln tmp'),box,moved:false}});
+ document.addEventListener('pointermove',e=>{if(!drag)return;drag.moved=true;drag.l.setAttribute('x2',e.clientX-drag.box.left);drag.l.setAttribute('y2',e.clientY-drag.box.top)});
+ const end=(e,cancel)=>{if(!drag)return;const d=drag;drag=null;d.l.remove();if(cancel||!d.moved)return;
+  const t=document.elementFromPoint(e.clientX,e.clientY),b=t&&t.closest('.mr');if(b&&d.ex.contains(b)&&!b.classList.contains('ok'))check(d.ex,d.a,b)};
+ document.addEventListener('pointerup',e=>end(e,false));document.addEventListener('pointercancel',e=>end(e,true));
+ document.addEventListener('click',e=>{const b=e.target.closest('.mr');if(!b||b.classList.contains('ok'))return;const ex=b.closest('.mex'),a=ex&&ex.querySelector('.ml.sel');if(a)check(ex,a,b)});
+})();
+
+(()=>{if(window.__imm)return;window.__imm=1;
+const SEL='button,a,input,textarea,select,label,canvas,svg a,.ml,.mr,.tile,.build,.q,.ex,.mex,.opts,.card,.chip,.clr,.gb,.line,.match,.slot,.tb,.w,.yrow,.read,.reset,.pc,#sheet,#nav,nav';
+const st=document.createElement('style');st.textContent='body.imm #nav,body.imm nav.bar,body.imm #fs,body.imm #note{display:none!important}body.imm .paper{padding-bottom:16px!important}#immTip{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:300;background:#000b;color:#fff;font:600 14px system-ui,sans-serif;padding:8px 14px;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .3s}#immTip.on{opacity:1}';document.head.appendChild(st);
+const tip=document.createElement('div');tip.id='immTip';document.body.appendChild(tip);let tt;
+document.addEventListener('click',e=>{if(e.target.closest(SEL))return;const s=window.getSelection&&String(getSelection());if(s)return;
+const on=document.body.classList.toggle('imm');tip.textContent='Chạm 1 lần để hiện lại nút';tip.classList.toggle('on',on);clearTimeout(tt);tt=setTimeout(()=>tip.classList.remove('on'),1600);
+try{const d=document,de=d.documentElement,fe=d.fullscreenElement||d.webkitFullscreenElement;let r;if(on&&!fe){const f=de.requestFullscreen||de.webkitRequestFullscreen;r=f&&f.call(de)}else if(!on&&fe){const x=d.exitFullscreen||d.webkitExitFullscreen;r=x&&x.call(d)}r&&r.catch&&r.catch(()=>{})}catch(_){}});})();
+(()=>{const W=document.createTreeWalker(document.body,4);let n;while(n=W.nextNode()){const v=n.nodeValue;if(v.indexOf('Vuốt')<0)continue;n.nodeValue=v.replace('Vuốt sang trái hoặc bấm ▶ để lật trang','Bấm ▶ để lật trang · chạm 1 lần để ẩn nút').replace('Vuốt sang trái để lật trang.','Bấm › để lật trang, chạm 1 lần để ẩn nút.')}})();
+/* ---------- audio: nghe (giọng iPad) + ghi âm ---------- */
+(function(){
+const SS=window.speechSynthesis;
+let V=[];const pick=()=>{if(!SS)return;const vs=SS.getVoices().filter(v=>/^en/i.test(v.lang));const gb=vs.filter(v=>/GB/i.test(v.lang));const pref=/Daniel|Serena|Kate|Arthur|Martha|Stephanie|Google UK/i;
+ const a=gb.filter(v=>pref.test(v.name)).concat(gb,vs);V=[...new Set(a)];};
+let GBOK=true;pick();if(SS)SS.onvoiceschanged=()=>{pick();GBOK=!V.length||V.some(v=>/GB/i.test(v.lang))};
+const clean=el=>{const c=el.cloneNode(true);c.querySelectorAll('.num,.say,.rec,.play').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+function speak(text,btn,slow){if(!SS){btn&&(btn.title='Máy này chưa có giọng đọc');return}
+ if(SS.speaking||SS.pending)SS.cancel();try{SS.resume()}catch(_){}
+ const segs=String(text).split('|').map(x=>x.trim()).filter(Boolean),who=[];
+ segs.forEach((sg,i)=>{let sp='',tx=sg;const m=sg.match(/^([A-Z][\w ]{0,15}):\s*(.*)$/);if(m){sp=m[1];tx=m[2]}let k=who.indexOf(sp);if(k<0){who.push(sp);k=who.length-1}
+  const u=new SpeechSynthesisUtterance(tx);u.lang='en-GB';const v=V.find(x=>x.localService!==false&&x.default)||null;if(GBOK)u.lang='en-GB';else u.lang='en-US';
+  u.pitch=k%2?1.3:1;u.rate=slow?0.6:0.9;u.volume=1;
+  if(btn){if(i===0)u.onstart=()=>btn.classList.add('on');if(i===segs.length-1)u.onend=u.onerror=()=>btn.classList.remove('on')}SS.speak(u)})}
+const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
+const AB=document.documentElement.dataset.aud||'../audio/';let AU=null,AB_OFF=false;
+function play(text,btn,slow){if(AU){AU.pause();AU=null}document.querySelectorAll('.say.on').forEach(x=>x.classList.remove('on'));
+ if(AB_OFF)return speak(text,btn,slow);
+ const a=new Audio(AB+fnv(text)+'.mp3');AU=a;a.preservesPitch=true;a.webkitPreservesPitch=true;a.defaultPlaybackRate=a.playbackRate=slow?0.75:1;
+ if(btn){btn.classList.add('on');a.onended=a.onpause=()=>btn.classList.remove('on')}
+ let fell=false;const fb=()=>{if(fell)return;fell=true;btn&&btn.classList.remove('on');speak(text,btn,slow)};
+ a.onerror=fb;const p=a.play();if(p&&p.catch)p.catch(err=>{if(err&&err.name!=='AbortError')fb()})}
+window.sayEN=play;
+document.querySelectorAll('.scene .tx p, .read > div > p, .rep span').forEach(p=>{if(p.closest('.rep'))return;const b=document.createElement('button');b.type='button';b.className='say';b.textContent='🔊';p.appendChild(b)});
+let mr=null,cur=null;
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('.say');
+ if(b){e.stopPropagation();play(b.dataset.say||clean(b.parentElement),b,b.classList.contains('slow'));return}
+ const r=e.target.closest('.rec');if(!r)return;e.stopPropagation();
+ if(mr&&mr.state==='recording'){mr.stop();return}
+ if(!(navigator.mediaDevices&&window.MediaRecorder)){r.title='Máy này không ghi âm được';r.classList.add('err');return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const ch=[];mr=new MediaRecorder(st);cur=r;
+  mr.ondataavailable=x=>{if(x.data&&x.data.size)ch.push(x.data)};
+  mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());cur.classList.remove('on');cur.textContent='🎙';
+   const url=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||'audio/mp4'}));let pl=cur.nextElementSibling;
+   if(!pl||!pl.classList.contains('play')){pl=document.createElement('button');pl.type='button';pl.className='play';cur.after(pl)}
+   pl.textContent='▶ Nghe lại';pl.onclick=ev=>{ev.stopPropagation();new Audio(url).play()}};
+  mr.start();r.classList.add('on');r.textContent='⏹';
+ }catch(err){r.title='Chưa cho phép micro';r.classList.add('err')}
+},true);
+})();
+</script><a id="homeBtn" href="../index.html" aria-label="Mục lục">☰</a><style>#homeBtn{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:10px;z-index:250;width:44px;height:44px;border-radius:12px;background:#2a2f5c;color:#fff;font:22px/44px system-ui;text-align:center;text-decoration:none}body.imm #homeBtn{display:none}@media (max-width:700px){#homeBtn{bottom:calc(84px + env(safe-area-inset-bottom));opacity:.85}}</style><script>(function(){var d=document.documentElement,fs=document.getElementById("fs");if(fs&&(!(d.requestFullscreen||d.webkitRequestFullscreen)||navigator.standalone||matchMedia("(display-mode: standalone)").matches))fs.style.display="none"})();</script></body></html>
