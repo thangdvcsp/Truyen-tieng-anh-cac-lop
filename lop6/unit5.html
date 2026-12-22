@@ -726,6 +726,65 @@ P[1]+=`<div style="margin:10px 4px 0;padding:10px 14px;border-radius:14px;backgr
 [[LAST[0],`Too much is not good.`],[LAST[1],`Sharing is caring.`],[LAST[2],`Look before you leap.`]].forEach(([i,t])=>{P[i]+=`<div class="moral">💡 ${t}</div>`});
 P[1]+=`<div class="saying"><b>Bài học cuối mỗi truyện:</b> <b>Too much is not good.</b> = Nhiều quá cũng không tốt. · <b>Sharing is caring.</b> = Biết chia sẻ là biết quan tâm. · <b>Look before you leap.</b> = Nhìn kỹ rồi hãy nhảy (nghĩ trước khi làm).</div>`;
 
+/* ===== PL core: phát âm + nghe (chèn trước khi dựng sách) ===== */
+const plE=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const plSay=(t,cls='',lab='🔊')=>`<button type="button" class="say ${cls}" data-say="${plE(t)}">${lab}</button>`;
+const plRot=(it)=>it.map((r,i)=>{const [q,o,a,w]=r;const k=i%o.length;const oo=o.slice(k).concat(o.slice(0,k));return [q,oo,(a-k+o.length)%o.length,w]});
+const plExr=(...a)=>(typeof exr==='function'?exr:(t,ti,ins,it)=>ex(t,ti,ins,it))(...a);
+const plKey=(it)=>it.map((r,i)=>(i+1)+' '+r[1][r[2]]).join(' · ');
+function PLbuild(D){
+ const pages=[],names=[],cls=[],keys=[];
+ const PR=D.pron;
+ const card=(k,c)=>`<div class="pcard"><div class="psym">${k}</div><div class="phow">${c.how}</div><div class="pw">${c.words.map(w=>`<span class="pwi">${w} ${plSay(w)}</span>`).join('')}</div></div>`;
+ const rep=(arr)=>arr.map((t,i)=>`<div class="rep"><b>${i+1}.</b> <span>${t}</span> ${plSay(t.replace(/<[^>]+>/g,''))}${plSay(t.replace(/<[^>]+>/g,''),'slow','🐢')}</div>`).join('');
+ const pickEx=(tag,title,ins,list,show)=>{const it=plRot(list.map(([w,opts,why])=>[`${plSay(w,'lq')} ${show?`<b>${w}</b>`:'Em nghe thấy gì?'}`,opts,0,why]));keys.push([tag,plKey(it)]);return plExr(tag,title,ins,it)};
+ let p1=hd(`Pronunciation · ${PR.sub}`,PR.title)+`<div class="pcards">${Object.entries(PR.sounds).map(([k,c])=>card(k,c)).join('')}</div>`+
+  `<div class="ex"><h3><span class="tag">A</span>Nghe và nhắc lại</h3><p class="ins">Bấm 🔊 nghe, 🐢 nghe chậm, rồi đọc theo.</p>${rep(PR.repeat)}</div>`+
+  pickEx('B','Nghe và chọn từ đúng','Bấm 🔊, nghe rồi chọn từ em nghe thấy.',PR.pairs.map(([a,b])=>[a,[a,b],'']))+
+  pickEx('C',`${Object.keys(PR.sounds).join(' hay ')}?`,'Nghe từ rồi chọn âm.',PR.which.map(([w,k])=>[w,Object.keys(PR.sounds).concat().sort((x,y)=>x===k?-1:y===k?1:0),w+' → '+k]),1);
+ pages.push(p1);names.push('Phát âm');cls.push('zx');
+ const X=PR.extra;
+ let p2=hd(`Pronunciation plus · ${X.sub}`,X.title)+`<div class="pintro">${X.rule}</div>`+
+  `<div class="ex"><h3><span class="tag">D</span>Nghe và nhắc lại</h3><p class="ins">Bấm 🔊 nghe rồi đọc theo.</p>${rep(X.repeat)}</div>`+
+  pickEx('E',X.qtitle,X.qins,X.items.map(([w,k])=>[w,X.choices.concat().sort((x,y)=>x===k?-1:y===k?1:0),w+' → '+k]),1);
+ pages.push(p2);names.push('Phát âm thêm');cls.push('zx');
+ const L=D.listen;let n=0;const T=()=>'L'+(++n);const blocks=[];
+ L.forEach(b=>{const t=T();
+  if(b.type==='circle'){const it=plRot(b.items.map(([a,q,opts,why])=>[`${plSay(a,'lq')} ${q}`,opts,0,why]));keys.push([t+' lời đọc',b.items.map((r,i)=>(i+1)+'. '+r[0]).join(' ')],[t,plKey(it)]);blocks.push(plExr(t,b.title,b.ins,it))}
+  if(b.type==='tf'){const it=b.items.map(([q,v,why])=>[q,['True','False'],v?0:1,why]);keys.push([t+' lời đọc',b.audio.replace(/\|/g,' / ')],[t,plKey(it)]);blocks.push(ex(t,b.title,`${plSay(b.audio,'big','🔊 Nghe')}${plSay(b.audio,'slow big','🐢 Chậm')} ${b.ins}`,it))}
+  if(b.type==='number'){keys.push([t+' lời đọc',b.audio.replace(/\|/g,' / ')],[t,b.order.join(' → ')]);blocks.push(EX(t,b.title,`${plSay(b.audio,'big','🔊 Nghe')}${plSay(b.audio,'slow big','🐢 Chậm')} ${b.ins}`,B(b.order.join(' → '),' → ','<span>Bấm tranh theo thứ tự em nghe</span>'),1))}
+  if(b.type==='write'){keys.push([t+' lời đọc',b.items.map((r,i)=>(i+1)+'. '+r[0]).join(' ')],[t,b.items.map((r,i)=>(i+1)+' '+r[2]).join(' · ')]);
+   blocks.push(EX(t,b.title,b.ins,b.items.map(([a,s,w],i)=>`<div class="q wq" data-w="${plE(w)}"><p><b>${i+1}.</b> ${plSay(a,'lq')} ${s.replace('___',`<input class="wi" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer ${i+1}">`)}</p><div class="fb"></div></div>`).join(''),b.items.length))}
+  if(b.type==='dmc'){const it=plRot(b.items.map(([q,opts,why])=>[q,opts,0,why]));keys.push([t+' lời đọc',b.audio.replace(/\|/g,' / ')],[t,plKey(it)]);blocks.push(plExr(t,b.title,`${plSay(b.audio,'big','🔊 Nghe')}${plSay(b.audio,'slow big','🐢 Chậm')} ${b.ins}`,it))}
+  if(b.type==='dwrite'){keys.push([t+' lời đọc',b.audio.replace(/\|/g,' / ')],[t,b.items.map((r,i)=>(i+1)+' '+r[1].split('|')[0]).join(' · ')]);
+   blocks.push(EX(t,b.title,`${plSay(b.audio,'big','🔊 Nghe')}${plSay(b.audio,'slow big','🐢 Chậm')} ${b.ins}`,b.items.map(([q,w],i)=>`<div class="q wq" data-w="${plE(w)}"><p><b>${i+1}.</b> ${q.replace('___','<input class="wi" autocomplete="off" autocapitalize="off" spellcheck="false">')}</p><div class="fb"></div></div>`).join(''),b.items.length))}
+  if(b.type==='speak'){keys.push([t,'Nói tự do – GV nghe, sửa']);blocks.push(`<div class="ex"><h3><span class="tag">${t}</span>${b.title}</h3><p class="ins">${b.ins}</p>${b.items.map((q,i)=>`<div class="rep"><b>${i+1}.</b> <span>${q}</span> ${plSay(q)}</div>`).join('')}</div>`)}
+ });
+ D.lpages.forEach(([sub,a,z],i)=>{pages.push(hd(`Listening · ${i+1}`,sub)+blocks.slice(a,z).join(''));names.push('Nghe '+(i+1));cls.push('zx')});
+ const keyHTML=`<div class="plkey"><h3>Đáp án Phát âm và Nghe</h3><table>${keys.map(([a,b])=>`<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join('')}</table></div>`;
+ return {pages,names,cls,keyHTML};
+}
+function PLinsert(D,P,NAMES,CLS,beforePage,teacherPageStr){
+ const R=PLbuild(D);let i=P.indexOf(beforePage);if(i<0)i=P.length-1;
+ P.splice(i,0,...R.pages);NAMES.splice(i,0,...R.names);CLS.splice(i,0,...R.cls);
+ const ti=P.indexOf(teacherPageStr);if(ti>=0)P[ti]+=R.keyHTML;
+ document.head.insertAdjacentHTML('beforeend',`<style>
+.say{border:0;border-radius:18px;min-width:34px;height:34px;margin-left:6px;padding:0 8px;font-size:16px;vertical-align:middle;cursor:pointer;background:#e7efff;color:#234}.say.on{background:#ffd76a}.say.big{height:40px;font-weight:800;font-size:15px;margin:0 6px 6px 0}
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.pcard{border:2px solid #d9cfe9;border-radius:14px;padding:10px;background:#fbf9ff}.psym{font:800 30px/1 system-ui;color:#5a3a9a;margin-bottom:4px}.phow{font-size:.9em;line-height:1.45;margin-bottom:6px}.pw{display:flex;flex-wrap:wrap;gap:4px 10px}.pwi{white-space:nowrap;font-weight:700}
+.rep{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:6px 0}.rep span{flex:1 1 55%}.pintro{background:#fff8e6;border-radius:12px;padding:8px 12px;margin:6px 0;line-height:1.55}
+.wq input.wi{width:9em;font:inherit;padding:3px 8px;border:2px solid #c9bde0;border-radius:8px;margin:0 4px}.wq.done input.wi{border-color:#2e9a5a;background:#e6f6ec}
+.plkey{margin-top:14px}.plkey table{border-collapse:collapse;width:100%}.plkey td{border:1px solid #ddd;padding:4px 8px;vertical-align:top;font-size:.9em}
+@media(max-width:700px){.pcards{grid-template-columns:1fr}}
+@media print{.say{display:none!important}.say.lq{display:inline!important;background:none;padding:0;margin:0;font-size:0}.say.lq::before{content:"🎧";font-size:14px}}
+</style>`);
+}
+/* kiểm tra bài điền từ */
+document.addEventListener('change',e=>{const i=e.target.closest('.wq input.wi');if(!i)return;const q=i.closest('.wq'),fb=q.querySelector('.fb');
+ const norm=s=>s.toLowerCase().replace(/[^a-z0-9']/g,'');if(q.dataset.w.split('|').some(w=>norm(w)===norm(i.value))){q.classList.add('done');fb.className='fb good';fb.textContent='✔ '+q.dataset.w.split('|')[0]}else{fb.className='fb bad';fb.textContent='✘ Nghe lại rồi thử lần nữa nhé!'}
+ if(typeof score==='function')score(q)});
+
+const PLD={"pron":{"title":"/t/ và /d/","sub":"Âm SGK Unit 5 · luyện theo cặp","sounds":{"/t/":{"how":"Đầu lưỡi chạm chân răng trên, bật <b>hơi mạnh</b>, cổ không rung.","words":["tall","top","pot","stone","team","forest","beautiful"]},"/d/":{"how":"Giống /t/ nhưng cổ <b>rung</b>, không bật hơi. Khác chữ “đ” tiếng Việt.","words":["desert","diamond","island","cold","wonder","dark","cloud"]}},"repeat":["time – dime","town – down","tie – die","The pot makes hot porridge.","There are diamonds in the dark valley.","Ha Long Bay has many islands."],"pairs":[["town","down"],["tie","die"],["dry","try"],["writer","rider"],["bet","bed"],["card","cart"]],"which":[["tall","/t/"],["desert","/d/"],["stone","/t/"],["island","/d/"],["forest","/t/"],["diamond","/d/"]],"extra":{"title":"Nhóm phụ âm cuối","sub":"-nd · -st · -ts · -ks","rule":"Từ kết thúc bằng <b>2–3 phụ âm</b> phải đọc đủ: isla<b>nd</b>, fore<b>st</b>, roc<b>ks</b>, pla<b>nts</b>. Đừng chỉ đọc âm đầu!","repeat":["island · sand · pond","forest · coast · first","rocks · plants · lakes","The coast has white sand.","Waterfalls and forests are wonders."],"qtitle":"Âm cuối nào?","qins":"Nghe từ rồi chọn nhóm âm cuối.","choices":["-nd","-st","-ks"],"items":[["sand","-nd"],["coast","-st"],["rocks","-ks"],["pond","-nd"],["first","-st"],["lakes","-ks"]]}},"listen":[{"type":"circle","title":"Listen and circle","ins":"Bấm 🔊 ở từng câu, nghe rồi khoanh đáp án đúng.","items":[["The little girl must say “Stop, little pot!” to stop the porridge.","What must she say?",["🛑 “Stop, little pot!”","🍲 “Cook, pot!”","👋 “Hello, pot!”"],"“Stop, little pot!”."],["The soldier puts a big stone in the pot of water.","What does the soldier put in the pot?",["🪨 a stone","🥕 a carrot","🧂 salt"],"“a big stone”."],["Many villagers bring carrots, onions and meat.","What do the villagers bring?",["🥕 carrots and onions","🍰 cakes","🍎 apples"],"“carrots, onions and meat”."],["Sinbad finds a valley full of diamonds and snakes.","What is in the valley?",["💎 diamonds","🌻 flowers","🐄 cows"],"“full of diamonds and snakes”."]]},{"type":"number","title":"Listen and order the trip","audio":"Last summer, my family went on a trip. First, we visited Ha Long Bay and saw many islands. Then, we went to Phong Nha Cave. After that, we climbed Fansipan Mountain. Finally, we relaxed on Mui Ne beach.","ins":"Nghe rồi bấm các nơi theo thứ tự chuyến đi.","order":["🏝️ Ha Long Bay","🕳️ Phong Nha Cave","⛰️ Fansipan","🏖️ Mui Ne"]},{"type":"tf","title":"Listen: A trip to the mountains","audio":"Guide: Welcome to the mountains, everyone! It’s cold here, so you must wear a coat.|Boy: Can we climb to the top today?|Guide: Yes, but you mustn’t leave the group. And you must take some water.|Girl: How much water do we need?|Guide: Two bottles each. There isn’t much water on the mountain.","ins":"Nghe rồi chọn True hoặc False.","items":[["It is cold in the mountains.",1,"Đúng."],["They can leave the group.",0,"Sai. They mustn’t leave the group."],["They must take some water.",1,"Đúng."],["Each person needs one bottle.",0,"Sai. Two bottles."]]},{"type":"dmc","title":"Listen: Packing for the trip","audio":"Mum: Are you ready for the trip, Lan?|Lan: Almost. I have a map and a camera.|Mum: How many T-shirts do you have?|Lan: Three. And I have some sun cream.|Mum: Good. How much money do you have?|Lan: Not much. Only fifty thousand dong.|Mum: OK, take this. And don’t forget your hat!","ins":"Nghe hội thoại rồi chọn đáp án đúng.","items":[["What does Lan already have?",["🗺️📷 a map and a camera","🎒 a big bag","👟 new shoes"],"“a map and a camera”."],["How many T-shirts does she have?",["3️⃣ three","2️⃣ two","5️⃣ five"],"“Three”."],["How much money does she have?",["💵 fifty thousand dong","💰 a lot of money","🪙 no money"],"“fifty thousand dong”."],["What mustn’t she forget?",["👒 her hat","🧥 her coat","📱 her phone"],"“don’t forget your hat”."]]},{"type":"dwrite","title":"Listen and complete: Phong Nha Cave","audio":"Phong Nha Cave is in Quang Binh Province. It is one of the natural wonders of Viet Nam. The cave is very long and dark inside. There is a river in the cave, so visitors go by boat. You must bring a torch. The best time to visit is in summer.","ins":"Nghe rồi điền MỘT từ.","items":[["Phong Nha Cave is in Quang ___ Province.","Binh"],["The cave is long and ___ inside.","dark"],["There is a ___ in the cave.","river"],["Visitors go by ___ .","boat"],["You must bring a ___ .","torch"]]}],"lpages":[["Listen and circle · Order the trip",0,2],["True or False · Packing",2,4],["Phong Nha Cave",4,5]]};
+PLinsert(PLD,P,NAMES,CLS,chantPage,teacher);
 const book=document.getElementById('book'),dots=document.getElementById('dots'),pg=document.getElementById('pg');
 book.innerHTML=P.map((h,i)=>`<section class="sheet far ${CLS[i]}" aria-label="${NAMES[i]}"><div class="paper">${h}</div></section>`).join('');
 dots.innerHTML=P.map((_,i)=>`<button data-go="${i}" title="${NAMES[i]}" aria-label="${NAMES[i]}"></button>`).join('');
@@ -776,5 +835,47 @@ try{const d=document,de=d.documentElement,fe=d.fullscreenElement||d.webkitFullsc
 </script><script>(()=>{if(window.__fit||typeof show!=='function')return;window.__fit=1;const B=document.getElementById('book');
 function fit(){if(innerWidth<700)return;[...B.children].forEach(sh=>{const p=sh.querySelector('.paper'),st=sh.querySelector('.story');if(!p||!st||sh.offsetParent===null&&!sh.classList.contains('on'))return;st.style.fontSize='';let fs=parseFloat(getComputedStyle(st).fontSize),n=0;while(p.scrollHeight>p.clientHeight+2&&n<8){fs-=.5;n++;st.style.fontSize=fs+'px';st.querySelectorAll('p,li,div').forEach(e=>{if(e.style)e.style.fontSize='inherit'})}})}
 const _s=show;show=function(){const r=_s.apply(this,arguments);setTimeout(fit,30);return r};addEventListener('resize',()=>setTimeout(fit,60));setTimeout(fit,200)})();
-</script><a id="homeBtn" href="../index.html" aria-label="Mục lục">☰</a><style>#homeBtn{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:10px;z-index:250;width:44px;height:44px;border-radius:12px;background:#2a2f5c;color:#fff;font:22px/44px system-ui;text-align:center;text-decoration:none}body.imm #homeBtn{display:none}@media (max-width:700px){#homeBtn{bottom:calc(84px + env(safe-area-inset-bottom));opacity:.85}}</style><script>(function(){var d=document.documentElement,fs=document.getElementById("fs");if(fs&&(!(d.requestFullscreen||d.webkitRequestFullscreen)||navigator.standalone||matchMedia("(display-mode: standalone)").matches))fs.style.display="none"})();</script></body>
+</script><script>/* ---------- audio: nghe (giọng iPad) + ghi âm ---------- */
+(function(){
+const SS=window.speechSynthesis;
+let V=[];const pick=()=>{if(!SS)return;const vs=SS.getVoices().filter(v=>/^en/i.test(v.lang));const gb=vs.filter(v=>/GB/i.test(v.lang));const pref=/Daniel|Serena|Kate|Arthur|Martha|Stephanie|Google UK/i;
+ const a=gb.filter(v=>pref.test(v.name)).concat(gb,vs);V=[...new Set(a)];};
+let GBOK=true;pick();if(SS)SS.onvoiceschanged=()=>{pick();GBOK=!V.length||V.some(v=>/GB/i.test(v.lang))};
+const clean=el=>{const c=el.cloneNode(true);c.querySelectorAll('.num,.say,.rec,.play').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+function speak(text,btn,slow){if(!SS){btn&&(btn.title='Máy này chưa có giọng đọc');return}
+ if(SS.speaking||SS.pending)SS.cancel();try{SS.resume()}catch(_){}
+ const segs=String(text).split('|').map(x=>x.trim()).filter(Boolean),who=[];
+ segs.forEach((sg,i)=>{let sp='',tx=sg;const m=sg.match(/^([A-Z][\w ]{0,15}):\s*(.*)$/);if(m){sp=m[1];tx=m[2]}let k=who.indexOf(sp);if(k<0){who.push(sp);k=who.length-1}
+  const u=new SpeechSynthesisUtterance(tx);u.lang='en-GB';const v=V.find(x=>x.localService!==false&&x.default)||null;if(GBOK)u.lang='en-GB';else u.lang='en-US';
+  u.pitch=k%2?1.3:1;u.rate=slow?0.6:0.9;u.volume=1;
+  if(btn){if(i===0)u.onstart=()=>btn.classList.add('on');if(i===segs.length-1)u.onend=u.onerror=()=>btn.classList.remove('on')}SS.speak(u)})}
+const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
+const AB=document.documentElement.dataset.aud||'../audio/';let AU=null,AB_OFF=false;
+function play(text,btn,slow,_s){if(AU){AU.pause();AU=null}document.querySelectorAll('.say.on').forEach(x=>x.classList.remove('on'));
+ if(AB_OFF)return speak(text,btn,slow);
+ const sf=slow&&!_s;const a=new Audio(AB+fnv(text)+(sf?'s':'')+'.mp3');AU=a;a.preservesPitch=true;a.webkitPreservesPitch=true;a.defaultPlaybackRate=a.playbackRate=slow&&!sf?0.8:1;
+ if(btn){btn.classList.add('on');a.onended=a.onpause=()=>btn.classList.remove('on')}
+ let fell=false;const fb=()=>{if(fell)return;fell=true;btn&&btn.classList.remove('on');speak(text,btn,slow)};
+ a.onerror=()=>{if(sf){AU=null;return play(text,btn,slow,1)}fb()};const p=a.play();if(p&&p.catch)p.catch(err=>{if(err&&err.name!=='AbortError'&&!sf)fb()})}
+window.sayEN=play;
+document.querySelectorAll('.scene .tx p, .read > div > p, .rep span').forEach(p=>{if(p.closest('.rep'))return;const b=document.createElement('button');b.type='button';b.className='say';b.textContent='🔊';p.appendChild(b)});
+let mr=null,cur=null;
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('.say');
+ if(b){e.stopPropagation();play(b.dataset.say||clean(b.parentElement),b,b.classList.contains('slow'));return}
+ const r=e.target.closest('.rec');if(!r)return;e.stopPropagation();
+ if(mr&&mr.state==='recording'){mr.stop();return}
+ if(!(navigator.mediaDevices&&window.MediaRecorder)){r.title='Máy này không ghi âm được';r.classList.add('err');return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const ch=[];mr=new MediaRecorder(st);cur=r;
+  mr.ondataavailable=x=>{if(x.data&&x.data.size)ch.push(x.data)};
+  mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());cur.classList.remove('on');cur.textContent='🎙';
+   const url=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||'audio/mp4'}));let pl=cur.nextElementSibling;
+   if(!pl||!pl.classList.contains('play')){pl=document.createElement('button');pl.type='button';pl.className='play';cur.after(pl)}
+   pl.textContent='▶ Nghe lại';pl.onclick=ev=>{ev.stopPropagation();new Audio(url).play()}};
+  mr.start();r.classList.add('on');r.textContent='⏹';
+ }catch(err){r.title='Chưa cho phép micro';r.classList.add('err')}
+},true);
+})();
+</script>
+<a id="homeBtn" href="../index.html" aria-label="Mục lục">☰</a><style>#homeBtn{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:10px;z-index:250;width:44px;height:44px;border-radius:12px;background:#2a2f5c;color:#fff;font:22px/44px system-ui;text-align:center;text-decoration:none}body.imm #homeBtn{display:none}@media (max-width:700px){#homeBtn{bottom:calc(84px + env(safe-area-inset-bottom));opacity:.85}}</style><script>(function(){var d=document.documentElement,fs=document.getElementById("fs");if(fs&&(!(d.requestFullscreen||d.webkitRequestFullscreen)||navigator.standalone||matchMedia("(display-mode: standalone)").matches))fs.style.display="none"})();</script></body>
 </html>

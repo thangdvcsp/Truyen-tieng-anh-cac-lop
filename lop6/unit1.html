@@ -690,13 +690,14 @@ P[1]+=`<div class="saying"><b>Bài học cuối mỗi truyện:</b> <b>Always te
 const plE=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const plSay=(t,cls='',lab='🔊')=>`<button type="button" class="say ${cls}" data-say="${plE(t)}">${lab}</button>`;
 const plRot=(it)=>it.map((r,i)=>{const [q,o,a,w]=r;const k=i%o.length;const oo=o.slice(k).concat(o.slice(0,k));return [q,oo,(a-k+o.length)%o.length,w]});
+const plExr=(...a)=>(typeof exr==='function'?exr:(t,ti,ins,it)=>ex(t,ti,ins,it))(...a);
 const plKey=(it)=>it.map((r,i)=>(i+1)+' '+r[1][r[2]]).join(' · ');
 function PLbuild(D){
  const pages=[],names=[],cls=[],keys=[];
  const PR=D.pron;
  const card=(k,c)=>`<div class="pcard"><div class="psym">${k}</div><div class="phow">${c.how}</div><div class="pw">${c.words.map(w=>`<span class="pwi">${w} ${plSay(w)}</span>`).join('')}</div></div>`;
  const rep=(arr)=>arr.map((t,i)=>`<div class="rep"><b>${i+1}.</b> <span>${t}</span> ${plSay(t.replace(/<[^>]+>/g,''))}${plSay(t.replace(/<[^>]+>/g,''),'slow','🐢')}</div>`).join('');
- const pickEx=(tag,title,ins,list,show)=>{const it=plRot(list.map(([w,opts,why])=>[`${plSay(w,'lq')} ${show?`<b>${w}</b>`:'Em nghe thấy gì?'}`,opts,0,why]));keys.push([tag,plKey(it)]);return exr(tag,title,ins,it)};
+ const pickEx=(tag,title,ins,list,show)=>{const it=plRot(list.map(([w,opts,why])=>[`${plSay(w,'lq')} ${show?`<b>${w}</b>`:'Em nghe thấy gì?'}`,opts,0,why]));keys.push([tag,plKey(it)]);return plExr(tag,title,ins,it)};
  let p1=hd(`Pronunciation · ${PR.sub}`,PR.title)+`<div class="pcards">${Object.entries(PR.sounds).map(([k,c])=>card(k,c)).join('')}</div>`+
   `<div class="ex"><h3><span class="tag">A</span>Nghe và nhắc lại</h3><p class="ins">Bấm 🔊 nghe, 🐢 nghe chậm, rồi đọc theo.</p>${rep(PR.repeat)}</div>`+
   pickEx('B','Nghe và chọn từ đúng','Bấm 🔊, nghe rồi chọn từ em nghe thấy.',PR.pairs.map(([a,b])=>[a,[a,b],'']))+
@@ -709,12 +710,12 @@ function PLbuild(D){
  pages.push(p2);names.push('Phát âm thêm');cls.push('zx');
  const L=D.listen;let n=0;const T=()=>'L'+(++n);const blocks=[];
  L.forEach(b=>{const t=T();
-  if(b.type==='circle'){const it=plRot(b.items.map(([a,q,opts,why])=>[`${plSay(a,'lq')} ${q}`,opts,0,why]));keys.push([t+' lời đọc',b.items.map((r,i)=>(i+1)+'. '+r[0]).join(' ')],[t,plKey(it)]);blocks.push(exr(t,b.title,b.ins,it))}
+  if(b.type==='circle'){const it=plRot(b.items.map(([a,q,opts,why])=>[`${plSay(a,'lq')} ${q}`,opts,0,why]));keys.push([t+' lời đọc',b.items.map((r,i)=>(i+1)+'. '+r[0]).join(' ')],[t,plKey(it)]);blocks.push(plExr(t,b.title,b.ins,it))}
   if(b.type==='tf'){const it=b.items.map(([q,v,why])=>[q,['True','False'],v?0:1,why]);keys.push([t+' lời đọc',b.audio.replace(/\|/g,' / ')],[t,plKey(it)]);blocks.push(ex(t,b.title,`${plSay(b.audio,'big','🔊 Nghe')}${plSay(b.audio,'slow big','🐢 Chậm')} ${b.ins}`,it))}
   if(b.type==='number'){keys.push([t+' lời đọc',b.audio.replace(/\|/g,' / ')],[t,b.order.join(' → ')]);blocks.push(EX(t,b.title,`${plSay(b.audio,'big','🔊 Nghe')}${plSay(b.audio,'slow big','🐢 Chậm')} ${b.ins}`,B(b.order.join(' → '),' → ','<span>Bấm tranh theo thứ tự em nghe</span>'),1))}
   if(b.type==='write'){keys.push([t+' lời đọc',b.items.map((r,i)=>(i+1)+'. '+r[0]).join(' ')],[t,b.items.map((r,i)=>(i+1)+' '+r[2]).join(' · ')]);
    blocks.push(EX(t,b.title,b.ins,b.items.map(([a,s,w],i)=>`<div class="q wq" data-w="${plE(w)}"><p><b>${i+1}.</b> ${plSay(a,'lq')} ${s.replace('___',`<input class="wi" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer ${i+1}">`)}</p><div class="fb"></div></div>`).join(''),b.items.length))}
-  if(b.type==='dmc'){const it=plRot(b.items.map(([q,opts,why])=>[q,opts,0,why]));keys.push([t+' lời đọc',b.audio.replace(/\|/g,' / ')],[t,plKey(it)]);blocks.push(exr(t,b.title,`${plSay(b.audio,'big','🔊 Nghe')}${plSay(b.audio,'slow big','🐢 Chậm')} ${b.ins}`,it))}
+  if(b.type==='dmc'){const it=plRot(b.items.map(([q,opts,why])=>[q,opts,0,why]));keys.push([t+' lời đọc',b.audio.replace(/\|/g,' / ')],[t,plKey(it)]);blocks.push(plExr(t,b.title,`${plSay(b.audio,'big','🔊 Nghe')}${plSay(b.audio,'slow big','🐢 Chậm')} ${b.ins}`,it))}
   if(b.type==='dwrite'){keys.push([t+' lời đọc',b.audio.replace(/\|/g,' / ')],[t,b.items.map((r,i)=>(i+1)+' '+r[1].split('|')[0]).join(' · ')]);
    blocks.push(EX(t,b.title,`${plSay(b.audio,'big','🔊 Nghe')}${plSay(b.audio,'slow big','🐢 Chậm')} ${b.ins}`,b.items.map(([q,w],i)=>`<div class="q wq" data-w="${plE(w)}"><p><b>${i+1}.</b> ${q.replace('___','<input class="wi" autocomplete="off" autocapitalize="off" spellcheck="false">')}</p><div class="fb"></div></div>`).join(''),b.items.length))}
   if(b.type==='speak'){keys.push([t,'Nói tự do – GV nghe, sửa']);blocks.push(`<div class="ex"><h3><span class="tag">${t}</span>${b.title}</h3><p class="ins">${b.ins}</p>${b.items.map((q,i)=>`<div class="rep"><b>${i+1}.</b> <span>${q}</span> ${plSay(q)}</div>`).join('')}</div>`)}

@@ -141,6 +141,15 @@ table.ft th{background:#efe6cc}
 .sec{font-weight:800;color:#5a3a9a;margin:6px 0 2px}
 .lv.hw{background:#fff3c4;color:#7a5a00}
 .ex .tile{white-space:normal;text-align:left}
+
+.say,.rec,.play{border:0;border-radius:18px;min-width:34px;height:34px;margin-left:6px;padding:0 8px;font-size:16px;vertical-align:middle;cursor:pointer;background:#e7efff;color:#234}
+.say.on{background:#ffd76a}.rec{background:#ffe3e0}.rec.on{background:#e8453c;color:#fff}.play{background:#e3f4e8;font-size:13px;font-weight:700}.rec.err{opacity:.4}
+.say.big{height:38px;font-weight:800;font-size:14px;margin:0 6px 0 0}
+.pintro{background:#fff8e6;border-radius:12px;padding:8px 12px;margin:6px 0;line-height:1.5}
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.pcard{border:2px solid #d9cfe9;border-radius:14px;padding:10px;background:#fbf9ff}.psym{font:800 28px/1 system-ui;color:#5a3a9a;margin-bottom:4px}
+.phow{font-size:14px;line-height:1.45;margin-bottom:6px}.pw{display:flex;flex-wrap:wrap;gap:4px 10px}.pwi{white-space:nowrap;font-weight:700}
+.rep{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:6px 0}.rep span{flex:1 1 60%}
 </style><style>@media print{
  @page{size:A4;margin:10mm}
  html,body{height:auto!important;overflow:visible!important;background:#fff!important}
@@ -180,6 +189,8 @@ table.ft th{background:#efe6cc}
 }
 
 @media print{.wl textarea{display:none}.wl .line{display:inline-block;flex:1 1 60%;border-bottom:1.5px solid #888;height:22px}}
+
+@media print{.say,.rec,.play{display:none!important}.say.lq{display:inline!important;background:none;padding:0;margin:0}.say.lq::before{content:"🎧"}.say.lq{font-size:0}.say.lq::before{font-size:14px}}
 </style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Classic Tales"><link rel="apple-touch-icon" href="../icon.png"></head><body>
 <div id="book"></div><nav id="nav"><button id="prev" aria-label="Trang trước">◀</button><div id="dots"></div><span id="pg"></span><button id="next" aria-label="Trang sau">▶</button><button id="fs" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></nav>
 <script>window.MODE="all";
@@ -377,6 +388,7 @@ G8.practice=(s,unit)=>{
  return {pages:out,rows};
 };
 
+
 G8.unit=(U)=>{
  const P=[],NM=[],CL=[];const add=(h,nm,cl='')=>{P.push(h);NM.push(nm);CL.push(cl)};
  add(U.cover,'Bìa');add(G8.words(U.wordsSpec),'Từ mới','zs');
@@ -388,6 +400,7 @@ G8.unit=(U)=>{
   const X=st.ex.pages?st.ex:G8.ex(st.ex);X.pages.forEach((p,i)=>add(p,i===X.pages.length-1?`Bài ⭐ truyện ${k+1}`:`Bài tập truyện ${k+1}`,'zx'));rows.push(...X.rows);
  });
  const R=G8.reading(U.reading,U.unit);add(R.page,'Bài đọc thông tin','zx');rows.push(...R.rows);
+ const UP=U.pron||(typeof PRONS!=='undefined'&&PRONS[U.unit]);if(UP){const PN=G8.pron(UP,U.unit);PN.pages.forEach(([p,n])=>add(p,n,'zx'));rows.push(...PN.rows)}
  if(U.practice){const PR=G8.practice(U.practice,U.unit);PR.pages.forEach((p,i)=>add(p,U.practice.pages[i][0],'zx'));rows.push(...PR.rows)}
  if(U.plus)U.plus.forEach((q,i)=>{const it=q.items.map(r=>mc(...r));add(G8.gram(Object.assign({n:'+'},q.gram)).replace('Grammar · Story +','Grammar plus').replace('Look back at the story:','Example:'),'Ngữ pháp thêm');add(hd(`Unit ${U.unit} · Grammar plus`,q.title)+exr('P'+(i+1),q.title,q.ins,it),'Bài tập thêm','zx');rows.push(['Plus '+(i+1),ak(it)])});
  add(U.chant,'Chant');
@@ -396,6 +409,339 @@ G8.unit=(U)=>{
  rows.push(['Review ★',keyOf(PMR)],['Order',U.order.map(x=>x[1]).join(' / ')]);
  add(G8.teacher(rows,U.sessions,U.rotNote),'Giáo viên');
  return {P,NM,CL};
+};
+
+
+/* ---------- phát âm + luyện nghe ---------- */
+const sayB=(t,cls='',lab='🔊')=>`<button type="button" class="say ${cls}" data-say="${esc(t)}">${lab}</button>`;
+const recB=()=>'';
+const lq=(t,q)=>`${sayB(t,'lq')} ${q}`;
+G8.pron=(P,unit)=>{
+ const rows=[];let L=0;const tag=()=>'N'+(++L);
+ const card=(k,c)=>`<div class="pcard"><div class="psym">${k}</div><div class="phow">${c.how}</div><div class="pw">${c.words.map(w=>`<span class="pwi">${w} ${sayB(w)}</span>`).join('')}</div></div>`;
+ const page1=hd(`Unit ${unit} · Pronunciation`,`Phát âm ${P.title}`)+
+  `${P.intro?`<div class="pintro">${P.intro}</div>`:''}<div class="pcards">${Object.entries(P.sounds).map(([k,c])=>card(k,c)).join('')}</div>`+
+  `<div class="ex"><h3><span class="tag">A</span>Nghe và nhắc lại</h3><p class="ins">Bấm 🔊 để nghe, 🐢 để nghe chậm, rồi đọc theo.</p>${P.repeat.map((t,i)=>`<div class="rep"><b>${i+1}.</b> <span>${t}</span> ${sayB(t.replace(/<[^>]+>/g,''))}${sayB(t.replace(/<[^>]+>/g,''),'slow','🐢')}</div>`).join('')}</div>`+
+  (()=>{const t='B',it=P.pick.map(([w,o,why])=>[lq(w,'Em nghe thấy từ nào?'),[w,o],0,why]);rows.push(['Phát âm B',ak(rot(it))]);return exr(t,'Nghe và chọn từ đúng','Bấm 🔊, nghe rồi chọn từ em nghe thấy.',it)})()+
+  (()=>{const t='C',ks=Object.keys(P.sounds),it=P.which.map(([w,k])=>[lq(w,'Âm đầu là âm nào?'),ks.slice(),ks.indexOf(k),w+' → '+k]);rows.push(['Phát âm C',ak(rot(it))]);return exr(t,`Âm ${ks.join(' hay ')}?`,'Nghe từ rồi chọn âm em nghe thấy.',it)})();
+ const LP=P.listen.map(b=>{const t=tag();
+  if(b.type==='tf'){const it=b.items.map(([q,v,w])=>tf(q,v,w));rows.push([t+' (lời đọc)',b.audio.replace(/\|/g,' / ')],[t,ak(it)]);return ex(t,b.title,`${sayB(b.audio,'big','🔊 Nghe')}${sayB(b.audio,'slow big','🐢 Chậm')} ${b.ins}`,it)}
+  if(b.type==='mc'&&b.audio){const it=b.items.map(r=>mc(...r));rows.push([t+' (lời đọc)',b.audio.replace(/\|/g,' / ')],[t,ak(rot(it))]);return exr(t,b.title,`${sayB(b.audio,'big','🔊 Nghe')}${sayB(b.audio,'slow big','🐢 Chậm')} ${b.ins}`,it)}
+  if(b.type==='mc'){const it=b.items.map(([a,q,...r])=>mc(lq(a,q),...r));rows.push([t+' (lời đọc)',b.items.map((r,i)=>(i+1)+'. '+r[0]).join(' ')],[t,ak(rot(it))]);return exr(t,b.title,b.ins,it)}
+  if(b.type==='write'){rows.push([t+' (lời đọc)',b.audio.replace(/\|/g,' / ')],[t,b.items.map((r,i)=>(i+1)+' '+r[1].split('|')[0]).join(' · ')]);return EX(t,b.title,`${sayB(b.audio,'big','🔊 Nghe')}${sayB(b.audio,'slow big','🐢 Chậm')} ${b.ins}`,b.items.map(([q,w],i)=>`<div class="q wq" data-w="${esc(w)}"><p><b>${i+1}.</b> ${q.replace('___','<input class="wi" autocomplete="off" autocapitalize="off" spellcheck="false">')}</p><div class="fb"></div></div>`).join(''),b.items.length)}
+  if(b.type==='speak'){rows.push([t,'Nói tự do – GV nghe, sửa']);return `<div class="ex"><h3><span class="tag">${t}</span>${b.title}</h3><p class="ins">${b.ins}</p>${b.items.map((q,i)=>`<div class="rep"><b>${i+1}.</b> <span>${q}</span> ${sayB(q)}${recB()}</div>`).join('')}</div>`}
+ });
+ const pages=[[page1,'Phát âm']];
+ if(P.extra){const X=P.extra,ks=X.choices;const it=X.items.map(([w,k])=>[lq(w,'Em nghe thấy gì?'),ks.slice(),ks.indexOf(k),w+' → '+k]);rows.push(['Phát âm E',ak(rot(it))]);
+  pages.push([hd(`Unit ${unit} · Pronunciation plus`,X.title)+`<div class="pintro">${X.rule}</div><div class="ex"><h3><span class="tag">D</span>Nghe và nhắc lại</h3><p class="ins">Bấm 🔊 nghe, 🐢 nghe chậm, rồi đọc theo.</p>${X.repeat.map((t,i)=>`<div class="rep"><b>${i+1}.</b> <span>${t}</span> ${sayB(t.replace(/<[^>]+>/g,''))}${sayB(t.replace(/<[^>]+>/g,''),'slow','🐢')}</div>`).join('')}</div>`+exr('E',X.qtitle,X.qins,it),'Phát âm thêm'])}
+ P.lpages.forEach(([sub,a,b2],i)=>pages.push([hd(`Unit ${unit} · Listening`,sub)+LP.slice(a,b2).join(''),'Nghe '+(i+1)]));
+ return {pages,rows};
+};
+
+/* bài nghe điền từ */
+document.head.insertAdjacentHTML('beforeend','<style>.wq input.wi{width:8em;font:inherit;padding:3px 8px;border:2px solid #c9bde0;border-radius:8px;margin:0 4px}.wq.done input.wi{border-color:#2e9a5a;background:#e6f6ec}@media print{.wq input.wi{border:0;border-bottom:1.5px solid #333;border-radius:0}}</style>');
+document.addEventListener('change',e=>{const i=e.target.closest&&e.target.closest('.wq input.wi');if(!i)return;const q=i.closest('.wq'),fb=q.querySelector('.fb');
+ const norm=x=>x.toLowerCase().replace(/[^a-z0-9']/g,'');const ok=q.dataset.w.split('|').some(w=>norm(w)===norm(i.value));
+ if(ok){q.classList.add('done');fb.className='fb good';fb.textContent='✔ '+q.dataset.w.split('|')[0]}else{fb.className='fb bad';fb.textContent='✘ Nghe lại rồi thử lần nữa nhé!'}
+ if(typeof score==='function')score(q)});
+
+const PRONS={
+1:{title:'/ʊ/ và /uː/',
+ sounds:{'/ʊ/':{how:'Ngắn, môi tròn <b>lỏng</b>: b<b>oo</b>k, p<b>u</b>t.',words:['book','cook','look','good','wood','full','pull']},
+  '/uː/':{how:'Dài, môi tròn <b>chặt</b>, đẩy ra trước: f<b>oo</b>d, sch<b>oo</b>l.',words:['food','school','cool','tofu','soup','choose','afternoon']}},
+ repeat:['look – Luke','full – fool','pull – pool','Tom Sawyer paints the fence in the afternoon.','I would choose a good book and some cool music.','Rip Van Winkle took a long, long nap in the woods.'],
+ pick:[['full','fool','Âm /ʊ/ ngắn.'],['pool','pull','Âm /uː/ dài.'],['look','Luke','Âm /ʊ/ ngắn.'],['food','foot','Âm /uː/ dài.'],['could','cooed','Âm /ʊ/ ngắn.'],['soup','soap','Âm /uː/ dài.']],
+ which:[['book','/ʊ/'],['food','/uː/'],['wood','/ʊ/'],['school','/uː/'],['cook','/ʊ/'],['choose','/uː/']],
+ extra:{title:'to đọc nhẹ /tə/',rule:'Sau <b>like, love, prefer, want</b>, từ <b>to</b> đọc rất nhẹ /tə/, nối với động từ sau: I like <b>tə</b> READ.',
+  repeat:['I like to read.','She prefers to stay at home.','We want to go out.','Tom didn’t want to paint the fence.'],
+  qtitle:'to + V hay V-ing?',qins:'Nghe rồi chọn dạng em nghe thấy.',choices:['to + V','V-ing'],
+  items:[['I like to swim.','to + V'],['I like swimming.','V-ing'],['She prefers to read.','to + V'],['He loves cooking.','V-ing'],['We want to play.','to + V'],['They enjoy surfing.','V-ing']]},
+ lpages:[['Nghe và chọn · Hội thoại',0,2],['Đúng/Sai · Nghe và điền',2,4]],
+ listen:[
+ {type:'mc',title:'Nghe câu rồi trả lời',ins:'Bấm 🔊 ở từng câu, nghe rồi chọn câu trả lời.',items:[
+  ['Rip Van Winkle fell asleep in the mountains for twenty years.','How long did Rip sleep?','Twenty years.','Two years.','Two days.','“for twenty years”.'],
+  ['Tom Sawyer made his friends pay to paint the fence.','What did Tom’s friends do?','Paid to paint the fence.','Went fishing.','Went to school.','“pay to paint the fence”.'],
+  ['Lazy Jack carried the cheese on his head, and it melted.','What happened to the cheese?','It melted.','A dog ate it.','He sold it.','“it melted”.'],
+  ['Lazy Jack made a sad princess laugh.','Who laughed?','A sad princess.','His mother.','The farmer.','“made a sad princess laugh”.']]},
+ {type:'tf',title:'Nghe hội thoại: Leisure time',audio:'Mai: What do you usually do in your free time, Tom?|Tom: I love doing DIY. Last week, I made a bookshelf.|Mai: Wow! I prefer reading books. I also enjoy going to the park with my dog.|Tom: Do you like playing computer games?|Mai: Not really. I don’t like sitting in front of a screen for too long.',ins:'Nghe rồi chọn True hoặc False.',items:[
+  ['Tom loves doing DIY.',1,'Đúng.'],['Tom made a chair last week.',0,'Sai. A bookshelf.'],['Mai enjoys going to the park with her dog.',1,'Đúng.'],['Mai likes playing computer games a lot.',0,'Sai. Not really.']]},
+ {type:'mc',title:'Nghe hội thoại: Weekend plans',audio:'Nam: Are you free this Saturday, Lan?|Lan: Yes. What do you want to do?|Nam: Let’s go cycling around West Lake. Then we can have ice cream.|Lan: Great idea! But I prefer to start early, before it gets hot.|Nam: OK. Let’s meet at six thirty.',ins:'Nghe hội thoại 1–2 lần rồi trả lời.',items:[
+  ['What does Nam want to do?','Go cycling around West Lake.','Watch a film.','Play badminton.','“go cycling around West Lake”.'],
+  ['What will they have after that?','Ice cream.','Pho.','Juice.','“have ice cream”.'],
+  ['Why does Lan want to start early?','Before it gets hot.','She has a class.','It may rain.','“before it gets hot”.'],
+  ['What time will they meet?','At 6:30.','At 7:30.','At 6:00.','“at six thirty”.']]},
+ {type:'write',title:'Nghe và điền: A survey',audio:'Our class did a survey about leisure activities. Forty students answered. Fifteen students like using social media best. Ten prefer playing sports. Eight enjoy reading, and seven like making crafts. Most students spend about two hours a day on their hobbies.',ins:'Nghe rồi điền MỘT từ hoặc số.',items:[
+  ['___ students answered the survey.','Forty|40'],['Fifteen students like using social ___ best.','media'],['Ten prefer playing ___ .','sports'],['Seven like making ___ .','crafts'],['Most spend about ___ hours a day on hobbies.','two|2']]}]},
+
+2:{title:'/ə/ và /ɪ/',
+ sounds:{'/ə/':{how:'“ơ” rất ngắn ở âm tiết <b>không nhấn</b>: <b>a</b>bout, farm<b>er</b>.',words:['farmer','harvest','paddy','cattle','about','away','buffalo']},
+  '/ɪ/':{how:'“i” ngắn, gọn: v<b>i</b>llage, p<b>i</b>ck.',words:['village','pick','field','busy','quickly','kite','fit']}},
+ repeat:['farmer – village','The farmers harvest the rice quickly.','Children fly kites in the paddy fields.','John Henry worked harder than the machine.'],
+ pick:[['village','vulgar','Âm /ɪ/.'],['about','a bout','Âm /ə/ ở đầu.'],['pick','peck','Âm /ɪ/.'],['farmer','farming','Âm /ə/ cuối.'],['busy','bossy','Âm /ɪ/.'],['away','a way','Âm /ə/ đầu.']],
+ which:[['farmer','/ə/'],['village','/ɪ/'],['harvest','/ə/'],['pick','/ɪ/'],['buffalo','/ə/'],['quickly','/ɪ/']],
+ extra:{title:'than đọc nhẹ /ðən/',rule:'Trong câu so sánh, <b>than</b> đọc nhẹ /ðən/, <b>-er</b> đọc /ə/: work HARD<b>er</b> <b>ðən</b> me.',
+  repeat:['faster than','more slowly than','John Henry worked harder than the steam drill.','People in the country live more peacefully than in the city.'],
+  qtitle:'So sánh nào?',qins:'Nghe rồi chọn từ em nghe thấy.',choices:['faster','more slowly','better'],
+  items:[['He runs faster than me.','faster'],['She talks more slowly than him.','more slowly'],['He sings better than her.','better'],['They work faster now.','faster'],['Drive more slowly!','more slowly'],['I feel better today.','better']]},
+ lpages:[['Nghe và chọn · Hội thoại',0,2],['Đúng/Sai · Nghe và điền',2,4]],
+ listen:[
+ {type:'mc',title:'Nghe câu rồi trả lời',ins:'Bấm 🔊 ở từng câu, nghe rồi chọn câu trả lời.',items:[
+  ['Pahom wanted more and more land.','What did Pahom want?','More land.','More money.','More cows.','“more and more land”.'],
+  ['Pahom walked too far and fell down at sunset.','When did Pahom fall down?','At sunset.','At noon.','At sunrise.','“at sunset”.'],
+  ['John Henry raced against a steam drill.','What did John Henry race against?','A steam drill.','A horse.','A train.','“a steam drill”.'],
+  ['The cat climbed a tree, but the fox was caught by the dogs.','Who was caught?','The fox.','The cat.','The hunter.','“the fox was caught”.']]},
+ {type:'tf',title:'Nghe hội thoại: Summer in the countryside',audio:'Tom: How was your summer, Lan?|Lan: Great! I stayed with my grandparents in the countryside.|Tom: What did you do there?|Lan: I helped them herd the buffaloes and pick fruit. I also flew kites with my cousins.|Tom: Was it boring without the Internet?|Lan: Not at all! Life there is more peaceful than in the city.',ins:'Nghe rồi chọn True hoặc False.',items:[
+  ['Lan stayed with her grandparents.',1,'Đúng.'],['She helped herd the cows.',0,'Sai. The buffaloes.'],['She flew kites with her cousins.',1,'Đúng.'],['She found it boring.',0,'Sai. Not at all.']]},
+ {type:'mc',title:'Nghe hội thoại: City or country?',audio:'Nam: Do you prefer living in the city or the countryside, Mai?|Mai: The countryside. The air is fresher, and people are friendlier.|Nam: But in the city, you can get to school more quickly.|Mai: That’s true. But in the country, children play outside more often.|Nam: Maybe I’ll visit your village next month.',ins:'Nghe hội thoại 1–2 lần rồi trả lời.',items:[
+  ['Where does Mai prefer to live?','In the countryside.','In the city.','By the sea.','“The countryside.”'],
+  ['What is better in the country?','The air is fresher.','The schools are bigger.','The shops are cheaper.','“The air is fresher”.'],
+  ['What is good about the city for Nam?','You can get to school more quickly.','It is quieter.','There are more trees.','“get to school more quickly”.'],
+  ['What will Nam do next month?','Visit Mai’s village.','Move to the city.','Buy a buffalo.','“visit your village”.']]},
+ {type:'write',title:'Nghe và điền: Harvest time',audio:'In my village, harvest time is in June and October. Farmers cut the rice by hand or with machines. Then they dry the rice in the sun for three days. Children help by carrying water and food to the fields. After the harvest, the village has a big party.',ins:'Nghe rồi điền MỘT từ hoặc số.',items:[
+  ['Harvest time is in June and ___ .','October'],['Farmers cut the rice by hand or with ___ .','machines'],['They dry the rice in the sun for ___ days.','three|3'],['Children carry water and ___ to the fields.','food'],['After the harvest, there is a big ___ .','party']]}]},
+
+3:{title:'/ʊə/ và /ɔɪ/',
+ sounds:{'/ʊə/':{how:'Từ “u” ngắn trượt sang “ơ”: t<b>our</b>, s<b>ure</b>.',words:['tour','sure','pure','cure','poor','tourist','jury']},
+  '/ɔɪ/':{how:'Từ “o” trượt sang “i”: “oi”: b<b>oy</b>, n<b>oi</b>se.',words:['boy','noise','enjoy','choice','annoy','voice','join']}},
+ repeat:['tour – toy','pure – poise','sure – soy','Peter Pan is a boy who never grows up.','Are you sure about your choice?','Don’t annoy your friends with noise.'],
+ pick:[['tour','toy','Âm /ʊə/.'],['boy','bore','Âm /ɔɪ/.'],['sure','soy','Âm /ʊə/.'],['voice','vice','Âm /ɔɪ/.'],['poor','pour','Âm /ʊə/.'],['join','John','Âm /ɔɪ/.']],
+ which:[['tour','/ʊə/'],['boy','/ɔɪ/'],['sure','/ʊə/'],['noise','/ɔɪ/'],['pure','/ʊə/'],['enjoy','/ɔɪ/']],
+ extra:{title:'and · but · so trong câu ghép',rule:'Khi đọc câu ghép, <b>ngắt nhẹ</b> trước and / but / so. <b>and</b> đọc nhẹ /ən/; <b>but, so</b> đọc rõ hơn.',
+  repeat:['I’m tired, | so I’ll go to bed.','Icarus flew high, | but the sun was hot.','Peter can fly, | and he never grows up.'],
+  qtitle:'and, but hay so?',qins:'Nghe rồi chọn từ nối.',choices:['and','but','so'],
+  items:[['I was tired, so I slept.','so'],['He is tall, but she is short.','but'],['She sings and dances.','and'],['It rained, so we stayed home.','so'],['I called, but no one answered.','but'],['Bread and milk.','and']]},
+ lpages:[['Nghe và chọn · Hội thoại',0,2],['Đúng/Sai · Nghe và điền',2,4]],
+ listen:[
+ {type:'mc',title:'Nghe câu rồi trả lời',ins:'Bấm 🔊 ở từng câu, nghe rồi chọn câu trả lời.',items:[
+  ['Peter Pan lives in Neverland and never grows up.','Where does Peter Pan live?','In Neverland.','In London.','In a castle.','“in Neverland”.'],
+  ['Icarus flew too close to the sun, so his wings melted.','Why did the wings melt?','He flew too close to the sun.','It rained.','He fell into the sea first.','“too close to the sun”.'],
+  ['Narcissus fell in love with his own reflection.','Who did Narcissus love?','Himself.','A princess.','Echo.','“his own reflection”.'],
+  ['The hedgehog’s wife waited at the end of the field.','Where was the hedgehog’s wife?','At the end of the field.','At home.','In a tree.','“at the end of the field”.']]},
+ {type:'tf',title:'Nghe hội thoại: Teen stress',audio:'Counsellor: You look worried, Minh. What’s wrong?|Minh: I have too much homework, and I have exams next week.|Counsellor: Do you sleep enough?|Minh: No, I go to bed after midnight, so I’m tired in class.|Counsellor: You should make a study plan, and take short breaks.|Minh: OK, I’ll try. Thank you.',ins:'Nghe rồi chọn True hoặc False.',items:[
+  ['Minh has too much homework.',1,'Đúng.'],['His exams are next month.',0,'Sai. Next week.'],['He goes to bed before ten.',0,'Sai. After midnight.'],['The counsellor says he should make a study plan.',1,'Đúng.']]},
+ {type:'mc',title:'Nghe hội thoại: Club for teens',audio:'Lan: Have you joined any clubs this year, Nam?|Nam: Yes, the Science Club. We meet on Thursdays.|Lan: Is it fun?|Nam: Very! Last week we made a small robot, but it didn’t work at first.|Lan: I want to join the Drama Club, but I’m a bit shy.|Nam: You should try. It will help you feel more confident.',ins:'Nghe hội thoại 1–2 lần rồi trả lời.',items:[
+  ['Which club is Nam in?','The Science Club.','The Drama Club.','The Art Club.','“the Science Club”.'],
+  ['When do they meet?','On Thursdays.','On Mondays.','At weekends.','“on Thursdays”.'],
+  ['What did they make last week?','A small robot.','A cake.','A play.','“a small robot”.'],
+  ['Why is Lan worried about the Drama Club?','She is a bit shy.','It is expensive.','It is far away.','“I’m a bit shy”.']]},
+ {type:'write',title:'Nghe và điền: Online safety',audio:'Here are some tips for teenagers online. Never share your password with anyone. Don’t post your home address or phone number. If someone is unkind to you online, tell an adult. And remember to take a break from your screen every forty-five minutes.',ins:'Nghe rồi điền MỘT từ hoặc số.',items:[
+  ['Never share your ___ .','password'],['Don’t post your home ___ .','address'],['Don’t post your phone ___ .','number'],['If someone is unkind, tell an ___ .','adult'],['Take a break every ___ minutes.','forty-five|45']]}]},
+
+4:{title:'/k/ và /g/',
+ sounds:{'/k/':{how:'Cuống lưỡi chạm vòm mềm, bật <b>hơi mạnh</b>, cổ không rung: <b>c</b>at, <b>k</b>ey, <b>qu</b>een.',words:['costume','culture','unique','question','mosque','kite','crowd']},
+  '/g/':{how:'Giống /k/ nhưng cổ <b>rung</b>, không bật hơi: <b>g</b>oat, bi<b>g</b>.',words:['gong','group','goat','guess','grow','giant','Gulliver']}},
+ repeat:['coat – goat','cold – gold','back – bag','Gulliver met tiny people in Lilliput.','The Ede group play gongs at festivals.','Puss in Boots was clever and quick.'],
+ pick:[['coat','goat','Âm /k/.'],['gold','cold','Âm /g/.'],['back','bag','Âm /k/.'],['glass','class','Âm /g/.'],['card','guard','Âm /k/.'],['goal','coal','Âm /g/.']],
+ which:[['costume','/k/'],['gong','/g/'],['culture','/k/'],['group','/g/'],['unique','/k/'],['goat','/g/']],
+ extra:{title:'Ngữ điệu câu hỏi Yes/No và Wh-',rule:'Câu hỏi <b>Yes/No</b> lên giọng ↗ ở cuối. Câu hỏi <b>Wh-</b> xuống giọng ↘.',
+  repeat:['Do the Thai have a big festival? ↗','Where do the Hmong live? ↘','Is this a stilt house? ↗','What do they grow? ↘'],
+  qtitle:'↗ hay ↘?',qins:'Nghe câu hỏi rồi chọn ngữ điệu.',choices:['↗','↘'],
+  items:[['Is it a gong?','↗'],['Where is Lilliput?','↘'],['Do they grow rice?','↗'],['What is this?','↘'],['Can you see it?','↗'],['Who is Friday?','↘']]},
+ lpages:[['Nghe và chọn · Hội thoại',0,2],['Đúng/Sai · Nghe và điền',2,4]],
+ listen:[
+ {type:'mc',title:'Nghe câu rồi trả lời',ins:'Bấm 🔊 ở từng câu, nghe rồi chọn câu trả lời.',items:[
+  ['Alice followed a white rabbit down a hole.','What did Alice follow?','A white rabbit.','A black cat.','A queen.','“a white rabbit”.'],
+  ['In Lilliput, the people were only fifteen centimetres tall.','How tall were the people?','About fifteen centimetres.','Two metres.','Fifty centimetres.','“fifteen centimetres”.'],
+  ['Robinson Crusoe met a man and called him Friday.','What did Robinson call the man?','Friday.','Monday.','Sunday.','“called him Friday”.'],
+  ['The goat jumped into the well, and the fox climbed out on his back.','How did the fox get out?','On the goat’s back.','With a rope.','On a ladder.','“on his back”.']]},
+ {type:'tf',title:'Nghe hội thoại: A visit to the Museum of Ethnology',audio:'Tom: Mai, how many ethnic groups are there in Viet Nam?|Mai: Fifty-four. The Kinh is the largest group.|Tom: Which groups live in the north?|Mai: The Tay, the Thai and the Hmong. Many of them live in stilt houses.|Tom: What is a stilt house?|Mai: It’s a house on tall wooden poles.',ins:'Nghe rồi chọn True hoặc False.',items:[
+  ['There are fifty-four ethnic groups.',1,'Đúng.'],['The Hmong is the largest group.',0,'Sai. The Kinh.'],['The Tay live in the north.',1,'Đúng.'],['A stilt house is built on stones.',0,'Sai. On tall wooden poles.']]},
+ {type:'mc',title:'Nghe hội thoại: The Gong Festival',audio:'Lan: Where is the Gong Festival held?|Guide: In the Central Highlands, usually in November.|Lan: Who plays the gongs?|Guide: The men of the Ede and Bahnar groups. The women dance around the fire.|Lan: Why do they play gongs?|Guide: To celebrate the harvest and thank the gods.',ins:'Nghe hội thoại 1–2 lần rồi trả lời.',items:[
+  ['Where is the festival held?','In the Central Highlands.','In the Mekong Delta.','In Ha Noi.','“In the Central Highlands”.'],
+  ['When is it usually held?','In November.','In June.','In February.','“usually in November”.'],
+  ['What do the women do?','Dance around the fire.','Play the gongs.','Cook rice.','“dance around the fire”.'],
+  ['Why do they play gongs?','To celebrate the harvest.','To welcome tourists.','To start school.','“celebrate the harvest”.']]},
+ {type:'write',title:'Nghe và điền: The Hmong',audio:'The Hmong live in the mountains in the north of Viet Nam. They grow corn and rice on terraced fields. Hmong women make beautiful clothes with bright colours. Their New Year festival is in December. During the festival, young people play a ball game to find friends.',ins:'Nghe rồi điền MỘT từ.',items:[
+  ['The Hmong live in the ___ .','mountains'],['They grow corn and rice on ___ fields.','terraced'],['Women make clothes with bright ___ .','colours|colors'],['Their New Year is in ___ .','December'],['Young people play a ___ game.','ball']]}]},
+
+5:{title:'/n/ và /ŋ/',
+ sounds:{'/n/':{how:'Đầu lưỡi chạm chân răng trên, hơi ra mũi: su<b>n</b>, ki<b>n</b>.',words:['sun','thin','win','ban','kin','ran','clean']},
+  '/ŋ/':{how:'Cuống lưỡi chạm vòm mềm, hơi ra mũi, <b>không</b> có /g/: su<b>ng</b>, thi<b>ng</b>.',words:['sung','thing','wing','bang','king','rang','spring']}},
+ repeat:['sun – sung','thin – thing','win – wing','ban – bang','Saint Nicholas brings presents in the evening.','The king’s ring was in the spring.'],
+ pick:[['sun','sung','Âm /n/.'],['thing','thin','Âm /ŋ/.'],['win','wing','Âm /n/.'],['bang','ban','Âm /ŋ/.'],['ran','rang','Âm /n/.'],['king','kin','Âm /ŋ/.']],
+ which:[['sun','/n/'],['sung','/ŋ/'],['thin','/n/'],['thing','/ŋ/'],['win','/n/'],['wing','/ŋ/']],
+ extra:{title:'a /ə/ · an /ən/ · the /ðə/ /ði/',rule:'Mạo từ đọc <b>nhẹ</b>: a /ə/ cup, an /ən/ egg, the /ðə/ moon, the /ði/ apple.',
+  repeat:['a pea · an egg','the princess · the oven','Stingy Jack tricked the Devil.','She felt a pea under the mattresses.'],
+  qtitle:'a, an hay the?',qins:'Nghe rồi chọn mạo từ.',choices:['a','an','the'],
+  items:[['a pea','a'],['an egg','an'],['the moon','the'],['a custom','a'],['an apple','an'],['the Devil','the']]},
+ lpages:[['Nghe và chọn · Hội thoại',0,2],['Đúng/Sai · Nghe và điền',2,4]],
+ listen:[
+ {type:'mc',title:'Nghe câu rồi trả lời',ins:'Bấm 🔊 ở từng câu, nghe rồi chọn câu trả lời.',items:[
+  ['Saint Nicholas left gold coins in the girls’ stockings.','Where did he leave the coins?','In the stockings.','Under the bed.','In a box.','“in the girls’ stockings”.'],
+  ['Stingy Jack carried a turnip lantern with a coal inside.','What did Jack carry?','A turnip lantern.','A pumpkin pie.','A candle.','“a turnip lantern”.'],
+  ['The princess slept on twenty mattresses.','How many mattresses were there?','Twenty.','Two.','Twelve.','“twenty mattresses”.'],
+  ['The queen put a pea under the mattresses.','What did the queen put there?','A pea.','A rose.','A ring.','“a pea”.']]},
+ {type:'tf',title:'Nghe hội thoại: Family customs',audio:'Tom: Does your family have any special customs, Lan?|Lan: Yes. We always have dinner together on Sunday evening.|Tom: What about Tet?|Lan: We visit the pagoda on the first day. And the youngest child gives tea to the grandparents.|Tom: That’s a nice tradition!|Lan: We also never sweep the floor on the first day of Tet.',ins:'Nghe rồi chọn True hoặc False.',items:[
+  ['Lan’s family has dinner together on Sunday.',1,'Đúng.'],['They visit the pagoda on the third day.',0,'Sai. On the first day.'],['The oldest child gives tea to the grandparents.',0,'Sai. The youngest child.'],['They don’t sweep the floor on the first day.',1,'Đúng.']]},
+ {type:'mc',title:'Nghe hội thoại: Table manners',audio:'Anna: Mai, what should I do when I eat with a Vietnamese family?|Mai: Wait for the oldest person to start eating.|Anna: Can I put my chopsticks in the rice bowl?|Mai: No! Never stand them up in the rice. Put them on the table.|Anna: And should I finish everything?|Mai: It’s polite to try a bit of every dish.',ins:'Nghe hội thoại 1–2 lần rồi trả lời.',items:[
+  ['Who should start eating first?','The oldest person.','The youngest person.','The guest.','“the oldest person”.'],
+  ['Where should Anna put her chopsticks?','On the table.','In the rice bowl.','On the plate.','“on the table”.'],
+  ['What should she never do?','Stand chopsticks up in the rice.','Drink tea.','Say thank you.','“Never stand them up”.'],
+  ['What is polite?','Trying a bit of every dish.','Eating very fast.','Talking loudly.','“try a bit of every dish”.']]},
+ {type:'write',title:'Nghe và điền: Mid-Autumn custom',audio:'The Mid-Autumn Festival is on the fifteenth day of the eighth lunar month. Children carry star-shaped lanterns. Families eat mooncakes and drink tea under the full moon. In the past, parents watched the moon to guess the harvest. Today, it is a festival for children.',ins:'Nghe rồi điền MỘT từ hoặc số.',items:[
+  ['It is on the ___ day of the eighth lunar month.','fifteenth|15th'],['Children carry ___ -shaped lanterns.','star'],['Families eat ___ .','mooncakes'],['Parents watched the moon to guess the ___ .','harvest'],['Today, it is a festival for ___ .','children']]}]},
+
+7:{title:'Trọng âm từ có đuôi -al và -ic',
+ sounds:{'-al':{how:'Đuôi <b>-al</b> thường giữ trọng âm của từ gốc: <b>NA</b>ture → <b>NA</b>tural, <b>MU</b>sic → <b>MU</b>sical.',words:['natural','chemical','musical','national','political','agricultural','environmental']},
+  '-ic':{how:'Đuôi <b>-ic</b>: nhấn âm tiết <b>ngay trước</b> -ic: <b>A</b>tom → a<b>TOM</b>ic, scien<b>TI</b>fic.',words:['scientific','economic','artistic','historic','atomic','energetic','electric']}},
+ repeat:['NAtural – scienTIfic','CHEmical – eCOnomic','Plastic waste is harmful to the environment.','The empty pot was a scientific test of honesty.'],
+ pick:[['natural','national','Nhấn âm đầu.'],['atomic','atom','Nhấn âm 2.'],['chemical','chemist','Nhấn âm đầu.'],['historic','history','Nhấn âm 2.'],['musical','music','Nhấn âm đầu.'],['electric','elect','Nhấn âm 2.']],
+ which:[['natural','-al'],['scientific','-ic'],['chemical','-al'],['economic','-ic'],['national','-al'],['artistic','-ic']],
+ extra:{title:'Trọng âm đuôi -tion',rule:'Từ đuôi <b>-tion</b> nhấn âm tiết <b>ngay trước</b> -tion: pol<b>LU</b>tion, pro<b>TEC</b>tion, con<b>SER</b>vation.',
+  repeat:['pollution','protection','conservation','Water pollution is a big problem.','The hummingbird did its part for protection.'],
+  qtitle:'Nhấn âm tiết thứ mấy?',qins:'Nghe từ rồi chọn.',choices:['Âm 2','Âm 3'],
+  items:[['pollution','Âm 2'],['protection','Âm 2'],['conservation','Âm 3'],['destruction','Âm 2'],['education','Âm 3'],['information','Âm 3']]},
+ lpages:[['Nghe và chọn · Hội thoại',0,2],['Đúng/Sai · Nghe và điền',2,4]],
+ listen:[
+ {type:'mc',title:'Nghe câu rồi trả lời',ins:'Bấm 🔊 ở từng câu, nghe rồi chọn câu trả lời.',items:[
+  ['Mary found the key to the secret garden when a robin showed her.','Who showed Mary the key?','A robin.','A gardener.','Her uncle.','“a robin showed her”.'],
+  ['Ping gave the emperor an empty pot.','What did Ping give the emperor?','An empty pot.','A flower.','A seed.','“an empty pot”.'],
+  ['The emperor chose Ping because he was honest.','Why was Ping chosen?','He was honest.','He was rich.','His flower was big.','“because he was honest”.'],
+  ['The hummingbird carried water drop by drop to the forest fire.','What did the hummingbird carry?','Drops of water.','Leaves.','Seeds.','“water drop by drop”.']]},
+ {type:'tf',title:'Nghe hội thoại: A clean-up day',audio:'Mai: What did your class do last Sunday?|Nam: We cleaned the river bank. When we arrived, there was rubbish everywhere.|Mai: What kind of rubbish?|Nam: Mostly plastic bags and bottles. After we finished, we put up signs.|Mai: What did the signs say?|Nam: “Don’t throw rubbish here. Protect our river.”',ins:'Nghe rồi chọn True hoặc False.',items:[
+  ['They cleaned the river bank.',1,'Đúng.'],['There was no rubbish when they arrived.',0,'Sai. Rubbish everywhere.'],['Most rubbish was plastic.',1,'Đúng.'],['They put up signs before cleaning.',0,'Sai. After they finished.']]},
+ {type:'mc',title:'Nghe hội thoại: Endangered animals',audio:'Teacher: Which animals are in danger in Viet Nam?|Lan: The saola and the Indochinese tiger.|Teacher: Why are they in danger?|Lan: Because people cut down forests, so the animals lose their habitats.|Teacher: What can we do?|Lan: We can protect national parks, and we shouldn’t buy products made from wild animals.',ins:'Nghe hội thoại 1–2 lần rồi trả lời.',items:[
+  ['Which animal is mentioned?','The saola.','The panda.','The koala.','“The saola”.'],
+  ['Why are they in danger?','They lose their habitats.','They are too old.','It is too cold.','“lose their habitats”.'],
+  ['What should we protect?','National parks.','Big cities.','Factories.','“protect national parks”.'],
+  ['What shouldn’t we buy?','Products from wild animals.','Vegetables.','Books.','“products made from wild animals”.']]},
+ {type:'write',title:'Nghe và điền: Plastic in the ocean',audio:'Every year, about eight million tonnes of plastic go into the ocean. Sea turtles often eat plastic bags because they look like jellyfish. Plastic can take four hundred years to break down. To help, we should use reusable bags and bottles, and recycle whenever possible.',ins:'Nghe rồi điền MỘT từ hoặc số.',items:[
+  ['About eight ___ tonnes of plastic go into the ocean.','million'],['Sea turtles eat plastic ___ .','bags'],['They look like ___ .','jellyfish'],['Plastic can take ___ hundred years to break down.','four|4'],['We should use reusable bags and ___ .','bottles']]}]},
+
+8:{title:'/sp/ và /st/',
+ sounds:{'/sp/':{how:'/s/ nối ngay /p/, <b>không chèn</b> “ơ” vào giữa: <b>sp</b>end (không phải “xơ-pen”).',words:['spend','special','sport','speak','space','spring','spicy']},
+  '/st/':{how:'/s/ nối ngay /t/, không chèn “ơ”: <b>st</b>ore, <b>st</b>all, be<b>st</b>.',words:['store','stall','stock','student','fast','best','cost']}},
+ repeat:['spend – stand','sport – store','spicy – stall','The store has a special sale.','Don’t spend all your money on sports shoes.','Della sold her hair to buy a special present.'],
+ pick:[['spend','stand','Cụm /sp/.'],['store','spore','Cụm /st/.'],['spill','still','Cụm /sp/.'],['stay','spay','Cụm /st/.'],['spun','stun','Cụm /sp/.'],['stall','spall','Cụm /st/.']],
+ which:[['spend','/sp/'],['store','/st/'],['special','/sp/'],['stall','/st/'],['sport','/sp/'],['student','/st/']],
+ extra:{title:'Đuôi -s ở hiện tại đơn: opens · closes',rule:'Lịch trình dùng hiện tại đơn: The shop <b>opens</b> /z/, <b>closes</b> /ɪz/, <b>starts</b> /s/ at nine.',
+  repeat:['opens · closes · starts','The market opens at six.','The sale starts on Monday.','The store closes at ten.'],
+  qtitle:'/s/, /z/ hay /ɪz/?',qins:'Nghe động từ rồi chọn đuôi.',choices:['/s/','/z/','/ɪz/'],
+  items:[['starts','/s/'],['opens','/z/'],['closes','/ɪz/'],['shops','/s/'],['sells','/z/'],['finishes','/ɪz/']]},
+ lpages:[['Nghe và chọn · Hội thoại',0,2],['Đúng/Sai · Nghe và điền',2,4]],
+ listen:[
+ {type:'mc',title:'Nghe câu rồi trả lời',ins:'Bấm 🔊 ở từng câu, nghe rồi chọn câu trả lời.',items:[
+  ['Della sold her long hair to buy a chain for Jim’s watch.','What did Della buy?','A watch chain.','Combs.','A coat.','“a chain for Jim’s watch”.'],
+  ['Nasreddin told his coat to eat the food at the party.','What did Nasreddin tell his coat to do?','Eat the food.','Dance.','Go home.','“to eat the food”.'],
+  ['The poor man only smelled the soup, but the cook wanted money.','What did the poor man do?','Smelled the soup.','Ate the soup.','Cooked the soup.','“only smelled the soup”.'],
+  ['Everyone who touched the golden goose got stuck.','What happened to people who touched the goose?','They got stuck.','They got gold.','They fell asleep.','“got stuck”.']]},
+ {type:'tf',title:'Nghe hội thoại: At the open-air market',audio:'Alice: This market is so busy, Mai!|Mai: Yes. It opens at five in the morning and closes at noon.|Alice: Can I bargain here?|Mai: Sure. People usually bargain at markets, but not in supermarkets.|Alice: How much is this scarf?|Mai: The seller says eighty thousand, but you can pay sixty.',ins:'Nghe rồi chọn True hoặc False.',items:[
+  ['The market opens at five in the morning.',1,'Đúng.'],['It closes in the evening.',0,'Sai. At noon.'],['People usually bargain in supermarkets.',0,'Sai. At markets.'],['Alice can pay sixty thousand for the scarf.',1,'Đúng.']]},
+ {type:'mc',title:'Nghe hội thoại: Online shopping',audio:'Nam: Do you often shop online, Lan?|Lan: Sometimes. I buy books online because they’re cheaper.|Nam: Is it safe?|Lan: Usually. But once I ordered a T-shirt, and it was the wrong size.|Nam: What did you do?|Lan: I sent it back. Now I always check the size chart first.',ins:'Nghe hội thoại 1–2 lần rồi trả lời.',items:[
+  ['How often does Lan shop online?','Sometimes.','Every day.','Never.','“Sometimes.”'],
+  ['Why does she buy books online?','They are cheaper.','They are new.','The shop is far.','“they’re cheaper”.'],
+  ['What was the problem with the T-shirt?','It was the wrong size.','It was dirty.','It was late.','“the wrong size”.'],
+  ['What does she always do now?','Check the size chart.','Go to the shop.','Pay more.','“check the size chart first”.']]},
+ {type:'write',title:'Nghe và điền: The school fair',audio:'Our school fair is on Saturday the twelfth. It starts at eight a.m. and finishes at four p.m. There are stalls selling handmade crafts, books and food. Everything costs under fifty thousand dong. The money goes to children in the mountains.',ins:'Nghe rồi điền MỘT từ hoặc số.',items:[
+  ['The fair is on Saturday the ___ .','twelfth|12th'],['It finishes at ___ p.m.','four|4'],['Stalls sell handmade ___ .','crafts'],['Everything costs under ___ thousand dong.','fifty|50'],['The money goes to children in the ___ .','mountains']]}]},
+
+9:{title:'Trọng âm từ có đuôi -al và -ous',
+ sounds:{'-al':{how:'Đuôi <b>-al</b> giữ trọng âm của từ gốc: <b>NA</b>ture → <b>NA</b>tural, <b>CEN</b>tre → <b>CEN</b>tral.',words:['natural','tropical','central','national','political','medical','local']},
+  '-ous':{how:'Đuôi <b>-ous</b> thường không nhận trọng âm: <b>DAN</b>gerous, <b>FA</b>mous, dis<b>AS</b>trous.',words:['dangerous','famous','disastrous','enormous','nervous','poisonous','various']}},
+ repeat:['NAtural – DANgerous','TROpical – disASTrous','The tornado was dangerous.','Pompeii was famous before the disastrous eruption.'],
+ pick:[['natural','nation','Nhấn âm đầu.'],['enormous','enemy','Nhấn âm 2.'],['tropical','topic','Nhấn âm đầu.'],['disastrous','disaster','Nhấn âm 2.'],['local','locate','Nhấn âm đầu.'],['famous','fame','Nhấn âm đầu.']],
+ which:[['natural','-al'],['dangerous','-ous'],['tropical','-al'],['famous','-ous'],['central','-al'],['enormous','-ous']],
+ extra:{title:'was và were đọc nhẹ',rule:'Trong quá khứ tiếp diễn, <b>was</b> /wəz/, <b>were</b> /wə/ đọc nhẹ; nhấn động từ -ing: I was <b>SLEEP</b>ing.',
+  repeat:['I was sleeping.','They were watching TV.','What were you doing when the storm came?','The boy was walking home when he saw the hole.'],
+  qtitle:'was hay were?',qins:'Nghe rồi chọn.',choices:['was','were'],
+  items:[['I was reading.','was'],['They were running.','were'],['She was cooking.','was'],['We were sleeping.','were'],['It was raining.','was'],['You were talking.','were']]},
+ lpages:[['Nghe và chọn · Hội thoại',0,2],['Đúng/Sai · Nghe và điền',2,4]],
+ listen:[
+ {type:'mc',title:'Nghe câu rồi trả lời',ins:'Bấm 🔊 ở từng câu, nghe rồi chọn câu trả lời.',items:[
+  ['Dorothy was playing with Toto when the cyclone came.','What was Dorothy doing?','Playing with Toto.','Sleeping.','Cooking.','“playing with Toto”.'],
+  ['In Pompeii, people were going about their day when the volcano erupted.','What erupted?','A volcano.','A river.','A storm.','“the volcano erupted”.'],
+  ['The little Dutch boy put his finger in a hole in the dike.','What did the boy put in the hole?','His finger.','A stone.','His hat.','“his finger”.'],
+  ['The boy stayed there all night, so the town was safe.','Why was the town safe?','The boy stayed all night.','It stopped raining.','Soldiers came.','“stayed there all night”.']]},
+ {type:'tf',title:'Nghe hội thoại: The storm',audio:'Reporter: Where were you when the storm hit?|Woman: I was at home with my children. We were having dinner.|Reporter: What happened?|Woman: The wind was very strong. It blew the roof off our kitchen.|Reporter: Was anyone hurt?|Woman: No, thank goodness. Now we are staying with my sister.',ins:'Nghe rồi chọn True hoặc False.',items:[
+  ['The woman was at home.',1,'Đúng.'],['They were watching TV.',0,'Sai. Having dinner.'],['The wind blew the kitchen roof off.',1,'Đúng.'],['Someone was badly hurt.',0,'Sai. No one was hurt.']]},
+ {type:'mc',title:'Nghe hội thoại: Flood safety',audio:'Teacher: What should you do before a flood?|Nam: Prepare an emergency kit with food, water and a torch.|Teacher: And during a flood?|Nam: Move to higher ground. Don’t walk in the moving water.|Teacher: Why not?|Nam: Because even shallow water can knock you down.',ins:'Nghe hội thoại 1–2 lần rồi trả lời.',items:[
+  ['What should you prepare before a flood?','An emergency kit.','A boat.','A party.','“an emergency kit”.'],
+  ['What is in the kit?','Food, water and a torch.','Books and toys.','Money only.','“food, water and a torch”.'],
+  ['Where should you go during a flood?','To higher ground.','To the river.','To the basement.','“higher ground”.'],
+  ['Why shouldn’t you walk in moving water?','It can knock you down.','It is cold.','It is dirty.','“knock you down”.']]},
+ {type:'write',title:'Nghe và điền: Earthquakes',audio:'An earthquake happens when large pieces of the Earth’s surface move suddenly. Japan has about one thousand five hundred earthquakes every year. Most are very small. If an earthquake happens, get under a strong table and cover your head. Stay away from windows.',ins:'Nghe rồi điền MỘT từ.',items:[
+  ['Large pieces of the Earth’s ___ move suddenly.','surface'],['___ has about 1,500 earthquakes a year.','Japan'],['Most are very ___ .','small'],['Get under a strong ___ .','table'],['Stay away from ___ .','windows']]}]},
+
+10:{title:'Trọng âm từ có đuôi -ese và -ee',
+ sounds:{'-ese':{how:'Đuôi <b>-ese</b> nhận trọng âm: Japa<b>NESE</b>, Vietna<b>MESE</b>.',words:['Japanese','Vietnamese','Chinese','Portuguese','Taiwanese','Burmese','Lebanese']},
+  '-ee':{how:'Đuôi <b>-ee</b> cũng nhận trọng âm: refu<b>GEE</b>, employ<b>EE</b>, absen<b>TEE</b>.',words:['refugee','employee','absentee','trainee','interviewee','guarantee','referee']}},
+ repeat:['japaNESE – refuGEE','vietnaMESE – employEE','The Chinese employee speaks Vietnamese.','The pigeon Cher Ami carried a message to save the soldiers.'],
+ pick:[['Japanese','Japan','Nhấn âm cuối.'],['employee','employ','Nhấn âm cuối.'],['Chinese','China','Nhấn âm cuối.'],['trainee','train','Nhấn âm cuối.'],['Vietnamese','Vietnam','Nhấn âm cuối.'],['referee','refer','Nhấn âm cuối.']],
+ which:[['Japanese','-ese'],['refugee','-ee'],['Chinese','-ese'],['employee','-ee'],['Portuguese','-ese'],['trainee','-ee']],
+ extra:{title:'Nối âm với giới từ',rule:'Giới từ bắt đầu bằng nguyên âm nối với âm cuối từ trước: <b>ran_in</b>, <b>message_at</b>, <b>back_on</b> Monday.',
+  repeat:['ran_in','arrived_at','back_on Monday','He ran_all the way to Athens.','The rider arrived_at the station_in time.'],
+  qtitle:'Giới từ nào?',qins:'Nghe rồi chọn giới từ.',choices:['in','on','at'],
+  items:[['in the morning','in'],['on Friday','on'],['at noon','at'],['in 1860','in'],['on the horse','on'],['at the station','at']]},
+ lpages:[['Nghe và chọn · Hội thoại',0,2],['Đúng/Sai · Nghe và điền',2,4]],
+ listen:[
+ {type:'mc',title:'Nghe câu rồi trả lời',ins:'Bấm 🔊 ở từng câu, nghe rồi chọn câu trả lời.',items:[
+  ['Pheidippides ran from Marathon to Athens to bring the news.','Where did he run to?','Athens.','Sparta.','Rome.','“to Athens”.'],
+  ['Pony Express riders changed horses every fifteen kilometres.','How often did they change horses?','Every fifteen kilometres.','Every day.','Every hour.','“every fifteen kilometres”.'],
+  ['Cher Ami was a pigeon that carried a message in the war.','What was Cher Ami?','A pigeon.','A dog.','A horse.','“a pigeon”.'],
+  ['The Pony Express stopped when the telegraph came.','Why did the Pony Express stop?','The telegraph came.','The horses were tired.','It was too expensive.','“when the telegraph came”.']]},
+ {type:'tf',title:'Nghe hội thoại: Talking in the future',audio:'Nam: How will we communicate in the future, Lan?|Lan: I think we’ll use holograms. You can see your friend in 3D in your room.|Nam: What about language?|Lan: Translation devices will help us talk to anyone, in any language.|Nam: Will we still write letters?|Lan: Maybe not. But I’ll keep mine — the letters are ours, and they’re special.',ins:'Nghe rồi chọn True hoặc False.',items:[
+  ['Lan thinks we will use holograms.',1,'Đúng.'],['Holograms show friends in 2D.',0,'Sai. In 3D.'],['Translation devices will help us talk to anyone.',1,'Đúng.'],['Lan will throw away her letters.',0,'Sai. She will keep them.']]},
+ {type:'mc',title:'Nghe hội thoại: A video call',audio:'Mai: Hi Grandma! Can you see me?|Grandma: Yes, dear. Your face is on my tablet. Where are you?|Mai: I’m at school, in front of the library.|Grandma: Is that phone yours?|Mai: No, it’s my teacher’s. Mine is at home. I’ll call you again on Sunday.|Grandma: OK. See you then!',ins:'Nghe hội thoại 1–2 lần rồi trả lời.',items:[
+  ['What is Grandma using?','A tablet.','A laptop.','A TV.','“on my tablet”.'],
+  ['Where is Mai?','In front of the library.','At home.','In the canteen.','“in front of the library”.'],
+  ['Whose phone is Mai using?','Her teacher’s.','Her own.','Her friend’s.','“it’s my teacher’s”.'],
+  ['When will Mai call again?','On Sunday.','On Monday.','Tonight.','“on Sunday”.']]},
+ {type:'write',title:'Nghe và điền: Emoji',audio:'Emoji started in Japan in 1999. The word “emoji” comes from Japanese: “e” means picture and “moji” means letter. Today, people send about ten billion emoji every day. The most popular one is the face with tears of joy. Some people think emoji are a new kind of language.',ins:'Nghe rồi điền MỘT từ hoặc số.',items:[
+  ['Emoji started in Japan in ___ .','1999'],['“e” means ___ .','picture'],['People send about ten ___ emoji every day.','billion'],['The most popular one is the face with tears of ___ .','joy'],['Some say emoji are a new kind of ___ .','language']]}]},
+
+11:{title:'Trọng âm câu',
+ sounds:{'Nhấn':{how:'Từ <b>nội dung</b> (danh từ, động từ chính, tính từ, trạng từ, từ hỏi, <b>not</b> rút gọn) đọc <b>to, dài</b>.',words:['INVENT','ROBOT','SCIENCE','QUICKLY','WHAT','WASN’T','GALILEO']},
+  'Không nhấn':{how:'Từ <b>chức năng</b> (a, the, he, was, to, of, that) đọc <b>nhẹ, nhanh</b>.',words:['a','the','he','was','to','of','that']}},
+ repeat:['He SAID that the EARTH MOVED.','WHAT did ARCHIMEDES DISCOVER?','The EMPEROR WASN’T WEARING any CLOTHES.','She SAID she was DOING a SCIENCE PROJECT.'],
+ pick:[['said','sad','Âm /e/.'],['told','tall','Âm /əʊ/.'],['science','silence','Từ science.'],['invent','event','Từ invent.'],['robot','rabbit','Từ robot.'],['discover','cover','Từ discover.']],
+ which:[['invent','Nhấn'],['the','Không nhấn'],['robot','Nhấn'],['was','Không nhấn'],['quickly','Nhấn'],['of','Không nhấn']],
+ extra:{title:'said · told · that',rule:'Trong câu tường thuật, <b>that</b> đọc nhẹ /ðət/; <b>said</b> /sed/ (không đọc “seid”); <b>told</b> /təʊld/.',
+  repeat:['He said that he was tired.','She told me that she liked science.','Galileo said that the Earth moved.','The boy said that the emperor had no clothes.'],
+  qtitle:'said hay told?',qins:'Nghe rồi chọn.',choices:['said','told'],
+  items:[['He said that…','said'],['She told me…','told'],['They said it was late.','said'],['He told us a story.','told'],['I said no.','said'],['We told them.','told']]},
+ lpages:[['Nghe và chọn · Hội thoại',0,2],['Đúng/Sai · Nghe và điền',2,4]],
+ listen:[
+ {type:'mc',title:'Nghe câu rồi trả lời',ins:'Bấm 🔊 ở từng câu, nghe rồi chọn câu trả lời.',items:[
+  ['A little boy said that the emperor wasn’t wearing any clothes.','Who told the truth?','A little boy.','The minister.','The weavers.','“A little boy said”.'],
+  ['Archimedes shouted “Eureka!” in the bath.','Where did Archimedes shout “Eureka”?','In the bath.','In the market.','In the palace.','“in the bath”.'],
+  ['Galileo said that the Earth moved around the Sun.','What did Galileo say?','The Earth moved around the Sun.','The Sun moved around the Earth.','The Moon was flat.','“the Earth moved around the Sun”.'],
+  ['Galileo used a telescope to look at Jupiter.','What did Galileo use?','A telescope.','A microscope.','A computer.','“a telescope”.']]},
+ {type:'tf',title:'Nghe hội thoại: Robot teachers',audio:'Mai: My uncle said that some schools in Korea had robot teachers.|Nam: Really? What do they do?|Mai: He said they checked attendance and taught English.|Nam: Will they replace human teachers?|Mai: I don’t think so. Robots can’t understand our feelings.|Nam: I agree. I prefer my real teacher!',ins:'Nghe rồi chọn True hoặc False.',items:[
+  ['Some schools in Korea have robot teachers.',1,'Đúng.'],['The robots teach maths.',0,'Sai. English.'],['The robots check attendance.',1,'Đúng.'],['Mai thinks robots will replace teachers.',0,'Sai. She doesn’t think so.']]},
+ {type:'mc',title:'Nghe hội thoại: A science fair',audio:'Teacher: What is your project, Lan?|Lan: It’s an app that helps farmers water their plants.|Teacher: How does it work?|Lan: Sensors in the soil send information to a phone. When the soil is dry, the water turns on.|Teacher: Who helped you?|Lan: My brother. He’s a programmer.',ins:'Nghe hội thoại 1–2 lần rồi trả lời.',items:[
+  ['What is Lan’s project?','An app for farmers.','A robot dog.','A flying car.','“an app that helps farmers”.'],
+  ['Where are the sensors?','In the soil.','On the roof.','In the water.','“in the soil”.'],
+  ['When does the water turn on?','When the soil is dry.','At night.','Every hour.','“When the soil is dry”.'],
+  ['Who helped Lan?','Her brother.','Her teacher.','Her father.','“My brother”.']]},
+ {type:'write',title:'Nghe và điền: Fingerprint scanners',audio:'Many phones now use fingerprint scanners. Your fingerprint is unique — no one else has the same one. Some schools use them to check attendance. It takes only one second. Scientists say that in the future we might use our eyes or faces instead.',ins:'Nghe rồi điền MỘT từ hoặc số.',items:[
+  ['Many ___ use fingerprint scanners.','phones'],['Your fingerprint is ___ .','unique'],['Some schools use them to check ___ .','attendance'],['It takes only one ___ .','second'],['In the future we might use our eyes or ___ .','faces']]}]},
+
+12:{title:'Trọng âm từ (ôn tập)',
+ sounds:{'Âm 1':{how:'Nhiều danh từ, tính từ nhấn <b>âm đầu</b>: <b>PLA</b>net, <b>OX</b>ygen, <b>JU</b>piter.',words:['planet','oxygen','Jupiter','galaxy','alien','poisonous','surface']},
+  'Âm 2':{how:'Nhiều động từ và từ có tiền tố nhấn <b>âm 2</b>: sur<b>VIVE</b>, ex<b>PLORE</b>, con<b>TAIN</b>.',words:['survive','explore','contain','discover','arrive','escape','attract']}},
+ repeat:['PLAnet – exPLORE','OXygen – surVIVE','Can aliens survive without oxygen?','Princess Kaguya returned to the Moon.'],
+ pick:[['planet','plant','Từ planet.'],['explore','explode','Từ explore.'],['alien','align','Từ alien.'],['survive','surface','Từ survive.'],['galaxy','gallery','Từ galaxy.'],['attract','attack','Từ attract.']],
+ which:[['planet','Âm 1'],['survive','Âm 2'],['oxygen','Âm 1'],['explore','Âm 2'],['galaxy','Âm 1'],['discover','Âm 2']],
+ extra:{title:'Ngữ điệu câu hỏi tường thuật',rule:'Câu hỏi trực tiếp <b>Yes/No</b> lên giọng ↗. Câu hỏi <b>tường thuật</b> là câu kể nên xuống giọng ↘: She asked if I liked space. ↘',
+  repeat:['“Do you like space?” ↗','She asked if I liked space. ↘','“Where do you live?” ↘','He asked where I lived. ↘'],
+  qtitle:'Câu hỏi trực tiếp hay tường thuật?',qins:'Nghe rồi chọn.',choices:['Trực tiếp','Tường thuật'],
+  items:[['Do you like space?','Trực tiếp'],['She asked if I liked space.','Tường thuật'],['Is it a planet?','Trực tiếp'],['He asked whether it was a planet.','Tường thuật'],['Can aliens fly?','Trực tiếp'],['They asked if aliens could fly.','Tường thuật']]},
+ lpages:[['Nghe và chọn · Hội thoại',0,2],['Đúng/Sai · Nghe và điền',2,4]],
+ listen:[
+ {type:'mc',title:'Nghe câu rồi trả lời',ins:'Bấm 🔊 ở từng câu, nghe rồi chọn câu trả lời.',items:[
+  ['An old bamboo cutter found a tiny girl inside a bamboo stalk.','Where did he find the girl?','Inside a bamboo stalk.','Under a tree.','In a river.','“inside a bamboo stalk”.'],
+  ['Princess Kaguya returned to the Moon on a full-moon night.','Where did Kaguya go?','To the Moon.','To the Sun.','To the sea.','“to the Moon”.'],
+  ['In Jules Verne’s story, a giant cannon shot people to the Moon.','How did they go to the Moon?','By a giant cannon.','By rocket.','By balloon.','“a giant cannon”.'],
+  ['Baron Munchausen said he climbed to the Moon on a bean plant.','How did the Baron say he got to the Moon?','On a bean plant.','On a horse.','On a bird.','“on a bean plant”.']]},
+ {type:'tf',title:'Nghe hội thoại: An interview with an astronaut',audio:'Student: What was the hardest thing in space?|Astronaut: Sleeping! There’s no up or down, so we slept in bags tied to the wall.|Student: What did you eat?|Astronaut: Dried food in packets. We added water to it.|Student: Did you see the Earth?|Astronaut: Yes, every ninety minutes we went around it. It was beautiful.',ins:'Nghe rồi chọn True hoặc False.',items:[
+  ['Sleeping was the hardest thing.',1,'Đúng.'],['They slept in normal beds.',0,'Sai. In bags tied to the wall.'],['They ate dried food.',1,'Đúng.'],['They went around the Earth every nine hours.',0,'Sai. Every ninety minutes.']]},
+ {type:'mc',title:'Nghe hội thoại: Life on Mars?',audio:'Nam: My teacher asked me if there was life on Mars.|Lan: What did you say?|Nam: I said scientists had found water ice there, so maybe tiny life existed.|Lan: Could people live there?|Nam: Not easily. Mars is very cold, and the air has almost no oxygen.|Lan: So we’d need special houses.',ins:'Nghe hội thoại 1–2 lần rồi trả lời.',items:[
+  ['What did the teacher ask Nam?','If there was life on Mars.','Where Mars was.','How big Mars was.','“if there was life on Mars”.'],
+  ['What have scientists found on Mars?','Water ice.','Trees.','Animals.','“water ice”.'],
+  ['What is Mars like?','Very cold.','Very hot.','Very wet.','“very cold”.'],
+  ['What does the air on Mars lack?','Oxygen.','Dust.','Wind.','“almost no oxygen”.']]},
+ {type:'write',title:'Nghe và điền: Jupiter',audio:'Jupiter is the largest planet in our solar system. It is a gas giant, so you can’t stand on it. It has a Great Red Spot, which is a huge storm. Jupiter has more than ninety moons. One day on Jupiter is only about ten hours long.',ins:'Nghe rồi điền MỘT từ hoặc số.',items:[
+  ['Jupiter is the ___ planet in our solar system.','largest'],['It is a ___ giant.','gas'],['The Great Red Spot is a huge ___ .','storm'],['It has more than ___ moons.','ninety|90'],['One day is about ___ hours long.','ten|10']]}]}
 };
 
 // TITLE: Lớp 8 · Unit 1 – Leisure Time (Rip Van Winkle · Tom Sawyer Paints the Fence · Lazy Jack)
@@ -698,4 +1044,46 @@ document.addEventListener('click',e=>{if(e.target.closest(SEL))return;const s=wi
 const on=document.body.classList.toggle('imm');tip.textContent='Chạm 1 lần để hiện lại nút';tip.classList.toggle('on',on);clearTimeout(tt);tt=setTimeout(()=>tip.classList.remove('on'),1600);
 try{const d=document,de=d.documentElement,fe=d.fullscreenElement||d.webkitFullscreenElement;let r;if(on&&!fe){const f=de.requestFullscreen||de.webkitRequestFullscreen;r=f&&f.call(de)}else if(!on&&fe){const x=d.exitFullscreen||d.webkitExitFullscreen;r=x&&x.call(d)}r&&r.catch&&r.catch(()=>{})}catch(_){}});})();
 (()=>{const W=document.createTreeWalker(document.body,4);let n;while(n=W.nextNode()){const v=n.nodeValue;if(v.indexOf('Vuốt')<0)continue;n.nodeValue=v.replace('Vuốt sang trái hoặc bấm ▶ để lật trang','Bấm ▶ để lật trang · chạm 1 lần để ẩn nút').replace('Vuốt sang trái để lật trang.','Bấm › để lật trang, chạm 1 lần để ẩn nút.')}})();
+
+/* ---------- audio: nghe (giọng iPad) + ghi âm ---------- */
+(function(){
+const SS=window.speechSynthesis;
+let V=[];const pick=()=>{if(!SS)return;const vs=SS.getVoices().filter(v=>/^en/i.test(v.lang));const gb=vs.filter(v=>/GB/i.test(v.lang));const pref=/Daniel|Serena|Kate|Arthur|Martha|Stephanie|Google UK/i;
+ const a=gb.filter(v=>pref.test(v.name)).concat(gb,vs);V=[...new Set(a)];};
+let GBOK=true;pick();if(SS)SS.onvoiceschanged=()=>{pick();GBOK=!V.length||V.some(v=>/GB/i.test(v.lang))};
+const clean=el=>{const c=el.cloneNode(true);c.querySelectorAll('.num,.say,.rec,.play').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+function speak(text,btn,slow){if(!SS){btn&&(btn.title='Máy này chưa có giọng đọc');return}
+ if(SS.speaking||SS.pending)SS.cancel();try{SS.resume()}catch(_){}
+ const segs=String(text).split('|').map(x=>x.trim()).filter(Boolean),who=[];
+ segs.forEach((sg,i)=>{let sp='',tx=sg;const m=sg.match(/^([A-Z][\w ]{0,15}):\s*(.*)$/);if(m){sp=m[1];tx=m[2]}let k=who.indexOf(sp);if(k<0){who.push(sp);k=who.length-1}
+  const u=new SpeechSynthesisUtterance(tx);u.lang='en-GB';const v=V.find(x=>x.localService!==false&&x.default)||null;if(GBOK)u.lang='en-GB';else u.lang='en-US';
+  u.pitch=k%2?1.3:1;u.rate=slow?0.6:0.9;u.volume=1;
+  if(btn){if(i===0)u.onstart=()=>btn.classList.add('on');if(i===segs.length-1)u.onend=u.onerror=()=>btn.classList.remove('on')}SS.speak(u)})}
+const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
+const AB=document.documentElement.dataset.aud||'../audio/';let AU=null,AB_OFF=false;
+function play(text,btn,slow,_s){if(AU){AU.pause();AU=null}document.querySelectorAll('.say.on').forEach(x=>x.classList.remove('on'));
+ if(AB_OFF)return speak(text,btn,slow);
+ const sf=slow&&!_s;const a=new Audio(AB+fnv(text)+(sf?'s':'')+'.mp3');AU=a;a.preservesPitch=true;a.webkitPreservesPitch=true;a.defaultPlaybackRate=a.playbackRate=slow&&!sf?0.8:1;
+ if(btn){btn.classList.add('on');a.onended=a.onpause=()=>btn.classList.remove('on')}
+ let fell=false;const fb=()=>{if(fell)return;fell=true;btn&&btn.classList.remove('on');speak(text,btn,slow)};
+ a.onerror=()=>{if(sf){AU=null;return play(text,btn,slow,1)}fb()};const p=a.play();if(p&&p.catch)p.catch(err=>{if(err&&err.name!=='AbortError'&&!sf)fb()})}
+window.sayEN=play;
+document.querySelectorAll('.scene .tx p, .read > div > p, .rep span').forEach(p=>{if(p.closest('.rep'))return;const b=document.createElement('button');b.type='button';b.className='say';b.textContent='🔊';p.appendChild(b)});
+let mr=null,cur=null;
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('.say');
+ if(b){e.stopPropagation();play(b.dataset.say||clean(b.parentElement),b,b.classList.contains('slow'));return}
+ const r=e.target.closest('.rec');if(!r)return;e.stopPropagation();
+ if(mr&&mr.state==='recording'){mr.stop();return}
+ if(!(navigator.mediaDevices&&window.MediaRecorder)){r.title='Máy này không ghi âm được';r.classList.add('err');return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const ch=[];mr=new MediaRecorder(st);cur=r;
+  mr.ondataavailable=x=>{if(x.data&&x.data.size)ch.push(x.data)};
+  mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());cur.classList.remove('on');cur.textContent='🎙';
+   const url=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||'audio/mp4'}));let pl=cur.nextElementSibling;
+   if(!pl||!pl.classList.contains('play')){pl=document.createElement('button');pl.type='button';pl.className='play';cur.after(pl)}
+   pl.textContent='▶ Nghe lại';pl.onclick=ev=>{ev.stopPropagation();new Audio(url).play()}};
+  mr.start();r.classList.add('on');r.textContent='⏹';
+ }catch(err){r.title='Chưa cho phép micro';r.classList.add('err')}
+},true);
+})();
 </script><a id="homeBtn" href="../index.html" aria-label="Mục lục">☰</a><style>#homeBtn{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:10px;z-index:250;width:44px;height:44px;border-radius:12px;background:#2a2f5c;color:#fff;font:22px/44px system-ui;text-align:center;text-decoration:none}body.imm #homeBtn{display:none}@media (max-width:700px){#homeBtn{bottom:calc(84px + env(safe-area-inset-bottom));opacity:.85}}</style><script>(function(){var d=document.documentElement,fs=document.getElementById("fs");if(fs&&(!(d.requestFullscreen||d.webkitRequestFullscreen)||navigator.standalone||matchMedia("(display-mode: standalone)").matches))fs.style.display="none"})();</script></body></html>
