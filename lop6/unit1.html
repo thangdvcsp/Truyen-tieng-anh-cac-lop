@@ -714,6 +714,9 @@ function PLbuild(D){
   if(b.type==='number'){keys.push([t+' lời đọc',b.audio.replace(/\|/g,' / ')],[t,b.order.join(' → ')]);blocks.push(EX(t,b.title,`${plSay(b.audio,'big','🔊 Nghe')}${plSay(b.audio,'slow big','🐢 Chậm')} ${b.ins}`,B(b.order.join(' → '),' → ','<span>Bấm tranh theo thứ tự em nghe</span>'),1))}
   if(b.type==='write'){keys.push([t+' lời đọc',b.items.map((r,i)=>(i+1)+'. '+r[0]).join(' ')],[t,b.items.map((r,i)=>(i+1)+' '+r[2]).join(' · ')]);
    blocks.push(EX(t,b.title,b.ins,b.items.map(([a,s,w],i)=>`<div class="q wq" data-w="${plE(w)}"><p><b>${i+1}.</b> ${plSay(a,'lq')} ${s.replace('___',`<input class="wi" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer ${i+1}">`)}</p><div class="fb"></div></div>`).join(''),b.items.length))}
+  if(b.type==='dmc'){const it=plRot(b.items.map(([q,opts,why])=>[q,opts,0,why]));keys.push([t+' lời đọc',b.audio.replace(/\|/g,' / ')],[t,plKey(it)]);blocks.push(exr(t,b.title,`${plSay(b.audio,'big','🔊 Nghe')}${plSay(b.audio,'slow big','🐢 Chậm')} ${b.ins}`,it))}
+  if(b.type==='dwrite'){keys.push([t+' lời đọc',b.audio.replace(/\|/g,' / ')],[t,b.items.map((r,i)=>(i+1)+' '+r[1].split('|')[0]).join(' · ')]);
+   blocks.push(EX(t,b.title,`${plSay(b.audio,'big','🔊 Nghe')}${plSay(b.audio,'slow big','🐢 Chậm')} ${b.ins}`,b.items.map(([q,w],i)=>`<div class="q wq" data-w="${plE(w)}"><p><b>${i+1}.</b> ${q.replace('___','<input class="wi" autocomplete="off" autocapitalize="off" spellcheck="false">')}</p><div class="fb"></div></div>`).join(''),b.items.length))}
   if(b.type==='speak'){keys.push([t,'Nói tự do – GV nghe, sửa']);blocks.push(`<div class="ex"><h3><span class="tag">${t}</span>${b.title}</h3><p class="ins">${b.ins}</p>${b.items.map((q,i)=>`<div class="rep"><b>${i+1}.</b> <span>${q}</span> ${plSay(q)}</div>`).join('')}</div>`)}
  });
  D.lpages.forEach(([sub,a,z],i)=>{pages.push(hd(`Listening · ${i+1}`,sub)+blocks.slice(a,z).join(''));names.push('Nghe '+(i+1));cls.push('zx')});
@@ -736,7 +739,7 @@ function PLinsert(D,P,NAMES,CLS,beforePage,teacherPageStr){
 }
 /* kiểm tra bài điền từ */
 document.addEventListener('change',e=>{const i=e.target.closest('.wq input.wi');if(!i)return;const q=i.closest('.wq'),fb=q.querySelector('.fb');
- const norm=s=>s.toLowerCase().replace(/[^a-z']/g,'');if(norm(i.value)===norm(q.dataset.w)){q.classList.add('done');fb.className='fb good';fb.textContent='✔ '+q.dataset.w}else{fb.className='fb bad';fb.textContent='✘ Nghe lại rồi thử lần nữa nhé!'}
+ const norm=s=>s.toLowerCase().replace(/[^a-z0-9']/g,'');if(q.dataset.w.split('|').some(w=>norm(w)===norm(i.value))){q.classList.add('done');fb.className='fb good';fb.textContent='✔ '+q.dataset.w.split('|')[0]}else{fb.className='fb bad';fb.textContent='✘ Nghe lại rồi thử lần nữa nhé!'}
  if(typeof score==='function')score(q)});
 
 const PLD={
@@ -764,9 +767,16 @@ const PLD={
    ['Mai likes her new school.',1,'“Yes, I do!”'],['Her classmates are unfriendly.',0,'Sai. They are friendly.'],['She has art on Monday and Friday.',0,'Sai. Monday and Thursday.'],['They wear a uniform on Saturday.',0,'Sai. They never wear it on Saturday.']]},
   {type:'write',title:'Listen and write one word',ins:'Bấm 🔊, nghe rồi điền một từ vào chỗ trống.',items:[
    ['Geppetto is a carpenter.','Geppetto is a ___ .','carpenter'],['The bee makes honey.','The bee makes ___ .','honey'],['The boy shouts, Wolf! Wolf!','The boy shouts, “___! Wolf!”','wolf'],['We always wear a school uniform.','We always wear a school ___ .','uniform']]},
-  {type:'speak',title:'Talk about you',ins:'Bấm 🔊 nghe câu hỏi rồi trả lời bằng 1–2 câu.',items:['What do you always do in the morning?','What do you never do at school?','What is your favourite subject?','How do you go to school?']}
+  {type:'dmc',title:'Listen: Nam packs his school bag',audio:'Mum: Nam, it’s your first day at your new school! Is your bag ready?|Nam: Yes, Mum. I have my new books and my pencil case.|Mum: What lessons do you have today?|Nam: I have maths first, so I need my calculator. Then we have art.|Mum: Do you need your paintbrushes?|Nam: No, the school has paintbrushes. But I need my sports shoes. We have P.E. in the afternoon.|Mum: OK. And here is your lunch box. Have a good day!',ins:'Nghe hội thoại 1–2 lần rồi chọn đáp án đúng.',items:[
+   ['What is the first lesson?',['🧮 maths','🎨 art','⚽ P.E.'],'“I have maths first”.'],
+   ['What does Nam need for maths?',['🧮 a calculator','📏 a ruler','📕 a dictionary'],'“so I need my calculator”.'],
+   ['Does Nam take his paintbrushes?',['❌ No, he doesn’t.','✅ Yes, he does.','🤷 He doesn’t know.'],'“the school has paintbrushes”.'],
+   ['When does Nam have P.E.?',['🌇 in the afternoon','🌅 in the morning','🌙 in the evening'],'“in the afternoon”.'],
+   ['What does Mum give Nam?',['🍱 a lunch box','🎒 a new bag','🧢 a cap'],'“here is your lunch box”.']]},
+  {type:'dwrite',title:'Listen and complete: Welcome to Sunflower School',audio:'Good morning, everyone, and welcome to Sunflower School! Lessons start at seven o’clock every morning. Please always wear your uniform: a white shirt and blue trousers. We have English lessons on Tuesday and Thursday. Our library is next to the computer room. You can borrow books there. Lunch is in the canteen at eleven thirty. After school, you can join the football club or the music club. Have a great school year!',ins:'Nghe thầy hiệu trưởng nói rồi điền MỘT từ hoặc số vào mỗi chỗ trống.',items:[
+   ['Lessons start at ___ o’clock.','seven|7'],['The uniform is a white shirt and blue ___ .','trousers'],['English lessons are on Tuesday and ___ .','Thursday'],['The library is next to the ___ room.','computer'],['Lunch is in the ___ .','canteen'],['After school, you can join the football club or the ___ club.','music']]}
  ],
- lpages:[['Listen and circle · Put in order',0,2],['True or False · Write · Talk',2,5]]
+ lpages:[['Listen and circle · Put in order',0,2],['True or False · Write one word',2,4],['Nam’s school bag · Sunflower School',4,6]]
 };
 PLinsert(PLD,P,NAMES,CLS,chantPage,teacher);
 
@@ -836,12 +846,12 @@ function speak(text,btn,slow){if(!SS){btn&&(btn.title='Máy này chưa có giọ
   if(btn){if(i===0)u.onstart=()=>btn.classList.add('on');if(i===segs.length-1)u.onend=u.onerror=()=>btn.classList.remove('on')}SS.speak(u)})}
 const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
 const AB=document.documentElement.dataset.aud||'../audio/';let AU=null,AB_OFF=false;
-function play(text,btn,slow){if(AU){AU.pause();AU=null}document.querySelectorAll('.say.on').forEach(x=>x.classList.remove('on'));
+function play(text,btn,slow,_s){if(AU){AU.pause();AU=null}document.querySelectorAll('.say.on').forEach(x=>x.classList.remove('on'));
  if(AB_OFF)return speak(text,btn,slow);
- const a=new Audio(AB+fnv(text)+'.mp3');AU=a;a.preservesPitch=true;a.webkitPreservesPitch=true;a.defaultPlaybackRate=a.playbackRate=slow?0.75:1;
+ const sf=slow&&!_s;const a=new Audio(AB+fnv(text)+(sf?'s':'')+'.mp3');AU=a;a.preservesPitch=true;a.webkitPreservesPitch=true;a.defaultPlaybackRate=a.playbackRate=slow&&!sf?0.8:1;
  if(btn){btn.classList.add('on');a.onended=a.onpause=()=>btn.classList.remove('on')}
  let fell=false;const fb=()=>{if(fell)return;fell=true;btn&&btn.classList.remove('on');speak(text,btn,slow)};
- a.onerror=fb;const p=a.play();if(p&&p.catch)p.catch(err=>{if(err&&err.name!=='AbortError')fb()})}
+ a.onerror=()=>{if(sf){AU=null;return play(text,btn,slow,1)}fb()};const p=a.play();if(p&&p.catch)p.catch(err=>{if(err&&err.name!=='AbortError'&&!sf)fb()})}
 window.sayEN=play;
 document.querySelectorAll('.scene .tx p, .read > div > p, .rep span').forEach(p=>{if(p.closest('.rep'))return;const b=document.createElement('button');b.type='button';b.className='say';b.textContent='🔊';p.appendChild(b)});
 let mr=null,cur=null;

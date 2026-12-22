@@ -590,12 +590,12 @@ function speak(text,btn,slow){if(!SS){btn&&(btn.title='Máy này chưa có giọ
   if(btn){if(i===0)u.onstart=()=>btn.classList.add('on');if(i===segs.length-1)u.onend=u.onerror=()=>btn.classList.remove('on')}SS.speak(u)})}
 const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
 const AB=document.documentElement.dataset.aud||'../audio/';let AU=null,AB_OFF=false;
-function play(text,btn,slow){if(AU){AU.pause();AU=null}document.querySelectorAll('.say.on').forEach(x=>x.classList.remove('on'));
+function play(text,btn,slow,_s){if(AU){AU.pause();AU=null}document.querySelectorAll('.say.on').forEach(x=>x.classList.remove('on'));
  if(AB_OFF)return speak(text,btn,slow);
- const a=new Audio(AB+fnv(text)+'.mp3');AU=a;a.preservesPitch=true;a.webkitPreservesPitch=true;a.defaultPlaybackRate=a.playbackRate=slow?0.75:1;
+ const sf=slow&&!_s;const a=new Audio(AB+fnv(text)+(sf?'s':'')+'.mp3');AU=a;a.preservesPitch=true;a.webkitPreservesPitch=true;a.defaultPlaybackRate=a.playbackRate=slow&&!sf?0.8:1;
  if(btn){btn.classList.add('on');a.onended=a.onpause=()=>btn.classList.remove('on')}
  let fell=false;const fb=()=>{if(fell)return;fell=true;btn&&btn.classList.remove('on');speak(text,btn,slow)};
- a.onerror=fb;const p=a.play();if(p&&p.catch)p.catch(err=>{if(err&&err.name!=='AbortError')fb()})}
+ a.onerror=()=>{if(sf){AU=null;return play(text,btn,slow,1)}fb()};const p=a.play();if(p&&p.catch)p.catch(err=>{if(err&&err.name!=='AbortError'&&!sf)fb()})}
 window.sayEN=play;
 document.querySelectorAll('.scene .tx p, .read > div > p, .rep span').forEach(p=>{if(p.closest('.rep'))return;const b=document.createElement('button');b.type='button';b.className='say';b.textContent='🔊';p.appendChild(b)});
 let mr=null,cur=null;
