@@ -485,7 +485,7 @@ const READ={title:'Our Talent Show',
  tf:[['Today is a talent show.',1,'Đúng.'],['Nam can play the piano.',0,'Sai. He can play the guitar.'],['Mai can sing and dance.',1,'Đúng.'],['Tom draws a big cake.',0,'Sai. He draws a flying ship.'],['The writer can’t sing.',1,'Đúng.']],
  q:[['Where is the talent show?','At school.','At home.','In the park.','Đoạn 1.'],['Where is Tom from?','Britain.','Australia.','Japan.','Đoạn 3.'],['What can Tom do?','He can draw.','He can sing.','He can swim.','Đoạn 3.'],['How does the writer ride a bike?','On one wheel.','With Nam.','Very slowly.','Đoạn 4.']]};
 const coverArt=`<rect width="400" height="280" fill="#bfe6f5"/>${cloudS(70,60,1)}${cloudS(320,50,.8)}${fship(200,120,1.1)}${G(170,108,.38,ivan())}${G(215,108,.38,runner())}${G(250,108,.38,frosty())}<rect y="230" width="400" height="50" fill="#9ccf7a"/>`;
-var BOOK=G8.unit({unit:5,
+var BOOK=G8.unit({plus:/*PLUS45*/[{"title": "can + well / fast / high", "ins": "Chọn đáp án đúng.", "gram": {"h": "can + trạng từ: well, fast, high", "gh": "Làm giỏi đến đâu?", "gt": "I can swim well.", "gl": ["The ship can fly <mark class=\"g\">fast</mark>.", "Can you sing <mark class=\"g\">well</mark>? – Yes, I can."], "wh": "Không làm được", "wt": "can’t + V", "wl": ["Penguins <mark class=\"w\">can’t</mark> fly, but they can swim <mark class=\"w\">very well</mark>.", "I can’t jump <mark class=\"w\">high</mark>."], "extra": "<table class=\"ft\"><tr><th>good → well</th><th>fast → fast</th><th>high → high</th><th>loud → loudly</th></tr></table>", "rule": "<span class=\"bad\">✗ I can swim good.</span> <span class=\"good\">✓ I can swim well.</span>", "recap": "The ship can fly fast.", "recall": "Penguins can’t fly, but they can swim very well."}, "items": [["Mai can sing very ______.", "well", "good", "goodly", "Động từ + well."], ["A cheetah can run very ______.", "fast", "fastly", "slow", "fast giữ nguyên."], ["Can you jump ______? – Yes, I can.", "high", "highly", "tall", "jump high."], ["He can’t ______ well.", "swim", "swims", "swimming", "can’t + V nguyên mẫu."], ["Penguins ______ fly.", "can’t", "don’t can", "aren’t", "can’t + V."], ["She can play the piano ______.", "well", "good", "nice", "well = giỏi."]]}],unit:5,
  cover:coverPage(coverArt,'The Flying Ship','Classic Tales · Lớp 4 · Unit 5 – Things we can do',[['What can you do?','#3a8ad8'],['Can you…? Yes, I can.','#e8402a']]),
  legend:`<span class="lg">What can you do? – I can…</span><span class="lw">Can you…? – Yes, I can. / No, I can’t.</span>`,
  wordsSpec:{unit:5,topic:'Things we can do',keys:[['g','What can you do?','Bạn có thể làm gì?','<mark class="g">I can run</mark> very fast.'],['w','Can you dance?','Bạn có biết nhảy không?','<mark class="g">Yes, I can</mark>. / <mark class="g">No, I can’t</mark>.']],
@@ -503,9 +503,27 @@ var BOOK=G8.unit({unit:5,
  rotNote:'Truyện cổ Nga “The Fool of the World and the Flying Ship”, rút gọn còn 5 người bạn. Dừng ở cảnh 7 cho học sinh đoán mỗi người bạn sẽ giúp Ivan thế nào.'});
 BOOK.P=BOOK.P.map(p=>p.replace('All 3 stories','The story').replace('Màu viền = truyện 1, 2, 3.','').replace('Match: all 3 stories','Match: the story').replace('Put the stories in order','Put the story in order'));
 
+/* Joke time page (shared). JKins(P,NAMES,CLASSES,items,unit) inserts before the teacher page. */
+function JKpage(J,u){
+ const st=`<style>.jkw{padding:6px 4px}.jkw .jkh small{font:800 12px/1 Nunito,sans-serif;letter-spacing:.08em;color:#c0392b}.jkw .jkh h2{font:800 30px/1.15 'Baloo 2',Nunito,sans-serif;margin:4px 0 2px;color:#2a2f5c}.jkw .jkh p{margin:0 0 12px;color:#555;font-size:15px}
+.jkw details{background:#fff8e1;border:2px solid #ffd24a;border-radius:16px;margin:0 0 12px;padding:12px 16px;box-shadow:0 2px 0 #f0c030}
+.jkw summary{cursor:pointer;font:700 19px/1.4 Nunito,sans-serif;color:#2a2230;list-style:none}.jkw summary::-webkit-details-marker{display:none}
+.jkw summary b{display:inline-block;background:#ff8a2a;color:#fff;border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px;margin-right:8px;font-size:15px}
+.jkw summary:after{content:' 👀 Bấm để xem';font-size:12px;color:#a8743a;font-weight:700}.jkw details[open] summary:after{content:''}
+.jkw .jka{font:800 21px/1.4 Nunito,sans-serif;color:#c0392b;margin:10px 0 4px}.jkw .jkv{margin:0;color:#5a6a7a;font-size:14px}
+.jkw .jkt{margin-top:14px;padding:10px 14px;border:2px dashed #9ac8e8;border-radius:14px;color:#2a5a8a;font-weight:700}
+@media print{.jkw details{break-inside:avoid}.jkw summary:after{content:''}}</style>`;
+ return st+`<div class="jkw"><div class="jkh"><small>UNIT ${u} · JOKE TIME</small><h2>😂 Joke &amp; riddle time!</h2><p>Bấm vào câu hỏi để xem đáp án. Đọc to cho bạn bên cạnh cùng cười nhé!</p></div>`+
+ J.map((x,i)=>`<details><summary><b>${i+1}</b>${x[0]}</summary><p class="jka">${x[1]}</p><p class="jkv">💡 ${x[2]}</p></details>`).join('')+
+ `<div style="text-align:center;font-size:64px;margin-top:10px;opacity:.85">🤣 😆 😂</div><div class="jkt">✍️ Your turn: Dùng một từ mới của unit này, nghĩ ra một câu đố hoặc câu đùa và đố cả lớp!</div></div>`;
+}
+function JKins(P,N,C,J,u){if(!J)return;let i=N.indexOf('Giáo viên');if(i<0)i=P.length;P.splice(i,0,JKpage(J,u));N.splice(i,0,'Joke time');C.splice(i,0,'')}
+
+window.JK=[["What can you catch but not throw?", "A cold!", "Catch a cold = bị cảm."], ["What can you do that a fish can’t?", "I can ride a bike!", "Cá không đạp xe được."]];window.JKU=5;
 /* ---------- render + navigation ---------- */
 (function(){
 let {P,NM,CL}=BOOK;
+if(window.JK)JKins(P,NM,CL,window.JK,window.JKU);
 if(window.MODE==='student'){const k=NM.indexOf('Giáo viên');if(k>=0){P=P.slice(0,k);NM=NM.slice(0,k);CL=CL.slice(0,k)}}
 const book=document.getElementById('book'),dots=document.getElementById('dots'),pg=document.getElementById('pg');
 book.innerHTML=P.map((h,i)=>`<section class="sheet far ${CL[i]}" aria-label="${NM[i]}"><div class="paper">${h}</div></section>`).join('');

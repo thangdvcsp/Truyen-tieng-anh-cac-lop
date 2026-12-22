@@ -485,7 +485,7 @@ function L5U(s){
  const X1=G8.ex({n:1,title:s.title,QA:s.QA,b:{type:'tf',items:s.tf},gt:s.gt,gi:s.gi,h1:'Questions · True/False · '+s.gt+' · Review',
   g:s.g,rt:'Review: Unit '+(s.n-1>0?s.n-1:'4 (lớp 4)'),ri:s.ri||('Ôn Unit '+(s.n-1)+'.'),rv:s.rv,bonus:s.bonus});
  const g1=G8.gram(Object.assign({n:1},s.gram));
- const B=G8.unit({unit:s.n,
+ const B=G8.unit({unit:s.n,plus:s.plus,
   cover:coverPage(s.coverArt,s.title,`Classic Tales · Lớp 5 · Unit ${s.n} – ${s.topic}`,s.tags),
   legend:`<span class="lg">${s.legend[0]}</span><span class="lw">${s.legend[1]}</span>`,
   wordsSpec:{unit:s.n,topic:s.topic,keys:s.keys,voc:s.voc.map(([w,vi])=>[w,vi,'1']),again:s.again,sgk:s.sgk,prev:s.prev,morals:[s.moral]},
@@ -509,7 +509,7 @@ const hoian=(x)=>sky('#2a2f5a')+stars()+ground('#8a6a4a',205)+[60,130,200,270,34
 const caveB=(x)=>`<rect width="400" height="280" fill="#3a3a4a"/><path d="M0 0h400v80q-200 -40 -400 0z" fill="#2a2a3a"/>`+[60,140,250,330].map(a=>`<path d="M${a-10} 0l10 50l10 -50z" fill="#8a8a9a"/>`).join('')+`<rect y="210" width="400" height="70" fill="#2a5a7a"/>`+(x||'');
 const mkt=(x)=>sky('#bfe6f5')+sun+ground('#c8b8a8',205)+`<rect x="120" y="80" width="160" height="125" fill="#f0e4c8"/><rect x="185" y="40" width="30" height="50" fill="#f0e4c8"/><circle cx="200" cy="60" r="10" fill="#fff" stroke="#555"/><rect x="170" y="150" width="60" height="55" fill="#5a3a2a"/>`+(x||'');
 const card=(x,y,t)=>`<g transform="translate(${x} ${y}) rotate(-6)"><rect x="-60" y="-36" width="120" height="72" fill="#fffbe8" stroke="#c8a070" stroke-width="2"/><text x="0" y="6" text-anchor="middle" font-size="14" font-weight="800" fill="#7a5a2a">${t}</text></g>`;
-var BOOK=L5U({n:19,topic:'Places of interest',title:'Little Turtle’s Big Trip',
+var BOOK=L5U({plus:/*PLUS45*/[{"title": "Superlatives: the biggest, the most beautiful", "ins": "Chọn đáp án đúng.", "gram": {"h": "Tính từ ngắn: the + adj-est", "gh": "So sánh nhất", "gt": "the biggest · the oldest", "gl": ["Ha Long Bay has <mark class=\"g\">the most</mark> islands.", "Phong Nha is <mark class=\"g\">the biggest</mark> cave I have seen.", "Hue Citadel is <mark class=\"g\">the oldest</mark> place on my trip."], "wh": "Tính từ dài: the most + adj", "wt": "the most beautiful", "wl": ["Hoi An is <mark class=\"w\">the most beautiful</mark> town.", "Ben Thanh is <mark class=\"w\">the most crowded</mark> market."], "extra": "<table class=\"ft\"><tr><th>big → bigger → the biggest</th><th>good → better → the best</th><th>beautiful → more beautiful → the most beautiful</th></tr></table>", "rule": "<span class=\"bad\">✗ the most big ✗ the goodest</span> <span class=\"good\">✓ the biggest ✓ the best</span>", "recap": "Ha Long Bay has the most islands.", "recall": "Hoi An is the most beautiful town."}, "items": [["It is ______ cave in Viet Nam.", "the biggest", "the most big", "bigger", "big → the biggest."], ["Hoi An is ______ town on the trip.", "the most beautiful", "the beautifulest", "more beautiful", "Tính từ dài: the most."], ["This is ______ day of my life!", "the best", "the goodest", "the better", "good → the best."], ["Hanoi is ______ than Hoi An.", "bigger", "biggest", "the biggest", "So sánh 2 vật: bigger than."], ["Who is ______ student in your class?", "the tallest", "the most tall", "taller", "tall → the tallest."], ["Ben Thanh is ______ market.", "the most crowded", "the crowdedest", "most crowded", "crowded dài → the most."]]}],n:19,topic:'Places of interest',title:'Little Turtle’s Big Trip',
  coverArt:`<rect width="400" height="280" fill="#bfe6f5"/><rect y="180" width="400" height="100" fill="#6ab0d8"/>${G(200,250,2,turt())}${card(80,80,'Ha Long')}${card(320,80,'Hoi An')}`,
  tags:[['Where would you like to go?','#3a8ad8'],['What do you think of it?','#e8402a']],
  legend:['Where would you like to go? – I’d like to go to Ha Long Bay.','What do you think of Hoi An? – It’s more beautiful than I thought.'],
@@ -549,9 +549,27 @@ var BOOK=L5U({n:19,topic:'Places of interest',title:'Little Turtle’s Big Trip'
  order:'Little Turtle leaves Hoan Kiem Lake → He visits Ha Long, Phong Nha and Hue → He loves Hoi An → He comes home with postcards',
  rotNote:'Truyện tự viết, đi qua các danh thắng Việt Nam. Học sinh viết bưu thiếp.'});
 
+/* Joke time page (shared). JKins(P,NAMES,CLASSES,items,unit) inserts before the teacher page. */
+function JKpage(J,u){
+ const st=`<style>.jkw{padding:6px 4px}.jkw .jkh small{font:800 12px/1 Nunito,sans-serif;letter-spacing:.08em;color:#c0392b}.jkw .jkh h2{font:800 30px/1.15 'Baloo 2',Nunito,sans-serif;margin:4px 0 2px;color:#2a2f5c}.jkw .jkh p{margin:0 0 12px;color:#555;font-size:15px}
+.jkw details{background:#fff8e1;border:2px solid #ffd24a;border-radius:16px;margin:0 0 12px;padding:12px 16px;box-shadow:0 2px 0 #f0c030}
+.jkw summary{cursor:pointer;font:700 19px/1.4 Nunito,sans-serif;color:#2a2230;list-style:none}.jkw summary::-webkit-details-marker{display:none}
+.jkw summary b{display:inline-block;background:#ff8a2a;color:#fff;border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px;margin-right:8px;font-size:15px}
+.jkw summary:after{content:' 👀 Bấm để xem';font-size:12px;color:#a8743a;font-weight:700}.jkw details[open] summary:after{content:''}
+.jkw .jka{font:800 21px/1.4 Nunito,sans-serif;color:#c0392b;margin:10px 0 4px}.jkw .jkv{margin:0;color:#5a6a7a;font-size:14px}
+.jkw .jkt{margin-top:14px;padding:10px 14px;border:2px dashed #9ac8e8;border-radius:14px;color:#2a5a8a;font-weight:700}
+@media print{.jkw details{break-inside:avoid}.jkw summary:after{content:''}}</style>`;
+ return st+`<div class="jkw"><div class="jkh"><small>UNIT ${u} · JOKE TIME</small><h2>😂 Joke &amp; riddle time!</h2><p>Bấm vào câu hỏi để xem đáp án. Đọc to cho bạn bên cạnh cùng cười nhé!</p></div>`+
+ J.map((x,i)=>`<details><summary><b>${i+1}</b>${x[0]}</summary><p class="jka">${x[1]}</p><p class="jkv">💡 ${x[2]}</p></details>`).join('')+
+ `<div style="text-align:center;font-size:64px;margin-top:10px;opacity:.85">🤣 😆 😂</div><div class="jkt">✍️ Your turn: Dùng một từ mới của unit này, nghĩ ra một câu đố hoặc câu đùa và đố cả lớp!</div></div>`;
+}
+function JKins(P,N,C,J,u){if(!J)return;let i=N.indexOf('Giáo viên');if(i<0)i=P.length;P.splice(i,0,JKpage(J,u));N.splice(i,0,'Joke time');C.splice(i,0,'')}
+
+window.JK=[["Where do fish like to go on holiday?", "Finland!", "Fin (vây cá) + land."], ["Why did the turtle send postcards?", "It couldn’t carry its house to show Grandpa!", "Rùa mang nhà trên lưng."]];window.JKU=19;
 /* ---------- render + navigation ---------- */
 (function(){
 let {P,NM,CL}=BOOK;
+if(window.JK)JKins(P,NM,CL,window.JK,window.JKU);
 if(window.MODE==='student'){const k=NM.indexOf('Giáo viên');if(k>=0){P=P.slice(0,k);NM=NM.slice(0,k);CL=CL.slice(0,k)}}
 const book=document.getElementById('book'),dots=document.getElementById('dots'),pg=document.getElementById('pg');
 book.innerHTML=P.map((h,i)=>`<section class="sheet far ${CL[i]}" aria-label="${NM[i]}"><div class="paper">${h}</div></section>`).join('');

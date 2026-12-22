@@ -132,6 +132,16 @@ table.ft th{background:#efe6cc}
 .read .fact{background:#f2f7ff;border-radius:12px;padding:8px 12px;font-size:clamp(14px,1.6vw,17px);margin-top:10px}
 @media (max-width:760px){.read{grid-template-columns:1fr}}
 .gl{font-size:clamp(14px,1.6vw,17px);color:#4a4466;margin-top:6px}.gl b{color:#0b57b8}
+
+.say,.rec,.play{border:0;border-radius:18px;min-width:34px;height:34px;margin-left:6px;padding:0 8px;font-size:16px;vertical-align:middle;cursor:pointer;background:#e7efff;color:#234}
+.say.on{background:#ffd76a}.rec{background:#ffe3e0}.rec.on{background:#e8453c;color:#fff}.play{background:#e3f4e8;font-size:13px;font-weight:700}.rec.err{opacity:.4}
+.say.big{height:38px;font-weight:800;font-size:14px;margin:0 6px 0 0}
+.pintro{background:#fff8e6;border-radius:12px;padding:8px 12px;margin:6px 0;line-height:1.5}
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.pcard{border:2px solid #d9cfe9;border-radius:14px;padding:10px;background:#fbf9ff}.psym{font:800 28px/1 system-ui;color:#5a3a9a;margin-bottom:4px}
+.phow{font-size:14px;line-height:1.45;margin-bottom:6px}.pw{display:flex;flex-wrap:wrap;gap:4px 10px}.pwi{white-space:nowrap;font-weight:700}
+.rep{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:6px 0}.rep span{flex:1 1 60%}
+
 </style><style>@media print{
  @page{size:A4;margin:10mm}
  html,body{height:auto!important;overflow:visible!important;background:#fff!important}
@@ -169,6 +179,8 @@ table.ft th{background:#efe6cc}
  .read{grid-template-columns:1fr 30%!important;box-shadow:none!important}.read p{font-size:16px!important}
  .zx .paper{zoom:.78}.zs .paper{zoom:.9}
 }
+
+@media print{.say,.rec,.play{display:none!important}.say.lq{display:inline!important;background:none;padding:0;margin:0}.say.lq::before{content:"🎧"}.say.lq{font-size:0}.say.lq::before{font-size:14px}}
 </style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Classic Tales"><link rel="apple-touch-icon" href="../icon.png"></head><body>
 <div id="book"></div><nav id="nav"><button id="prev" aria-label="Trang trước">◀</button><div id="dots"></div><span id="pg"></span><button id="next" aria-label="Trang sau">▶</button><button id="fs" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></nav>
 <script>window.MODE="all";
@@ -355,6 +367,7 @@ G8.unit=(U)=>{
   const X=st.ex.pages?st.ex:G8.ex(st.ex);X.pages.forEach((p,i)=>add(p,i===X.pages.length-1?`Bài ⭐ truyện ${k+1}`:`Bài tập truyện ${k+1}`,'zx'));rows.push(...X.rows);
  });
  const R=G8.reading(U.reading,U.unit);add(R.page,'Bài đọc thông tin','zx');rows.push(...R.rows);
+ {const UP=U.pron||(typeof PRONS!=='undefined'&&PRONS[U.unit]);if(UP){const PN=G8.pron(UP,U.unit);PN.pages.forEach(([p,n])=>add(p,n,'zx'));rows.push(...PN.rows)}}
  if(U.plus)U.plus.forEach((q,i)=>{const it=q.items.map(r=>mc(...r));add(G8.gram(Object.assign({n:'+'},q.gram)).replace('Grammar · Story +','Grammar plus').replace('Look back at the story:','Example:'),'Ngữ pháp thêm');add(hd(`Unit ${U.unit} · Grammar plus`,q.title)+exr('P'+(i+1),q.title,q.ins,it),'Bài tập thêm','zx');rows.push(['Plus '+(i+1),ak(it)])});
  add(U.chant,'Chant');
  const QR=U.review,PMR=pm(QR.length);
@@ -411,6 +424,367 @@ const bowlS=(x,y)=>`<path d="M${x-14} ${y}h28q0 14 -14 14q-14 0 -14 -14z" fill="
 const lantern=(x,y)=>`<rect x="${x-8}" y="${y-18}" width="16" height="20" fill="#ffd24a" stroke="#555" stroke-width="2"/>`;
 const desert=()=>sky('#f8e0b0')+sun+`<path d="M0 205q100 -50 200 0t200 0v55h-400z" fill="#e8c070"/>`+ground('#e5c487',225);
 const camel=(s=1)=>`<g transform="scale(${s})"><ellipse cy="-50" rx="40" ry="18" fill="#c9a060"/><ellipse cx="-8" cy="-66" rx="16" ry="12" fill="#c9a060"/><path d="M36 -56q14 -30 20 -36" stroke="#c9a060" stroke-width="10"/><circle cx="58" cy="-94" r="8" fill="#c9a060"/>${[-28,-12,14,28].map(x=>`<rect x="${x}" y="-36" width="6" height="36" fill="#b8904a"/>`).join('')}</g>`;
+
+/* ---------- phát âm + luyện nghe ---------- */
+const sayB=(t,cls='',lab='🔊')=>`<button type="button" class="say ${cls}" data-say="${esc(t)}">${lab}</button>`;
+const recB=()=>'';
+const lq=(t,q)=>`${sayB(t,'lq')} ${q}`;
+G8.pron=(P,unit)=>{
+ const rows=[];let L=0;const tag=()=>'N'+(++L);
+ const card=(k,c)=>`<div class="pcard"><div class="psym">${k}</div><div class="phow">${c.how}</div><div class="pw">${c.words.map(w=>`<span class="pwi">${w} ${sayB(w)}</span>`).join('')}</div></div>`;
+ const page1=hd(`Unit ${unit} · Pronunciation`,`Phát âm ${P.title}`)+
+  `${P.intro?`<div class="pintro">${P.intro}</div>`:''}<div class="pcards">${Object.entries(P.sounds).map(([k,c])=>card(k,c)).join('')}</div>`+
+  `<div class="ex"><h3><span class="tag">A</span>Nghe và nhắc lại</h3><p class="ins">Bấm 🔊 để nghe, 🐢 để nghe chậm, rồi đọc theo.</p>${P.repeat.map((t,i)=>`<div class="rep"><b>${i+1}.</b> <span>${t}</span> ${sayB(t.replace(/<[^>]+>/g,''))}${sayB(t.replace(/<[^>]+>/g,''),'slow','🐢')}</div>`).join('')}</div>`+
+  (()=>{const t='B',it=P.pick.map(([w,o,why])=>[lq(w,'Em nghe thấy từ nào?'),[w,o],0,why]);rows.push(['Phát âm B',ak(rot(it))]);return exr(t,'Nghe và chọn từ đúng','Bấm 🔊, nghe rồi chọn từ em nghe thấy.',it)})()+
+  (()=>{const t='C',ks=Object.keys(P.sounds),it=P.which.map(([w,k])=>[lq(w,'Âm đầu là âm nào?'),ks.slice(),ks.indexOf(k),w+' → '+k]);rows.push(['Phát âm C',ak(rot(it))]);return exr(t,`Âm ${ks.join(' hay ')}?`,'Nghe từ rồi chọn âm em nghe thấy.',it)})();
+ const LP=P.listen.map(b=>{const t=tag();
+  if(b.type==='tf'){const it=b.items.map(([q,v,w])=>tf(q,v,w));rows.push([t+' (lời đọc)',b.audio.replace(/\|/g,' / ')],[t,ak(it)]);return ex(t,b.title,`${sayB(b.audio,'big','🔊 Nghe')}${sayB(b.audio,'slow big','🐢 Chậm')} ${b.ins}`,it)}
+  if(b.type==='mc'&&b.audio){const it=b.items.map(r=>mc(...r));rows.push([t+' (lời đọc)',b.audio.replace(/\|/g,' / ')],[t,ak(rot(it))]);return exr(t,b.title,`${sayB(b.audio,'big','🔊 Nghe')}${sayB(b.audio,'slow big','🐢 Chậm')} ${b.ins}`,it)}
+  if(b.type==='mc'){const it=b.items.map(([a,q,...r])=>mc(lq(a,q),...r));rows.push([t+' (lời đọc)',b.items.map((r,i)=>(i+1)+'. '+r[0]).join(' ')],[t,ak(rot(it))]);return exr(t,b.title,b.ins,it)}
+  if(b.type==='write'){rows.push([t+' (lời đọc)',b.audio.replace(/\|/g,' / ')],[t,b.items.map((r,i)=>(i+1)+' '+r[1].split('|')[0]).join(' · ')]);return EX(t,b.title,`${sayB(b.audio,'big','🔊 Nghe')}${sayB(b.audio,'slow big','🐢 Chậm')} ${b.ins}`,b.items.map(([q,w],i)=>`<div class="q wq" data-w="${esc(w)}"><p><b>${i+1}.</b> ${q.replace('___','<input class="wi" autocomplete="off" autocapitalize="off" spellcheck="false">')}</p><div class="fb"></div></div>`).join(''),b.items.length)}
+  if(b.type==='speak'){rows.push([t,'Nói tự do – GV nghe, sửa']);return `<div class="ex"><h3><span class="tag">${t}</span>${b.title}</h3><p class="ins">${b.ins}</p>${b.items.map((q,i)=>`<div class="rep"><b>${i+1}.</b> <span>${q}</span> ${sayB(q)}${recB()}</div>`).join('')}</div>`}
+ });
+ const pages=[[page1,'Phát âm']];
+ if(P.extra){const X=P.extra,ks=X.choices;const it=X.items.map(([w,k])=>[lq(w,'Em nghe thấy gì?'),ks.slice(),ks.indexOf(k),w+' → '+k]);rows.push(['Phát âm E',ak(rot(it))]);
+  pages.push([hd(`Unit ${unit} · Pronunciation plus`,X.title)+`<div class="pintro">${X.rule}</div><div class="ex"><h3><span class="tag">D</span>Nghe và nhắc lại</h3><p class="ins">Bấm 🔊 nghe, 🐢 nghe chậm, rồi đọc theo.</p>${X.repeat.map((t,i)=>`<div class="rep"><b>${i+1}.</b> <span>${t}</span> ${sayB(t.replace(/<[^>]+>/g,''))}${sayB(t.replace(/<[^>]+>/g,''),'slow','🐢')}</div>`).join('')}</div>`+exr('E',X.qtitle,X.qins,it),'Phát âm thêm'])}
+ P.lpages.forEach(([sub,a,b2],i)=>pages.push([hd(`Unit ${unit} · Listening`,sub)+LP.slice(a,b2).join(''),'Nghe '+(i+1)]));
+ return {pages,rows};
+};
+
+/* bài nghe điền từ */
+document.head.insertAdjacentHTML('beforeend','<style>.wq input.wi{width:8em;font:inherit;padding:3px 8px;border:2px solid #c9bde0;border-radius:8px;margin:0 4px}.wq.done input.wi{border-color:#2e9a5a;background:#e6f6ec}@media print{.wq input.wi{border:0;border-bottom:1.5px solid #333;border-radius:0}}</style>');
+document.addEventListener('change',e=>{const i=e.target.closest&&e.target.closest('.wq input.wi');if(!i)return;const q=i.closest('.wq'),fb=q.querySelector('.fb');
+ const norm=x=>x.toLowerCase().replace(/[^a-z0-9']/g,'');const ok=q.dataset.w.split('|').some(w=>norm(w)===norm(i.value));
+ if(ok){q.classList.add('done');fb.className='fb good';fb.textContent='✔ '+q.dataset.w.split('|')[0]}else{fb.className='fb bad';fb.textContent='✘ Nghe lại rồi thử lần nữa nhé!'}
+ if(typeof score==='function')score(q)});
+
+const LP2=[['Nghe và chọn · Đúng/Sai',0,2],['Hội thoại · Nghe và điền',2,4]];
+const PRONS={
+1:{title:'/æ/ và /ɑː/',
+ sounds:{'/æ/':{how:'Miệng mở rộng, <b>ngắn</b>, giữa “a” và “e”: h<b>a</b>nd, cr<b>a</b>ft.',words:['hand','craft','attraction','wrap','programme','back','artisan']},
+  '/ɑː/':{how:'Há rộng, lưỡi thấp, <b>dài</b>: p<b>ar</b>k, <b>ar</b>t, m<b>ar</b>ket.',words:['park','art','market','father','garden','car','charity']}},
+ repeat:['hat – heart','cap – carp','pack – park','The artisans make crafts by hand.','We relax in the park after the market.','Pollyanna played the glad game.'],
+ pick:[['hat','heart','Âm /æ/ ngắn.'],['park','pack','Âm /ɑː/ dài.'],['cap','carp','Âm /æ/.'],['cart','cat','Âm /ɑː/.'],['match','March','Âm /æ/.'],['dark','deck','Âm /ɑː/.']],
+ which:[['hand','/æ/'],['park','/ɑː/'],['craft','/æ/'],['art','/ɑː/'],['back','/æ/'],['market','/ɑː/']],
+ extra:{title:'Trọng âm cụm động từ',rule:'Cụm động từ thường nhấn vào <b>tiểu từ</b>: cheer <b>UP</b>, look <b>AF</b>ter, set <b>UP</b>, hand <b>DOWN</b>.',
+  repeat:['cheer UP','look AFter','set UP','The craft is handed DOWN to children.','Pollyanna’s game cheered UP the whole town.'],
+  qtitle:'Nhấn từ nào?',qins:'Nghe cụm động từ rồi chọn chỗ nhấn.',choices:['Động từ','Tiểu từ'],
+  items:[['cheer up','Tiểu từ'],['look after','Tiểu từ'],['set up','Tiểu từ'],['hand down','Tiểu từ'],['give up','Tiểu từ'],['find out','Tiểu từ']]},
+ lpages:LP2,
+ listen:[
+ {type:'mc',title:'Nghe câu rồi trả lời',ins:'Bấm 🔊 ở từng câu, nghe rồi chọn câu trả lời.',items:[
+  ['Pollyanna taught the town how to play the glad game.','What did Pollyanna teach?','The glad game.','A song.','How to cook.','“the glad game”.'],
+  ['Johnsy thought she would die when the last leaf fell.','What was Johnsy waiting for?','The last leaf to fall.','The spring.','A letter.','“when the last leaf fell”.'],
+  ['Old Behrman painted a leaf on the wall in the storm.','What did Behrman paint?','A leaf.','A flower.','A bird.','“painted a leaf”.'],
+  ['Grace Darling and her father rowed out to save the sailors.','Who did they save?','Sailors.','Fishermen.','Children.','“save the sailors”.']]},
+ {type:'tf',title:'Nghe hội thoại: A craft village',audio:'Tom: Where is Bat Trang, Mai?|Mai: It’s a village near Ha Noi. It’s famous for pottery.|Tom: Can visitors make things?|Mai: Yes. An artisan shows you how to shape the clay. Then you can paint your own bowl.|Tom: How long does it take?|Mai: About two hours. It’s a great place to know what to buy as a souvenir.',ins:'Nghe rồi chọn True hoặc False.',items:[
+  ['Bat Trang is famous for pottery.',1,'Đúng.'],['Visitors can’t make anything.',0,'Sai. They can.'],['An artisan shows how to shape clay.',1,'Đúng.'],['It takes about five hours.',0,'Sai. About two hours.']]},
+ {type:'mc',title:'Nghe hội thoại: Community helpers',audio:'Teacher: Who are the helpers in your community, Nam?|Nam: The firefighters, the police, and the delivery people.|Teacher: Which job would you like to do?|Nam: I’d like to be a firefighter. They help people in danger.|Teacher: Do you know where to learn about it?|Nam: Yes, there’s a fire station near my house. They have open days in May.',ins:'Nghe hội thoại 1–2 lần rồi trả lời.',items:[
+  ['Which helpers does Nam mention?','Firefighters, police and delivery people.','Doctors and nurses.','Teachers.','“firefighters, the police, and the delivery people”.'],
+  ['What job would Nam like?','A firefighter.','A police officer.','A doctor.','“a firefighter”.'],
+  ['Why?','They help people in danger.','They earn a lot.','They travel a lot.','“help people in danger”.'],
+  ['When are the open days?','In May.','In June.','In March.','“in May”.']]},
+ {type:'write',title:'Nghe và điền: A local speciality',audio:'In my hometown, the most famous speciality is green rice, called com. It is made from young sticky rice. People harvest it in autumn. They roast the rice and then pound it. It is often wrapped in lotus leaves. Tourists like to buy it as a gift.',ins:'Nghe rồi điền MỘT từ.',items:[
+  ['The speciality is green ___ .','rice'],['It is made from young ___ rice.','sticky'],['People harvest it in ___ .','autumn'],['It is wrapped in ___ leaves.','lotus'],['Tourists buy it as a ___ .','gift']]}]},
+
+2:{title:'/aʊ/ · /əʊ/ · /eə/',
+ sounds:{'/aʊ/':{how:'“ao”: d<b>ow</b>ntown, cr<b>ow</b>ded.',words:['downtown','crowded','town','underground','found','now']},
+  '/əʊ/':{how:'“âu”: r<b>oa</b>d, c<b>oa</b>ch, l<b>o</b>cal.',words:['road','coach','local','slow','go','phone']},
+  '/eə/':{how:'“e-ơ”: squ<b>are</b>, h<b>air</b>, <b>air</b>port.',words:['square','airport','fair','where','care','there']}},
+ repeat:['town – tone – tear','The downtown area is crowded now.','Take the coach to the airport.','Where is the town square?','Holmes found the red-headed man.'],
+ pick:[['town','tone','Âm /aʊ/.'],['road','rod','Âm /əʊ/.'],['hair','her','Âm /eə/.'],['now','know','Âm /aʊ/.'],['coach','couch','Âm /əʊ/.'],['square','squire','Âm /eə/.']],
+ which:[['crowded','/aʊ/'],['road','/əʊ/'],['square','/eə/'],['downtown','/aʊ/'],['coach','/əʊ/'],['airport','/eə/']],
+ extra:{title:'Nhịp so sánh kép',rule:'Câu “<b>The more…, the more…</b>” có hai nhịp đều, nhấn hai từ so sánh, ngắt ở dấu phẩy: The <b>BIG</b>ger the city, | the <b>BU</b>sier the life.',
+  repeat:['The bigger, | the better.','The more you read, | the more you know.','The longer they worked, | the hungrier they got.'],
+  qtitle:'Câu có so sánh kép không?',qins:'Nghe rồi chọn.',choices:['Có','Không'],
+  items:[['The more, the merrier.','Có'],['The city is big.','Không'],['The sooner, the better.','Có'],['It’s more crowded.','Không'],['The older he got, the wiser he became.','Có'],['She is busier now.','Không']]},
+ lpages:LP2,
+ listen:[
+ {type:'mc',title:'Nghe câu rồi trả lời',ins:'Bấm 🔊 ở từng câu, nghe rồi chọn câu trả lời.',items:[
+  ['Oliver Twist asked for more food in the workhouse.','What did Oliver ask for?','More food.','More money.','A bed.','“more food”.'],
+  ['The red-headed man copied the encyclopedia every day.','What did the man copy?','The encyclopedia.','A letter.','A map.','“the encyclopedia”.'],
+  ['Holmes discovered that the robbers were digging a tunnel to the bank.','What were the robbers digging?','A tunnel to the bank.','A well.','A grave.','“a tunnel to the bank”.'],
+  ['The tin soldier had only one leg.','How many legs did the tin soldier have?','One.','Two.','None.','“only one leg”.']]},
+ {type:'tf',title:'Nghe hội thoại: City life',audio:'Lan: Do you like living in Ho Chi Minh City, Tom?|Tom: Yes, it’s exciting. There are lots of things to do.|Lan: What about the traffic?|Tom: It’s terrible in the rush hour. The bigger the city gets, the worse the traffic is.|Lan: How do you get around?|Tom: By metro now. It’s faster than the bus.',ins:'Nghe rồi chọn True hoặc False.',items:[
+  ['Tom finds the city exciting.',1,'Đúng.'],['The traffic is fine in the rush hour.',0,'Sai. It’s terrible.'],['Tom gets around by metro.',1,'Đúng.'],['The metro is slower than the bus.',0,'Sai. Faster.']]},
+ {type:'mc',title:'Nghe hội thoại: A city tour',audio:'Guide: Welcome to Singapore! First, we’ll visit Marina Bay. Then we’ll take the cable car to Sentosa.|Tourist: How long is the cable car ride?|Guide: About fifteen minutes. In the evening, we’ll watch the light show at Gardens by the Bay.|Tourist: Is it free?|Guide: Yes, it’s free and it starts at seven forty-five.',ins:'Nghe hội thoại 1–2 lần rồi trả lời.',items:[
+  ['Where will they go first?','Marina Bay.','Sentosa.','Gardens by the Bay.','“First… Marina Bay”.'],
+  ['How will they get to Sentosa?','By cable car.','By boat.','By bus.','“take the cable car”.'],
+  ['How long is the ride?','About fifteen minutes.','Fifty minutes.','An hour.','“fifteen minutes”.'],
+  ['When does the light show start?','At 7:45.','At 7:15.','At 8:45.','“seven forty-five”.']]},
+ {type:'write',title:'Nghe và điền: Liveable cities',audio:'Every year, a magazine lists the most liveable cities in the world. Vienna in Austria is often at the top. It has excellent public transport and many green parks. The cost of living is quite high. Melbourne in Australia is also popular because of its sports and cafés.',ins:'Nghe rồi điền MỘT từ.',items:[
+  ['A magazine lists the most ___ cities.','liveable|livable'],['Vienna is in ___ .','Austria'],['It has excellent public ___ .','transport'],['The cost of living is quite ___ .','high'],['Melbourne is popular for its sports and ___ .','cafés|cafes']]}]},
+
+3:{title:'/h/ và /r/',
+ sounds:{'/h/':{how:'Thở ra nhẹ từ cổ họng, như “h” tiếng Việt nhưng <b>nhẹ hơn</b>: <b>h</b>ealthy, <b>h</b>abit.',words:['healthy','habit','hospital','heart','hurt','help','hand']},
+  '/r/':{how:'Cong lưỡi về sau, <b>không chạm</b> vòm, không rung: <b>r</b>est, <b>r</b>elax.',words:['rest','relax','routine','regular','reduce','fruit','pressure']}},
+ repeat:['hate – rate','head – red','hide – ride','Healthy habits help reduce stress.','Florence Nightingale worked in a hospital.','Get regular rest and eat fresh fruit.'],
+ pick:[['head','red','Âm /h/.'],['rate','hate','Âm /r/.'],['hide','ride','Âm /h/.'],['rest','hest','Âm /r/.'],['hurt','Burt','Âm /h/.'],['row','how','Âm /r/.']],
+ which:[['healthy','/h/'],['rest','/r/'],['habit','/h/'],['relax','/r/'],['hospital','/h/'],['routine','/r/']],
+ extra:{title:'should · must · can đọc nhẹ',rule:'Trong câu, <b>should</b> /ʃəd/, <b>can</b> /kən/, <b>must</b> /məst/ đọc nhẹ; nhấn động từ chính: You should <b>SLEEP</b> more.',
+  repeat:['You should sleep more.','If you feel tired, you can take a break.','You must see a doctor if it gets worse.'],
+  qtitle:'should, can hay must?',qins:'Nghe rồi chọn.',choices:['should','can','must'],
+  items:[['You should rest.','should'],['You can go now.','can'],['You must stop.','must'],['We should eat more fruit.','should'],['She can swim.','can'],['They must wear masks.','must']]},
+ lpages:LP2,
+ listen:[
+ {type:'mc',title:'Nghe câu rồi trả lời',ins:'Bấm 🔊 ở từng câu, nghe rồi chọn câu trả lời.',items:[
+  ['Florence Nightingale walked around the hospital at night with a lamp.','What did she carry?','A lamp.','A book.','A bag.','“with a lamp”.'],
+  ['Edward Jenner used cowpox to protect people from smallpox.','What did Jenner use?','Cowpox.','Medicine from plants.','Hot water.','“used cowpox”.'],
+  ['In the story, the members stopped feeding the belly.','What did the members stop doing?','Feeding the belly.','Working.','Sleeping.','“stopped feeding the belly”.'],
+  ['Soon the hands and feet became weak.','What happened to the hands and feet?','They became weak.','They got stronger.','They ran away.','“became weak”.']]},
+ {type:'tf',title:'Nghe hội thoại: Too much screen time',audio:'Mum: Minh, you’ve been on your phone for three hours!|Minh: I’m chatting with my friends.|Mum: If you look at the screen too long, you might get headaches.|Minh: I know. My eyes hurt a bit.|Mum: You should go out and play basketball.|Minh: OK. If I finish my homework, can I play for an hour?',ins:'Nghe rồi chọn True hoặc False.',items:[
+  ['Minh has been on his phone for three hours.',1,'Đúng.'],['He is doing homework on it.',0,'Sai. Chatting with friends.'],['His eyes hurt a bit.',1,'Đúng.'],['Mum says he should play football.',0,'Sai. Basketball.']]},
+ {type:'mc',title:'Nghe hội thoại: A school counsellor',audio:'Counsellor: How can I help you, Hoa?|Hoa: I feel stressed. I can’t balance my studies and my club activities.|Counsellor: Do you have a timetable?|Hoa: Not really.|Counsellor: You should make one. And you must get at least eight hours of sleep.|Hoa: Should I leave the music club?|Counsellor: Not necessarily. Music can help you relax.',ins:'Nghe hội thoại 1–2 lần rồi trả lời.',items:[
+  ['Why does Hoa feel stressed?','She can’t balance studies and clubs.','She failed an exam.','She is ill.','“can’t balance my studies and my club activities”.'],
+  ['What should she make?','A timetable.','A cake.','New friends.','“You should make one.”'],
+  ['How much sleep must she get?','At least eight hours.','Six hours.','Ten hours.','“at least eight hours”.'],
+  ['What does the counsellor say about music?','It can help her relax.','She should stop it.','It is a waste of time.','“Music can help you relax.”']]},
+ {type:'write',title:'Nghe và điền: Teen health tips',audio:'Teenagers need about nine hours of sleep every night. They should drink six to eight glasses of water a day. Doctors recommend one hour of physical activity daily. Breakfast is the most important meal. And you should limit fast food to once a week.',ins:'Nghe rồi điền MỘT từ hoặc số.',items:[
+  ['Teens need about ___ hours of sleep.','nine|9'],['They should drink six to ___ glasses of water.','eight|8'],['Doctors recommend one hour of physical ___ .','activity'],['___ is the most important meal.','Breakfast'],['Limit fast food to once a ___ .','week']]}]},
+
+4:{title:'/m/ và /l/',
+ sounds:{'/m/':{how:'Mím môi, hơi ra <b>mũi</b>: <b>m</b>emory, re<b>m</b>e<b>m</b>ber.',words:['memory','remember','museum','mermaid','moment','game','time']},
+  '/l/':{how:'Đầu lưỡi chạm chân răng trên, hơi đi hai bên. Ở cuối từ đọc rõ: wel<b>l</b>, mai<b>l</b>.',words:['lantern','loom','village','little','tale','well','skill']}},
+ repeat:['mile – lime','mood – lewd','team – teal','The little mermaid remembered the prince.','We played folk games in the village.','Urashima Taro opened the box and became an old man.'],
+ pick:[['mine','line','Âm /m/.'],['lake','make','Âm /l/.'],['mild','wild','Âm /m/.'],['light','might','Âm /l/.'],['team','teal','Âm /m/ cuối.'],['tale','tame','Âm /l/ cuối.']],
+ which:[['memory','/m/'],['lantern','/l/'],['museum','/m/'],['village','/l/'],['moment','/m/'],['little','/l/']],
+ extra:{title:'I wish I were… · was/were đọc nhẹ',rule:'Câu ước: nhấn <b>WISH</b> và từ chính, <b>were</b> đọc nhẹ /wə/: I <b>WISH</b> I were <b>YOUNG</b> again.',
+  repeat:['I wish I were young again.','I wish I had more time.','She was walking when it started to snow.','They were playing when the box opened.'],
+  qtitle:'was hay were?',qins:'Nghe rồi chọn.',choices:['was','were'],
+  items:[['I wish I were rich.','were'],['He was sleeping.','was'],['They were singing.','were'],['If only it were true.','were'],['She was crying.','was'],['We were waiting.','were']]},
+ lpages:LP2,
+ listen:[
+ {type:'mc',title:'Nghe câu rồi trả lời',ins:'Bấm 🔊 ở từng câu, nghe rồi chọn câu trả lời.',items:[
+  ['Kay’s heart became cold when a piece of mirror went into it.','What went into Kay’s heart?','A piece of mirror.','A snowflake.','A needle.','“a piece of mirror”.'],
+  ['When Urashima Taro opened the box, he became very old.','What happened when he opened the box?','He became very old.','He became rich.','He fell asleep.','“became very old”.'],
+  ['Pandora opened the box, and all the troubles flew out.','What flew out of the box?','All the troubles.','Birds.','Gold.','“all the troubles”.'],
+  ['The prince and the pauper changed clothes.','What did they change?','Clothes.','Names only.','Houses.','“changed clothes”.']]},
+ {type:'tf',title:'Nghe hội thoại: Grandpa’s childhood',audio:'Lan: Grandpa, what did you do when you were a child?|Grandpa: We didn’t have TV. In the evenings, we were listening to stories from our grandparents.|Lan: Did you go to school by bike?|Grandpa: No, I walked five kilometres every day.|Lan: Do you miss those days?|Grandpa: Sometimes. I wish I were young again!',ins:'Nghe rồi chọn True hoặc False.',items:[
+  ['Grandpa had a TV as a child.',0,'Sai. They didn’t.'],['They listened to stories in the evenings.',1,'Đúng.'],['He walked five kilometres to school.',1,'Đúng.'],['He went to school by bike.',0,'Sai. He walked.']]},
+ {type:'mc',title:'Nghe hội thoại: A museum visit',audio:'Guide: This is the Museum of the Past. In this room, you can see old tools.|Student: What is this?|Guide: It’s a loom. Women were weaving cloth on it a hundred years ago.|Student: Were children working too?|Guide: Yes, they were helping their parents in the fields.|Student: I wish I could try the loom!',ins:'Nghe hội thoại 1–2 lần rồi trả lời.',items:[
+  ['What is in the room?','Old tools.','Paintings.','Old cars.','“old tools”.'],
+  ['What is a loom used for?','Weaving cloth.','Cooking rice.','Making paper.','“weaving cloth”.'],
+  ['What were children doing?','Helping parents in the fields.','Going to school.','Playing games.','“helping their parents in the fields”.'],
+  ['What does the student wish?','To try the loom.','To go home.','To buy a loom.','“I wish I could try the loom!”']]},
+ {type:'write',title:'Nghe và điền: Hoan Kiem Lake',audio:'Hoan Kiem Lake means the Lake of the Returned Sword. It is in the centre of Ha Noi. In the past, people say a golden turtle lived in the lake. On the lake, there is a small tower called Turtle Tower. Every morning, many old people do exercise around the lake.',ins:'Nghe rồi điền MỘT từ.',items:[
+  ['The name means the Lake of the Returned ___ .','Sword'],['It is in the centre of ___ .','Ha Noi|Hanoi'],['People say a golden ___ lived in the lake.','turtle'],['There is a small ___ called Turtle Tower.','tower'],['Old people do ___ around the lake.','exercise']]}]},
+
+5:{title:'/j/ và /w/',
+ sounds:{'/j/':{how:'Như “d” giọng miền Nam: <b>y</b>es, <b>y</b>oung, <b>u</b>nique /juː/.',words:['yes','young','yet','youth','unique','year','you']},
+  '/w/':{how:'Tròn môi như “qu” rồi mở: <b>w</b>ildlife, <b>w</b>onderful, <b>o</b>ne /wʌn/.',words:['wildlife','wonderful','world','one','aware','water','away']}},
+ repeat:['yet – wet','yell – well','year – where','Youngsters have just learnt about wildlife.','Have you ever seen a wonderful waterfall?','Sadako folded one thousand paper cranes.'],
+ pick:[['yet','wet','Âm /j/.'],['well','yell','Âm /w/.'],['year','where','Âm /j/.'],['west','yest','Âm /w/.'],['you','woo','Âm /j/.'],['wore','your','Âm /w/.']],
+ which:[['yes','/j/'],['wildlife','/w/'],['young','/j/'],['world','/w/'],['unique','/j/'],['wonderful','/w/']],
+ extra:{title:'have / has đọc nhẹ và ’ve',rule:'Hiện tại hoàn thành: <b>have</b> /həv/ hay rút gọn <b>’ve</b>; <b>has</b> /həz/ hay <b>’s</b>: I’ve <b>BEEN</b> there.',
+  repeat:['I’ve been to Hue.','She’s just finished.','Have you ever tried it?','We’ve never seen a volcano.'],
+  qtitle:'have, has hay ’ve?',qins:'Nghe rồi chọn.',choices:['have','has','’ve'],
+  items:[['Have you seen it?','have'],['Has she left?','has'],['I’ve finished.','’ve'],['Have they come?','have'],['He has won.','has'],['We’ve been there.','’ve']]},
+ lpages:LP2,
+ listen:[
+ {type:'mc',title:'Nghe câu rồi trả lời',ins:'Bấm 🔊 ở từng câu, nghe rồi chọn câu trả lời.',items:[
+  ['Jim Hawkins found a treasure map in an old sea chest.','What did Jim find?','A treasure map.','Gold coins.','A ship.','“a treasure map”.'],
+  ['Odysseus escaped from the Cyclops by holding onto a sheep.','How did Odysseus escape?','By holding onto a sheep.','By boat.','By climbing.','“holding onto a sheep”.'],
+  ['Sadako folded paper cranes because she wanted to get well.','Why did Sadako fold cranes?','She wanted to get well.','For a party.','To sell them.','“wanted to get well”.'],
+  ['Howard Carter has become famous for finding Tutankhamun’s tomb.','What did Carter find?','Tutankhamun’s tomb.','A pyramid.','A ship.','“Tutankhamun’s tomb”.']]},
+ {type:'tf',title:'Nghe hội thoại: Have you ever…?',audio:'Tom: Have you ever been camping, Mai?|Mai: Yes, I have. Last summer I camped in Cuc Phuong National Park.|Tom: Have you ever seen a wild animal there?|Mai: Yes! I saw some monkeys and a lot of butterflies.|Tom: I’ve never been camping. Is it scary?|Mai: Not at all. It’s one of the best experiences I’ve ever had.',ins:'Nghe rồi chọn True hoặc False.',items:[
+  ['Mai has been camping.',1,'Đúng.'],['She camped in Cat Ba.',0,'Sai. Cuc Phuong.'],['She saw some monkeys.',1,'Đúng.'],['Tom has been camping many times.',0,'Sai. He has never been.']]},
+ {type:'mc',title:'Nghe hội thoại: An unforgettable experience',audio:'Interviewer: What is your most unforgettable experience, Nam?|Nam: Giving a speech in front of the whole school.|Interviewer: How did you feel?|Nam: Nervous at first, but I’ve become more confident since then.|Interviewer: What was the speech about?|Nam: Protecting wildlife. We’ve already raised five million dong for a rescue centre.',ins:'Nghe hội thoại 1–2 lần rồi trả lời.',items:[
+  ['What is Nam’s unforgettable experience?','Giving a speech.','Winning a match.','Travelling abroad.','“Giving a speech”.'],
+  ['How did he feel at first?','Nervous.','Bored.','Angry.','“Nervous at first”.'],
+  ['What was the speech about?','Protecting wildlife.','Healthy eating.','Traffic safety.','“Protecting wildlife”.'],
+  ['How much have they raised?','Five million dong.','Fifty million dong.','Five hundred thousand dong.','“five million dong”.']]},
+ {type:'write',title:'Nghe và điền: A volunteer trip',audio:'Last year, I joined a volunteer trip to Ha Giang. We stayed for ten days. We have repaired a school roof and painted three classrooms. I have learnt how to cook with the local people. It was the most meaningful trip I have ever taken.',ins:'Nghe rồi điền MỘT từ hoặc số.',items:[
+  ['The trip was to Ha ___ .','Giang'],['They stayed for ___ days.','ten|10'],['They repaired a school ___ .','roof'],['They painted ___ classrooms.','three|3'],['It was the most ___ trip.','meaningful']]}]},
+
+6:{title:'/fl/ và /fr/',
+ sounds:{'/fl/':{how:'/f/ nối ngay /l/, <b>không chèn</b> “ơ”: <b>fl</b>u, <b>fl</b>ood.',words:['flu','flood','flexible','flower','flat','fly','flag']},
+  '/fr/':{how:'/f/ nối ngay /r/: <b>fr</b>equently, <b>fr</b>iend.',words:['frequently','friend','free','fresh','fruit','from','fry']}},
+ repeat:['fly – fry','flee – free','flame – frame','When I was small, I caught the flu frequently.','My friend’s family lives in a flat now.','Mai An Tiem planted watermelon seeds on the island.'],
+ pick:[['fly','fry','Cụm /fl/.'],['free','flee','Cụm /fr/.'],['flame','frame','Cụm /fl/.'],['fright','flight','Cụm /fr/.'],['flock','frock','Cụm /fl/.'],['fresh','flesh','Cụm /fr/.']],
+ which:[['flu','/fl/'],['friend','/fr/'],['flood','/fl/'],['frequently','/fr/'],['flexible','/fl/'],['fresh','/fr/']],
+ extra:{title:'V + to V và V + V-ing',rule:'<b>to</b> đọc nhẹ /tə/ nối với động từ: decided <b>tə</b> GO. Đuôi <b>-ing</b> đọc /ɪŋ/ rõ: enjoy READ<b>ing</b>.',
+  repeat:['She decided to leave.','He enjoys reading.','They agreed to help.','We avoid eating late.'],
+  qtitle:'to + V hay V-ing?',qins:'Nghe rồi chọn.',choices:['to + V','V-ing'],
+  items:[['decided to go','to + V'],['enjoy reading','V-ing'],['agreed to help','to + V'],['avoid eating','V-ing'],['want to stay','to + V'],['keep trying','V-ing']]},
+ lpages:LP2,
+ listen:[
+ {type:'mc',title:'Nghe câu rồi trả lời',ins:'Bấm 🔊 ở từng câu, nghe rồi chọn câu trả lời.',items:[
+  ['Anne Shirley hoped to stay at Green Gables.','Where did Anne hope to stay?','At Green Gables.','In a school.','In the city.','“at Green Gables”.'],
+  ['Lang Lieu decided to make cakes from sticky rice.','What did Lang Lieu make?','Cakes from sticky rice.','A golden bowl.','Fish soup.','“cakes from sticky rice”.'],
+  ['Banh chung is square to show the Earth.','Why is banh chung square?','To show the Earth.','To be easy to cut.','To look like a box.','“to show the Earth”.'],
+  ['Mai An Tiem was sent to an island but kept working hard.','Where was Mai An Tiem sent?','To an island.','To a forest.','To the mountains.','“to an island”.']]},
+ {type:'tf',title:'Nghe hội thoại: Then and now',audio:'Lan: Grandma, how did people travel in the past?|Grandma: Mostly by bike or on foot. Few people had motorbikes.|Lan: Did families live together?|Grandma: Yes, three generations often lived in one house. Now many young people prefer to live on their own.|Lan: Which do you prefer?|Grandma: The old way. I enjoy having everyone together.',ins:'Nghe rồi chọn True hoặc False.',items:[
+  ['People in the past mostly travelled by bike or on foot.',1,'Đúng.'],['Many people had motorbikes.',0,'Sai. Few people.'],['Three generations often lived together.',1,'Đúng.'],['Grandma prefers living alone.',0,'Sai. She prefers the old way.']]},
+ {type:'mc',title:'Nghe hội thoại: Learning then and now',audio:'Teacher: How was school different in the past, Mr Binh?|Mr Binh: We had to memorise everything. We didn’t have computers.|Teacher: What about now?|Mr Binh: Students are more flexible. They learn online and work in groups.|Teacher: Is that better?|Mr Binh: I think so, but students should still practise taking notes by hand.',ins:'Nghe hội thoại 1–2 lần rồi trả lời.',items:[
+  ['What did students have to do in the past?','Memorise everything.','Use computers.','Work in groups.','“memorise everything”.'],
+  ['What didn’t they have?','Computers.','Teachers.','Books.','“We didn’t have computers.”'],
+  ['How do students learn now?','Online and in groups.','Only from books.','Alone at home.','“learn online and work in groups”.'],
+  ['What should students still practise?','Taking notes by hand.','Memorising poems.','Using phones.','“taking notes by hand”.']]},
+ {type:'write',title:'Nghe và điền: Changes in Vietnamese homes',audio:'Thirty years ago, most families in Ha Noi lived in small houses with shared kitchens. Today, many people live in high-rise flats. Kitchens are modern, with fridges and microwaves. Families also spend less time eating together because of busy work schedules.',ins:'Nghe rồi điền MỘT từ hoặc số.',items:[
+  ['___ years ago, families lived in small houses.','Thirty|30'],['They had shared ___ .','kitchens'],['Today, many live in high-rise ___ .','flats'],['Kitchens have fridges and ___ .','microwaves'],['Families eat together less because of busy work ___ .','schedules']]}]},
+
+7:{title:'/sl/ và /sn/',
+ sounds:{'/sl/':{how:'/s/ nối ngay /l/, không chèn “ơ”: <b>sl</b>ope, <b>sl</b>ow.',words:['slope','slow','slide','sleep','slim','slip','sleeve']},
+  '/sn/':{how:'/s/ nối ngay /n/: <b>sn</b>ow, <b>sn</b>ake.',words:['snow','snake','snack','sneeze','snorkel','snap','sniff']}},
+ repeat:['slow – snow','slack – snack','slip – snip','The snow on the slope was slippery.','They saw a snake near the snowy peak.','Annie Taylor went over Niagara Falls in a barrel.'],
+ pick:[['slow','snow','Cụm /sl/.'],['snack','slack','Cụm /sn/.'],['slip','snip','Cụm /sl/.'],['snail','sail','Cụm /sn/.'],['sleep','seep','Cụm /sl/.'],['sneeze','sees','Cụm /sn/.']],
+ which:[['slope','/sl/'],['snow','/sn/'],['slow','/sl/'],['snake','/sn/'],['sleep','/sl/'],['snorkel','/sn/']],
+ extra:{title:'asked if / whether',rule:'Câu hỏi tường thuật Yes/No: <b>if</b> /ɪf/ đọc nhẹ, câu <b>xuống giọng</b> ở cuối: He asked <b>if</b> I liked caves. ↘',
+  repeat:['“Do you like caves?” ↗','He asked if I liked caves. ↘','She asked whether the falls were high.','They asked if we had seen the Minotaur.'],
+  qtitle:'Câu hỏi trực tiếp hay tường thuật?',qins:'Nghe rồi chọn.',choices:['Trực tiếp','Tường thuật'],
+  items:[['Is it high?','Trực tiếp'],['She asked if it was high.','Tường thuật'],['Have you been there?','Trực tiếp'],['He asked whether I had been there.','Tường thuật'],['Can we swim?','Trực tiếp'],['They asked if they could swim.','Tường thuật']]},
+ lpages:LP2,
+ listen:[
+ {type:'mc',title:'Nghe câu rồi trả lời',ins:'Bấm 🔊 ở từng câu, nghe rồi chọn câu trả lời.',items:[
+  ['Professor Lidenbrock went into a volcano in Iceland.','Where did the journey start?','In a volcano in Iceland.','In a cave in France.','On a ship.','“a volcano in Iceland”.'],
+  ['Annie Taylor was sixty-three when she went over Niagara Falls.','How old was Annie Taylor?','Sixty-three.','Thirty-six.','Twenty-three.','“sixty-three”.'],
+  ['Theseus used a ball of thread to find his way out.','What did Theseus use?','A ball of thread.','A map.','A torch.','“a ball of thread”.'],
+  ['Orpheus looked back and lost Eurydice.','Why did Orpheus lose Eurydice?','He looked back.','He fell asleep.','He was late.','“looked back”.']]},
+ {type:'tf',title:'Nghe hội thoại: Son Doong Cave',audio:'Tourist: Is Son Doong the largest cave in the world?|Guide: Yes, it is. It’s in Quang Binh Province.|Tourist: Can anyone visit it?|Guide: No. Only about one thousand visitors are allowed each year, and the tour takes four days.|Tourist: Is there a river inside?|Guide: Yes, and even a jungle!',ins:'Nghe rồi chọn True hoặc False.',items:[
+  ['Son Doong is the largest cave in the world.',1,'Đúng.'],['Anyone can visit it.',0,'Sai. Only about 1,000 visitors a year.'],['The tour takes four days.',1,'Đúng.'],['There is no river inside.',0,'Sai. There is a river.']]},
+ {type:'mc',title:'Nghe hội thoại: A quiz on natural wonders',audio:'Host: Question one: Which is the highest mountain in the world?|Lan: Mount Everest.|Host: Correct! Question two: Where is the Great Barrier Reef?|Lan: Is it in Australia?|Host: Yes. Last question: Which desert is the largest hot desert?|Lan: The Sahara!|Host: Well done. You’ve won the prize!',ins:'Nghe hội thoại 1–2 lần rồi trả lời.',items:[
+  ['Which is the highest mountain?','Mount Everest.','Fansipan.','Mount Fuji.','“Mount Everest”.'],
+  ['Where is the Great Barrier Reef?','In Australia.','In Viet Nam.','In America.','“Australia”.'],
+  ['Which is the largest hot desert?','The Sahara.','The Gobi.','The Atacama.','“The Sahara!”'],
+  ['Did Lan win?','Yes, she did.','No, she didn’t.','We don’t know.','“You’ve won the prize!”']]},
+ {type:'write',title:'Nghe và điền: Ha Long Bay',audio:'Ha Long Bay has nearly two thousand islands. UNESCO recognised it as a World Heritage Site in 1994. Visitors can go kayaking and explore caves. The most famous cave is Sung Sot, which means Surprise Cave. The best time to visit is from October to April.',ins:'Nghe rồi điền MỘT từ hoặc số.',items:[
+  ['Ha Long Bay has nearly two thousand ___ .','islands'],['It became a World Heritage Site in ___ .','1994'],['Visitors can go ___ .','kayaking'],['Sung Sot means ___ Cave.','Surprise'],['The best time is from October to ___ .','April']]}]},
+
+8:{title:'Trọng âm tính từ đuôi -ous và -ic',
+ sounds:{'-ous':{how:'Đuôi <b>-ous</b> không nhận trọng âm: <b>VA</b>rious, lu<b>XU</b>rious, <b>FA</b>mous.',words:['various','luxurious','famous','dangerous','adventurous','marvellous','curious']},
+  '-ic':{how:'Đuôi <b>-ic</b>: nhấn âm <b>ngay trước</b>: ro<b>MAN</b>tic, ter<b>RI</b>fic, ex<b>O</b>tic.',words:['romantic','terrific','exotic','historic','fantastic','scenic','dramatic']}},
+ repeat:['VArious – roMANtic','luXUrious – terRIfic','We stayed at a luxurious hotel near a terrific beach.','Nils had an adventurous journey on a goose.'],
+ pick:[['various','vary','Nhấn âm đầu.'],['romantic','roman','Nhấn âm 2.'],['famous','fame','Nhấn âm đầu.'],['exotic','exit','Nhấn âm 2.'],['curious','cure','Nhấn âm đầu.'],['fantastic','fantasy','Nhấn âm 2.']],
+ which:[['various','-ous'],['romantic','-ic'],['luxurious','-ous'],['terrific','-ic'],['famous','-ous'],['exotic','-ic']],
+ extra:{title:'who /huː/ và whose /huːz/',rule:'Hai từ gần giống: <b>who</b> /huː/ và <b>whose</b> /huːz/ (có /z/ cuối, nối với từ sau): the girl <b>whose</b>_uncle…',
+  repeat:['the man who helped us','the girl whose bag was lost','the tour which we booked','Nellie Bly was a reporter who travelled fast.'],
+  qtitle:'who, whose hay which?',qins:'Nghe rồi chọn.',choices:['who','whose','which'],
+  items:[['the man who came','who'],['the boy whose dog ran','whose'],['the boat which sank','which'],['a guide who speaks English','who'],['a girl whose name is Lan','whose'],['the hotel which we liked','which']]},
+ lpages:LP2,
+ listen:[
+ {type:'mc',title:'Nghe câu rồi trả lời',ins:'Bấm 🔊 ở từng câu, nghe rồi chọn câu trả lời.',items:[
+  ['Nils was made tiny and flew across Sweden on a goose.','How did Nils travel?','On a goose.','By train.','On a horse.','“on a goose”.'],
+  ['Three men and a dog took a boat trip on the River Thames.','Where was the boat trip?','On the River Thames.','On the Mekong.','On the sea.','“on the River Thames”.'],
+  ['Nellie Bly travelled around the world in seventy-two days.','How long did her trip take?','Seventy-two days.','Eighty days.','Seven days.','“seventy-two days”.'],
+  ['Nellie Bly was a reporter who worked for a newspaper.','What was her job?','A reporter.','A sailor.','A teacher.','“a reporter”.']]},
+ {type:'tf',title:'Nghe hội thoại: Booking a tour',audio:'Agent: Good morning. How can I help you?|Customer: I’d like to book a tour to Sa Pa for two people.|Agent: We have a three-day tour which includes trekking and a homestay.|Customer: How much is it?|Agent: Two million dong per person. The guide, who speaks English, will meet you at the hotel.|Customer: Great, I’ll take it.',ins:'Nghe rồi chọn True hoặc False.',items:[
+  ['The customer wants a tour to Sa Pa.',1,'Đúng.'],['The tour is for three people.',0,'Sai. Two people.'],['It includes trekking and a homestay.',1,'Đúng.'],['The guide speaks French.',0,'Sai. English.']]},
+ {type:'mc',title:'Nghe hội thoại: Ecotourism',audio:'Student: What is ecotourism?|Guide: It’s tourism which protects nature and helps local people.|Student: What can tourists do?|Guide: Stay in homestays, buy local products, and don’t leave rubbish.|Student: Is Cat Tien a good place for it?|Guide: Yes. It’s a national park whose forests are home to many rare animals.',ins:'Nghe hội thoại 1–2 lần rồi trả lời.',items:[
+  ['What does ecotourism protect?','Nature.','Big hotels.','Shopping malls.','“protects nature”.'],
+  ['Where should tourists stay?','In homestays.','In luxury hotels.','In tents only.','“Stay in homestays”.'],
+  ['What shouldn’t they leave?','Rubbish.','Money.','Photos.','“don’t leave rubbish”.'],
+  ['What is Cat Tien?','A national park.','A beach.','A city.','“a national park”.']]},
+ {type:'write',title:'Nghe và điền: A tour guide’s announcement',audio:'Good morning, everyone. Today we’ll visit Hue Imperial City. The bus leaves at eight fifteen. Please bring a hat and water because it will be hot. Lunch is at a local restaurant which serves royal food. We’ll be back at the hotel by five o’clock.',ins:'Nghe rồi điền MỘT từ hoặc số.',items:[
+  ['They will visit Hue Imperial ___ .','City'],['The bus leaves at eight ___ .','fifteen|15'],['Bring a hat and ___ .','water'],['The restaurant serves ___ food.','royal'],['They will be back by ___ o’clock.','five|5']]}]},
+
+9:{title:'Trọng âm từ nhiều âm tiết',
+ sounds:{'-tion':{how:'Nhấn âm <b>ngay trước</b> -tion: so<b>LU</b>tion, com<b>MU</b>nication.',words:['solution','mission','translation','communication','pronunciation','education','nation']},
+  '-ity':{how:'Nhấn âm <b>ngay trước</b> -ity: i<b>DEN</b>tity, e<b>QUA</b>lity, di<b>VER</b>sity.',words:['identity','equality','diversity','ability','university','community','activity']}},
+ repeat:['soLUtion – iDENtity','communiCAtion – diVERsity','English is a language of communication.','Helen Keller understood the word “water”.'],
+ pick:[['solution','solve','Đuôi -tion.'],['identity','identify','Đuôi -ity.'],['nation','national','Đuôi -tion.'],['ability','able','Đuôi -ity.'],['mission','miss','Đuôi -tion.'],['activity','active','Đuôi -ity.']],
+ which:[['solution','-tion'],['identity','-ity'],['translation','-tion'],['equality','-ity'],['education','-tion'],['diversity','-ity']],
+ extra:{title:'that đọc nhẹ trong mệnh đề quan hệ',rule:'<b>that, who, which</b> trong mệnh đề quan hệ đọc nhẹ, nối liền với từ trước: the word <b>ðət</b> she learnt.',
+  repeat:['the word that she learnt','the book that he wrote','the girl who couldn’t see','Johnson wrote a dictionary that people used for 150 years.'],
+  qtitle:'that, who hay which?',qins:'Nghe rồi chọn.',choices:['that','who','which'],
+  items:[['the word that she said','that'],['the teacher who helped her','who'],['the book which he wrote','which'],['the man that came','that'],['a girl who can sign','who'],['a language which many speak','which']]},
+ lpages:LP2,
+ listen:[
+ {type:'mc',title:'Nghe câu rồi trả lời',ins:'Bấm 🔊 ở từng câu, nghe rồi chọn câu trả lời.',items:[
+  ['Professor Higgins taught Eliza how to speak like a lady.','What did Higgins teach Eliza?','To speak like a lady.','To sell flowers.','To dance.','“to speak like a lady”.'],
+  ['Anne Sullivan spelled “water” on Helen’s hand.','Where did Anne spell the word?','On Helen’s hand.','On a board.','In a book.','“on Helen’s hand”.'],
+  ['Samuel Johnson took nine years to write his dictionary.','How long did it take?','Nine years.','Nineteen years.','Ninety days.','“nine years”.'],
+  ['Eliza was a girl who sold flowers in London.','What did Eliza sell?','Flowers.','Fruit.','Books.','“sold flowers”.']]},
+ {type:'tf',title:'Nghe hội thoại: Englishes around the world',audio:'Lan: Is English the official language in India?|Teacher: Yes, it’s one of them. Indian English has some words that British people don’t use.|Lan: What about Singapore?|Teacher: Singaporeans speak Singlish, which mixes English with Malay and Chinese.|Lan: Is one kind of English better?|Teacher: No. They are all correct in their own places.',ins:'Nghe rồi chọn True hoặc False.',items:[
+  ['English is an official language in India.',1,'Đúng.'],['Indian English uses exactly the same words as British English.',0,'Sai. Some different words.'],['Singlish mixes English with Malay and Chinese.',1,'Đúng.'],['The teacher thinks British English is the best.',0,'Sai. All are correct.']]},
+ {type:'mc',title:'Nghe hội thoại: Learning English',audio:'Nam: How did you become so fluent, Mai?|Mai: I watch films that have English subtitles, and I talk to tourists who visit Hoan Kiem Lake.|Nam: Isn’t that scary?|Mai: At first, yes. But most tourists are friendly.|Nam: Which app do you use?|Mai: One that helps with pronunciation. I practise for twenty minutes every day.',ins:'Nghe hội thoại 1–2 lần rồi trả lời.',items:[
+  ['What films does Mai watch?','Films with English subtitles.','Cartoons in Vietnamese.','Silent films.','“films that have English subtitles”.'],
+  ['Who does she talk to?','Tourists.','Teachers.','Shopkeepers.','“tourists who visit Hoan Kiem Lake”.'],
+  ['What does her app help with?','Pronunciation.','Grammar.','Spelling.','“helps with pronunciation”.'],
+  ['How long does she practise daily?','Twenty minutes.','Two hours.','Ten minutes.','“twenty minutes every day”.']]},
+ {type:'write',title:'Nghe và điền: English in numbers',audio:'About one point five billion people speak English. Only about four hundred million are native speakers. English is an official language in more than fifty countries. It is the main language of the Internet and air travel. Pilots everywhere must speak English.',ins:'Nghe rồi điền MỘT từ hoặc số.',items:[
+  ['About one point five ___ people speak English.','billion'],['About four hundred million are ___ speakers.','native'],['It is official in more than ___ countries.','fifty|50'],['It is the main language of the ___ and air travel.','Internet'],['___ everywhere must speak English.','Pilots']]}]},
+
+10:{title:'Nhịp điệu câu',
+ sounds:{'Nhấn':{how:'Từ nội dung đọc <b>mạnh, dài</b>; khoảng cách giữa các từ nhấn gần <b>đều nhau</b> như nhịp trống.',words:['PLANTS','PROVIDE','FOOD','OXYGEN','EARTH','HABITAT','OCEAN']},
+  'Nhẹ':{how:'Từ chức năng đọc <b>nhanh, nhẹ</b>, “nén” giữa các nhịp: us · with · and · on · a · the.',words:['us','with','and','on','a','the','which']}},
+ repeat:['PLANTS proVIDE us with FOOD, OXygen and ENergy.','Our SCHOOL orGANised VARious acTIVities on EARTH Day.','NEmo, who HATed the LAND, LIVED in the SEA.'],
+ pick:[['plants','plans','Từ plants.'],['ocean','motion','Từ ocean.'],['earth','earn','Từ earth.'],['habitat','habit','Từ habitat.'],['oxygen','origin','Từ oxygen.'],['planet','plant','Từ planet.']],
+ which:[['plants','Nhấn'],['with','Nhẹ'],['food','Nhấn'],['and','Nhẹ'],['ocean','Nhấn'],['the','Nhẹ']],
+ extra:{title:'Ngắt nhịp ở mệnh đề quan hệ không xác định',rule:'Mệnh đề có dấu phẩy được đọc tách ra, <b>ngắt nhẹ</b> trước và sau: Mars, | which is red, | is cold.',
+  repeat:['Mars, | which is called the Red Planet, | is cold.','Nemo, | who hated the land, | lived underwater.','Persephone, | whose mother was Demeter, | lived in two worlds.'],
+  qtitle:'Có ngắt nhịp (dấu phẩy) không?',qins:'Nghe rồi chọn.',choices:['Có ngắt','Không ngắt'],
+  items:[['Mars, which is red, is cold.','Có ngắt'],['The planet that is red is Mars.','Không ngắt'],['Nemo, who hated the land, lived at sea.','Có ngắt'],['The man who hated land was Nemo.','Không ngắt'],['Ha Long, which has islands, is famous.','Có ngắt'],['The bay that has islands is famous.','Không ngắt']]},
+ lpages:LP2,
+ listen:[
+ {type:'mc',title:'Nghe câu rồi trả lời',ins:'Bấm 🔊 ở từng câu, nghe rồi chọn câu trả lời.',items:[
+  ['Captain Nemo, who hated the land, lived in a submarine called the Nautilus.','What was the submarine called?','The Nautilus.','The Titanic.','The Victory.','“the Nautilus”.'],
+  ['Persephone ate six pomegranate seeds in the Underworld.','How many seeds did she eat?','Six.','Three.','Twelve.','“six pomegranate seeds”.'],
+  ['When Persephone is with her mother, it is spring and summer.','When is it spring and summer?','When Persephone is with her mother.','When she is underground.','Every month.','“with her mother”.'],
+  ['Atlantis, which was a rich island, sank into the sea.','What happened to Atlantis?','It sank into the sea.','It burned.','It became a desert.','“sank into the sea”.']]},
+ {type:'tf',title:'Nghe hội thoại: Habitats',audio:'Teacher: What is a habitat, Nam?|Nam: It’s the natural home of an animal or a plant.|Teacher: Give me an example.|Nam: The Arctic, which is very cold, is the habitat of polar bears.|Teacher: Why are polar bears in danger?|Nam: Because the ice is melting, so they can’t hunt seals easily.',ins:'Nghe rồi chọn True hoặc False.',items:[
+  ['A habitat is the natural home of an animal or plant.',1,'Đúng.'],['Polar bears live in the Antarctic.',0,'Sai. The Arctic.'],['The ice is melting.',1,'Đúng.'],['Polar bears eat fish only.',0,'Sai. They hunt seals.']]},
+ {type:'mc',title:'Nghe hội thoại: Earth Day',audio:'Lan: What did your school do on Earth Day?|Minh: We planted fifty trees, which the city gave us.|Lan: Anything else?|Minh: We had a talk by Dr Hoa, who works for WWF.|Lan: What did she talk about?|Minh: Coral reefs, which are dying because the oceans are getting warmer.',ins:'Nghe hội thoại 1–2 lần rồi trả lời.',items:[
+  ['How many trees did they plant?','Fifty.','Fifteen.','Five hundred.','“fifty trees”.'],
+  ['Who gave them the trees?','The city.','Dr Hoa.','Parents.','“which the city gave us”.'],
+  ['Where does Dr Hoa work?','For WWF.','At a hospital.','At a university.','“works for WWF”.'],
+  ['Why are coral reefs dying?','The oceans are getting warmer.','Fishermen take them.','There is too much ice.','“the oceans are getting warmer”.']]},
+ {type:'write',title:'Nghe và điền: Our planet',audio:'The Earth is about four point five billion years old. Water covers about seventy-one percent of its surface. The Amazon rainforest, which is in South America, produces a lot of oxygen. The Earth goes around the Sun once every three hundred and sixty-five days.',ins:'Nghe rồi điền MỘT từ hoặc số.',items:[
+  ['The Earth is about four point five ___ years old.','billion'],['Water covers about ___ percent of the surface.','seventy-one|71'],['The Amazon is in South ___ .','America'],['It produces a lot of ___ .','oxygen'],['The Earth goes around the ___ every 365 days.','Sun']]}]},
+
+11:{title:'Nối âm trong câu',
+ sounds:{'Phụ âm + nguyên âm':{how:'Âm cuối nối sang nguyên âm đầu của từ sau: tur<b>n_o</b>ff, plu<b>g_i</b>n, cha<b>rge_i</b>t.',words:['turn_off','plug_in','charge_it','pick_up','log_in','set_up','back_up']},
+  'Nguyên âm + nguyên âm':{how:'Chèn /w/ hoặc /j/ nhẹ: go<sup>w</sup>_on, the<sup>j</sup>_e-reader, I<sup>j</sup>_advise.',words:['go on','the e-reader','I advise','do it','try it','see it','too often']}},
+ repeat:['Turn_it_off.','Plug_it_in.','I advise_you to charge_it at night.','The apprentice couldn’t turn_off the magic broom.'],
+ pick:[['turn on','turn up','Cụm turn on.'],['log in','log out','Cụm log in.'],['plug in','plug it','Cụm plug in.'],['set up','sit up','Cụm set up.'],['pick up','pick it','Cụm pick up.'],['back up','pack up','Cụm back up.']],
+ which:[['turn off','Phụ âm + nguyên âm'],['go on','Nguyên âm + nguyên âm'],['plug in','Phụ âm + nguyên âm'],['the e-reader','Nguyên âm + nguyên âm'],['charge it','Phụ âm + nguyên âm'],['do it','Nguyên âm + nguyên âm']],
+ extra:{title:'advice (n) và advise (v)',rule:'<b>advice</b> /ədˈvaɪs/ – âm cuối /s/ (danh từ). <b>advise</b> /ədˈvaɪz/ – âm cuối /z/ (động từ). Tương tự: re<b>COM</b>mend, sug<b>GEST</b>.',
+  repeat:['a piece of advice','I advise you to rest.','I recommend using a smartwatch.','She suggested turning off the phone.'],
+  qtitle:'advice hay advise?',qins:'Nghe rồi chọn.',choices:['advice','advise'],
+  items:[['some good advice','advice'],['I advise you','advise'],['her advice','advice'],['they advise','advise'],['useful advice','advice'],['advise him','advise']]},
+ lpages:LP2,
+ listen:[
+ {type:'mc',title:'Nghe câu rồi trả lời',ins:'Bấm 🔊 ở từng câu, nghe rồi chọn câu trả lời.',items:[
+  ['The apprentice used magic to make a broom carry water.','What did the broom carry?','Water.','Books.','Wood.','“carry water”.'],
+  ['Thomas Edison tested thousands of materials for the light bulb.','What did Edison test?','Thousands of materials.','Two machines.','Ten phones.','“thousands of materials”.'],
+  ['Bell’s first words on the phone were “Mr Watson, come here.”','Who did Bell call?','Mr Watson.','His mother.','Edison.','“Mr Watson”.'],
+  ['The old sorcerer came back and stopped the broom.','Who stopped the broom?','The old sorcerer.','The apprentice.','Mr Watson.','“The old sorcerer”.']]},
+ {type:'tf',title:'Nghe hội thoại: Choosing a device',audio:'Customer: I’d like a laptop for school. What do you recommend?|Assistant: I suggest this one. It’s light and the battery lasts twelve hours.|Customer: Is it expensive?|Assistant: It’s fifteen million dong. I’d advise you to buy a case too.|Customer: Why?|Assistant: To protect the screen. It’s made of glass.',ins:'Nghe rồi chọn True hoặc False.',items:[
+  ['The customer wants a laptop for school.',1,'Đúng.'],['The battery lasts two hours.',0,'Sai. Twelve hours.'],['It costs fifteen million dong.',1,'Đúng.'],['The assistant advises buying a keyboard.',0,'Sai. A case.']]},
+ {type:'mc',title:'Nghe hội thoại: A 3D printer',audio:'Nam: Look! Our school has a 3D printer.|Lan: What can it make?|Nam: Small plastic models. Yesterday we printed a phone stand.|Lan: How long did it take?|Nam: About three hours. Our teacher suggested printing spare parts for the robot club.|Lan: That’s useful!',ins:'Nghe hội thoại 1–2 lần rồi trả lời.',items:[
+  ['What does the printer make?','Small plastic models.','Paper books.','Metal cars.','“Small plastic models”.'],
+  ['What did they print yesterday?','A phone stand.','A cup.','A toy car.','“a phone stand”.'],
+  ['How long did it take?','About three hours.','Thirty minutes.','A day.','“About three hours”.'],
+  ['What did the teacher suggest?','Printing parts for the robot club.','Selling the printer.','Printing toys.','“printing spare parts for the robot club”.']]},
+ {type:'write',title:'Nghe và điền: Smartwatches',audio:'A smartwatch can count your steps and check your heart rate. Some can even make phone calls. Doctors recommend walking ten thousand steps a day. Most smartwatches are made of aluminium and glass. Experts advise charging them every night.',ins:'Nghe rồi điền MỘT từ hoặc số.',items:[
+  ['It counts your ___ .','steps'],['It checks your heart ___ .','rate'],['Doctors recommend ten thousand ___ a day.','steps'],['They are made of aluminium and ___ .','glass'],['Charge them every ___ .','night']]}]},
+
+12:{title:'Ngữ điệu câu kể và câu hỏi',
+ sounds:{'↘':{how:'Câu kể, câu hỏi <b>Wh-</b>: <b>xuống</b> giọng ở cuối.',words:['I want to be a doctor.','What job do you like?','She became a writer.','Why did she choose it?']},
+  '↗':{how:'Câu hỏi <b>Yes/No</b>, câu hỏi bày tỏ ngạc nhiên: <b>lên</b> giọng.',words:['Do you like it?','Is it well-paid?','Really?','Can you do it?']}},
+ repeat:['Jo wanted to be a writer. ↘','Did Marie Curie win two Nobel Prizes? ↗','What did the dog do? ↘','Although she was poor, she never gave up. ↘'],
+ pick:[['Is it well-paid?','It is well-paid.','Câu hỏi.'],['She’s a nurse.','Is she a nurse?','Câu kể.'],['Can you sew?','You can sew.','Câu hỏi.'],['He works hard.','Does he work hard?','Câu kể.'],['Really?','Really.','Ngạc nhiên.'],['It’s boring.','Is it boring?','Câu kể.']],
+ which:[['I want to be a doctor.','↘'],['Do you like it?','↗'],['What job do you like?','↘'],['Is it well-paid?','↗'],['She became a writer.','↘'],['Can you do it?','↗']],
+ extra:{title:'because · so · although',rule:'<b>because</b> đọc nhẹ /bɪkəz/; <b>so</b> nhấn mạnh khi đi với tính từ: <b>SO</b> tired that…; ngắt nhịp sau mệnh đề <b>Although…,</b>',
+  repeat:['because it was late','so tired that she slept','Although it was hard, | she kept going.','The man was so angry that he killed the dog.'],
+  qtitle:'because, so hay although?',qins:'Nghe rồi chọn từ nối.',choices:['because','so','although'],
+  items:[['because she was ill','because'],['so happy that','so'],['although it rained','although'],['because of money','because'],['so tired that','so'],['although he tried','although']]},
+ lpages:LP2,
+ listen:[
+ {type:'mc',title:'Nghe câu rồi trả lời',ins:'Bấm 🔊 ở từng câu, nghe rồi chọn câu trả lời.',items:[
+  ['Jo March sold her stories to a newspaper because she wanted to help her family.','Why did Jo sell her stories?','To help her family.','To become famous.','To buy a dress.','“to help her family”.'],
+  ['Marie Curie won two Nobel Prizes.','How many Nobel Prizes did she win?','Two.','One.','Three.','“two Nobel Prizes”.'],
+  ['Mathilde lost the diamond necklace that she had borrowed.','What did Mathilde lose?','A necklace.','A ring.','A dress.','“the diamond necklace”.'],
+  ['Gelert had saved the baby from a wolf.','What had Gelert done?','Saved the baby from a wolf.','Hurt the baby.','Run away.','“saved the baby from a wolf”.']]},
+ {type:'tf',title:'Nghe hội thoại: Career choices',audio:'Counsellor: What would you like to do after school, Hoa?|Hoa: I want to be a nurse because I like helping people.|Counsellor: Nursing is hard work. You often work at night.|Hoa: I know. Although it’s tiring, it’s meaningful.|Counsellor: Have you thought about vocational school?|Hoa: Yes, I’m going to apply to a nursing college.',ins:'Nghe rồi chọn True hoặc False.',items:[
+  ['Hoa wants to be a nurse.',1,'Đúng.'],['She likes working with machines.',0,'Sai. She likes helping people.'],['Nurses often work at night.',1,'Đúng.'],['She will apply to a university of art.',0,'Sai. A nursing college.']]},
+ {type:'mc',title:'Nghe hội thoại: A job fair',audio:'Nam: What booths did you visit at the job fair, Lan?|Lan: The IT company and the hotel. I’m so interested in tourism that I talked to the hotel manager for an hour.|Nam: What did she say?|Lan: She said I should learn another language, so I’ll study Japanese.|Nam: Good idea. Many tourists come from Japan.',ins:'Nghe hội thoại 1–2 lần rồi trả lời.',items:[
+  ['Which booths did Lan visit?','The IT company and the hotel.','A bank and a school.','A hospital.','“The IT company and the hotel”.'],
+  ['What is Lan interested in?','Tourism.','Medicine.','Engineering.','“so interested in tourism”.'],
+  ['How long did she talk to the manager?','An hour.','Ten minutes.','Two hours.','“for an hour”.'],
+  ['What will she study?','Japanese.','Chinese.','French.','“I’ll study Japanese”.']]},
+ {type:'write',title:'Nghe và điền: Jobs of the future',audio:'Experts say that many jobs will change because of AI. Data scientists and robot engineers will be in high demand. However, jobs that need creativity and care, like nursing and teaching, will stay important. Young people should learn digital skills and keep learning all their lives.',ins:'Nghe rồi điền MỘT từ.',items:[
+  ['Many jobs will change because of ___ .','AI'],['Data scientists and robot ___ will be in demand.','engineers'],['Jobs that need creativity and ___ will stay important.','care'],['Young people should learn ___ skills.','digital'],['They should keep learning all their ___ .','lives']]}]}
+};
 
 // TITLE: Lớp 9 · Unit 7B – He Told Me Not to… (The Twelve Dancing Princesses · Orpheus and Eurydice · Theseus and the Minotaur)
 /* ===== art ===== */
@@ -618,9 +992,27 @@ var BOOK=G8.unit({unit:'7B',
  sessions:SESS(['The Twelve Dancing Princesses (15 cảnh)','Orpheus and Eurydice (12)','Theseus and the Minotaur (12)'],['told / asked + O + (not) to V','câu hỏi gián tiếp: Do you know where…?','ôn cả 4 kiểu tường thuật'],'What Should You Do in an Earthquake?','Cuối buổi: mỗi bạn tường thuật 1 câu bố mẹ hay dặn (My mum tells me not to…). Đầu buổi sau: 5 câu đổi mệnh lệnh sang tường thuật. Sau 3–4 tuần: Review.'),
  rotNote:'Unit 7B dạy ngay sau Unit 7 (tường thuật câu hỏi Yes/No). Bài này bổ sung 2 dạng hay ra đề vào 10 mà SGK chưa dạy kỹ: tường thuật mệnh lệnh (told / asked + O + to V) và câu hỏi gián tiếp lịch sự (Can you tell me where…?). Orpheus: dừng ở cảnh 9 cho học sinh đoán anh có quay lại không.'});
 
+/* Joke time page (shared). JKins(P,NAMES,CLASSES,items,unit) inserts before the teacher page. */
+function JKpage(J,u){
+ const st=`<style>.jkw{padding:6px 4px}.jkw .jkh small{font:800 12px/1 Nunito,sans-serif;letter-spacing:.08em;color:#c0392b}.jkw .jkh h2{font:800 30px/1.15 'Baloo 2',Nunito,sans-serif;margin:4px 0 2px;color:#2a2f5c}.jkw .jkh p{margin:0 0 12px;color:#555;font-size:15px}
+.jkw details{background:#fff8e1;border:2px solid #ffd24a;border-radius:16px;margin:0 0 12px;padding:12px 16px;box-shadow:0 2px 0 #f0c030}
+.jkw summary{cursor:pointer;font:700 19px/1.4 Nunito,sans-serif;color:#2a2230;list-style:none}.jkw summary::-webkit-details-marker{display:none}
+.jkw summary b{display:inline-block;background:#ff8a2a;color:#fff;border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px;margin-right:8px;font-size:15px}
+.jkw summary:after{content:' 👀 Bấm để xem';font-size:12px;color:#a8743a;font-weight:700}.jkw details[open] summary:after{content:''}
+.jkw .jka{font:800 21px/1.4 Nunito,sans-serif;color:#c0392b;margin:10px 0 4px}.jkw .jkv{margin:0;color:#5a6a7a;font-size:14px}
+.jkw .jkt{margin-top:14px;padding:10px 14px;border:2px dashed #9ac8e8;border-radius:14px;color:#2a5a8a;font-weight:700}
+@media print{.jkw details{break-inside:avoid}.jkw summary:after{content:''}}</style>`;
+ return st+`<div class="jkw"><div class="jkh"><small>UNIT ${u} · JOKE TIME</small><h2>😂 Joke &amp; riddle time!</h2><p>Bấm vào câu hỏi để xem đáp án. Đọc to cho bạn bên cạnh cùng cười nhé!</p></div>`+
+ J.map((x,i)=>`<details><summary><b>${i+1}</b>${x[0]}</summary><p class="jka">${x[1]}</p><p class="jkv">💡 ${x[2]}</p></details>`).join('')+
+ `<div style="text-align:center;font-size:64px;margin-top:10px;opacity:.85">🤣 😆 😂</div><div class="jkt">✍️ Your turn: Dùng một từ mới của unit này, nghĩ ra một câu đố hoặc câu đùa và đố cả lớp!</div></div>`;
+}
+function JKins(P,N,C,J,u){if(!J)return;let i=N.indexOf('Giáo viên');if(i<0)i=P.length;P.splice(i,0,JKpage(J,u));N.splice(i,0,'Joke time');C.splice(i,0,'')}
+
+window.JK=[["The king told the soldier not to sleep. Did he?", "No — he pretended to sleep!", "Người lính giả vờ ngủ."], ["Why did Theseus take a ball of string?", "He didn’t want to ask for directions!", "Theseus dùng cuộn chỉ thoát mê cung."]];window.JKU=15;
 /* ---------- render + navigation ---------- */
 (function(){
 let {P,NM,CL}=BOOK;
+if(window.JK)JKins(P,NM,CL,window.JK,window.JKU);
 if(window.MODE==='student'){const k=NM.indexOf('Giáo viên');if(k>=0){P=P.slice(0,k);NM=NM.slice(0,k);CL=CL.slice(0,k)}}
 const book=document.getElementById('book'),dots=document.getElementById('dots'),pg=document.getElementById('pg');
 book.innerHTML=P.map((h,i)=>`<section class="sheet far ${CL[i]}" aria-label="${NM[i]}"><div class="paper">${h}</div></section>`).join('');
@@ -691,4 +1083,46 @@ document.addEventListener('click',e=>{if(e.target.closest(SEL))return;const s=wi
 const on=document.body.classList.toggle('imm');tip.textContent='Chạm 1 lần để hiện lại nút';tip.classList.toggle('on',on);clearTimeout(tt);tt=setTimeout(()=>tip.classList.remove('on'),1600);
 try{const d=document,de=d.documentElement,fe=d.fullscreenElement||d.webkitFullscreenElement;let r;if(on&&!fe){const f=de.requestFullscreen||de.webkitRequestFullscreen;r=f&&f.call(de)}else if(!on&&fe){const x=d.exitFullscreen||d.webkitExitFullscreen;r=x&&x.call(d)}r&&r.catch&&r.catch(()=>{})}catch(_){}});})();
 (()=>{const W=document.createTreeWalker(document.body,4);let n;while(n=W.nextNode()){const v=n.nodeValue;if(v.indexOf('Vuốt')<0)continue;n.nodeValue=v.replace('Vuốt sang trái hoặc bấm ▶ để lật trang','Bấm ▶ để lật trang · chạm 1 lần để ẩn nút').replace('Vuốt sang trái để lật trang.','Bấm › để lật trang, chạm 1 lần để ẩn nút.')}})();
+/* ---------- audio: nghe (giọng iPad) + ghi âm ---------- */
+(function(){
+const SS=window.speechSynthesis;
+let V=[];const pick=()=>{if(!SS)return;const vs=SS.getVoices().filter(v=>/^en/i.test(v.lang));const gb=vs.filter(v=>/GB/i.test(v.lang));const pref=/Daniel|Serena|Kate|Arthur|Martha|Stephanie|Google UK/i;
+ const a=gb.filter(v=>pref.test(v.name)).concat(gb,vs);V=[...new Set(a)];};
+let GBOK=true;pick();if(SS)SS.onvoiceschanged=()=>{pick();GBOK=!V.length||V.some(v=>/GB/i.test(v.lang))};
+const clean=el=>{const c=el.cloneNode(true);c.querySelectorAll('.num,.say,.rec,.play').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+function speak(text,btn,slow){if(!SS){btn&&(btn.title='Máy này chưa có giọng đọc');return}
+ if(SS.speaking||SS.pending)SS.cancel();try{SS.resume()}catch(_){}
+ const segs=String(text).split('|').map(x=>x.trim()).filter(Boolean),who=[];
+ segs.forEach((sg,i)=>{let sp='',tx=sg;const m=sg.match(/^([A-Z][\w ]{0,15}):\s*(.*)$/);if(m){sp=m[1];tx=m[2]}let k=who.indexOf(sp);if(k<0){who.push(sp);k=who.length-1}
+  const u=new SpeechSynthesisUtterance(tx);u.lang='en-GB';const v=V.find(x=>x.localService!==false&&x.default)||null;if(GBOK)u.lang='en-GB';else u.lang='en-US';
+  u.pitch=k%2?1.3:1;u.rate=slow?0.6:0.9;u.volume=1;
+  if(btn){if(i===0)u.onstart=()=>btn.classList.add('on');if(i===segs.length-1)u.onend=u.onerror=()=>btn.classList.remove('on')}SS.speak(u)})}
+const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
+const AB=document.documentElement.dataset.aud||'../audio/';let AU=null,AB_OFF=false;
+function play(text,btn,slow,_s){if(AU){AU.pause();AU=null}document.querySelectorAll('.say.on').forEach(x=>x.classList.remove('on'));
+ if(AB_OFF)return speak(text,btn,slow);
+ const sf=slow&&!_s;const a=new Audio(AB+fnv(text)+(sf?'s':'')+'.mp3');AU=a;a.preservesPitch=true;a.webkitPreservesPitch=true;a.defaultPlaybackRate=a.playbackRate=slow&&!sf?0.8:1;
+ if(btn){btn.classList.add('on');a.onended=a.onpause=()=>btn.classList.remove('on')}
+ let fell=false;const fb=()=>{if(fell)return;fell=true;btn&&btn.classList.remove('on');speak(text,btn,slow)};
+ a.onerror=()=>{if(sf){AU=null;return play(text,btn,slow,1)}fb()};const p=a.play();if(p&&p.catch)p.catch(err=>{if(err&&err.name!=='AbortError'&&!sf)fb()})}
+window.sayEN=play;
+document.querySelectorAll('.scene .tx p, .read > div > p, .rep span').forEach(p=>{if(p.closest('.rep'))return;const b=document.createElement('button');b.type='button';b.className='say';b.textContent='🔊';p.appendChild(b)});
+let mr=null,cur=null;
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('.say');
+ if(b){e.stopPropagation();play(b.dataset.say||clean(b.parentElement),b,b.classList.contains('slow'));return}
+ const r=e.target.closest('.rec');if(!r)return;e.stopPropagation();
+ if(mr&&mr.state==='recording'){mr.stop();return}
+ if(!(navigator.mediaDevices&&window.MediaRecorder)){r.title='Máy này không ghi âm được';r.classList.add('err');return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const ch=[];mr=new MediaRecorder(st);cur=r;
+  mr.ondataavailable=x=>{if(x.data&&x.data.size)ch.push(x.data)};
+  mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());cur.classList.remove('on');cur.textContent='🎙';
+   const url=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||'audio/mp4'}));let pl=cur.nextElementSibling;
+   if(!pl||!pl.classList.contains('play')){pl=document.createElement('button');pl.type='button';pl.className='play';cur.after(pl)}
+   pl.textContent='▶ Nghe lại';pl.onclick=ev=>{ev.stopPropagation();new Audio(url).play()}};
+  mr.start();r.classList.add('on');r.textContent='⏹';
+ }catch(err){r.title='Chưa cho phép micro';r.classList.add('err')}
+},true);
+})();
+
 </script><a id="homeBtn" href="../index.html" aria-label="Mục lục">☰</a><style>#homeBtn{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:10px;z-index:250;width:44px;height:44px;border-radius:12px;background:#2a2f5c;color:#fff;font:22px/44px system-ui;text-align:center;text-decoration:none}body.imm #homeBtn{display:none}@media (max-width:700px){#homeBtn{bottom:calc(84px + env(safe-area-inset-bottom));opacity:.85}}</style><script>(function(){var d=document.documentElement,fs=document.getElementById("fs");if(fs&&(!(d.requestFullscreen||d.webkitRequestFullscreen)||navigator.standalone||matchMedia("(display-mode: standalone)").matches))fs.style.display="none"})();</script></body></html>

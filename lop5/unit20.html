@@ -485,7 +485,7 @@ function L5U(s){
  const X1=G8.ex({n:1,title:s.title,QA:s.QA,b:{type:'tf',items:s.tf},gt:s.gt,gi:s.gi,h1:'Questions · True/False · '+s.gt+' · Review',
   g:s.g,rt:'Review: Unit '+(s.n-1>0?s.n-1:'4 (lớp 4)'),ri:s.ri||('Ôn Unit '+(s.n-1)+'.'),rv:s.rv,bonus:s.bonus});
  const g1=G8.gram(Object.assign({n:1},s.gram));
- const B=G8.unit({unit:s.n,
+ const B=G8.unit({unit:s.n,plus:s.plus,
   cover:coverPage(s.coverArt,s.title,`Classic Tales · Lớp 5 · Unit ${s.n} – ${s.topic}`,s.tags),
   legend:`<span class="lg">${s.legend[0]}</span><span class="lw">${s.legend[1]}</span>`,
   wordsSpec:{unit:s.n,topic:s.topic,keys:s.keys,voc:s.voc.map(([w,vi])=>[w,vi,'1']),again:s.again,sgk:s.sgk,prev:s.prev,morals:[s.moral]},
@@ -509,7 +509,7 @@ const tabl=(x)=>`<rect x="80" y="170" width="240" height="12" fill="#8a5a2b"/><p
 const cheez=(x,y)=>`<path d="M${x-20} ${y}l20 -20l20 20z" fill="#ffd24a"/><circle cx="${x-4}" cy="${y-6}" r="3" fill="#e8b020"/>`;
 const catX=()=>`<g transform="scale(1.3)">${cat('#6a6a6a')}</g>`;
 const diary=(x,y)=>`<rect x="${x-24}" y="${y-30}" width="48" height="36" fill="#5ab84a"/><path d="M${x-18} ${y-20}h36M${x-18} ${y-10}h28" stroke="#fff" stroke-width="2"/>`;
-var BOOK=L5U({n:20,topic:'Our summer holidays',title:'Town Mouse and Country Mouse',
+var BOOK=L5U({plus:/*PLUS45*/[{"title": "be going to (dự định)", "ins": "Chọn đáp án đúng.", "gram": {"h": "be going to + V", "gh": "Kế hoạch đã định", "gt": "What are you going to do?", "gl": ["What <mark class=\"g\">are you going to</mark> do next summer?", "I<mark class=\"g\">’m going to</mark> visit my grandparents."], "wh": "Phủ định và câu hỏi", "wt": "isn’t / aren’t going to", "wl": ["She <mark class=\"w\">isn’t going to</mark> stay in town.", "<mark class=\"w\">Are you going to</mark> swim? – Yes, I am."], "extra": "<table class=\"ft\"><tr><th>I’m going to</th><th>He / She’s going to</th><th>We / They’re going to</th></tr></table>", "rule": "<span class=\"bad\">✗ I going to swim. ✗ I’m going to swims.</span> <span class=\"good\">✓ I’m going to swim.</span>", "recap": "What are you going to do next summer?", "recall": "She isn’t going to stay in town."}, "items": [["I ______ going to visit Da Lat.", "am", "is", "are", "I → am."], ["What ______ you going to do?", "are", "do", "is", "you → are."], ["She’s going to ______ a sandcastle.", "build", "builds", "building", "going to + V."], ["They ______ going to stay at home.", "aren’t", "isn’t", "don’t", "They → aren’t."], ["Is he going to swim? – Yes, he ______.", "is", "does", "will", "Is he…? – Yes, he is."], ["We’re going ______ the countryside.", "to visit", "visit", "visiting", "going to + V."]]}],n:20,topic:'Our summer holidays',title:'Town Mouse and Country Mouse',
  coverArt:`<rect width="400" height="280" fill="#bfe6f5"/><rect y="215" width="400" height="65" fill="#9ccf7a"/>${G(140,262,1.6,cM())}${G(270,262,1.6,tM(),true)}${cheez(200,240)}`,
  tags:[['What did you do on your holiday?','#3a8ad8'],['I swam in the river.','#e8402a']],
  legend:['Where did you go on your holiday? – I went to the countryside.','What did you do there? – I swam in the river. / Did you…? – Yes, I did.'],
@@ -549,9 +549,27 @@ var BOOK=L5U({n:20,topic:'Our summer holidays',title:'Town Mouse and Country Mou
  order:'Town Mouse visits the country → Country Mouse goes to town → A cat and dogs scare them → Country Mouse goes home happy',
  rotNote:'Ngụ ngôn Aesop. Bài tổng kết lớp 5: ôn quá khứ đơn, đi kèm viết nhật kí kì nghỉ.'});
 
+/* Joke time page (shared). JKins(P,NAMES,CLASSES,items,unit) inserts before the teacher page. */
+function JKpage(J,u){
+ const st=`<style>.jkw{padding:6px 4px}.jkw .jkh small{font:800 12px/1 Nunito,sans-serif;letter-spacing:.08em;color:#c0392b}.jkw .jkh h2{font:800 30px/1.15 'Baloo 2',Nunito,sans-serif;margin:4px 0 2px;color:#2a2f5c}.jkw .jkh p{margin:0 0 12px;color:#555;font-size:15px}
+.jkw details{background:#fff8e1;border:2px solid #ffd24a;border-radius:16px;margin:0 0 12px;padding:12px 16px;box-shadow:0 2px 0 #f0c030}
+.jkw summary{cursor:pointer;font:700 19px/1.4 Nunito,sans-serif;color:#2a2230;list-style:none}.jkw summary::-webkit-details-marker{display:none}
+.jkw summary b{display:inline-block;background:#ff8a2a;color:#fff;border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px;margin-right:8px;font-size:15px}
+.jkw summary:after{content:' 👀 Bấm để xem';font-size:12px;color:#a8743a;font-weight:700}.jkw details[open] summary:after{content:''}
+.jkw .jka{font:800 21px/1.4 Nunito,sans-serif;color:#c0392b;margin:10px 0 4px}.jkw .jkv{margin:0;color:#5a6a7a;font-size:14px}
+.jkw .jkt{margin-top:14px;padding:10px 14px;border:2px dashed #9ac8e8;border-radius:14px;color:#2a5a8a;font-weight:700}
+@media print{.jkw details{break-inside:avoid}.jkw summary:after{content:''}}</style>`;
+ return st+`<div class="jkw"><div class="jkh"><small>UNIT ${u} · JOKE TIME</small><h2>😂 Joke &amp; riddle time!</h2><p>Bấm vào câu hỏi để xem đáp án. Đọc to cho bạn bên cạnh cùng cười nhé!</p></div>`+
+ J.map((x,i)=>`<details><summary><b>${i+1}</b>${x[0]}</summary><p class="jka">${x[1]}</p><p class="jkv">💡 ${x[2]}</p></details>`).join('')+
+ `<div style="text-align:center;font-size:64px;margin-top:10px;opacity:.85">🤣 😆 😂</div><div class="jkt">✍️ Your turn: Dùng một từ mới của unit này, nghĩ ra một câu đố hoặc câu đùa và đố cả lớp!</div></div>`;
+}
+function JKins(P,N,C,J,u){if(!J)return;let i=N.indexOf('Giáo viên');if(i<0)i=P.length;P.splice(i,0,JKpage(J,u));N.splice(i,0,'Joke time');C.splice(i,0,'')}
+
+window.JK=[["What is a mouse’s favourite game?", "Hide and squeak!", "Hide and seek + squeak (tiếng chuột)."], ["What does a mouse say on holiday?", "Cheese! (for the photo)", "Mouse nói “cheese” khi chụp ảnh."]];window.JKU=20;
 /* ---------- render + navigation ---------- */
 (function(){
 let {P,NM,CL}=BOOK;
+if(window.JK)JKins(P,NM,CL,window.JK,window.JKU);
 if(window.MODE==='student'){const k=NM.indexOf('Giáo viên');if(k>=0){P=P.slice(0,k);NM=NM.slice(0,k);CL=CL.slice(0,k)}}
 const book=document.getElementById('book'),dots=document.getElementById('dots'),pg=document.getElementById('pg');
 book.innerHTML=P.map((h,i)=>`<section class="sheet far ${CL[i]}" aria-label="${NM[i]}"><div class="paper">${h}</div></section>`).join('');

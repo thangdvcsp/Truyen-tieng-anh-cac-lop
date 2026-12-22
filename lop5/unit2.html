@@ -545,9 +545,27 @@ var BOOK=L5U({n:2,topic:'Our homes',title:'The Little Wooden House',
  order:'Mouse finds the house → Frog, Rabbit, Fox and Wolf come → Bear breaks the house → They build a big house together',
  rotNote:'Truyện dân gian Nga “Teremok”. Cả lớp đóng vai, mỗi con vật gõ cửa và hỏi “Who lives in the little house?”.'});
 
+/* Joke time page (shared). JKins(P,NAMES,CLASSES,items,unit) inserts before the teacher page. */
+function JKpage(J,u){
+ const st=`<style>.jkw{padding:6px 4px}.jkw .jkh small{font:800 12px/1 Nunito,sans-serif;letter-spacing:.08em;color:#c0392b}.jkw .jkh h2{font:800 30px/1.15 'Baloo 2',Nunito,sans-serif;margin:4px 0 2px;color:#2a2f5c}.jkw .jkh p{margin:0 0 12px;color:#555;font-size:15px}
+.jkw details{background:#fff8e1;border:2px solid #ffd24a;border-radius:16px;margin:0 0 12px;padding:12px 16px;box-shadow:0 2px 0 #f0c030}
+.jkw summary{cursor:pointer;font:700 19px/1.4 Nunito,sans-serif;color:#2a2230;list-style:none}.jkw summary::-webkit-details-marker{display:none}
+.jkw summary b{display:inline-block;background:#ff8a2a;color:#fff;border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px;margin-right:8px;font-size:15px}
+.jkw summary:after{content:' 👀 Bấm để xem';font-size:12px;color:#a8743a;font-weight:700}.jkw details[open] summary:after{content:''}
+.jkw .jka{font:800 21px/1.4 Nunito,sans-serif;color:#c0392b;margin:10px 0 4px}.jkw .jkv{margin:0;color:#5a6a7a;font-size:14px}
+.jkw .jkt{margin-top:14px;padding:10px 14px;border:2px dashed #9ac8e8;border-radius:14px;color:#2a5a8a;font-weight:700}
+@media print{.jkw details{break-inside:avoid}.jkw summary:after{content:''}}</style>`;
+ return st+`<div class="jkw"><div class="jkh"><small>UNIT ${u} · JOKE TIME</small><h2>😂 Joke &amp; riddle time!</h2><p>Bấm vào câu hỏi để xem đáp án. Đọc to cho bạn bên cạnh cùng cười nhé!</p></div>`+
+ J.map((x,i)=>`<details><summary><b>${i+1}</b>${x[0]}</summary><p class="jka">${x[1]}</p><p class="jkv">💡 ${x[2]}</p></details>`).join('')+
+ `<div style="text-align:center;font-size:64px;margin-top:10px;opacity:.85">🤣 😆 😂</div><div class="jkt">✍️ Your turn: Dùng một từ mới của unit này, nghĩ ra một câu đố hoặc câu đùa và đố cả lớp!</div></div>`;
+}
+function JKins(P,N,C,J,u){if(!J)return;let i=N.indexOf('Giáo viên');if(i<0)i=P.length;P.splice(i,0,JKpage(J,u));N.splice(i,0,'Joke time');C.splice(i,0,'')}
+
+window.JK=[["How many animals can live in one little house?", "All of them — until a bear comes!", "Ngôi nhà gỗ đông đúc tới khi gấu đến."], ["Why did the house fall down?", "The bear sat on it!", "Gấu ngồi lên nhà."]];window.JKU=2;
 /* ---------- render + navigation ---------- */
 (function(){
 let {P,NM,CL}=BOOK;
+if(window.JK)JKins(P,NM,CL,window.JK,window.JKU);
 if(window.MODE==='student'){const k=NM.indexOf('Giáo viên');if(k>=0){P=P.slice(0,k);NM=NM.slice(0,k);CL=CL.slice(0,k)}}
 const book=document.getElementById('book'),dots=document.getElementById('dots'),pg=document.getElementById('pg');
 book.innerHTML=P.map((h,i)=>`<section class="sheet far ${CL[i]}" aria-label="${NM[i]}"><div class="paper">${h}</div></section>`).join('');
