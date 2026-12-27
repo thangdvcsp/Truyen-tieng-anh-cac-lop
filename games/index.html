@@ -98,6 +98,11 @@ main{max-width:1240px;margin:auto;padding:16px}
 
 <script>
 {
+/* epoch guard: timers of a game stop when you leave or restart it */
+let EP=0;const _st=window.setTimeout.bind(window),_si=window.setInterval.bind(window),_ci=window.clearInterval.bind(window);
+const setTimeout=(f,d)=>{const e=EP;return _st(()=>{if(e===EP)try{f()}catch(x){console.warn(x)}},d)};
+const setInterval=(f,d)=>{const e=EP;const id=_si(()=>{if(e!==EP){_ci(id);return}try{f()}catch(x){console.warn(x)}},d);return id};
+const clearInterval=id=>_ci(id);
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const R=n=>Math.floor(Math.random()*n),pick=a=>a[R(a.length)],shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 let BK=null,SV={};
@@ -289,15 +294,15 @@ def('bomb','Bom hẹn giờ','Quả bom chuyền qua lại: trả lời đúng t
 /* ---------- menu / routing ---------- */
 function menu(){$('menu').innerHTML=G.map(g=>`<button class="gm" data-g="${g.id}">${g.ico}<h3>${E(g.name)}</h3><small><i>${g.lv}</i> · ${E(g.desc)}</small></button>`).join('');
  $('menu').querySelectorAll('.gm').forEach(b=>b.onclick=()=>start(b.dataset.g))}
-function start(id){const g=G.find(x=>x.id===id);if(!g)return;G.stop&&G.stop();G.stop=null;G.key=null;G.cur=g;$('menu').style.display='none';$('stage').style.display='block';$('gt').textContent=g.name;$('gd').textContent=g.desc+` · Lớp ${ST.g}, Unit ${ST.u1}–${ST.u2}`;try{if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}catch(e){}
- G.cur={fn:()=>{G.stop&&G.stop();G.stop=null;G.key=null;g.fn()}};G.cur.fn();window.scrollTo(0,0)}
-function home(){G.stop&&G.stop();G.stop=null;G.key=null;$('stage').style.display='none';$('menu').style.display='grid';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+function start(id){const g=G.find(x=>x.id===id);if(!g)return;EP++;try{speechSynthesis.cancel()}catch(e){}G.stop&&G.stop();G.stop=null;G.key=null;G.cur=g;$('menu').style.display='none';$('stage').style.display='block';$('gt').textContent=g.name;$('gd').textContent=g.desc+` · Lớp ${ST.g}, Unit ${ST.u1}–${ST.u2}`;try{if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}catch(e){}
+ G.cur={fn:()=>{EP++;G.stop&&G.stop();G.stop=null;G.key=null;g.fn()}};G.cur.fn();window.scrollTo(0,0)}
+function home(){EP++;try{speechSynthesis.cancel()}catch(e){}G.stop&&G.stop();G.stop=null;G.key=null;$('stage').style.display='none';$('menu').style.display='grid';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 $('home').onclick=home;
 $('full').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;G.key&&G.key(e)});
 function units2(){const us=Object.keys(BK[ST.g]||{}).map(Number).sort((a,b)=>a-b);for(const id of['su1','su2'])$(id).innerHTML=us.map(u=>`<option value="${u}">${u}</option>`).join('');
  if(!us.includes(ST.u1))ST.u1=us[0];if(!us.includes(ST.u2)||ST.u2<ST.u1)ST.u2=Math.min(us[us.length-1],ST.u1+4);$('su1').value=ST.u1;$('su2').value=ST.u2;save()}
-$('sg').onchange=e=>{ST.g=+e.target.value;ST.u1=1;ST.u2=5;units2();if(G.cur&&$('stage').style.display==='block')G.cur.fn()};
+$('sg').onchange=e=>{ST.g=+e.target.value;ST.u1=1;ST.u2=5;units2();if(G.cur&&$("stage").style.display==="block")G.cur.fn()};
 $('su1').onchange=e=>{ST.u1=+e.target.value;if(ST.u2<ST.u1){ST.u2=ST.u1;$('su2').value=ST.u2}save()};
 $('su2').onchange=e=>{ST.u2=+e.target.value;if(ST.u2<ST.u1){ST.u1=ST.u2;$('su1').value=ST.u1}save()};
 $('sg').value=ST.g;for(const i of[0,1])$('n'+i).value=ST.names[i];paint();menu();
