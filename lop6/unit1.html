@@ -417,7 +417,7 @@ const tentB=()=>sky('#e6d6f5')+ground('#a8c47a',205)+`<path d="M60 205V100L200 3
 const stage=`<rect width="400" height="260" fill="#5a2a5a"/><rect y="170" width="400" height="90" fill="#8a5a2b"/><path d="M0 0h60v200l-30 20l-30 -20zM340 0h60v200l-30 20l-30 -20z" fill="#d6372b"/>`;
 const cloudB=(c='#fff')=>`<g fill="${c}"><circle cx="70" cy="50" r="22"/><circle cx="96" cy="44" r="26"/><circle cx="122" cy="52" r="20"/></g>`;
 const snowB=()=>sky('#c9d6e8')+ground('#f4f8fc',205)+`${[40,120,200,280,350].map((x,i)=>`<circle cx="${x}" cy="${40+i*22}" r="4" fill="#fff"/>`).join('')}`;
-const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}">${t}</text>`;
+const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}" paint-order="stroke" stroke="${/^#f|^#e|^white|^#ff/i.test(c)?'#1a1a2ecc':'#ffffffd9'}" stroke-width="5" stroke-linejoin="round">${t}</text>`;
 const coin=(x,y)=>`<circle cx="${x}" cy="${y}" r="9" fill="#ffd24a" stroke="#c9a23a" stroke-width="2"/>`;
 const bookS=(x,y,c='#2a5db0')=>`<g transform="translate(${x} ${y})"><rect x="-14" y="-18" width="28" height="18" fill="${c}"/><rect x="-11" y="-15" width="22" height="3" fill="#fff"/></g>`;
 const houseS=x=>`<g transform="translate(${x} 100)"><rect y="40" width="110" height="68" fill="#e8c88a"/><path d="M-10 42L55 -8l65 50z" fill="#8a5a2b"/><rect x="45" y="68" width="22" height="40" rx="11" fill="#5a3a1a"/><rect x="14" y="58" width="22" height="20" fill="#bfe6f5"/></g>`;
@@ -425,16 +425,16 @@ const benchS=`<rect x="40" y="150" width="320" height="14" fill="#c9a77a"/><rect
 /* ---- story 1: Pinocchio (15 scenes) ---- */
 const SA=[
  ()=>room+`<rect x="40" y="130" width="130" height="14" fill="#c9a77a"/><rect x="50" y="144" width="8" height="62" fill="#a8855a"/><rect x="152" y="144" width="8" height="62" fill="#a8855a"/>`+G(105,244,1.2,geppetto())+G(300,240,1.1,pino(14))+spark(240,120,8),
- ()=>room+G(120,244,1.2,geppetto())+G(280,242,1.15,pino(14))+bookS(200,200,'#2a5db0')+`<text x="150" y="36" font-size="20" font-weight="800" fill="#2a2140">Go to school!</text>`,
+ ()=>room+G(120,244,1.2,geppetto())+G(280,242,1.15,pino(14))+bookS(200,200,'#2a5db0')+`<text x="150" y="36" font-size="20" font-weight="800" fill="#2a2140" paint-order="stroke" stroke="#ffffffd9" stroke-width="5" stroke-linejoin="round">Go to school!</text>`,
  ()=>roadB()+G(150,242,1.3,`<rect x="-26" y="-78" width="22" height="44" rx="7" fill="#d6372b"/><rect x="4" y="-78" width="22" height="44" rx="7" fill="#d6372b"/>${pino(14)}<path d="M-12 -72q-4 14 0 30M12 -72q4 14 0 30" stroke="#8a1f17" stroke-width="4" fill="none"/>`)+G(320,244,1.0,tree())+qm(230,70,'To school!','#2a2140',20),
- ()=>tentB()+G(120,244,1.2,pino(14))+`<text x="140" y="60" font-size="22" font-weight="800" fill="#ffd24a">PUPPET SHOW</text>`+coin(260,226)+coin(280,230),
+ ()=>tentB()+G(120,244,1.2,pino(14))+`<text x="140" y="60" font-size="22" font-weight="800" fill="#ffd24a" paint-order="stroke" stroke="#1a1a2ecc" stroke-width="5" stroke-linejoin="round">PUPPET SHOW</text>`+coin(260,226)+coin(280,230),
  ()=>stage+G(100,230,1.0,pino(14))+G(210,230,.95,pino(14,false))+G(310,230,.95,pino(14,false))+spark(60,60,8)+spark(340,70,7,'#ff9ccc'),
  ()=>roadB()+G(120,242,1.2,pino(14))+G(290,242,1.15,fox(),true)+qm(200,80,'$?','#c9a23a',34)+G(40,226,.8,tree()),
  ()=>roadB()+G(110,242,1.15,pino(14))+G(290,242,1.1,fox(),true)+coin(190,200)+coin(210,204)+coin(230,200),
  ()=>nightB()+G(130,242,1.2,pino(14))+G(290,242,1.2,fairy())+spark(220,120,9)+spark(340,150,6,'#9ccfff'),
  ()=>nightB()+G(110,242,1.2,pino(60))+G(290,242,1.2,fairy())+qm(170,80,'Liar!','#fff',24),
  ()=>nightB()+G(120,242,1.2,pino(14))+G(290,242,1.2,fairy())+spark(220,110,9)+spark(180,150,6)+spark(330,110,6,'#9ccfff'),
- ()=>schoolB()+G(90,244,1.2,pino(14))+G(320,244,1.15,teachr())+`<text x="20" y="40" font-size="20" font-weight="800" fill="#2a2140">Knock, knock!</text>`,
+ ()=>schoolB()+G(90,244,1.2,pino(14))+G(320,244,1.15,teachr())+`<text x="20" y="40" font-size="20" font-weight="800" fill="#2a2140" paint-order="stroke" stroke="#ffffffd9" stroke-width="5" stroke-linejoin="round">Knock, knock!</text>`,
  ()=>classB()+G(130,242,1.1,pino(14))+G(260,242,1.1,kidk('#d6372b'))+G(340,242,1.1,kidk('#4fa05a'))+bookS(200,200,'#d6372b'),
  ()=>classB()+`<rect x="236" y="60" width="110" height="80" fill="#fff" stroke="#8a5a2b" stroke-width="5"/><path d="M246 118q30 -30 50 -6q20 14 40 -4" stroke="#2a8ad6" stroke-width="10" fill="none"/>`+G(130,242,1.2,pino(14))+G(310,242,1.1,teachr()),
  ()=>sky('#bfe6f5')+sun+ground('#d9c9a0',205)+`<rect x="10" y="150" width="380" height="110" fill="#e8e0d0"/>`+G(120,226,1.05,pino(14,false))+G(230,226,.9,kidk('#d6372b'))+G(320,226,.9,kidk('#4fa05a'))+`<rect x="24" y="176" width="352" height="74" rx="10" fill="#5ac8e8" opacity=".88"/><path d="M40 194q20 -8 40 0t40 0t40 0t40 0t40 0t40 0t40 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/><path d="M40 220q20 -8 40 0t40 0t40 0t40 0t40 0t40 0t40 0" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/>`,
@@ -462,7 +462,7 @@ const SBEE=[
  ()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+hive(310,215,1.2)+honeyjar(200,230,1.2)+G(100,170,.9,bee())+G(240,150,.7,fly())+spark(200,170,6),
  ()=>sky('#e8c9a0')+ground('#c98a4a',205)+`<g fill="#c0732a"><circle cx="60" cy="90" r="6"/><circle cx="140" cy="60" r="6"/><circle cx="260" cy="100" r="6"/></g>`+hive(310,215,1.2)+windB(),
  ()=>sky('#e8c9a0')+ground('#c98a4a',205)+hive(300,215,1.3)+honeyjar(120,230,1.3)+honeyjar(190,230,1.3)+G(240,150,.9,bee())+spark(60,60,5),
- ()=>snowB()+hive(300,215,1.3)+G(120,232,1.1,fly())+`<text x="40" y="50" font-size="20" font-weight="800" fill="#2a2140">Brrr!</text>`,
+ ()=>snowB()+hive(300,215,1.3)+G(120,232,1.1,fly())+`<text x="40" y="50" font-size="20" font-weight="800" fill="#2a2140" paint-order="stroke" stroke="#ffffffd9" stroke-width="5" stroke-linejoin="round">Brrr!</text>`,
  ()=>snowB()+hive(300,215,1.3)+G(110,232,1.1,fly())+G(250,150,.9,bee())+honeyjar(190,236,1.2),
  ()=>snowB()+hive(300,215,1.3)+G(130,232,1.1,fly(),true)+hrtS(130,90,1.0)+G(240,150,.9,bee()),
  ()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+flower(60,232)+flower(150,238,'#c75bff')+flower(250,232,'#ffd24a')+G(110,150,.8,bee())+G(250,130,.8,fly())+spark(190,60,7),

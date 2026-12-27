@@ -403,7 +403,7 @@ const queen=()=>woman('#7a2a8a','#2a2a2a')+`<path d="M-10 -104l2 -12l6 7l2 -9l2 
 const hunter=()=>man('#3d7a3a','<path d="M-22 -104h44l-6 -14h-32z" fill="#6b4a2b"/>','#6b4a2b');
 const guard=()=>man('#c0392b','<path d="M-18 -106h36l-4 -12h-28z" fill="#2a2a2a"/>','#2a2a2a');
 const hrtS=(x,y,s=1,c="#ff5c8a")=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 8C-14 -2 -12 -14 -5 -14Q0 -14 0 -8Q0 -14 5 -14C12 -14 14 -2 0 8z" fill="${c}"/>`;
-const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}">${t}</text>`;
+const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}" paint-order="stroke" stroke="${/^#f|^#e|^white|^#ff/i.test(c)?'#1a1a2ecc':'#ffffffd9'}" stroke-width="5" stroke-linejoin="round">${t}</text>`;
 const flower=(x,y,c='#ff7aa8')=>`<g transform="translate(${x} ${y})"><rect x="-2" y="-30" width="4" height="30" fill="#4fa05a"/>${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-42" rx="6" ry="10" fill="${c}" transform="rotate(${a} 0 -34)"/>`).join('')}<circle cy="-34" r="6" fill="#ffd24a"/></g>`;
 const coin=(x,y)=>`<circle cx="${x}" cy="${y}" r="9" fill="#ffd24a" stroke="#c9a23a" stroke-width="2"/>`;
 const sheep=()=>`${SH}<rect x="-22" y="-20" width="7" height="20" rx="3" fill="#444"/><rect x="14" y="-20" width="7" height="20" rx="3" fill="#444"/><circle cx="-14" cy="-36" r="16" fill="#fff"/><circle cx="4" cy="-44" r="18" fill="#fff"/><circle cx="20" cy="-34" r="15" fill="#fff"/><circle cx="-2" cy="-30" r="18" fill="#f3f3f3"/><ellipse cx="34" cy="-40" rx="11" ry="12" fill="#444"/><circle cx="37" cy="-44" r="2" fill="#fff"/>`;
@@ -475,7 +475,7 @@ const DQ=[
  ()=>meadow()+windmill(250,215,1.4,50)+G(100,246,1.0,knight())+qm(20,40,'The giants are turning!','#7a1a2a',18),
  ()=>meadow()+windmill(250,215,1.4,60)+G(80,246,1.0,knight())+qm(20,40,'I am attacking you!','#7a1a2a',18),
  ()=>meadow()+windmill(250,215,1.4,70)+G(130,246,1.0,knight())+spark(190,120,12,'#ffd24a')+qm(20,40,'Crash! The sail lifts him up.','#7a1a2a',15),
- ()=>meadow()+windmill(250,215,1.4,80)+G(100,246,.9,knight())+qm(20,40,'He is flying!','#7a1a2a',20),
+ ()=>meadow()+windmill(250,215,1.4,80)+'<g transform="rotate(-25 150 120)">'+G(150,150,.75,knight())+'</g>'+qm(20,40,'He is flying!','#7a1a2a',20),
  ()=>meadow()+windmill(300,215,1.2,20)+`<g transform="translate(120 252) rotate(80) scale(1)">${knight()}</g>`+qm(20,40,'Ow! I am on the ground.','#7a1a2a',17),
  ()=>meadow()+windmill(300,215,1.2,20)+G(100,246,.9,man('#8a5a3a','','#6b4a2b'))+`<g transform="translate(200 252) rotate(80) scale(1)">${knight()}</g>`+qm(20,40,'Are you all right, sir?','#2a2140',17),
  ()=>meadow()+windmill(300,215,1.2,20)+G(100,246,1.0,knight())+G(200,246,.9,man('#8a5a3a','','#6b4a2b'),true)+qm(20,40,'The windmill is making flour.','#2a2140',15),

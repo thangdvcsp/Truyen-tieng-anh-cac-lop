@@ -630,7 +630,7 @@ const P=[cover,words,storyP(0),storyP(1),gA,ex1a,ex1b,ex1c,storyR,gR,ex2,ex2s,st
 const CLS=['','','','','','zx','zx','zx','','','zx','zx','','','zx','zx','','zx','','zx',''];
 /* ===== Unit 6: long stories (original sentences kept, scenes added) ===== */
 const hrt=(x,y,s=1,c="#ff5c8a")=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 8C-14 -2 -12 -14 -5 -14Q0 -14 0 -8Q0 -14 5 -14C12 -14 14 -2 0 8z" fill="${c}"/>`;
-const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}">${t}</text>`;
+const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}" paint-order="stroke" stroke="${/^#f|^#e|^white|^#ff/i.test(c)?'#1a1a2ecc':'#ffffffd9'}" stroke-width="5" stroke-linejoin="round">${t}</text>`;
 const nightS=`<rect width="400" height="260" fill="#1f2a5c"/>`+snowdots(26)+`<rect y="205" width="400" height="55" fill="#e8eef8"/>`;
 const C6=[
  [`It is Christmas Eve. Scrooge is in his cold office. He is counting his money. His clerk Bob is wearing a thin coat. “Please, sir, <mark class="w">may I have some coal?</mark>” “No!” says Scrooge. “<mark class="g">You shouldn't waste coal.</mark>”`,`Who is counting money?`],

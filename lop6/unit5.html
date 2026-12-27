@@ -417,8 +417,8 @@ const SP=[
  ()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+house(255)+G(100,240,1.05,girl5())+G(170,240,1.05,mum5())+`<ellipse cx="225" cy="232" rx="16" ry="5" fill="#d9b27c"/><path d="M211 232q14 12 28 0z" fill="#fff" stroke="#bbb" stroke-width="2"/>`,
  ()=>sky('#c9ecff')+ground('#8fc56f',200)+G(345,225,.9,tree('#3f8a4a'))+stone5(260,236,1.5)+G(262,228,1.05,old5())+G(325,240,1.5,pot5(false))+G(80,243,1.1,girl5()),
  ()=>room+G(215,236,1.7,pot5(true))+G(90,246,1.1,girl5())+G(340,246,1.05,mum5(),true)+spark(150,70,8)+spark(280,60,6,'#ff9ccc'),
- ()=>room+`<ellipse cx="250" cy="232" rx="110" ry="16" fill="#f1e2b8"/>`+G(250,236,1.7,pot5(true))+G(95,246,1.1,mum5())+`<text x="130" y="70" font-size="34" font-weight="800" fill="#c0392b">!</text>`,
- ()=>sky('#bfe6f5')+house(20)+house(270)+flood5(168)+G(150,200,.9,vwoman5())+G(235,205,.9,farmer5())+flood5(210).replace(/#f1e2b8/g,'#f1e2b8')+`<text x="196" y="72" font-size="30" font-weight="800" fill="#c0392b">HELP!</text>`,
+ ()=>room+`<ellipse cx="250" cy="232" rx="110" ry="16" fill="#f1e2b8"/>`+G(250,236,1.7,pot5(true))+G(95,246,1.1,mum5())+`<text x="130" y="70" font-size="34" font-weight="800" fill="#c0392b" paint-order="stroke" stroke="#ffffffd9" stroke-width="5" stroke-linejoin="round">!</text>`,
+ ()=>sky('#bfe6f5')+house(20)+house(270)+flood5(168)+G(150,200,.9,vwoman5())+G(235,205,.9,farmer5())+flood5(210).replace(/#f1e2b8/g,'#f1e2b8')+`<text x="196" y="72" font-size="30" font-weight="800" fill="#c0392b" paint-order="stroke" stroke="#ffffffd9" stroke-width="5" stroke-linejoin="round">HELP!</text>`,
  ()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+house(255)+G(90,240,1.05,girl5())+G(150,240,1.05,mum5())+G(225,236,1.1,pot5(false))+spark(300,70,8)+spark(60,70,6,'#ff9ccc')+spark(190,50,7),
 ];
 const SSOUP=[
@@ -630,7 +630,7 @@ const P=[cover,words,storyP(0),storyP(1),gA,ex1a,ex1b,ex1c,storyS,gS,ex2,ex2s,st
 const CLS=['','','','','','zx','zx','zx','','','zx','zx','','','zx','zx','','zx','','zx',''];
 /* ===== Unit 5: long stories (original sentences kept, scenes added) ===== */
 const hrt=(x,y,s=1,c="#ff5c8a")=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 8C-14 -2 -12 -14 -5 -14Q0 -14 0 -8Q0 -14 5 -14C12 -14 14 -2 0 8z" fill="${c}"/>`;
-const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}">${t}</text>`;
+const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}" paint-order="stroke" stroke="${/^#f|^#e|^white|^#ff/i.test(c)?'#1a1a2ecc':'#ffffffd9'}" stroke-width="5" stroke-linejoin="round">${t}</text>`;
 const berry=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse rx="34" ry="20" fill="#4fa05a"/><circle cx="-12" cy="-4" r="4" fill="#c0392b"/><circle cx="8" cy="-8" r="4" fill="#c0392b"/><circle cx="16" cy="4" r="4" fill="#c0392b"/></g>`;
 const ship=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-50 0h100l-16 22h-68z" fill="#8a5a2b"/><rect x="-2" y="-70" width="4" height="70" fill="#6b4226"/><path d="M4 -66l44 46h-44z" fill="#fff" stroke="#ddd" stroke-width="2"/><path d="M-4 -60l-34 36h34z" fill="#f3e3c0" stroke="#ddd" stroke-width="2"/></g>`;
 const seaS=`<rect y="140" width="400" height="120" fill="#5aa8e0"/><path d="M20 200q20 -6 40 0M200 230q20 -6 40 0M310 180q20 -6 40 0" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>`;

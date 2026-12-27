@@ -405,12 +405,12 @@ const chantPage=`<div class="ph"><span class="pn">Chant</span><h2>Plan or Now?</
 <div class="card"><h3>💬 Think and say</h3><ol><li>Aladdin, Meg and the woodcutter all have wishes. Who is rich at the end?</li><li>What will Meg do next time?</li><li>What will the woodcutter's wife do next time?</li><li>What are you going to do this weekend?</li></ol></div></div>`;
 
 const tlSvg=svg(700,170,`<line x1="30" y1="85" x2="670" y2="85" stroke="#2a2140" stroke-width="4"/>
-<circle cx="350" cy="85" r="10" fill="#2a2140"/><text x="350" y="122" text-anchor="middle" font-size="19" font-weight="800" fill="#2a2140">NOW</text>
+<circle cx="350" cy="85" r="10" fill="#2a2140"/><text x="350" y="122" text-anchor="middle" font-size="19" font-weight="800" fill="#2a2140" paint-order="stroke" stroke="#ffffffd9" stroke-width="5" stroke-linejoin="round">NOW</text>
 <circle cx="140" cy="85" r="10" fill="#c75b8a"/><text x="140" y="124" text-anchor="middle" font-size="16" font-weight="800" fill="#c75b8a">I decided before</text>
 <path d="M148 78Q380 -10 620 70" stroke="#c75b8a" stroke-width="4" fill="none"/><polygon points="622,70 606,60 606,78" fill="#c75b8a"/>
-<text x="500" y="32" text-anchor="middle" font-size="20" font-weight="800" fill="#c75b8a">I'm going to …</text>
+<text x="500" y="32" text-anchor="middle" font-size="20" font-weight="800" fill="#c75b8a" paint-order="stroke" stroke="#ffffffd9" stroke-width="5" stroke-linejoin="round">I'm going to …</text>
 <path d="M358 92Q490 150 620 94" stroke="#1f8a8a" stroke-width="4" fill="none"/><polygon points="622,94 606,86 606,104" fill="#1f8a8a"/>
-<text x="500" y="158" text-anchor="middle" font-size="20" font-weight="800" fill="#1f8a8a">I will …</text>
+<text x="500" y="158" text-anchor="middle" font-size="20" font-weight="800" fill="#1f8a8a" paint-order="stroke" stroke="#ffffffd9" stroke-width="5" stroke-linejoin="round">I will …</text>
 <text x="40" y="50" font-size="15" fill="#2a2140" opacity=".7">Past</text><text x="625" y="130" font-size="15" fill="#2a2140" opacity=".7">Future</text>`);
 const grammar=`<div class="ph"><span class="pn">Grammar</span><h2>will or going to?</h2></div>
 <div class="gr"><div class="gc g"><div class="tg">Plan · evidence</div><h3>I'm going to + V</h3><ul>
@@ -594,7 +594,7 @@ const CLS=['','','','','','','z1a','z1b','','','z2','','','z3','','zr',''];
 
 /* ===== Unit 10: longer story 2 and 3 ===== */
 const hrt=(x,y,s=1,c="#ff5c8a")=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 8C-14 -2 -12 -14 -5 -14Q0 -14 0 -8Q0 -14 5 -14C12 -14 14 -2 0 8z" fill="${c}"/>`;
-const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}">${t}</text>`;
+const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}" paint-order="stroke" stroke="${/^#f|^#e|^white|^#ff/i.test(c)?'#1a1a2ecc':'#ffffffd9'}" stroke-width="5" stroke-linejoin="round">${t}</text>`;
 const epl=(title,badge,T,A,recall)=>{const n=Math.ceil(T.length/3),o=[];for(let k=0;k<n;k++){o.push(ep(title,badge+' · '+(k+1)+'/'+n,'',T.slice(k*3,k*3+3),A.slice(k*3,k*3+3),k?null:recall).replace(/<span class="num">(\d)<\/span>/g,(m,x)=>`<span class="num">${+x+k*3}</span>`).replace(/<div class="recap">.*?<\/div>\n?(?=<div class="legend">)/s,k?'':'$&'))}return o};
 const TM=[
  [`Long ago there was a small village. A girl called Meg lived in a small <mark class="sg">cottage</mark>. She was kind and <mark class="sg">hard-working</mark>. She did the <mark class="sg">housework</mark> and <mark class="sg">looked after</mark> her cow. Every morning she got up early and milked it. The cow gave her a lot of good milk.`,`What did Meg do every morning?`],

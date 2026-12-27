@@ -485,7 +485,7 @@ function L5U(s){
  const X1=G8.ex({n:1,title:s.title,QA:s.QA,b:{type:'tf',items:s.tf},gt:s.gt,gi:s.gi,h1:'Questions · True/False · '+s.gt+' · Review',
   g:s.g,rt:'Review: Unit '+(s.n-1>0?s.n-1:'4 (lớp 4)'),ri:s.ri||('Ôn Unit '+(s.n-1)+'.'),rv:s.rv,bonus:s.bonus});
  const g1=G8.gram(Object.assign({n:1},s.gram));
- const B=G8.unit({unit:s.n,
+ const B=G8.unit({unit:s.n,plus:s.plus,
   cover:coverPage(s.coverArt,s.title,`Classic Tales · Lớp 5 · Unit ${s.n} – ${s.topic}`,s.tags),
   legend:`<span class="lg">${s.legend[0]}</span><span class="lw">${s.legend[1]}</span>`,
   wordsSpec:{unit:s.n,topic:s.topic,keys:s.keys,voc:s.voc.map(([w,vi])=>[w,vi,'1']),again:s.again,sgk:s.sgk,prev:s.prev,morals:[s.moral]},
@@ -506,7 +506,7 @@ const win=(x)=>sky('#c8d8e8')+flakes()+ground('#f4f8fc',205)+hutS(300,125,'#a884
 const spr=(x)=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+[60,120,340].map(a=>`<circle cx="${a}" cy="220" r="6" fill="#f4a8c8"/>`).join('')+hutS(300,125,'#a8845a')+(x||'');
 const sumr=(x)=>sky('#9fd8f8')+`<circle cx="340" cy="50" r="34" fill="#ffb020"/>`+ground('#7ab85a',205)+(x||'');
 const aut=(x)=>sky('#f4d8b0')+ground('#c8a060',205)+[[50,60],[130,110],[220,80],[310,140]].map(([a,b],i)=>`<ellipse cx="${a}" cy="${b}" rx="8" ry="5" fill="${['#e8802a','#c0392b','#ffb020','#a8641a'][i]}"/>`).join('')+(x||'');
-const maid=()=>`<g>${kidG('#cfe8f8','#e8f0f8')}<path d="M-22 -96l22 -18l22 18" fill="#fff" stroke="#9ac8e8" stroke-width="2"/></g>`;
+const maid=()=>`<g>${kidG('#cfe8f8','#e8f0f8')}<g transform="scale(.74)"><path d="M-20 -100l20 -20l20 20z" fill="#fff" stroke="#9ac8e8" stroke-width="2.5"/><circle cy="-108" r="3" fill="#9ac8e8"/></g></g>`;
 const snowman=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cy="-22" r="24" fill="#fff" stroke="#c8d8e8" stroke-width="2"/><circle cy="-60" r="16" fill="#fff" stroke="#c8d8e8" stroke-width="2"/><path d="M0 -60l12 3l-12 3z" fill="#ff8a2a"/><circle cx="-5" cy="-64" r="2" fill="#222"/><circle cx="5" cy="-64" r="2" fill="#222"/></g>`;
 const fireP=(x,y)=>`<path d="M${x-20} ${y}q20 -50 40 0z" fill="#ff8a2a"/><path d="M${x-10} ${y}q10 -26 20 0z" fill="#ffd24a"/>`;
 const oldM=()=>oldMan('#7a5a3a'),oldW=()=>oldWoman('#a8384a');

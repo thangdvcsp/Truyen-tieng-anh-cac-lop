@@ -403,7 +403,7 @@ const queen=()=>woman('#7a2a8a','#2a2a2a')+`<path d="M-10 -104l2 -12l6 7l2 -9l2 
 const hunter=()=>man('#3d7a3a','<path d="M-22 -104h44l-6 -14h-32z" fill="#6b4a2b"/>','#6b4a2b');
 const guard=()=>man('#c0392b','<path d="M-18 -106h36l-4 -12h-28z" fill="#2a2a2a"/>','#2a2a2a');
 const hrtS=(x,y,s=1,c="#ff5c8a")=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 8C-14 -2 -12 -14 -5 -14Q0 -14 0 -8Q0 -14 5 -14C12 -14 14 -2 0 8z" fill="${c}"/>`;
-const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}">${t}</text>`;
+const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}" paint-order="stroke" stroke="${/^#f|^#e|^white|^#ff/i.test(c)?'#1a1a2ecc':'#ffffffd9'}" stroke-width="5" stroke-linejoin="round">${t}</text>`;
 const flower=(x,y,c='#ff7aa8')=>`<g transform="translate(${x} ${y})"><rect x="-2" y="-30" width="4" height="30" fill="#4fa05a"/>${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-42" rx="6" ry="10" fill="${c}" transform="rotate(${a} 0 -34)"/>`).join('')}<circle cy="-34" r="6" fill="#ffd24a"/></g>`;
 const coin=(x,y)=>`<circle cx="${x}" cy="${y}" r="9" fill="#ffd24a" stroke="#c9a23a" stroke-width="2"/>`;
 const sheep=()=>`${SH}<rect x="-22" y="-20" width="7" height="20" rx="3" fill="#444"/><rect x="14" y="-20" width="7" height="20" rx="3" fill="#444"/><circle cx="-14" cy="-36" r="16" fill="#fff"/><circle cx="4" cy="-44" r="18" fill="#fff"/><circle cx="20" cy="-34" r="15" fill="#fff"/><circle cx="-2" cy="-30" r="18" fill="#f3f3f3"/><ellipse cx="34" cy="-40" rx="11" ry="12" fill="#444"/><circle cx="37" cy="-44" r="2" fill="#fff"/>`;
@@ -487,11 +487,11 @@ const TD=[
 const DK=[
  ()=>roadW()+G(100,246,1.0,man('#8a5a3a','','#6b4a2b'))+G(190,246,.8,kidB('#4f86d6'))+G(290,246,.9,donkeyS(),true)+qm(20,50,'It is five miles to the market.','#2a2140',14),
  ()=>roadW()+G(100,246,1.0,man('#8a5a3a','','#6b4a2b'))+G(190,246,.8,kidB('#4f86d6'))+G(290,246,.9,donkeyS(),true)+G(350,246,.8,woman('#7a5aa8','#6b4a2b'),true)+qm(20,50,'Why do you walk? You should ride.','#7a1a2a',12),
- ()=>roadW()+G(150,246,.9,donkeyS())+G(150,206,.6,man('#8a5a3a','','#6b4a2b'))+G(60,246,.8,kidB('#4f86d6'))+qm(20,50,'The man rides the donkey.','#2a2140',15),
- ()=>roadW()+G(150,246,.9,donkeyS())+G(150,206,.6,man('#8a5a3a','','#6b4a2b'))+G(300,246,1.0,oldMan('#6b4a2b'),true)+qm(20,50,'Poor boy! He should ride.','#7a1a2a',16),
- ()=>roadW()+G(150,246,.9,donkeyS())+G(160,206,.55,kidB('#4f86d6'))+G(60,246,.9,man('#8a5a3a','','#6b4a2b'))+qm(20,50,'The boy rides now.','#2a2140',17),
- ()=>roadW()+G(150,246,.9,donkeyS())+G(160,206,.55,kidB('#4f86d6'))+G(60,246,.9,man('#8a5a3a','','#6b4a2b'))+G(310,246,.9,woman('#c9a02a','#6b4a2b'),true)+qm(20,50,'You should not let him walk!','#7a1a2a',14),
- ()=>roadW()+G(150,246,.9,donkeyS())+G(130,206,.5,man('#8a5a3a','','#6b4a2b'))+G(190,206,.45,kidB('#4f86d6'))+qm(20,50,'Now both ride the donkey.','#2a2140',15),
+ ()=>roadW()+G(150,222,.6,man('#8a5a3a','','#6b4a2b'))+G(150,246,.9,donkeyS())+G(60,246,.8,kidB('#4f86d6'))+qm(20,50,'The man rides the donkey.','#2a2140',15),
+ ()=>roadW()+G(150,222,.6,man('#8a5a3a','','#6b4a2b'))+G(150,246,.9,donkeyS())+G(300,246,1.0,oldMan('#6b4a2b'),true)+qm(20,50,'Poor boy! He should ride.','#7a1a2a',16),
+ ()=>roadW()+G(160,220,.55,kidB('#4f86d6'))+G(150,246,.9,donkeyS())+G(60,246,.9,man('#8a5a3a','','#6b4a2b'))+qm(20,50,'The boy rides now.','#2a2140',17),
+ ()=>roadW()+G(160,220,.55,kidB('#4f86d6'))+G(150,246,.9,donkeyS())+G(60,246,.9,man('#8a5a3a','','#6b4a2b'))+G(310,246,.9,woman('#c9a02a','#6b4a2b'),true)+qm(20,50,'You should not let him walk!','#7a1a2a',14),
+ ()=>roadW()+G(130,220,.5,man('#8a5a3a','','#6b4a2b'))+G(185,218,.45,kidB('#4f86d6'))+G(150,246,.9,donkeyS())+qm(20,50,'Now both ride the donkey.','#2a2140',15),
  ()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+`<rect y="195" width="400" height="14" fill="#9a6a3a"/><path d="M0 225q100 -26 200 0t200 0v35h-400z" fill="#5aa8e0"/>`+G(150,190,.9,donkeyS())+qm(20,50,'Splash! The donkey is in the river!','#7a1a2a',13),
  ()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+G(110,246,1.0,man('#8a5a3a','','#6b4a2b'))+G(200,246,.8,kidB('#4f86d6'))+qm(20,50,'You cannot please everyone.','#2a2140',16),
 ];

@@ -419,8 +419,8 @@ const SL=[
  ()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+house(255)+G(70,240,1.05,redgirl())+G(112,238,1.2,basket())+G(165,240,1.05,mum()),
  ()=>sky('#c9ecff')+ground('#8fc56f',200)+G(330,230,.8,tree('#3f8a4a'))+G(300,215,1.0,wolf())+G(250,225,1.3,tree('#4fa05a'))+G(80,243,1.1,redgirl())+G(40,226,.7,tree('#5cb36a')),
  ()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+house(30)+G(300,240,.95,wolf(),true)+G(375,232,.8,tree()),
- ()=>room+bedW(190,true)+G(95,247,1.1,redgirl())+`<text x="150" y="52" font-size="26" font-weight="800" fill="#c0392b">!</text>`,
- ()=>room+bedW(200,false)+G(325,246,1.15,wolf(true),true)+G(95,247,1.1,redgirl())+spark(165,70,7,'#ff9ccc')+spark(60,90,5)+`<text x="170" y="60" font-size="30" font-weight="800" fill="#c0392b">!</text>`,
+ ()=>room+bedW(190,true)+G(95,247,1.1,redgirl())+`<text x="150" y="52" font-size="26" font-weight="800" fill="#c0392b" paint-order="stroke" stroke="#ffffffd9" stroke-width="5" stroke-linejoin="round">!</text>`,
+ ()=>room+bedW(200,false)+G(325,246,1.15,wolf(true),true)+G(95,247,1.1,redgirl())+spark(165,70,7,'#ff9ccc')+spark(60,90,5)+`<text x="170" y="60" font-size="30" font-weight="800" fill="#c0392b" paint-order="stroke" stroke="#ffffffd9" stroke-width="5" stroke-linejoin="round">!</text>`,
  ()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+house(255)+G(75,240,1.05,redgirl())+G(130,240,1.05,grandma())+G(195,240,1.2,hunter())+G(335,226,.5,wolf(),false)+cake(150,150)+spark(300,60,6),
 ];
 const SF=[
@@ -626,7 +626,7 @@ const CLS=['','','','','','zx','zx','zx','','','zx','zx','','','zx','zx','','zx'
 const hrt=(x,y,s=1,c="#ff5c8a")=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 8C-14 -2 -12 -14 -5 -14Q0 -14 0 -8Q0 -14 5 -14C12 -14 14 -2 0 8z" fill="${c}"/>`;
 const flw=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0 0v-14" stroke="#3f8a4a" stroke-width="3"/><circle cy="-18" r="6" fill="#ff7aa8"/><circle cy="-18" r="2.5" fill="#ffd24a"/></g><g transform="translate(${x+14} ${y+6})"><path d="M0 0v-12" stroke="#3f8a4a" stroke-width="3"/><circle cy="-16" r="5" fill="#ffd24a"/><circle cy="-16" r="2" fill="#fff"/></g>`;
 const bird=(x,y)=>`<path d="M${x} ${y}q8 -9 16 0q8 -9 16 0" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-const qm=(x,y,t='?',c='#c0392b')=>`<text x="${x}" y="${y}" font-size="30" font-weight="800" fill="${c}">${t}</text>`;
+const qm=(x,y,t='?',c='#c0392b')=>`<text x="${x}" y="${y}" font-size="30" font-weight="800" fill="${c}" paint-order="stroke" stroke="${/^#f|^#e|^white|^#ff/i.test(c)?'#1a1a2ecc':'#ffffffd9'}" stroke-width="5" stroke-linejoin="round">${t}</text>`;
 const table=(x,y,w=120)=>`<rect x="${x}" y="${y}" width="${w}" height="10" rx="4" fill="#8a5a2b"/><rect x="${x+8}" y="${y+10}" width="8" height="40" fill="#6b4226"/><rect x="${x+w-16}" y="${y+10}" width="8" height="40" fill="#6b4226"/>`;
 const rm2=room.replace('#f6e3bc','#efe3ff');
 const L3=[

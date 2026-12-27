@@ -485,7 +485,7 @@ function L5U(s){
  const X1=G8.ex({n:1,title:s.title,QA:s.QA,b:{type:'tf',items:s.tf},gt:s.gt,gi:s.gi,h1:'Questions · True/False · '+s.gt+' · Review',
   g:s.g,rt:'Review: Unit '+(s.n-1>0?s.n-1:'4 (lớp 4)'),ri:s.ri||('Ôn Unit '+(s.n-1)+'.'),rv:s.rv,bonus:s.bonus});
  const g1=G8.gram(Object.assign({n:1},s.gram));
- const B=G8.unit({unit:s.n,
+ const B=G8.unit({unit:s.n,plus:s.plus,
   cover:coverPage(s.coverArt,s.title,`Classic Tales · Lớp 5 · Unit ${s.n} – ${s.topic}`,s.tags),
   legend:`<span class="lg">${s.legend[0]}</span><span class="lw">${s.legend[1]}</span>`,
   wordsSpec:{unit:s.n,topic:s.topic,keys:s.keys,voc:s.voc.map(([w,vi])=>[w,vi,'1']),again:s.again,sgk:s.sgk,prev:s.prev,morals:[s.moral]},
@@ -506,9 +506,9 @@ const vil=(x)=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+hutS(300,125,'#c8a878')+
 const sea=(x)=>sky('#9fd8f8')+`<rect y="150" width="400" height="130" fill="#3a8ad0"/><path d="M0 160q20 -8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0" stroke="#fff" stroke-width="3" fill="none"/>`+(x||'');
 const isl=(x)=>sky('#5a5a7a')+`<rect y="200" width="400" height="80" fill="#3a6a9a"/><path d="M80 200l60 -120l40 60l40 -80l80 140z" fill="#4a4a4a"/>`+(x||'');
 const pch=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle r="24" fill="#f8b0a0"/><path d="M0 -24q6 18 0 46" stroke="#e8807a" stroke-width="2" fill="none"/><path d="M0 -24q10 -12 20 -6" fill="#5ab84a" stroke="#3f9a4a"/></g>`;
-const momo=()=>`<g>${kidB('#e8402a')}<path d="M-18 -98h36" stroke="#fff" stroke-width="6"/><circle cx="0" cy="-98" r="5" fill="#f8b0a0"/></g>`;
+const momo=()=>`<g>${kidB('#e8402a','#4a3a2a','<path d="M-17 -101h34" stroke="#fff" stroke-width="6"/><circle cx="0" cy="-101" r="5" fill="#e84a5a"/>')}</g>`;
 const dog2=()=>dog('#e8c08a'),phea=()=>`<g transform="scale(.9)">${bird('#3a8a5a')}<path d="M-30 -20l-30 6" stroke="#c0392b" stroke-width="5"/></g>`;
-const oni=(c='#c0392b')=>`<g>${man(c,'<path d="M-14 -126l6 -14l4 12M14 -126l-6 -14l-4 12" fill="#ffd24a"/>','#2a2a2a')}</g>`;
+const oni=(c='#c0392b')=>`<g>${man(c,'<path d="M-14 -106l6 -16l4 12M14 -106l-6 -16l-4 12" fill="#ffd24a"/>','#2a2a2a')}</g>`;
 const dumpl=(x,y)=>[0,1,2].map(i=>`<circle cx="${x+i*14}" cy="${y}" r="7" fill="#fff" stroke="#ccc"/>`).join('');
 const gold=(x,y)=>`<rect x="${x-18}" y="${y-18}" width="36" height="18" fill="#a8743a"/>`+[0,1,2].map(i=>`<circle cx="${x-10+i*10}" cy="${y-22}" r="6" fill="#ffd24a"/>`).join('');
 var BOOK=L5U({n:17,topic:'Stories for children',title:'Momotaro, the Peach Boy',

@@ -485,7 +485,7 @@ function L5U(s){
  const X1=G8.ex({n:1,title:s.title,QA:s.QA,b:{type:'tf',items:s.tf},gt:s.gt,gi:s.gi,h1:'Questions · True/False · '+s.gt+' · Review',
   g:s.g,rt:'Review: Unit '+(s.n-1>0?s.n-1:'4 (lớp 4)'),ri:s.ri||('Ôn Unit '+(s.n-1)+'.'),rv:s.rv,bonus:s.bonus});
  const g1=G8.gram(Object.assign({n:1},s.gram));
- const B=G8.unit({unit:s.n,
+ const B=G8.unit({unit:s.n,plus:s.plus,
   cover:coverPage(s.coverArt,s.title,`Classic Tales · Lớp 5 · Unit ${s.n} – ${s.topic}`,s.tags),
   legend:`<span class="lg">${s.legend[0]}</span><span class="lw">${s.legend[1]}</span>`,
   wordsSpec:{unit:s.n,topic:s.topic,keys:s.keys,voc:s.voc.map(([w,vi])=>[w,vi,'1']),again:s.again,sgk:s.sgk,prev:s.prev,morals:[s.moral]},

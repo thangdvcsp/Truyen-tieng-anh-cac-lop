@@ -410,10 +410,10 @@ const windS=(c='#fff')=>`<g stroke="${c}" stroke-width="5" fill="none" stroke-li
 /* scenes: story 1 (6) */
 const SM=[
  ()=>hillBg()+barn(250)+G(75,240,1.15,countryM())+G(160,240,1.15,townM())+G(40,226,.7,tree())+nutS(120,244),
- ()=>townBg()+carS(80,232)+carS(250,236,'#2a5db0')+G(140,242,1.1,countryM())+G(330,242,1.0,townM(),true)+`<text x="20" y="40" font-size="22" font-weight="800" fill="#c0392b">HONK! BEEP!</text>`,
+ ()=>townBg()+carS(80,232)+carS(250,236,'#2a5db0')+G(140,242,1.1,countryM())+G(330,242,1.0,townM(),true)+`<text x="20" y="40" font-size="22" font-weight="800" fill="#c0392b" paint-order="stroke" stroke="#ffffffd9" stroke-width="5" stroke-linejoin="round">HONK! BEEP!</text>`,
  ()=>`<rect width="400" height="260" fill="#6a4a38"/><rect y="195" width="400" height="65" fill="#8a6a4a"/><rect x="40" y="130" width="320" height="16" fill="#c9a77a"/><rect x="60" y="146" width="10" height="60" fill="#a8855a"/><rect x="330" y="146" width="10" height="60" fill="#a8855a"/>`+cheese(150,128,1.6)+`<g transform="translate(250 128)"><rect x="-22" y="-26" width="44" height="26" rx="6" fill="#f0b8d0"/><rect x="-22" y="-34" width="44" height="10" rx="5" fill="#fff"/><circle cy="-40" r="5" fill="#d6372b"/></g>`+G(80,248,1.1,countryM())+G(330,248,1.1,townM(),true),
- ()=>`<rect width="400" height="260" fill="#6a4a38"/><rect y="195" width="400" height="65" fill="#8a6a4a"/><rect x="40" y="100" width="95" height="105" rx="6" fill="#c9a77a" stroke="#a8855a" stroke-width="4"/>`+G(250,245,1.4,cat(),true)+G(90,248,1.0,countryM())+G(170,248,1.0,townM(),true)+`<text x="320" y="70" font-size="34" font-weight="800" fill="#ffd24a">!</text>`,
- ()=>townBg()+carS(300,236)+G(110,242,1.15,countryM())+G(190,242,1.15,townM())+`<text x="60" y="70" font-size="22" font-weight="800" fill="#2a2140">Not safe!</text>`,
+ ()=>`<rect width="400" height="260" fill="#6a4a38"/><rect y="195" width="400" height="65" fill="#8a6a4a"/><rect x="40" y="100" width="95" height="105" rx="6" fill="#c9a77a" stroke="#a8855a" stroke-width="4"/>`+G(250,245,1.4,cat(),true)+G(90,248,1.0,countryM())+G(170,248,1.0,townM(),true)+`<text x="320" y="70" font-size="34" font-weight="800" fill="#ffd24a" paint-order="stroke" stroke="#1a1a2ecc" stroke-width="5" stroke-linejoin="round">!</text>`,
+ ()=>townBg()+carS(300,236)+G(110,242,1.15,countryM())+G(190,242,1.15,townM())+`<text x="60" y="70" font-size="22" font-weight="800" fill="#2a2140" paint-order="stroke" stroke="#ffffffd9" stroke-width="5" stroke-linejoin="round">Not safe!</text>`,
  ()=>hillBg()+G(330,215,1.6,oakT())+G(130,242,1.2,countryM())+nutS(190,244)+nutS(205,246)+`<g transform="translate(90 246)"><rect x="-22" y="-12" width="44" height="12" rx="6" fill="#d9a85a"/></g>`+spark(250,70,8)+spark(40,60,6,'#ff9ccc'),
 ];
 const SO=[
@@ -424,7 +424,7 @@ const SO=[
 const SP=[
  ()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+G(110,242,1.15,peacock())+G(290,242,1.0,crane(),true)+spark(60,70,7)+spark(180,50,6,'#ff9ccc'),
  ()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+G(110,242,1.15,peacock())+G(280,130,1.0,crane(),true)+`<path d="M240 190q40 -40 80 -60" stroke="#fff" stroke-width="4" fill="none" stroke-dasharray="6 8"/>`,
- ()=>sky('#c9ecff')+ground('#9ccf7a',205)+G(130,242,1.1,peacock())+G(250,242,1.0,crane(),true)+spark(190,60,9)+spark(330,80,6,'#ff9ccc')+`<text x="170" y="40" font-size="20" font-weight="800" fill="#2a2140">Friends!</text>`,
+ ()=>sky('#c9ecff')+ground('#9ccf7a',205)+G(130,242,1.1,peacock())+G(250,242,1.0,crane(),true)+spark(190,60,9)+spark(330,80,6,'#ff9ccc')+`<text x="170" y="40" font-size="20" font-weight="800" fill="#2a2140" paint-order="stroke" stroke="#ffffffd9" stroke-width="5" stroke-linejoin="round">Friends!</text>`,
 ];
 Object.assign(IC,{
  mouse:`<g transform="translate(40 74) scale(.85)">${mouse('#8e96a3','#d9dde4','')}</g>`,
@@ -618,7 +618,7 @@ const CLS=['','','','','','zx','zx','zx','','','zx','zx','','','zx','zx','','zx'
 {const _i=P.indexOf(chantPage);P.splice(_i,0,PLUSG1,PLUSX1);NAMES.splice(_i,0,'Ngữ pháp thêm','Bài tập thêm');CLS.splice(_i,0,'','zx');}
 /* ===== Unit 4: long stories (original sentences kept, scenes added) ===== */
 const hrt=(x,y,s=1,c="#ff5c8a")=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 8C-14 -2 -12 -14 -5 -14Q0 -14 0 -8Q0 -14 5 -14C12 -14 14 -2 0 8z" fill="${c}"/>`;
-const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}">${t}</text>`;
+const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}" paint-order="stroke" stroke="${/^#f|^#e|^white|^#ff/i.test(c)?'#1a1a2ecc':'#ffffffd9'}" stroke-width="5" stroke-linejoin="round">${t}</text>`;
 const mhouse=(x,y)=>`<g transform="translate(${x} ${y})"><rect y="40" width="80" height="55" fill="#c9a77a"/><path d="M-8 42L40 6l48 36z" fill="#8a5a2b"/><rect x="31" y="62" width="18" height="33" rx="9" fill="#5a3a1a"/></g>`;
 const inroom=`<rect width="400" height="260" fill="#6a4a38"/><rect y="195" width="400" height="65" fill="#8a6a4a"/>`;
 const roadS=`<path d="M-10 238q160 -34 420 -8" stroke="#d9c08a" stroke-width="30" fill="none"/>`;

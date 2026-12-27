@@ -403,7 +403,7 @@ const queen=()=>woman('#7a2a8a','#2a2a2a')+`<path d="M-10 -104l2 -12l6 7l2 -9l2 
 const hunter=()=>man('#3d7a3a','<path d="M-22 -104h44l-6 -14h-32z" fill="#6b4a2b"/>','#6b4a2b');
 const guard=()=>man('#c0392b','<path d="M-18 -106h36l-4 -12h-28z" fill="#2a2a2a"/>','#2a2a2a');
 const hrtS=(x,y,s=1,c="#ff5c8a")=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 8C-14 -2 -12 -14 -5 -14Q0 -14 0 -8Q0 -14 5 -14C12 -14 14 -2 0 8z" fill="${c}"/>`;
-const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}">${t}</text>`;
+const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}" paint-order="stroke" stroke="${/^#f|^#e|^white|^#ff/i.test(c)?'#1a1a2ecc':'#ffffffd9'}" stroke-width="5" stroke-linejoin="round">${t}</text>`;
 const flower=(x,y,c='#ff7aa8')=>`<g transform="translate(${x} ${y})"><rect x="-2" y="-30" width="4" height="30" fill="#4fa05a"/>${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-42" rx="6" ry="10" fill="${c}" transform="rotate(${a} 0 -34)"/>`).join('')}<circle cy="-34" r="6" fill="#ffd24a"/></g>`;
 const coin=(x,y)=>`<circle cx="${x}" cy="${y}" r="9" fill="#ffd24a" stroke="#c9a23a" stroke-width="2"/>`;
 const sheep=()=>`${SH}<rect x="-22" y="-20" width="7" height="20" rx="3" fill="#444"/><rect x="14" y="-20" width="7" height="20" rx="3" fill="#444"/><circle cx="-14" cy="-36" r="16" fill="#fff"/><circle cx="4" cy="-44" r="18" fill="#fff"/><circle cx="20" cy="-34" r="15" fill="#fff"/><circle cx="-2" cy="-30" r="18" fill="#f3f3f3"/><ellipse cx="34" cy="-40" rx="11" ry="12" fill="#444"/><circle cx="37" cy="-44" r="2" fill="#fff"/>`;
@@ -526,7 +526,7 @@ Object.assign(IC,{
  island:`<ellipse cx="40" cy="58" rx="30" ry="9" fill="#e8c880"/><rect x="38" y="30" width="4" height="26" fill="#6a4a2a"/><path d="M40 32q-18 -10 -26 4q14 -4 26 -4zM40 32q18 -10 26 4q-14 -4 -26 -4z" fill="#4fa05a"/>`,
  king:w74(king(),.4,40,66), sword:w74(swordH(0,0,.9),1,40,64), stone:w74(stoneS(0,0,.6,false),1,40,60), knight:w74(knightK(),.45,40,66),
  bell:w74(bellS(0,0,1),1,40,56),
- gold:`<circle cx="40" cy="42" r="22" fill="#ffd24a" stroke="#c9a23a" stroke-width="3"/><text x="40" y="50" font-size="22" font-weight="800" text-anchor="middle" fill="#8a6a1a">G</text>`,
+ gold:`<circle cx="40" cy="42" r="22" fill="#ffd24a" stroke="#c9a23a" stroke-width="3"/><text x="40" y="50" font-size="22" font-weight="800" text-anchor="middle" fill="#8a6a1a" paint-order="stroke" stroke="#ffffffd9" stroke-width="5" stroke-linejoin="round">G</text>`,
  spider:w74(spiderS(0,0,1.6),1,40,42),
  cave:w74(`<path d="M-28 0Q-20 -40 0 -44Q20 -40 28 0z" fill="#5a4a3a"/><path d="M-12 0Q-8 -22 0 -24Q8 -22 12 0z" fill="#2a1a0a"/>`,1,40,60),
  seed:`<ellipse cx="40" cy="42" rx="14" ry="8" fill="#4a2a1a"/><path d="M40 34v-10M40 28q-8 -6 -14 -2" stroke="#4fa05a" stroke-width="3" fill="none"/>`,

@@ -485,7 +485,7 @@ function L5U(s){
  const X1=G8.ex({n:1,title:s.title,QA:s.QA,b:{type:'tf',items:s.tf},gt:s.gt,gi:s.gi,h1:'Questions · True/False · '+s.gt+' · Review',
   g:s.g,rt:'Review: Unit '+(s.n-1>0?s.n-1:'4 (lớp 4)'),ri:s.ri||('Ôn Unit '+(s.n-1)+'.'),rv:s.rv,bonus:s.bonus});
  const g1=G8.gram(Object.assign({n:1},s.gram));
- const B=G8.unit({unit:s.n,
+ const B=G8.unit({unit:s.n,plus:s.plus,
   cover:coverPage(s.coverArt,s.title,`Classic Tales · Lớp 5 · Unit ${s.n} – ${s.topic}`,s.tags),
   legend:`<span class="lg">${s.legend[0]}</span><span class="lw">${s.legend[1]}</span>`,
   wordsSpec:{unit:s.n,topic:s.topic,keys:s.keys,voc:s.voc.map(([w,vi])=>[w,vi,'1']),again:s.again,sgk:s.sgk,prev:s.prev,morals:[s.moral]},
@@ -529,7 +529,7 @@ var BOOK=L5U({n:14,topic:'Staying healthy',title:'Leo the Lazy Lion',
   [sav(G(200,246,1.2,leo())+spark(260,120,10)+spark(140,110,8)),'A new Leo',`Leo didn’t look tired now. He was ${S('strong')} and fast. He slept well and woke up happy. “${WL('Do you')} still ${WL('eat')} sweets, Leo?” “Sometimes — only on Sundays!”`,`When does Leo eat sweets now?`],
   [sav(finish(360)+G(100,246,1,leo())+G(160,246,.8,zeb())+G(210,246,.7,rabbit('#c9a06a'))+G(260,246,.7,deer())+say(160,70,'Ready, steady, go!','#a8743a')),'Race day',`On race day, all the animals stood at the start. “Ready, steady, go!” Leo ran. He didn’t stop. He ran past the trees, past the river, up the hill…`,`Where did Leo run?`],
   [sav(finish(320)+G(300,246,1.1,leo())+G(160,246,.8,zeb())+noteS(200,80,'Hooray for Leo!','#c0392b',24)),'The finish',`Leo didn’t win — Zebra was first! But Leo finished the whole race. All the animals cheered. “Hooray for King Leo!” Leo smiled. “I came third, and I feel wonderful!”`,`Who won the race?`],
-  [sav(G(140,246,1.2,leo())+G(270,246,.9,zeb(),true)+hrtS(200,70,1.4)+say(200,40,'Do morning exercise with me!','#a8743a'),true),'Healthy King',`Now Leo is a healthy king. “${IF('What do you do to stay healthy')}, Leo?” “${IF('I often do')} morning exercise, I eat fruit and I drink water. Come and jog with me!”`,`What does Leo often do now?`]],
+  [sav(G(140,246,1.2,leo())+G(270,246,.9,zeb(),true)+hrtS(200,100,1.4)+say(250,62,'Do morning exercise with me!','#a8743a'),true),'Healthy King',`Now Leo is a healthy king. “${IF('What do you do to stay healthy')}, Leo?” “${IF('I often do')} morning exercise, I eat fruit and I drink water. Come and jog with me!”`,`What does Leo often do now?`]],
  QA:[['What was Leo like at first?','Lazy.'],['What did he eat?','Sweets and cakes.'],['What must the king do?','Run first in the race.'],['What does Zebra often do?','Morning exercise.'],['What does Rabbit always eat?','Fruit and vegetables.'],['What does Monkey usually drink?','Water.'],['How long could Leo jog after three weeks?','Thirty minutes.'],['Who won the race?','Zebra.'],['When does Leo eat sweets now?','Only on Sundays.']],
  tf:[['Leo was very lazy.',1,'Đúng.'],['Leo played football every day.',0,'Sai. He was too tired.'],['Zebra does morning exercise.',1,'Đúng.'],['Leo won the race.',0,'Sai. Zebra won.'],['Leo finished the race.',1,'Đúng.']],
  gt:'What do you do to stay healthy? · Do you…?',gi:'What do you (often) do to stay healthy? – I often do morning exercise / eat fruit / drink water. Do you eat sweets? – Yes, I do. / No, I don’t.',

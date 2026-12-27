@@ -485,7 +485,7 @@ function L5U(s){
  const X1=G8.ex({n:1,title:s.title,QA:s.QA,b:{type:'tf',items:s.tf},gt:s.gt,gi:s.gi,h1:'Questions · True/False · '+s.gt+' · Review',
   g:s.g,rt:'Review: Unit '+(s.n-1>0?s.n-1:'4 (lớp 4)'),ri:s.ri||('Ôn Unit '+(s.n-1)+'.'),rv:s.rv,bonus:s.bonus});
  const g1=G8.gram(Object.assign({n:1},s.gram));
- const B=G8.unit({unit:s.n,
+ const B=G8.unit({unit:s.n,plus:s.plus,
   cover:coverPage(s.coverArt,s.title,`Classic Tales · Lớp 5 · Unit ${s.n} – ${s.topic}`,s.tags),
   legend:`<span class="lg">${s.legend[0]}</span><span class="lw">${s.legend[1]}</span>`,
   wordsSpec:{unit:s.n,topic:s.topic,keys:s.keys,voc:s.voc.map(([w,vi])=>[w,vi,'1']),again:s.again,sgk:s.sgk,prev:s.prev,morals:[s.moral]},
@@ -527,7 +527,7 @@ var BOOK=L5U({n:3,topic:'My foreign friends',title:'The Kite Festival',
   [beach(G(150,246,.9,aki())+G(230,246,.9,lucy())+`<path d="M180 230h40" stroke="#555" stroke-width="3"/>`),'Clever Aki',`The kite is torn. Aki has an idea. “I have tape and string in my bag!” Lucy is good at drawing. She paints a new eye on the dragon. Aki ties a new string.`,`What does Aki have in her bag?`],
   [beach(kite(220,60,'#e8402a',1.3)+G(110,246,.9,nam())+G(180,246,.9,aki())+G(250,246,.9,tom())+G(320,246,.9,lucy())),'Up again!',`“Ready? One, two, three!” Five children hold the string together. The red dragon flies again — higher than before! Everyone on the beach claps.`,`How many children hold the string?`],
   [beach(G(200,246,1,man('#2a2a2a'))+say(200,70,'The prize for teamwork goes to…','#2a2a2a')),'The judge',`At the end of the day, the judge says, “The best kite is the yellow bird. But today we have a special ${S('prize')} — the prize for teamwork!”`,`What is the special prize for?`],
-  [beach(G(110,246,.9,nam())+G(180,246,.9,aki())+G(250,246,.9,tom())+G(320,246,.9,ali())+`<path d="M190 150h32v14q0 18 -16 18q-16 0 -16 -18z" fill="#ffd24a"/>`),'Five winners!',`“It goes to… Nam, Aki, Tom, Lucy and Ali!” The five friends jump and shout. They hold the prize together: a big golden kite.`,`What is the prize?`],
+  [beach(G(70,246,.85,nam())+G(135,246,.85,aki())+G(200,246,.85,tom())+G(265,246,.85,lucy())+G(330,246,.85,ali())+`<path d="M184 96h32v14q0 18 -16 18q-16 0 -16 -18z" fill="#ffd24a"/><rect x="194" y="126" width="12" height="8" fill="#e0a400"/><rect x="188" y="134" width="24" height="5" fill="#e0a400"/>`),'Five winners!',`“It goes to… Nam, Aki, Tom, Lucy and Ali!” The five friends jump and shout. They hold the prize together: a big golden kite.`,`What is the prize?`],
   [beach(kite(200,80,'#ffd24a',1.3)+G(110,246,.9,nam())+G(180,246,.9,aki())+G(250,246,.9,tom())+G(320,246,.9,lucy())+hrtS(200,30,1.3)),'Friends from everywhere',`“${WL('What are your new friends like')}?” asks Grandfather that night. Nam smiles. “Aki is clever. Tom is funny. Ali is friendly. Lucy is creative. And they are all my friends now!”`,`What is Tom like?`]],
  QA:[['Where is the kite festival?','On the beach in Vung Tau.'],['Who made Nam’s kite?','Nam and his grandfather.'],['Where is Aki from?','Japan.'],['What nationality is Tom?','Australian.'],['What nationality is Lucy?','Canadian.'],['What is Ali like?','Friendly.'],['What breaks?','Nam’s kite string.'],['Who has tape and string?','Aki.'],['What prize do they win?','The prize for teamwork.']],
  tf:[['Nam’s kite is a red dragon.',1,'Đúng.'],['Aki is Australian.',0,'Sai. She is Japanese.'],['Tom is funny.',1,'Đúng.'],['Nam’s kite falls into a tree.',0,'Sai. On the rocks.'],['The friends win a golden kite.',1,'Đúng.']],
