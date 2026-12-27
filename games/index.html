@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Đấu trường 2 đội</title>
-<meta name="claude:search" content="Trang trò chơi đối kháng hai đội cho lớp học tiếng Anh, dùng từ vựng, câu và bài tập của bộ truyện Classic Tales lớp 2 đến lớp 7. Giáo viên chọn lớp và unit, rồi chọn một trong 13 trò như lật thẻ, bấm chuông, kéo co, đua xe, đoán chữ, xếp câu, ô số, vòng quay. Bảng điểm đỏ và xanh ở trên, chiếu lên màn hình lớn.">
+<meta name="claude:search" content="Trang trò chơi đối kháng hai đội cho lớp học tiếng Anh, dùng từ vựng, câu và bài tập của bộ truyện Classic Tales lớp 2 đến lớp 7. Giáo viên chọn lớp và unit, rồi chọn một trong 40 trò như lật thẻ, bấm chuông, kéo co, đua xe, rắn và thang, cờ ca-rô, bắn tàu, sút luân lưu, bingo, ghế nóng, vẽ đoán từ, ai là triệu phú. Bảng điểm đỏ và xanh ở trên, chiếu lên màn hình lớn.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -31,10 +31,11 @@ header p{margin:2px 0 0;color:var(--mut);font-size:15px}
 .set input[type=text]{width:9em}
 </style>
 <header>
- <div><a href="https://thangdvcsp.github.io/Truyen-tieng-anh-cac-lop/" style="color:var(--mut);font-weight:800;font-size:14px;text-decoration:none">← Classic Tales · Mục lục</a><h1>Đấu trường 2 đội</h1><p>13 trò đối kháng · câu hỏi lấy từ truyện, từ mới và bài tập của unit đã chọn</p></div>
+ <div><a href="https://thangdvcsp.github.io/Truyen-tieng-anh-cac-lop/" style="color:var(--mut);font-weight:800;font-size:14px;text-decoration:none">← Classic Tales · Mục lục</a><h1>Đấu trường 2 đội</h1><p><span id="gcount">40</span> trò đối kháng · câu hỏi lấy từ truyện, từ mới và bài tập của unit đã chọn</p></div>
  <div class="set">
   <label>Lớp <select id="sg"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option></select></label>
   <label>Unit <select id="su1"></select> → <select id="su2"></select></label>
+  <label>Câu hỏi <select id="sq"><option value="mix">Trộn các dạng</option><option value="vocab">Từ vựng</option><option value="gram">Ngữ pháp (lớp 4–7)</option><option value="fill">Điền từ vào truyện</option><option value="hear">Nghe câu</option><option value="spell">Chính tả</option></select></label>
   <label><input type="text" id="n0" value="Đội Đỏ" aria-label="Tên đội đỏ"></label>
   <label><input type="text" id="n1" value="Đội Xanh" aria-label="Tên đội xanh"></label>
  </div>
@@ -86,11 +87,17 @@ main{max-width:1240px;margin:auto;padding:16px}
 .win{position:fixed;inset:0;display:grid;place-items:center;background:#0008;z-index:20}
 .win div{background:var(--card);border-radius:28px;padding:30px 40px;text-align:center}
 .win h2{font-size:clamp(36px,7vw,64px)}
+.clock{font:800 clamp(28px,4vw,40px)/1 'Baloo 2',sans-serif;color:var(--acc);min-width:1.6em;text-align:center;display:inline-block}
+.ov{position:fixed;inset:0;background:#0008;z-index:4;display:grid;place-items:center;padding:14px}.ov .box{width:min(780px,100%);max-height:92vh;overflow:auto}
+#how{background:var(--card);border-radius:18px;padding:10px 16px;margin-bottom:12px;border-left:6px solid var(--acc)}#how summary{font-weight:800;font-size:18px;cursor:pointer}#how ol{margin:8px 0 2px;padding-left:22px}#how li{margin:3px 0;font-size:16px}#how:empty{display:none}
+.cat{grid-column:1/-1;font-size:clamp(22px,3vw,30px);margin:14px 0 0}.cat small{font:700 14px Nunito,sans-serif;color:var(--mut)}
+.nw{font:800 11px Nunito,sans-serif;background:var(--acc);color:#fff;border-radius:6px;padding:1px 6px;vertical-align:middle}
 </style>
 <main>
  <div id="menu"></div>
  <div id="stage">
   <div class="top"><h2 id="gt"></h2><p id="gd"></p><button id="full">Toàn màn hình</button></div>
+  <details id="how"></details>
   <div id="play"></div>
  </div>
  <p id="load" style="text-align:center;color:var(--mut)">Đang tải ngân hàng câu hỏi…</p>
@@ -142,17 +149,20 @@ function qVocab(kind){const P=pool(),w=pick(P.W);if(!w)return null;
  return{small:'Nghĩa là gì?',pic:svg(w[2]),html:E(w[0]),opts:o,a:o.indexOf(w[1]),say:w[0],w}}
 function fixA(q){if(q&&q.fix){q.a=q.opts.indexOf(q.aw)}return q}
 function qGram(){const P=pool();if(!P.Q.length)return null;const x=pick(P.Q);const o=x[1].map((t,i)=>({t,i}));const s=x[1].length>2?shuf(o):o;return{small:x[1][0]==='True'?'Đúng hay sai?':'Chọn đáp án đúng',html:E(x[0]),opts:s.map(z=>z.t),a:s.findIndex(z=>z.i===x[2]),say:''}}
-function qAny(){let q=null;if(ST.g>=4&&Math.random()<.45)q=qGram();return fixA(q||qVocab())}
+function qAny(){const m=ST.qt||'mix';let q=null;
+ if(m==='vocab')q=qVocab();else if(m==='gram')q=qGram();else if(m==='fill')q=qFill();else if(m==='hear')q=qHear();else if(m==='spell')q=Math.random()<.5?qTypo():qMissing();
+ else{const r=Math.random();if(ST.g>=4&&r<.35)q=qGram();else if(r<.5)q=qFill();else if(ST.g>=3&&r<.58)q=qMissing()}
+ return fixA(q||qVocab())}
 function qSent(){const P=pool(),max=ST.g<=2?6:ST.g<=3?7:ST.g<=5?9:11;const L=P.S.filter(s=>s.split(' ').length<=max);return pick(L.length?L:P.S)}
 
 /* ---------- shared question card ---------- */
 function ask(el,q,done,opt={}){if(!q){el.innerHTML='<p class="msg">Chưa có câu hỏi cho phần này.</p>';return}
- el.innerHTML=`${q.pic?`<span class="pic">${q.pic}</span>`:''}<div class="prompt"><small>${E(q.small||'')}${q.say?' <button class="sp" style="min-height:32px;padding:2px 10px;font-size:14px">🔊</button>':''}</small>${q.html}</div><div class="opts">${q.opts.map((o,i)=>`<button data-i="${i}">${E(o)}</button>`).join('')}</div><div class="msg"></div>`;
+ el.innerHTML=`${q.pic?`<span class="pic">${q.pic}</span>`:''}<div class="prompt"><small>${E(q.small||'')}${q.say?' <button class="sp" style="min-height:32px;padding:2px 10px;font-size:14px">🔊</button>':''}</small>${q.html}</div><div class="opts" data-k="${q.a}">${q.opts.map((o,i)=>`<button data-i="${i}">${E(o)}</button>`).join('')}</div><div class="msg"></div>`;
  const sp=el.querySelector('.sp');if(sp)sp.onclick=()=>say(q.say);
- if(opt.auto&&q.say)say(q.say);
+ if((opt.auto||q.auto)&&q.say)say(q.say);
  let gone=false;el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(gone||(opt.can&&!opt.can()))return;gone=true;const i=+b.dataset.i,ok=i===q.a;
   b.classList.add(ok?'ok':'no');if(!ok&&opt.show!==false)el.querySelector(`[data-i="${q.a}"]`).classList.add('ok');(ok?sOK:sNO)();
-  el.querySelector('.msg').textContent=ok?'Chính xác!':'Chưa đúng — đáp án: '+q.opts[q.a];done(ok,i)})}
+  el.querySelector('.msg').textContent=(ok?'Chính xác!':(opt.show===false?'Chưa đúng!':'Chưa đúng — đáp án: '+q.opts[q.a]))+(q.note&&(ok||opt.show!==false)?' · '+q.note:'');done(ok,i)})}
 
 /* ---------- games ---------- */
 const play=()=>$('play');
@@ -172,16 +182,7 @@ def('memory','Lật thẻ cặp','Lật 2 thẻ: hình/từ tiếng Anh và ngh�
    else{sNO();setTimeout(()=>{for(const x of[A,B]){x.classList.remove('up');x.textContent='?'}open=[];lock=false;setTurn(other());$('mm').textContent='Lượt của '+ST.names[ST.turn]},1300)}}})});
 
 /* 2 Bấm chuông */
-def('buzz','Bấm chuông','Đội nào bấm chuông trước được trả lời. Sai thì đội kia được trả lời. Phím A = Đỏ, phím L = Xanh.','Lớp 2–7',IC('#e8364a','<path d="M32 12c-10 0-16 8-16 18v10l-5 6h42l-5-6V30c0-10-6-18-16-18z" fill="#fff"/><circle cx="32" cy="52" r="5" fill="#ffd23f"/>'),()=>{
- let q,who=-1,tried=[];
- const next=()=>{q=qAny();who=-1;tried=[];play().innerHTML=`<div class="row" style="margin-bottom:14px"><button class="big br" id="bz0">🔔 ${E(ST.names[0])} (A)</button><button class="big bb" id="bz1">🔔 ${E(ST.names[1])} (L)</button><button id="nx">Câu khác</button></div><div class="box" id="qb"></div>`;
-  ask($('qb'),q,(ok)=>{if(ok){add(who,1);setTimeout(next,1400)}else{tried.push(who);if(tried.length<2){const o=1-who;who=-1;setTimeout(()=>{buzzAs(o,true)},900)}else setTimeout(next,1800)}},{can:()=>who>=0,show:false});
-  $('bz0').onclick=()=>buzzAs(0);$('bz1').onclick=()=>buzzAs(1);$('nx').onclick=next};
- const buzzAs=(t,steal)=>{if(who>=0||tried.includes(t))return;who=t;setTurn(t);tone(t?700:520,.3,'square',.1);
-  const box=$('qb');box.querySelectorAll('.opts button').forEach(b=>{b.classList.remove('no','ok')});const ms=box.querySelector('.msg');ms.textContent=(steal?'Cơ hội cho ':'')+ST.names[t]+' trả lời!';
-  ask(box,q,(ok)=>{if(ok){add(who,1);setTimeout(next,1400)}else{tried.push(who);if(tried.length<2){const o=1-who;who=-1;setTimeout(()=>buzzAs(o,true),900)}else{box.querySelector(`[data-i="${q.a}"]`).classList.add('ok');setTimeout(next,1800)}}},{can:()=>who>=0,show:false});
-  box.querySelector('.msg').textContent=(steal?'Cơ hội cho ':'')+ST.names[t]+' trả lời!'};
- G.key=e=>{if(e.key==='a'||e.key==='A')buzzAs(0);if(e.key==='l'||e.key==='L')buzzAs(1)};next()});
+def('buzz','Bấm chuông','Đội nào bấm chuông trước được trả lời. Sai thì đội kia được trả lời. Phím A = Đỏ, phím L = Xanh.','Lớp 2–7',IC('#e8364a','<path d="M32 12c-10 0-16 8-16 18v10l-5 6h42l-5-6V30c0-10-6-18-16-18z" fill="#fff"/><circle cx="32" cy="52" r="5" fill="#ffd23f"/>'),()=>buzzRun(qAny));
 
 /* 3 Kéo co */
 def('tug','Kéo co','Mỗi đội một bảng câu hỏi riêng, trả lời cùng lúc. Mỗi câu đúng kéo dây 1 bước. Kéo được 5 bước là thắng.','Lớp 2–7',IC('#8a4fff','<path d="M6 34h52" stroke="#fff" stroke-width="5"/><rect x="28" y="26" width="8" height="16" fill="#ffd23f"/><circle cx="12" cy="24" r="6" fill="#fff"/><circle cx="52" cy="24" r="6" fill="#fff"/>'),()=>{
@@ -276,7 +277,7 @@ def('reveal','Ô cửa bí mật','Bức tranh bị che 9 ô. Trả lời đúng
  const P=pool(),L=P.W.filter(w=>svg(w[2])),w=pick(L.length?L:P.W),opened=new Set();
  const draw=msg=>{play().innerHTML=`<style>.rv{position:relative;width:min(360px,80vw);aspect-ratio:1;margin:0 auto;background:#fff;border-radius:18px;overflow:hidden}.rv svg{width:100%;height:100%}.rv .g{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr)}.rv .g button{border-radius:0;font:800 34px 'Baloo 2';background:var(--acc);color:#fff;box-shadow:inset 0 0 0 2px #fff6}.rv .g button.o{visibility:hidden}</style>
   <div class="row" style="align-items:start"><div><div class="rv">${svg(w[2])||`<div class="prompt" style="padding-top:40%">${E(w[1])}</div>`}<div class="g">${[...Array(9)].map((_,i)=>`<button data-i="${i}" class="${opened.has(i)?'o':''}">${i+1}</button>`).join('')}</div></div>
-  <form id="gf" class="row" style="margin-top:10px"><input id="gi" placeholder="Đoán từ…" autocomplete="off" style="width:200px"><button class="br" data-t="0">${E(ST.names[0])} đoán</button><button class="bb" data-t="1">${E(ST.names[1])} đoán</button></form></div><div class="box" id="rq" style="flex:1 1 360px"><p class="msg">${E(msg||('Lượt của '+ST.names[ST.turn]+': chọn một ô số'))}</p></div></div>`;
+  <p style="text-align:center;margin:10px 0 0;font-size:15px;font-weight:700;color:var(--mut)">💡 Đoán ra tranh? Gõ từ tiếng Anh rồi bấm nút của đội mình (+5, sai −1)</p><form id="gf" class="row" style="margin-top:6px"><input id="gi" placeholder="Tranh này là từ gì?" autocomplete="off" style="width:200px"><button class="br" data-t="0">${E(ST.names[0])} đoán</button><button class="bb" data-t="1">${E(ST.names[1])} đoán</button></form></div><div class="box" id="rq" style="flex:1 1 360px"><p class="msg">${E(msg||('Lượt của '+ST.names[ST.turn]+': chọn một ô số'))}</p></div></div>`;
   play().querySelectorAll('.g button').forEach(b=>b.onclick=()=>{if(b.classList.contains('o'))return;const i=+b.dataset.i,t=ST.turn;
    ask($('rq'),qAny(),ok=>{if(ok){opened.add(i);add(t,1)}setTimeout(()=>{setTurn(1-t);draw(ok?'Mở ô '+(i+1)+'!':'Chưa đúng, ô vẫn đóng')},1400)});$('rq').querySelector('.prompt small').insertAdjacentHTML('afterbegin',`<b>${E(ST.names[t])} · ô ${i+1}</b> · `)});
   $('gf').querySelectorAll('button').forEach(b=>b.onclick=e=>{e.preventDefault();const t=+b.dataset.t,ok=$('gi').value.trim().toLowerCase()===w[0].toLowerCase();(ok?sOK:sNO)();
@@ -291,12 +292,379 @@ def('bomb','Bom hẹn giờ','Quả bom chuyền qua lại: trả lời đúng t
  tm=setInterval(()=>{if(!$('bm')){clearInterval(tm);return}left--;sTick();$('bm').style.transform=`scale(${1+(left%2)*.12})`;if(left<=0){clearInterval(tm);over=true;sBoom();const t=ST.turn;add(1-t,2);play().innerHTML=`<div class="box" style="text-align:center"><div style="font-size:110px">💥</div><p class="msg">Bom nổ ở ${E(ST.names[t])}! ${E(ST.names[1-t])} +2 điểm</p><button class="big" id="ag">Chơi ván mới</button></div>`;$('ag').onclick=()=>G.cur.fn()}},1000);
  G.stop=()=>clearInterval(tm);turn()});
 
+
+/* ================= helpers for the new games ================= */
+const tc=t=>t?'var(--blue)':'var(--red)';
+const TN=t=>`<b style="color:${tc(t)}">${E(ST.names[t])}</b>`;
+const EI=(c,e)=>IC(c,`<text x="32" y="45" font-size="34" text-anchor="middle">${e}</text>`);
+function UW(){const s=new Set(),v=new Set();return pool().W.filter(w=>{const k=w[0].toLowerCase();if(s.has(k))return false;s.add(k);return true})}
+const plain=w=>/^[a-zA-Z]{3,12}$/.test(w[0]);
+function timer(el,sec,end){let left=sec;if(el)el.textContent=left;const id=setInterval(()=>{left--;const e=$(el&&el.id);if(e)e.textContent=left;if(left<=5&&left>0)sTick();if(left<=0){clearInterval(id);end()}},1000);return{stop:()=>clearInterval(id)}}
+function ready(t,info,go){play().innerHTML=`<div class="box" style="text-align:center"><p class="msg">Lượt của ${TN(t)}</p><p style="font-size:18px">${info}</p><button class="big" id="rdy">Sẵn sàng · Bắt đầu!</button></div>`;$('rdy').onclick=go}
+function askT(el,t,q,cb,opt){ask(el,q,cb,opt||{});const s=el.querySelector('.prompt small');if(s)s.insertAdjacentHTML('afterbegin',`<b style="color:${tc(t)}">${E(ST.names[t])}</b> · `)}
+function pop(t,q,cb){const o=document.createElement('div');o.className='ov';o.innerHTML='<div class="box"></div>';document.body.appendChild(o);askT(o.firstChild,t,fixA(q||qVocab()),ok=>setTimeout(()=>{o.remove();cb(ok)},1300),{show:true})}
+function again(label){play().insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="big" id="agn">${label||'Ván mới'}</button></div>`);$('agn').onclick=()=>G.cur.fn()}
+function nextTeam(t){return `<div class="row" style="margin-top:10px"><button class="big" id="ntm">Lượt ${E(ST.names[1-t])} →</button></div>`}
+function bindNext(t){const b=$('ntm');if(b)b.onclick=()=>{setTurn(1-t);G.cur.fn()}}
+const wre=w=>new RegExp('\\b'+w.replace(/[^a-zA-Z' -]/g,'')+'\\b','i');
+
+/* ---- new question types ---- */
+function miss(w){const v='aeiou';for(let k=0;k<30;k++){const a=w.split(''),i=1+R(Math.max(1,a.length-2)),op=R(4);
+ if(op===0&&i<a.length-1&&a[i]!==a[i+1]){[a[i],a[i+1]]=[a[i+1],a[i]]}else if(op===1&&a.length>3)a.splice(i,1);else if(op===2)a.splice(i,0,a[i]);
+ else{const js=a.map((c,x)=>x>0&&v.includes(c)?x:-1).filter(x=>x>0);if(js.length){const j=pick(js);a[j]=pick(v.replace(a[j],'').split(''))}}
+ const r=a.join('');if(r!==w)return r}return w+'e'}
+function qTypo(){const W=UW().filter(plain);if(W.length<4)return null;const n=nOpt(),S=shuf(W).slice(0,n),k=R(n),bad=miss(S[k][0].toLowerCase());
+ const o=S.map((w,i)=>i===k?bad:w[0].toLowerCase());return{small:'Từ nào viết SAI chính tả?',html:'🔎',opts:o,a:k,say:'',note:'Viết đúng: '+S[k][0]+' ('+S[k][1]+')'}}
+function qMissing(){const W=UW().filter(w=>/^[a-zA-Z]{3,12}$/.test(w[0]));if(!W.length)return null;const w=pick(W),s=w[0].toLowerCase(),nb=Math.min(ST.g<=3?1:ST.g<=5?2:3,s.length-2);
+ const idx=shuf([...s].map((c,i)=>i)).slice(0,nb).sort((a,b)=>a-b),ans=idx.map(i=>s[i]).join(''),masked=[...s].map((c,i)=>idx.includes(i)?'_':c).join(' ');
+ const al='abcdefghijklmnopqrstuvwxyz'.split(''),o=new Set([ans]);let g=0;while(o.size<nOpt()&&g++<99)o.add(idx.map(()=>pick(al)).join(''));const opts=shuf([...o]);
+ return{small:'Điền chữ còn thiếu · '+w[1],pic:svg(w[2]),html:`<span style="letter-spacing:.06em">${E(masked)}</span>`,opts,a:opts.indexOf(ans),say:w[0],note:'Từ đúng: '+w[0]}}
+function qFill(){const P=pool(),W=UW().filter(w=>/^[a-zA-Z]{3,}$/.test(w[0]));const max=ST.g<=3?10:18;
+ for(let k=0;k<50;k++){const s=pick(P.S);if(!s||s.split(' ').length>max)continue;const hits=W.filter(w=>wre(w[0]).test(s));if(!hits.length)continue;
+  const w=pick(hits),m=s.match(wre(w[0]))[0],o=shuf([m,...wrongs(W,w,0,nOpt()-1).map(x=>m[0]===m[0].toUpperCase()?x[0].toUpperCase()+x.slice(1):x.toLowerCase())]);
+  if(new Set(o.map(x=>x.toLowerCase())).size<o.length)continue;
+  return{small:'Điền từ còn thiếu vào câu trong truyện',html:E(s.replace(wre(w[0]),'_____')),opts:o,a:o.indexOf(m),say:s,note:''}}return null}
+function qHear(){const P=pool(),W=UW().filter(w=>/^[a-zA-Z]{3,}$/.test(w[0]));const max=ST.g<=3?8:14;
+ for(let k=0;k<50;k++){const s=pick(P.S);if(!s||s.split(' ').length>max)continue;const hits=W.filter(w=>wre(w[0]).test(s));if(!hits.length)continue;
+  const w=pick(hits),re=wre(w[0]),alts=wrongs(W,w,0,nOpt()-1).map(x=>s.replace(re,m=>m[0]===m[0].toUpperCase()?x[0].toUpperCase()+x.slice(1):x.toLowerCase())),o=shuf([s,...alts]);
+  if(new Set(o).size<o.length)continue;return{small:'Nghe câu rồi chọn câu đúng',html:'🎧',opts:o,a:o.indexOf(s),say:s,auto:1}}return null}
+function qJoke(){const J=pool().J.length>=3?pool().J:Object.values(BK[ST.g]||{}).flatMap(u=>u.J);if(J.length<3)return null;const j=pick(J);
+ const o=shuf([j[1],...shuf(J.filter(x=>x[1]!==j[1])).slice(0,2).map(x=>x[1])]);return{small:'Đố vui: chọn câu trả lời buồn cười đúng',html:E(j[0]),opts:o,a:o.indexOf(j[1]),say:j[0],note:j[2]||''}}
+
+/* ---- generic runners ---- */
+function turnRun(mk,pts){const go=()=>{const t=ST.turn;play().innerHTML=`<div class="box" id="tq"></div>`;const q=fixA(mk()||qVocab());
+ askT($('tq'),t,q,ok=>{if(ok)add(t,pts||1);setTimeout(()=>{setTurn(1-t);go()},q.note||q.auto?2600:1700)},{auto:q.auto})};go()}
+function buzzRun(mk){let q,who=-1,tried=[],gen=0;
+ const next=()=>{gen++;q=fixA(mk()||qVocab());who=-1;tried=[];play().innerHTML=`<div class="row" style="margin-bottom:14px"><button class="big br" id="bz0">🔔 ${E(ST.names[0])} (A)</button><button class="big bb" id="bz1">🔔 ${E(ST.names[1])} (L)</button><button id="nx">Câu khác</button></div><div class="box" id="qb"></div>`;
+  draw();$('bz0').onclick=()=>buzzAs(0);$('bz1').onclick=()=>buzzAs(1);$('nx').onclick=next;if(q.auto)say(q.say)};
+ const draw=()=>{ask($('qb'),q,ok=>{if(ok){add(who,1);const g0=gen;setTimeout(()=>{if(g0===gen)next()},q.note?2400:1500)}else{tried.push(who);const o=1-who;who=-1;if(tried.length<2){const g0=gen;setTimeout(()=>{if(g0!==gen)return;draw();$('qb').querySelector('.msg').textContent='Sai! Cơ hội cho '+ST.names[o]+' bấm chuông'},1300)}else{const g0=gen;setTimeout(()=>{if(g0===gen)next()},2400)}}},{can:()=>who>=0,show:tried.length>=1})};
+ const buzzAs=t=>{if(who>=0||tried.includes(t)||!$('qb'))return;who=t;setTurn(t);tone(t?700:520,.3,'square',.1);$('qb').querySelector('.msg').innerHTML=TN(t)+' trả lời!'};
+ G.key=e=>{if(e.key==='a'||e.key==='A')buzzAs(0);if(e.key==='l'||e.key==='L')buzzAs(1)};next()}
+
+/* ================= 14 Nối cặp tốc độ ================= */
+def('pairs','Nối cặp tốc độ','Mỗi đội có 35–45 giây để nối từ tiếng Anh với nghĩa. Nối được bao nhiêu cặp được bấy nhiêu điểm.','Lớp 2–7',EI('#ff7a1a','🔗'),()=>{
+ const t=ST.turn;ready(t,'Nối càng nhiều cặp càng tốt trước khi hết giờ',()=>{
+ const seen=new Set(),n=ST.g<=3?4:6,W=shuf(UW()).filter(w=>!seen.has(w[1])&&seen.add(w[1])).slice(0,n);let sel=-1,done=0,over=false;
+ const L=shuf(W),Rr=shuf(W);
+ play().innerHTML=`<style>.pr{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pr>div{display:grid;gap:8px}.pr button{font-size:clamp(16px,2.4vw,24px);font-weight:800;min-height:58px}.pr .s{outline:4px solid var(--acc)}.pr .ok{background:var(--ok);color:#fff}.pr .no{background:var(--bad);color:#fff}</style>
+ <div class="row" style="margin-bottom:10px"><span class="msg" style="margin:0">${TN(t)} nối ${W.length} cặp</span><b id="pt" class="clock"></b></div><div class="pr"><div>${L.map((w,i)=>`<button data-l="${i}">${E(w[0])}</button>`).join('')}</div><div>${Rr.map((w,i)=>`<button data-r="${i}">${E(w[1])}</button>`).join('')}</div></div><div class="msg" id="pm">Bấm 1 từ bên trái, rồi bấm nghĩa của nó bên phải</div>`;
+ const end=m=>{if(over)return;over=true;clk.stop();if(done===W.length){add(t,2);m+=' Nối hết: thưởng +2!'}$('pm').innerHTML=E(m)+nextTeam(t);bindNext(t)};
+ const clk=timer($('pt'),ST.g<=3?45:35,()=>end('Hết giờ! '+ST.names[t]+' nối được '+done+' cặp.'));
+ play().querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(over||b.disabled)return;play().querySelectorAll('[data-l]').forEach(x=>x.classList.remove('s'));sel=+b.dataset.l;b.classList.add('s');say(L[sel][0])});
+ play().querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(over||sel<0||b.disabled)return;const l=play().querySelector(`[data-l="${sel}"]`);
+  if(L[sel]===Rr[+b.dataset.r]){sOK();l.className='ok';b.className='ok';l.disabled=b.disabled=true;done++;add(t,1);sel=-1;if(done===W.length)end(ST.names[t]+' nối xong!')}
+  else{sNO();b.classList.add('no');setTimeout(()=>b.classList.remove('no'),500)}})})});
+
+/* ================= 15 30 giây tăng tốc ================= */
+def('quick','30 giây tăng tốc','Mỗi đội 30 giây trả lời liên tục. Mỗi câu đúng 1 điểm, sai thì sang câu khác ngay.','Lớp 2–7',EI('#e8364a','⏱️'),()=>{
+ const t=ST.turn;ready(t,'Trả lời càng nhiều câu càng tốt trong 30 giây',()=>{let got=0,over=false;
+ play().innerHTML=`<div class="row" style="margin-bottom:10px"><span class="msg" style="margin:0">${TN(t)}</span><b id="qt" class="clock"></b><span>Đúng: <b id="qg" class="clock" style="color:var(--ok)">0</b></span></div><div class="box" id="qb"></div>`;
+ const nx=()=>{if(over)return;const q=qAny();askT($('qb'),t,q,ok=>{if(over)return;if(ok){got++;add(t,1);$('qg').textContent=got}setTimeout(nx,ok?450:1000)},{auto:q.auto})};
+ timer($('qt'),30,()=>{over=true;$('qb').innerHTML=`<p class="msg">Hết giờ! ${TN(t)} trả lời đúng ${got} câu.</p>`+nextTeam(t);bindNext(t)});nx()})});
+
+/* ================= 16 Kính lúp ================= */
+def('zoom','Kính lúp bí ẩn','Bức tranh phóng to hết cỡ rồi thu nhỏ dần. Đoán sớm được nhiều điểm (5 → 1). Hai đội bấm chuông.','Lớp 2–7',EI('#00a3a3','🔍'),()=>{
+ const W=UW().filter(w=>svg(w[2]));if(W.length<3){play().innerHTML='<p class="msg">Unit này chưa đủ hình.</p>';return}
+ const w=pick(W),ox=15+R(70),oy=15+R(70),o=shuf([w,...shuf(W.filter(x=>x[0]!==w[0])).slice(0,nOpt()-1)]);let pts=5,stop=false,tried=[],k=0;const sc=[7,5,3.4,2.3,1.5,1];
+ play().innerHTML=`<style>.zm{width:min(320px,70vw);aspect-ratio:1;margin:0 auto;overflow:hidden;border-radius:20px;background:#fff;border:6px solid var(--card)}.zm>div{width:100%;height:100%;transition:transform 1.9s linear}.zm svg{width:100%;height:100%}</style>
+ <div class="zm"><div id="zi" style="transform-origin:${ox}% ${oy}%;transform:scale(${sc[0]})">${svg(w[2])}</div></div><p class="msg" id="zp">Bây giờ đoán đúng: 5 điểm</p>
+ <div class="row" id="zb"><button class="big br" data-t="0">🔔 ${E(ST.names[0])} (A)</button><button class="big bb" data-t="1">🔔 ${E(ST.names[1])} (L)</button></div><div class="box" id="zq" style="margin-top:12px;display:none"></div>`;
+ const iv=setInterval(()=>{if(stop)return;k++;if(k>=sc.length){clearInterval(iv);return}$('zi').style.transform=`scale(${sc[k]})`;pts=Math.max(1,5-k);$('zp').textContent='Bây giờ đoán đúng: '+pts+' điểm'},2200);
+ const fin=m=>{clearInterval(iv);stop=true;$('zi').style.transform='scale(1)';say(w[0]);$('zb').style.display='none';$('zq').style.display='block';$('zq').innerHTML=`<p class="msg">${m} Đáp án: ${E(w[0])} = ${E(w[1])}</p>`;again('Tranh tiếp')};
+ const buzz=t=>{if(stop||tried.includes(t))return;stop=true;tone(t?700:520,.3,'square',.1);$('zq').style.display='block';
+  askT($('zq'),t,{small:'Đây là từ nào?',html:'',opts:o.map(x=>x[0]),a:o.indexOf(w),say:w[0]},ok=>{
+   if(ok){add(t,pts);setTimeout(()=>fin(TN(t)+' đúng! +'+pts+'.'),900)}
+   else{tried.push(t);if(tried.length<2)setTimeout(()=>{stop=false;$('zq').style.display='none';$('zp').innerHTML='Sai! Giờ chỉ '+TN(1-t)+' được bấm chuông · '+pts+' điểm'},1100);else setTimeout(()=>fin('Cả hai đội đều sai.'),900)}},{show:false})};
+ play().querySelectorAll('#zb button').forEach(b=>b.onclick=()=>buzz(+b.dataset.t));G.key=e=>{const c=e.key.toLowerCase();if(c==='a')buzz(0);if(c==='l')buzz(1)}});
+
+/* ================= 17 Trí nhớ siêu phàm ================= */
+def('kim','Trí nhớ siêu phàm','Nhìn và nhớ các bức tranh trong 10 giây. Sau đó một tranh biến mất: đó là tranh nào?','Lớp 2–6',EI('#8a4fff','🧠'),()=>{
+ const t=ST.turn,W=shuf(UW().filter(w=>svg(w[2]))).slice(0,ST.g<=3?6:8);if(W.length<4){play().innerHTML='<p class="msg">Unit này chưa đủ hình.</p>';return}const gone=pick(W);
+ const grid=(L,lab)=>`<style>.km{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(30%,140px),1fr));gap:10px}.km div{background:#fff;border-radius:16px;padding:6px;text-align:center;color:#22163a;font-weight:800;font-size:18px}.km svg{width:100%;height:100px}</style><div class="km">${L.map(w=>`<div>${svg(w[2])}${lab?'<br>'+E(w[0]):''}</div>`).join('')}</div>`;
+ ready(t,'Cả lớp nhìn kỹ các bức tranh trong 10 giây',()=>{play().innerHTML=`<p class="msg">Nhớ thật kỹ! Còn <b id="kt" class="clock"></b> giây</p>${grid(W,1)}`;
+ timer($('kt'),ST.g<=3?12:10,()=>{play().innerHTML='<p class="msg" style="font-size:40px">Nhắm mắt lại… 🙈</p>';
+  setTimeout(()=>{const rest=shuf(W.filter(x=>x!==gone)),o=shuf([gone,...shuf(rest).slice(0,nOpt()-1)]);play().innerHTML=`<p class="msg">Tranh nào đã biến mất?</p>${grid(rest,0)}<div class="box" id="kq" style="margin-top:12px"></div>`;
+   askT($('kq'),t,{small:'Chọn từ',html:'',opts:o.map(x=>x[0]),a:o.indexOf(gone),say:gone[0]},ok=>{if(ok)add(t,2);setTimeout(()=>{$('kq').insertAdjacentHTML('beforeend',nextTeam(t));bindNext(t)},800)})},1800)})})});
+
+/* ================= 18 Đập chuột chũi ================= */
+def('mole','Đập chuột chũi','Chuột chũi mang từ tiếng Anh thò lên. Đập đúng con mang nghĩa đang hiện: +1, đập nhầm: −1. Mỗi đội 30 giây.','Lớp 2–6',EI('#a8743a','🐹'),()=>{
+ const t=ST.turn;ready(t,'Đập con chuột mang từ tiếng Anh đúng nghĩa đang hiện',()=>{const W=UW();let got=0,over=false,target=pick(W);
+ play().innerHTML=`<style>.hl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:640px;margin:0 auto}.hl button{min-height:110px;border-radius:50% 50% 20px 20px;background:#6b3e1f;color:#fff;font:800 clamp(15px,2.6vw,24px) 'Baloo 2';box-shadow:inset 0 -14px 0 #3e220f;transition:transform .15s,background .15s}.hl button.up{background:#c98a4b;transform:translateY(-6px)}</style>
+ <div class="row" style="margin-bottom:8px"><span>${TN(t)}</span><b id="mt" class="clock"></b><span>Trúng: <b id="mg" class="clock" style="color:var(--ok)">0</b></span></div><div class="prompt"><small>Đập con chuột mang từ có nghĩa:</small><span id="mtg"></span></div><div class="hl">${[...Array(6)].map((_,i)=>`<button data-h="${i}"></button>`).join('')}</div>`;
+ const H=[...play().querySelectorAll('[data-h]')],st=H.map(()=>null);const showT=()=>{$('mtg').textContent=target[1]};showT();
+ const up=()=>{if(over)return;const free=H.map((_,i)=>i).filter(i=>!st[i]);if(!free.length)return;const i=pick(free),w=(!st.includes(target)&&Math.random()<.55)?target:pick(W);st[i]=w;H[i].classList.add('up');H[i].textContent='🐹 '+w[0];
+  setTimeout(()=>{if(st[i]===w){st[i]=null;H[i].classList.remove('up');H[i].textContent=''}},ST.g<=3?2700:2100)};
+ const iv=setInterval(up,ST.g<=3?850:650);
+ H.forEach((b,i)=>b.onclick=()=>{if(over||!st[i])return;const w=st[i];st[i]=null;b.classList.remove('up');b.textContent='';
+  if(w[0]===target[0]){sOK();got++;add(t,1);let n=target;for(let k=0;k<9&&n===target;k++)n=pick(W);target=n;showT()}else{sNO();got=Math.max(0,got-1);add(t,-1)}$('mg').textContent=got});
+ timer($('mt'),30,()=>{over=true;clearInterval(iv);play().innerHTML=`<div class="box"><p class="msg">Hết giờ! ${TN(t)} đập trúng ${got} con.</p>${nextTeam(t)}</div>`;bindNext(t)})})});
+
+/* ================= 19 Bingo ================= */
+def('bingo','Bingo nghe từ','Mỗi đội một bảng từ. Máy đọc từ, đội nào có từ đó thì bấm đánh dấu. Đủ 1 hàng (ngang, dọc, chéo) là BINGO!','Lớp 2–7',EI('#22a861','🅱️'),()=>{
+ const W=UW(),n=W.length>=26?4:3,N=n*n;if(W.length<N+2){play().innerHTML='<p class="msg">Chọn nhiều unit hơn để đủ từ.</p>';return}
+ const g=[shuf(W).slice(0,N),shuf(W).slice(0,N)],mk=[new Set(),new Set()],called=[];let cur=null,over=false;
+ const deck=shuf([...new Set([...g[0],...g[1],...shuf(W).slice(0,3)])]);
+ const LN=[];for(let i=0;i<n;i++){LN.push([...Array(n)].map((_,j)=>i*n+j));LN.push([...Array(n)].map((_,j)=>j*n+i))}LN.push([...Array(n)].map((_,j)=>j*n+j));LN.push([...Array(n)].map((_,j)=>j*n+n-1-j));
+ play().innerHTML=`<style>.bg{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.bg{grid-template-columns:1fr}}.bd{display:grid;gap:6px}.bd button{min-height:58px;font-weight:800;font-size:clamp(14px,2vw,20px);padding:4px}.bd.r button.m{background:var(--red);color:#fff}.bd.b button.m{background:var(--blue);color:#fff}.bd button.x{animation:sh .35s}@keyframes sh{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}</style>
+ <div class="row" style="margin-bottom:6px"><button class="big" id="bc">🔊 Đọc từ tiếp</button><button id="br">Đọc lại</button><label style="font-size:15px"><input type="checkbox" id="bv"> Hiện nghĩa</label></div><p class="msg" id="bm">Bấm "Đọc từ tiếp" để bắt đầu</p>
+ <div class="bg">${[0,1].map(t=>`<div><p style="text-align:center;margin:4px;font-weight:800;color:${tc(t)}">${E(ST.names[t])}</p><div class="bd ${t?'b':'r'}" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${g[t].map((w,i)=>`<button data-t="${t}" data-i="${i}">${E(w[0])}</button>`).join('')}</div></div>`).join('')}</div>`;
+ $('bc').onclick=()=>{if(over)return;if(!deck.length){$('bm').textContent='Hết từ!';return}cur=deck.shift();called.push(cur);say(cur[0]);$('bm').textContent=`Từ thứ ${called.length}`+($('bv').checked?': '+cur[0]+' = '+cur[1]:'')};
+ $('br').onclick=()=>{if(cur)say(cur[0])};
+ play().querySelectorAll('.bd button').forEach(b=>b.onclick=()=>{if(over)return;const t=+b.dataset.t,i=+b.dataset.i,w=g[t][i];if(mk[t].has(i))return;
+  if(called.includes(w)){mk[t].add(i);b.classList.add('m');sOK();if(LN.some(L=>L.every(k=>mk[t].has(k)))){over=true;add(t,5);say('Bingo!');winner(ST.names[t]+' BINGO! +5');again()}}
+  else{sNO();b.classList.remove('x');void b.offsetWidth;b.classList.add('x');add(t,-1)}})});
+
+/* ================= 20 Rắn và thang ================= */
+def('snake','Rắn và thang','Trả lời đúng mới được gieo xúc xắc. Đi vào chân thang thì leo lên, vào đầu rắn thì tụt xuống. Về ô 30 trước là thắng.','Lớp 2–7',EI('#22a861','🐍'),()=>{
+ const N=30,LAD={3:11,8:16,14:23,19:27},SNK={13:5,22:10,25:17,29:20},p=[0,0];let busy=false;
+ const XY=k=>{const r=Math.floor((k-1)/6),c=(k-1)%6;return[r%2?5-c:c,4-r]};
+ const draw=msg=>{const cells=[];for(let k=1;k<=N;k++){const[x,y]=XY(k),tk=[0,1].filter(t=>Math.max(1,p[t])===k).map(t=>t?'🔵':'🔴').join('');
+  cells.push(`<div class="${LAD[k]?'L':SNK[k]?'S':''}" style="grid-column:${x+1};grid-row:${y+1}">${k}${LAD[k]?` 🪜→${LAD[k]}`:''}${SNK[k]?` 🐍→${SNK[k]}`:''}${k===N?' 🏁':''}<i>${tk}</i></div>`)}
+  play().innerHTML=`<style>.sb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;max-width:760px;margin:0 auto}.sb div{aspect-ratio:1.3;background:var(--card);border-radius:10px;padding:3px 6px;font-weight:800;font-size:clamp(11px,1.8vw,17px);position:relative;line-height:1.15}.sb .L{background:#22a86140}.sb .S{background:#e8364a40}.sb i{font-style:normal;position:absolute;bottom:2px;right:4px;font-size:clamp(16px,3vw,30px)}</style>
+  <div class="row" style="margin-bottom:8px"><span class="msg" style="margin:0">${msg||'Lượt của '+TN(ST.turn)}</span><button class="big" id="sgo">🎲 Trả lời & gieo</button></div><div class="sb">${cells.join('')}</div>`;$('sgo').onclick=turn};
+ const turn=()=>{if(busy)return;busy=true;const t=ST.turn;pop(t,qAny(),ok=>{busy=false;if(!ok){setTurn(1-t);draw(`${TN(t)} sai, mất lượt. Lượt của ${TN(1-t)}`);return}
+  const d=1+R(6);let to=Math.min(N,p[t]+d),m=`${TN(t)} gieo được 🎲${d}`;if(LAD[to]){m+=`, leo thang 🪜 lên ô ${LAD[to]}`;to=LAD[to]}else if(SNK[to]){m+=`, gặp rắn 🐍 tụt về ô ${SNK[to]}`;to=SNK[to]}
+  p[t]=to;add(t,1);if(to>=N){add(t,5);draw(m+'. Về đích!');winner(ST.names[t]+' về đích! +5');again();return}setTurn(1-t);draw(m+`. Lượt của ${TN(1-t)}`)})};draw()});
+
+/* ================= 21 Cờ ca-rô ================= */
+def('ttt','Cờ ca-rô X-O','Chọn ô, trả lời đúng thì chiếm ô đó. Đội nào có 3 ô thẳng hàng trước là thắng.','Lớp 2–7',EI('#5b3fd6','❌'),()=>{
+ const B=Array(9).fill(-1),L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];let busy=false;
+ const draw=msg=>{play().innerHTML=`<style>.tt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(400px,86vw);margin:0 auto}.tt button{aspect-ratio:1;font:800 clamp(40px,9vw,80px)/1 'Baloo 2';background:var(--card)}.tt .r{color:var(--red)}.tt .b{color:var(--blue)}.tt button:disabled{opacity:1}</style><p class="msg">${msg||'Lượt của '+TN(ST.turn)+': chọn một ô'}</p>
+  <div class="tt">${B.map((v,i)=>`<button data-i="${i}" class="${v===0?'r':v===1?'b':''}" ${v>=0?'disabled':''}>${v===0?'X':v===1?'O':`<span style="font-size:.45em;color:var(--mut)">${i+1}</span>`}</button>`).join('')}</div>`;
+  play().querySelectorAll('.tt button').forEach(b=>b.onclick=()=>{if(busy)return;busy=true;const i=+b.dataset.i,t=ST.turn;pop(t,qAny(),ok=>{busy=false;if(ok)B[i]=t;
+   if(L.some(l=>l.every(k=>B[k]===t))){add(t,3);draw(`${TN(t)} có 3 ô thẳng hàng! +3`);winner(ST.names[t]+' thắng ván ca-rô');again();return}
+   if(B.every(v=>v>=0)){draw('Hòa! Hết ô trống.');again();return}setTurn(1-t);draw((ok?`${TN(t)} chiếm ô ${i+1}.`:`${TN(t)} sai, ô ${i+1} vẫn trống.`)+` Lượt của ${TN(1-t)}`)})})};draw()});
+
+/* ================= 22 Bốn ô liên tiếp ================= */
+def('c4','Bốn ô liên tiếp','Trả lời đúng thì được thả 1 quân vào cột. Đội nào có 4 quân liền nhau (ngang, dọc, chéo) trước là thắng.','Lớp 3–7',EI('#1f7fe0','🔴'),()=>{
+ const RW=6,CL=7,B=[...Array(RW)].map(()=>Array(CL).fill(-1));let drop=false,busy=false;
+ const win=(r,c,t)=>[[0,1],[1,0],[1,1],[1,-1]].some(([a,b])=>{let n=1;for(const s of[1,-1]){let y=r+a*s,x=c+b*s;while(y>=0&&y<RW&&x>=0&&x<CL&&B[y][x]===t){n++;y+=a*s;x+=b*s}}return n>=4});
+ const draw=msg=>{const t=ST.turn;play().innerHTML=`<style>.c4{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;background:#22163a;padding:10px;border-radius:18px;width:min(540px,94vw);margin:0 auto}.c4 button{aspect-ratio:1;border-radius:50%;padding:0;min-height:0;background:var(--bg);box-shadow:inset 0 3px 0 #0004}.c4 .r{background:var(--red)}.c4 .b{background:var(--blue)}.c4.go button:hover{outline:3px solid var(--acc)}</style>
+  <p class="msg">${msg||''}</p><div class="row" style="margin-bottom:10px">${drop?`<b style="font-size:20px">${TN(t)}: bấm vào một cột để thả quân</b>`:`<button class="big" id="cq">${E(ST.names[t])} trả lời câu hỏi</button>`}</div>
+  <div class="c4 ${drop?'go':''}">${B.map(row=>row.map((v,c)=>`<button data-c="${c}" class="${v===0?'r':v===1?'b':''}" aria-label="Cột ${c+1}"></button>`).join('')).join('')}</div>`;
+  if(!drop)$('cq').onclick=()=>{if(busy)return;busy=true;pop(t,qAny(),ok=>{busy=false;if(ok){drop=true;draw(`${TN(t)} đúng!`)}else{setTurn(1-t);draw(`${TN(t)} sai. Lượt của ${TN(1-t)}`)}})};
+  play().querySelectorAll('.c4 button').forEach(b=>b.onclick=()=>{if(!drop)return;const c=+b.dataset.c;let r=RW-1;while(r>=0&&B[r][c]>=0)r--;if(r<0)return;B[r][c]=t;drop=false;tone(400,.1);
+   if(win(r,c,t)){add(t,5);draw(`${TN(t)} có 4 quân liền nhau!`);winner(ST.names[t]+' thắng! +5');again();return}if(B[0].every(v=>v>=0)){draw('Hòa! Hết chỗ.');again();return}setTurn(1-t);draw(`Lượt của ${TN(1-t)}`)})};
+ draw('Lượt của '+TN(ST.turn))});
+
+/* ================= 23 Ném bóng rổ ================= */
+def('basket','Ném bóng rổ','Trả lời đúng được ném bóng. Chọn ném gần (1 điểm, dễ vào), giữa (2 điểm) hay xa (3 điểm, khó vào).','Lớp 2–7',EI('#ff7a1a','🏀'),()=>{
+ const draw=msg=>{play().innerHTML=`<style>.ct{position:relative;height:230px;max-width:640px;margin:0 auto;background:linear-gradient(#ffe2b8,#f3b26b);border-radius:20px;overflow:hidden}.ct .bd{position:absolute;right:22px;top:20px;width:10px;height:90px;background:#fff;border:2px solid #22163a}.ct .hp{position:absolute;right:32px;top:70px;width:70px;height:12px;border:5px solid #e8364a;border-radius:50%}.ct .ball{position:absolute;font-size:42px;bottom:10px;left:8%;transition:left .9s ease-out,bottom .9s cubic-bezier(.2,1.6,.5,1)}.ct .mk{position:absolute;bottom:2px;font-weight:800;font-size:13px;color:#22163a}</style>
+  <p class="msg">${msg||'Lượt của '+TN(ST.turn)}</p><div class="ct"><div class="bd"></div><div class="hp"></div><span class="mk" style="left:55%">GẦN</span><span class="mk" style="left:33%">GIỮA</span><span class="mk" style="left:8%">XA</span><span class="ball" id="ball">🏀</span></div>
+  <div class="row" style="margin-top:10px" id="bk"><button class="big" id="bq">${E(ST.names[ST.turn])} trả lời để được ném</button></div>`;
+  $('bq').onclick=()=>{const t=ST.turn;pop(t,qAny(),ok=>{if(!ok){setTurn(1-t);draw(`${TN(t)} sai, không được ném. Lượt của ${TN(1-t)}`);return}
+   $('bk').innerHTML=`<b>${TN(t)} chọn cú ném:</b><button data-s="1">Gần · 1 điểm</button><button data-s="2">Giữa · 2 điểm</button><button data-s="3">Xa · 3 điểm</button>`;
+   $('bk').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{$('bk').innerHTML='';const s=+b.dataset.s,inn=Math.random()<[0,.85,.6,.38][s],ball=$('ball');ball.style.transition='none';ball.style.left=['','55%','33%','8%'][s];void ball.offsetWidth;ball.style.transition='';
+    setTimeout(()=>{ball.style.left=inn?'calc(100% - 92px)':'calc(100% - '+(40+R(2)*80)+'px)';ball.style.bottom=inn?'150px':'175px'},40);
+    setTimeout(()=>{if(inn){ball.style.bottom='20px';sOK();add(t,s)}else{ball.style.bottom='10px';sNO()}setTimeout(()=>{setTurn(1-t);draw((inn?`VÀO RỔ! ${TN(t)} +${s}.`:`${TN(t)} ném trượt!`)+` Lượt của ${TN(1-t)}`)},1100)},1000)})})}};draw()});
+
+/* ================= 24 Sút luân lưu ================= */
+def('pen','Sút luân lưu','Mỗi đội 5 lượt sút. Trả lời đúng mới được sút, chọn góc; thủ môn đội kia chọn hướng bay. Thủ môn đoán trúng là cản được.','Lớp 2–7',EI('#22a861','⚽'),()=>{
+ const sh=[[],[]],MAX=5,sc=t=>sh[t].filter(Boolean).length,SIDE=['Trái','Giữa','Phải'];
+ const draw=msg=>{const t=ST.turn,m=Math.max(MAX,sh[0].length,sh[1].length);play().innerHTML=`<style>.gl{position:relative;max-width:620px;margin:8px auto 0;height:210px;background:linear-gradient(#7fd17f,#3fa34d);border-radius:18px;overflow:hidden}.gl .nt{position:absolute;left:10%;right:10%;top:16px;height:120px;border:6px solid #fff;border-bottom:0;background:repeating-linear-gradient(45deg,#fff3 0 2px,transparent 2px 12px),repeating-linear-gradient(-45deg,#fff3 0 2px,transparent 2px 12px)}.gl .gk{position:absolute;top:58px;left:calc(50% - 28px);font-size:56px;transition:left .5s}.gl .bl{position:absolute;bottom:8px;left:calc(50% - 18px);font-size:36px;transition:all .6s}.tally{display:flex;gap:6px;justify-content:center;align-items:center;font-size:24px}</style>
+  ${[0,1].map(i=>`<div class="tally"><b style="color:${tc(i)};min-width:6em;text-align:right;font-size:18px">${E(ST.names[i])}</b>${[...Array(m)].map((_,k)=>k<sh[i].length?(sh[i][k]?'⚽':'❌'):'⚪').join('')}</div>`).join('')}
+  <p class="msg">${msg}</p><div class="gl"><div class="nt"></div><span class="gk" id="gk">🧤</span><span class="bl" id="bl">⚽</span></div><div class="row" id="pc" style="margin-top:10px"><button class="big" id="pq">${E(ST.names[t])} trả lời để sút</button></div>`;$('pq').onclick=()=>shoot(t)};
+ const next=m=>{const a=sh[0].length,b=sh[1].length,s0=sc(0),s1=sc(1);
+  const dec=(a<=MAX&&b<=MAX&&(s0+MAX-a<s1||s1+MAX-b<s0))||(a>=MAX&&b>=MAX&&a===b&&s0!==s1);
+  if(dec){const w=s0>s1?0:1;add(w,3);draw(m+` · Tỉ số ${s0}–${s1}`);winner(ST.names[w]+' thắng loạt luân lưu '+s0+'–'+s1+' (+3)');again();return}
+  setTurn(1-ST.turn);draw(m+` · Lượt sút: ${TN(ST.turn)}`)};
+ const shoot=t=>{pop(t,qAny(),ok=>{if(!ok){sh[t].push(false);next(`${TN(t)} trả lời sai: sút ra ngoài ❌`);return}
+  $('pc').innerHTML=`<b>${TN(t)} chọn góc sút (đội kia quay mặt đi!):</b>${SIDE.map((x,i)=>`<button data-k="${i}">${x}</button>`).join('')}`;
+  $('pc').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;$('pc').innerHTML=`<b>${TN(1-t)} (thủ môn) chọn hướng bay người:</b>${SIDE.map((x,i)=>`<button data-g="${i}">${x}</button>`).join('')}`;
+   $('pc').querySelectorAll('[data-g]').forEach(c=>c.onclick=()=>{$('pc').innerHTML='';const g=+c.dataset.g,X=['16%','calc(50% - 28px)','70%'];$('gk').style.left=X[g];$('bl').style.left=X[k];$('bl').style.bottom='110px';const goal=g!==k;
+    setTimeout(()=>{(goal?sOK:sNO)();sh[t].push(goal);if(goal)add(t,1);next(goal?`VÀOOO! ${TN(t)} ghi bàn ⚽`:`${TN(1-t)} bắt được bóng 🧤`)},900)})})})};
+ draw('Lượt sút: '+TN(ST.turn))});
+
+/* ================= 25 Đấu giá Đúng – Sai ================= */
+def('auct','Đấu giá Đúng – Sai','Một câu hiện lên, có thể đúng hoặc sai. Cả hai đội cùng đặt cược 1–3 điểm và chọn Đúng/Sai. Lật đáp án: đúng được cộng, sai bị trừ.','Lớp 2–7',EI('#ffb000','🔨'),()=>{
+ const mk=()=>{const P=pool();if(ST.g>=4&&Math.random()<.6){const Q=P.Q.filter(q=>/_{3,}/.test(q[0])&&q[1][0]!=='True');if(Q.length){const x=pick(Q),tr=Math.random()<.5,o=tr?x[1][x[2]]:pick(x[1].filter((_,i)=>i!==x[2]));
+   return{html:E(x[0]).replace(/_{3,}/,`<u style="color:var(--acc)">${E(o)}</u>`),tr,fix:tr?'':x[0].replace(/_{3,}/,x[1][x[2]])}}}
+  const w=pick(P.W),tr=Math.random()<.5,m=tr?w[1]:(pick(P.W.filter(x=>x[1]!==w[1]))||w)[1];return{html:`${svg(w[2])?`<span class="pic" style="width:100px;height:100px">${svg(w[2])}</span>`:''}${E(w[0])} = <span style="color:var(--acc)">${E(m)}</span>`,tr:tr||m===w[1],fix:tr||m===w[1]?'':w[0]+' = '+w[1]}};
+ const round=()=>{const s=mk(),ch=[{b:0,v:null},{b:0,v:null}];
+  play().innerHTML=`<style>.au{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.au{grid-template-columns:1fr}}.au .box{border-top:8px solid}.au .sel{outline:4px solid var(--acc);background:var(--acc);color:#fff}</style>
+  <div class="box"><div class="prompt"><small>Câu này ĐÚNG hay SAI? Mỗi đội chọn và đặt cược</small>${s.html}</div></div>
+  <div class="au" style="margin-top:12px">${[0,1].map(t=>`<div class="box" style="border-color:${tc(t)}"><p style="margin:0 0 8px;font-weight:800;color:${tc(t)}">${E(ST.names[t])}</p><div class="row"><button data-t="${t}" data-v="1">✔ Đúng</button><button data-t="${t}" data-v="0">✘ Sai</button></div><div class="row" style="margin-top:8px">${[1,2,3].map(b=>`<button data-t="${t}" data-b="${b}">Cược ${b}</button>`).join('')}</div></div>`).join('')}</div>
+  <div class="row" style="margin-top:12px"><button class="big" id="ar" disabled>Lật đáp án</button></div><div class="msg" id="am"></div>`;
+  const ref=()=>{play().querySelectorAll('[data-t]').forEach(b=>{const t=+b.dataset.t;b.classList.toggle('sel',b.dataset.v!=null?ch[t].v===+b.dataset.v:ch[t].b===+b.dataset.b)});$('ar').disabled=!(ch[0].v!=null&&ch[1].v!=null&&ch[0].b&&ch[1].b)};
+  play().querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=+b.dataset.t;if(b.dataset.v!=null)ch[t].v=+b.dataset.v;else ch[t].b=+b.dataset.b;ref()});
+  $('ar').onclick=()=>{$('ar').disabled=true;play().querySelectorAll('[data-t]').forEach(b=>b.disabled=true);const r=[0,1].map(t=>{const ok=(ch[t].v===1)===s.tr;add(t,ok?ch[t].b:-ch[t].b);return`<span style="color:${tc(t)}">${E(ST.names[t])} ${ok?'+':'−'}${ch[t].b}</span>`});sOK();
+   $('am').innerHTML=`Câu này <b>${s.tr?'ĐÚNG ✔':'SAI ✘'}</b>${s.fix?'<br><small>Đúng là: '+E(s.fix)+'</small>':''}<br>${r.join(' · ')}<div class="row" style="margin-top:8px"><button class="big" id="an">Câu tiếp</button></div>`;$('an').onclick=round}};round()});
+
+/* ================= 26–28 Ghế nóng / Diễn kịch câm / Vẽ đoán ================= */
+function actGame(mode){const t=ST.turn,sec=mode==='draw'?90:60,pts=mode==='draw'?2:1;
+ const info={hot:'1 bạn ngồi quay lưng lại màn hình. Cả đội nhìn từ và giải thích bằng tiếng Anh (không được nói từ đó). Bạn ngồi ghế nóng đoán.',mime:'1 bạn lên giữ nút để xem từ, rồi diễn tả bằng động tác, không nói. Cả đội đoán bằng tiếng Anh.',draw:'1 bạn lên giữ nút để xem từ, rồi vẽ lên bảng trắng. Cả đội đoán bằng tiếng Anh.'}[mode];
+ ready(t,info,()=>{const W=shuf(UW());let i=0,got=0,over=false,clr=null;
+ const card=w=>`<span class="pic">${svg(w[2])}</span><div class="prompt" style="font-size:clamp(34px,6vw,64px)">${E(w[0])}<small style="font-size:20px">${E(w[1])}</small></div>`;
+ play().innerHTML=`<div class="row" style="margin-bottom:8px"><span>${TN(t)}</span><b id="at" class="clock"></b><span>Đoán được: <b id="ag" class="clock" style="color:var(--ok)">0</b></span></div>
+ <div class="box" style="text-align:center"><div id="aw"></div>${mode==='draw'?`<canvas id="cv" style="width:100%;max-width:820px;height:min(360px,45vh);background:#fff;border-radius:16px;touch-action:none;display:block;margin:10px auto;border:3px solid var(--line)"></canvas><div class="row"><button id="cc">Xóa bảng</button></div>`:''}
+ <div class="row" style="margin-top:12px"><button class="big" style="background:var(--ok);box-shadow:0 4px 0 #157a45" id="ay">✓ Đoán đúng</button><button class="big" style="background:var(--mut);box-shadow:none" id="an">Bỏ qua</button></div></div>`;
+ const cv=$('cv');if(cv){const b=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=b.width*d;cv.height=b.height*d;const x=cv.getContext('2d');let on=false;
+  const P=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*d,(e.clientY-r.top)*d]};
+  cv.onpointerdown=e=>{on=true;cv.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...P(e))};cv.onpointermove=e=>{if(!on)return;x.lineTo(...P(e));x.strokeStyle='#22163a';x.lineWidth=5*d;x.lineCap=x.lineJoin='round';x.stroke()};cv.onpointerup=cv.onpointercancel=()=>{on=false};
+  clr=()=>x.clearRect(0,0,cv.width,cv.height);$('cc').onclick=clr}
+ const show=()=>{const w=W[i%W.length];if(mode==='hot'){$('aw').innerHTML=card(w)}else{$('aw').innerHTML=`<button class="big" id="pk" style="background:#22163a;box-shadow:none;touch-action:none;user-select:none">👁 Giữ nút này để xem từ</button><div id="wsx" style="visibility:hidden">${card(w)}</div>`;
+  const pk=$('pk'),ws=$('wsx'),on=e=>{e.preventDefault();ws.style.visibility='visible'},off=()=>{ws.style.visibility='hidden'};pk.onpointerdown=on;pk.onpointerup=pk.onpointerleave=pk.onpointercancel=off;pk.oncontextmenu=e=>e.preventDefault()}if(clr)clr()};
+ $('ay').onclick=()=>{if(over)return;sOK();got++;add(t,pts);$('ag').textContent=got;say(W[i%W.length][0]);i++;show()};$('an').onclick=()=>{if(over)return;i++;show()};show();
+ timer($('at'),sec,()=>{over=true;sBoom();play().innerHTML=`<div class="box"><p class="msg">Hết giờ! ${TN(t)} đoán được ${got} từ (+${got*pts}).</p>${nextTeam(t)}</div>`;bindNext(t)})})}
+def('hot','Ghế nóng','1 bạn quay lưng lại màn hình, cả đội giải thích bằng tiếng Anh để bạn ấy đoán từ. 60 giây, đoán được bao nhiêu từ thì được bấy nhiêu điểm.','Lớp 3–7 · nói',EI('#e8364a','🪑'),()=>actGame('hot'));
+def('mime','Diễn kịch câm','1 bạn xem từ rồi diễn tả bằng động tác, không được nói. Cả đội đoán từ tiếng Anh. 60 giây.','Lớp 2–7 · vận động',EI('#ff4fa3','🎭'),()=>actGame('mime'));
+def('draw','Vẽ hình đoán từ','1 bạn xem từ rồi vẽ lên bảng trắng trên màn hình. Cả đội đoán từ tiếng Anh. 90 giây, mỗi từ 2 điểm.','Lớp 2–7',EI('#00a3a3','🎨'),()=>actGame('draw'));
+
+/* ================= 29 Nối đuôi từ ================= */
+def('chain','Nối đuôi từ','Đội đang lượt nói một từ tiếng Anh bắt đầu bằng chữ cái cuối của từ trước. Đúng +1. Hết giờ hoặc bí thì đội kia +1.','Lớp 3–7 · nói',EI('#5b3fd6','⛓️'),()=>{
+ const MAP={};Object.keys(BK).filter(g=>+g<=ST.g).forEach(g=>Object.values(BK[g]).forEach(u=>u.W.forEach(w=>{const k=w[0].toLowerCase();if(/^[a-z]{2,}$/.test(k)&&!MAP[k])MAP[k]=w[1]})));
+ const ALL=Object.keys(MAP),used=new Set(),hist=[];let cur,clk;
+ const start=()=>{const s=pick(UW().filter(w=>/^[a-zA-Z]{3,}$/.test(w[0])))||[pick(ALL)];cur=s[0].toLowerCase();used.add(cur);hist.push([cur,-1])};
+ const draw=msg=>{clk&&clk.stop();const t=ST.turn,L=cur.slice(-1),can=ALL.filter(w=>w[0]===L&&!used.has(w));if(!can.length){hist.push(['…',-1]);start();return draw('Không còn từ nào bắt đầu bằng "'+L+'". Đổi từ mới.')}
+  play().innerHTML=`<div class="box"><div class="row" style="gap:6px;margin-bottom:10px">${hist.slice(-8).map(([w,tt])=>`<span style="padding:4px 10px;border-radius:10px;background:${tt<0?'var(--acc)':tc(tt)};color:#fff;font-weight:800">${E(w)}</span>`).join(' → ')}</div>
+  <div class="prompt"><small>Lượt ${TN(t)} · nói hoặc gõ một từ tiếng Anh bắt đầu bằng chữ</small><span style="font-size:80px;color:var(--acc)">${L.toUpperCase()}</span></div>
+  <div class="row"><b id="ct" class="clock"></b><form id="cf" class="row"><input id="ci" autocomplete="off" autocapitalize="none" spellcheck="false" style="font-size:26px;width:min(300px,70vw)" placeholder="${L}…"><button class="big">Nộp</button></form></div>
+  <div class="row" style="margin-top:8px"><button id="ch">Gợi ý (−1 điểm)</button><button id="cx">Bí rồi</button><span style="color:var(--mut);font-size:14px">Sách đã học có ${can.length} từ bắt đầu bằng "${L}"</span></div><div class="msg" id="cm">${msg||''}</div></div>`;
+  clk=timer($('ct'),ST.g<=3?30:20,()=>fail(t,'Hết giờ!'));
+  const acc=v=>{clk.stop();used.add(v);hist.push([v,t]);add(t,1);sOK();say(v);cur=v;setTurn(1-t);draw(`✓ ${E(v)}${MAP[v]?' = '+E(MAP[v]):''}`)};
+  $('cf').onsubmit=e=>{e.preventDefault();const v=$('ci').value.trim().toLowerCase();if(!v)return;const bad=m=>{sNO();$('cm').innerHTML=m;$('ci').value=''};
+   if(v[0]!==L)return bad('Phải bắt đầu bằng chữ '+L.toUpperCase());if(used.has(v))return bad('Từ này dùng rồi');
+   if(!MAP[v]){bad(`"${E(v)}" chưa có trong sách đến lớp ${ST.g}. <button id="cok">Thầy/cô chấp nhận</button>`);$('cok').onclick=()=>acc(v);return}acc(v)};
+  $('ch').onclick=()=>{add(t,-1);const h=pick(can);$('cm').textContent='Gợi ý: một từ có nghĩa là "'+MAP[h]+'" ('+h.length+' chữ cái)'};$('cx').onclick=()=>fail(t,'Bí rồi!');$('ci').focus()};
+ const fail=(t,m)=>{clk&&clk.stop();sNO();add(1-t,1);const ex=ALL.filter(w=>w[0]===cur.slice(-1)&&!used.has(w)).slice(0,3);hist.push(['✗',t]);start();setTurn(1-t);draw(`${E(m)} ${TN(1-t)} +1.${ex.length?' Có thể nói: '+E(ex.join(', ')):''}`)};
+ start();draw()});
+
+/* ================= 30 Sắp xếp câu chuyện ================= */
+def('order','Sắp xếp câu chuyện','Mấy câu liên tiếp trong truyện bị xáo trộn. Đội đang lượt bấm theo đúng thứ tự xảy ra. Đúng +2.','Lớp 2–7 · đọc',EI('#ffb000','📜'),()=>{
+ const U=units().filter(u=>u.S.length>=5);if(!U.length){play().innerHTML='<p class="msg">Chưa có câu truyện.</p>';return}const u=pick(U),n=ST.g<=3?3:4,mx=ST.g<=3?10:18;let st=null;
+ for(let k=0;k<40;k++){const i=R(u.S.length-n+1),sg=u.S.slice(i,i+n);if(sg.every(s=>s.split(' ').length<=mx&&s.split(' ').length>=3)&&new Set(sg).size===n){st=sg;break}}if(!st)st=u.S.slice(0,n);
+ const t=ST.turn,pk=[];let sh=shuf(st.map((_,i)=>i));if(sh.every((x,i)=>x===i))sh.reverse();let done=false;
+ const draw=()=>{play().innerHTML=`<div class="box"><p class="msg" style="margin-top:0">Lượt ${TN(t)} · bấm các câu theo đúng thứ tự trong truyện <i>${E(u.t||'')}</i></p>
+  <div style="display:grid;gap:8px">${sh.map(i=>{const k=pk.indexOf(i);return`<button data-i="${i}" style="text-align:left;font-size:clamp(16px,2.2vw,22px);font-weight:700;${k>=0?'background:var(--acc);color:#fff':''}">${k>=0?`<b>${k+1}.</b> `:''}${E(st[i])}</button>`}).join('')}</div>
+  <div class="row" style="margin-top:10px"><button id="ou">Xóa lần chọn cuối</button><button id="os">🔊 Đọc các câu</button></div><div class="msg" id="om"></div></div>`;
+  play().querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(done||pk.includes(i))return;pk.push(i);draw();if(pk.length===n)check()});
+  $('ou').onclick=()=>{if(!done){pk.pop();draw()}};$('os').onclick=()=>say(sh.map(i=>st[i]).join(' ... '))};
+ const check=()=>{done=true;const ok=pk.every((x,i)=>x===i);(ok?sOK:sNO)();if(ok)add(t,2);
+  $('om').innerHTML=(ok?'Chính xác! +2':'Chưa đúng. Thứ tự đúng:<ol style="text-align:left;font-size:18px;font-weight:700">'+st.map(s=>`<li>${E(s)}</li>`).join('')+'</ol>')+nextTeam(t);bindNext(t)};draw()});
+
+/* ================= 31 Ai là triệu phú ================= */
+def('mil','Ai là triệu phú','Mỗi đội leo thang 7 câu, câu sau khó hơn. Có quyền 50:50 và Đổi câu. Được dừng để giữ điểm; sai thì rơi về mốc an toàn.','Lớp 2–7',EI('#22163a','💰'),()=>{
+ const PR=[1,2,3,5,7,10,15],SAFE=2,t=ST.turn;let lv=0,u5=false,us=false,busy=false;
+ const mkq=()=>fixA((lv<2?qVocab():lv<4?(Math.random()<.5?qFill():qVocab('vi')):(ST.g>=4?(qGram()||qFill()):(qFill()||qMissing())))||qVocab());
+ const fin=m=>{busy=true;play().innerHTML=`<div class="box"><p class="msg">${m}</p>${nextTeam(t)}</div>`;bindNext(t)};
+ const go=()=>{busy=false;const q=mkq();play().innerHTML=`<style>.ml{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:12px}@media(max-width:640px){.ml{grid-template-columns:1fr}}.lad div{padding:3px 10px;border-radius:8px;font-weight:800;text-align:right}.lad .on{background:var(--acc);color:#fff}.lad .sf{color:var(--ok)}</style>
+  <div class="ml"><div class="box" id="mq"></div><div class="lad">${PR.map((p,i)=>`<div class="${i===lv?'on':''} ${i===SAFE?'sf':''}">Câu ${i+1} · ${p} điểm${i===SAFE?' 🛟':''}</div>`).reverse().join('')}</div></div>
+  <div class="row" style="margin-top:10px"><button id="m5" ${u5?'disabled':''}>50 : 50</button><button id="msw" ${us?'disabled':''}>🔄 Đổi câu</button><button id="mst" ${lv?'':'disabled'}>✋ Dừng, giữ ${lv?PR[lv-1]:0} điểm</button></div>`;
+  askT($('mq'),t,q,ok=>{busy=true;if(ok){if(lv===PR.length-1){add(t,PR[lv]);setTimeout(()=>fin(`${TN(t)} vượt qua cả 7 câu! +${PR[lv]} 🏆`),900);return}lv++;setTimeout(go,1300)}
+   else{const g=lv>SAFE?PR[SAFE]:0;add(t,g);setTimeout(()=>fin(`Sai rồi! ${TN(t)} nhận ${g} điểm${lv>SAFE?' (mốc an toàn 🛟)':''}.`),1600)}});
+  $('m5').onclick=()=>{if(busy)return;u5=true;$('m5').disabled=true;const bs=[...$('mq').querySelectorAll('.opts button')].filter(b=>+b.dataset.i!==q.a);shuf(bs).slice(0,Math.max(1,bs.length-1)).forEach(b=>b.style.visibility='hidden')};
+  $('msw').onclick=()=>{if(busy)return;us=true;go()};$('mst').onclick=()=>{if(busy||!lv)return;add(t,PR[lv-1]);fin(`${TN(t)} dừng lại, giữ ${PR[lv-1]} điểm.`)}};
+ ready(t,'Trả lời 7 câu khó dần. Câu 3 là mốc an toàn 🛟',go)});
+
+/* ================= 32 Truy tìm kho báu ================= */
+def('treasure','Truy tìm kho báu','Bãi cát 25 ô giấu kim cương (+3), tiền vàng (+1), hố bẫy (−2) và cướp biển (lấy 2 điểm đội kia). Trả lời đúng mới được đào.','Lớp 2–7',EI('#ffb000','🏴‍☠️'),()=>{
+ const items=shuf([...Array(3).fill('d'),...Array(7).fill('c'),...Array(4).fill('t'),'p','p',...Array(9).fill('e')]),IT={d:['💎','+3',3],c:['🪙','+1',1],t:['🕳️','−2',-2],p:['🏴‍☠️','cướp 2',0],e:['🌊','trống',0]},op=new Set();let busy=false;
+ const draw=msg=>{const left=items.filter((x,i)=>x==='d'&&!op.has(i)).length;play().innerHTML=`<style>.tr{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:min(480px,92vw);margin:0 auto}.tr button{aspect-ratio:1;font-size:clamp(22px,5vw,40px);background:#f3d58a;color:#8a5a1a;font-weight:800;padding:0;min-height:0}.tr button:disabled{background:var(--card);opacity:1}</style>
+  <p class="msg">${msg||'Lượt của '+TN(ST.turn)+': chọn ô để đào'} · còn ${left} 💎</p><div class="tr">${items.map((x,i)=>`<button data-i="${i}" ${op.has(i)?'disabled':''}>${op.has(i)?IT[x][0]:'?'}</button>`).join('')}</div>`;
+  play().querySelectorAll('.tr button').forEach(b=>b.onclick=()=>{if(busy)return;busy=true;const i=+b.dataset.i,t=ST.turn;pop(t,qAny(),ok=>{busy=false;if(!ok){setTurn(1-t);draw(`${TN(t)} sai, chưa được đào. Lượt ${TN(1-t)}`);return}
+   op.add(i);const x=items[i];if(x==='p'){const g=Math.min(2,ST.score[1-t]);add(1-t,-g);add(t,g)}else add(t,IT[x][2]);(x==='t'?sNO:sOK)();
+   const m=`${TN(t)} đào được ${IT[x][0]} ${IT[x][1]}.`;if(!items.some((y,k)=>y==='d'&&!op.has(k))){draw(m+' Đã tìm hết kim cương!');winner('Tìm hết kho báu!');again();return}setTurn(1-t);draw(m+` Lượt ${TN(1-t)}`)})})};draw()});
+
+/* ================= 33 Bắn tàu chiến ================= */
+def('ship','Bắn tàu chiến','Mỗi đội có 3 tàu giấu trên biển. Trả lời đúng mới được bắn vào biển đội kia. Trúng +1, đánh chìm tàu +2, chìm hết tàu đối phương là thắng.','Lớp 3–7',EI('#1f7fe0','🚢'),()=>{
+ const N=6,SH=[3,2,2];const place=()=>{const g=Array(N*N).fill(-1);SH.forEach((L,s)=>{for(let k=0;k<300;k++){const h=R(2),r=R(h?N:N-L+1),c=R(h?N-L+1:N),cs=[...Array(L)].map((_,j)=>h?r*N+c+j:(r+j)*N+c);if(cs.every(x=>g[x]<0)){cs.forEach(x=>g[x]=s);break}}});return g};
+ const F=[place(),place()],hit=[new Set(),new Set()];let fire=false,busy=false;
+ const sunk=(k,s)=>F[k].every((v,i)=>v!==s||hit[k].has(i));
+ const draw=msg=>{const t=ST.turn;play().innerHTML=`<style>.sea{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.sea{grid-template-columns:1fr}}.sg{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;max-width:380px;margin:0 auto;background:#0b4f8a;padding:6px;border-radius:14px}.sg button{aspect-ratio:1;min-height:0;padding:0;border-radius:6px;background:#2e86de;box-shadow:none;font-size:clamp(14px,3vw,24px)}.sg button:disabled{opacity:1}.sea .tg{outline:4px solid var(--acc);border-radius:16px}</style>
+  <p class="msg">${msg||''}</p><div class="row" style="margin-bottom:8px">${fire?`<b style="font-size:20px">${TN(t)}: bấm 1 ô trên biển của ${E(ST.names[1-t])} để bắn</b>`:`<button class="big" id="shq">${E(ST.names[t])} trả lời để được bắn</button>`}</div>
+  <div class="sea">${[0,1].map(k=>`<div class="${fire&&k===1-t?'tg':''}"><p style="text-align:center;margin:4px;font-weight:800;color:${tc(k)}">Biển của ${E(ST.names[k])} · còn ${SH.filter((_,s)=>!sunk(k,s)).length} tàu</p><div class="sg">${F[k].map((v,i)=>`<button data-k="${k}" data-i="${i}" ${hit[k].has(i)||!(fire&&k===1-t)?'disabled':''}>${hit[k].has(i)?(v>=0?(sunk(k,v)?'🚢':'💥'):'·'):''}</button>`).join('')}</div></div>`).join('')}</div>`;
+  if(!fire)$('shq').onclick=()=>{if(busy)return;busy=true;pop(t,qAny(),ok=>{busy=false;if(ok){fire=true;draw(`${TN(t)} đúng! Ngắm bắn…`)}else{setTurn(1-t);draw(`${TN(t)} sai. Lượt ${TN(1-t)}`)}})};
+  play().querySelectorAll('.sg button').forEach(b=>b.onclick=()=>{if(!fire)return;const k=+b.dataset.k,i=+b.dataset.i;if(k!==1-t)return;fire=false;hit[k].add(i);const s=F[k][i];let m;
+   if(s>=0){sBoom();add(t,1);m=`💥 TRÚNG! ${TN(t)} +1`;if(sunk(k,s)){add(t,2);m+=` · Chìm tàu! +2`}if(SH.every((_,x)=>sunk(k,x))){add(t,5);draw(m);winner(ST.names[t]+' đánh chìm hết tàu! +5');again();return}}else{sNO();m=`${TN(t)} bắn trượt 🌊`}
+   setTurn(1-t);draw(m+` · Lượt ${TN(1-t)}`)})};draw('Lượt của '+TN(ST.turn))});
+
+/* ================= 34 Tìm từ ẩn ================= */
+def('wsearch','Tìm từ ẩn','Bảng chữ cái giấu các từ tiếng Anh. Gợi ý là hình và nghĩa tiếng Việt. Bấm chữ đầu rồi chữ cuối của từ tìm được. Đúng +2.','Lớp 3–7',EI('#8a4fff','🔠'),()=>{
+ const n=ST.g<=3?7:ST.g<=5?8:9,dirs=ST.g<=4?[[0,1],[1,0]]:[[0,1],[1,0],[1,1],[-1,1]],W=shuf(UW().filter(w=>/^[a-zA-Z]{3,}$/.test(w[0])&&w[0].length<=n)).slice(0,ST.g<=3?5:7);
+ const g=Array(n*n).fill(''),pl=[];for(const w of W){const s=w[0].toUpperCase();for(let k=0;k<300;k++){const[a,b]=pick(dirs),r=R(n),c=R(n),cs=[...s].map((_,j)=>[r+a*j,c+b*j]);
+  if(cs.every(([y,x],j)=>y>=0&&y<n&&x>=0&&x<n&&(g[y*n+x]===''||g[y*n+x]===s[j]))){cs.forEach(([y,x],j)=>g[y*n+x]=s[j]);pl.push({w,c:cs.map(([y,x])=>y*n+x),by:-1});break}}}
+ for(let i=0;i<g.length;i++)if(!g[i])g[i]='ABCDEFGHIKLMNOPRSTUWY'[R(21)];let a=-1,showEn=false;
+ const draw=msg=>{const t=ST.turn,col={};pl.forEach(p=>{if(p.by>=0)p.c.forEach(i=>col[i]=p.by)});play().innerHTML=`<style>.wsg{display:grid;grid-template-columns:repeat(${n},1fr);gap:3px;width:min(520px,94vw)}.wsg button{aspect-ratio:1;min-height:0;padding:0;font:800 clamp(16px,3.4vw,28px) 'Baloo 2';border-radius:8px}.wsg .a{background:var(--acc);color:#fff}.wsg .f0{background:var(--red);color:#fff}.wsg .f1{background:var(--blue);color:#fff}.cl{display:grid;gap:6px;flex:1 1 220px}.cl div{display:flex;gap:8px;align-items:center;background:var(--card);border-radius:12px;padding:4px 10px;font-weight:800}.cl svg{width:44px;height:44px}.cl s{opacity:.5}</style>
+  <p class="msg">${msg||'Lượt của '+TN(t)+': bấm chữ ĐẦU rồi chữ CUỐI của một từ'}</p><div class="row" style="align-items:start"><div class="wsg">${g.map((ch,i)=>`<button data-i="${i}" class="${i===a?'a':col[i]!=null?'f'+col[i]:''}">${ch}</button>`).join('')}</div>
+  <div class="cl">${pl.map(p=>`<div style="${p.by>=0?'color:'+tc(p.by):''}">${svg(p.w[2])||'•'}${p.by>=0?`<s>${E(p.w[1])}</s> <b>${E(p.w[0])}</b>`:E(p.w[1])+(showEn?' · '+E(p.w[0]):'')}</div>`).join('')}<label style="font-size:14px"><input type="checkbox" id="wse" ${showEn?'checked':''}> Hiện từ tiếng Anh (dễ hơn)</label></div></div>`;
+  $('wse').onchange=e=>{showEn=e.target.checked;draw(msg)};
+  play().querySelectorAll('.wsg button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(a<0){a=i;draw(msg);return}if(i===a){a=-1;draw(msg);return}
+   const p=pl.find(p=>p.by<0&&((p.c[0]===a&&p.c.at(-1)===i)||(p.c[0]===i&&p.c.at(-1)===a)));a=-1;
+   if(p){p.by=t;sOK();say(p.w[0]);add(t,2);if(pl.every(p=>p.by>=0)){draw(`${TN(t)} tìm được ${E(p.w[0])}! Đã tìm hết.`);winner('Tìm hết các từ!');again();return}draw(`${TN(t)} tìm được ${E(p.w[0])}! +2, tìm tiếp`)}
+   else{sNO();setTurn(1-t);draw(`Chưa đúng. Lượt của ${TN(1-t)}`)}})};draw()});
+
+/* ================= 35 Xếp chữ thành từ ================= */
+def('anag','Xếp chữ thành từ','Các chữ cái của một từ bị xáo trộn. Nhìn hình và nghĩa, bấm chữ theo đúng thứ tự để ghép lại từ. Đúng +2.','Lớp 2–7',EI('#ff4fa3','🔤'),()=>{
+ const W=UW().filter(w=>/^[a-zA-Z]{3,10}$/.test(w[0]));if(!W.length){play().innerHTML='<p class="msg">Chưa có từ.</p>';return}
+ const w=pick(W),s=w[0].toLowerCase(),t=ST.turn;let T=shuf([...s].map((c,i)=>({c,i})));if(T.map(x=>x.c).join('')===s)T.reverse();const an=[];let h=0,done=false;
+ const draw=m=>{play().innerHTML=`<div class="box"><span class="pic">${svg(w[2])}</span><div class="prompt"><small>Lượt ${TN(t)}</small>${E(w[1])}</div>
+  <div class="row" style="gap:6px;margin-bottom:14px">${[...s].map((_,k)=>`<span style="display:inline-grid;place-items:center;width:48px;height:58px;border-bottom:4px solid var(--ink);font:800 34px 'Baloo 2'">${an[k]?an[k].c:''}</span>`).join('')}</div>
+  <div class="row">${T.map((x,k)=>`<button data-k="${k}" style="width:58px;font:800 30px 'Baloo 2';background:var(--acc);color:#fff" ${an.includes(x)?'disabled':''}>${x.c}</button>`).join('')}</div>
+  <div class="row" style="margin-top:12px"><button id="au">Xóa chữ cuối</button><button id="ah">Gợi ý 1 chữ (−1)</button><button id="ar">🔊 Nghe</button></div><div class="msg" id="amg">${m||''}</div></div>`;
+  play().querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(done)return;an.push(T[+b.dataset.k]);if(an.length===s.length)check();else draw()});
+  $('au').onclick=()=>{if(!done){an.pop();draw()}};$('ar').onclick=()=>say(w[0]);
+  $('ah').onclick=()=>{if(done)return;while(an.length&&an.map(x=>x.c).join('')!==s.slice(0,an.length))an.pop();const nx=T.find(x=>!an.includes(x)&&x.c===s[an.length]);if(nx){an.push(nx);h++}if(an.length===s.length)check();else draw('Đã thêm 1 chữ')}};
+ const check=()=>{done=true;const ok=an.map(x=>x.c).join('')===s;draw();(ok?sOK:sNO)();say(w[0]);const p=Math.max(ok?1:0,ok?2-h:0);if(ok)add(t,p);$('amg').innerHTML=(ok?`Chính xác! +${p}`:'Chưa đúng. Đáp án: '+E(w[0]))+nextTeam(t);bindNext(t)};draw()});
+
+/* ================= 36–40 Câu hỏi theo dạng ================= */
+def('typo','Thám tử chính tả','Mấy từ hiện lên, có đúng 1 từ viết sai chính tả. Đội nào bấm chuông trước được tìm từ sai. Sai thì đội kia được trả lời.','Lớp 3–7',EI('#22163a','🕵️'),()=>buzzRun(qTypo));
+def('miss','Chữ còn thiếu','Từ tiếng Anh bị che mất vài chữ cái. Đội đang lượt chọn đúng chữ còn thiếu. Lớp càng cao càng che nhiều chữ.','Lớp 2–7',EI('#00a3a3','🔡'),()=>turnRun(qMissing));
+def('fill','Điền từ vào truyện','Câu trong truyện bị che một từ. Đội đang lượt chọn từ đúng để điền.','Lớp 2–7 · đọc',EI('#5b3fd6','📖'),()=>turnRun(qFill));
+def('hear','Tai thính','Máy đọc một câu trong truyện. Các đáp án chỉ khác nhau 1 từ: chọn câu vừa nghe. Bấm 🔊 để nghe lại.','Lớp 2–7 · nghe',EI('#1f7fe0','🎧'),()=>turnRun(qHear));
+def('joke','Đố vui cười','Câu đố vui trong mục Joke time. Đội nào bấm chuông trước được chọn câu trả lời buồn cười đúng.','Lớp 2–7',EI('#ffb000','😂'),()=>buzzRun(qJoke));
+/* ================= Cách chơi + nhóm trò ================= */
+const HOW={
+memory:['Màn hình có các thẻ úp. Đội đang lượt lật 2 thẻ bất kỳ.','Mỗi cặp gồm 1 thẻ từ tiếng Anh (có hình) và 1 thẻ nghĩa tiếng Việt.','Đúng cặp: +1 điểm và được lật tiếp. Sai: 2 thẻ úp lại, đổi lượt.','Lật hết thẻ là hết ván. Mẹo: cả lớp đọc to từ mỗi khi lật.'],
+buzz:['Câu hỏi hiện lên. Chưa ai được chọn đáp án.','Đội nào biết thì bấm chuông của đội mình (hoặc phím A = Đỏ, L = Xanh).','Chỉ đội bấm chuông được chọn đáp án. Đúng: +1.','Sai: đội kia được bấm chuông trả lời. "Câu khác" để bỏ qua.'],
+tug:['Màn hình có 2 bảng câu hỏi: bảng viền đỏ của Đội Đỏ, bảng viền xanh của Đội Xanh.','Mỗi đội cử 1 bạn lên bấm bảng của đội mình. Hai đội trả lời cùng lúc, không chờ nhau.','Đúng: nút dây kéo 1 bước về phía đội mình. Sai: phải chờ 1,5 giây mới có câu mới.','Kéo nút dây qua vạch của đội mình (5 bước) là thắng, +3. Mẹo: đổi người sau mỗi câu.'],
+race:['Đội đang lượt trả lời 1 câu.','Đúng: +1, máy tự gieo xúc xắc, xe tiến 1–3 ô. Sai: xe đứng yên.','Sau mỗi câu đổi lượt. Xe về đích (ô 12) trước là thắng.'],
+hang:['Màn hình có hình và nghĩa tiếng Việt, các ô chữ của từ tiếng Anh còn trống.','Đội đang lượt chọn 1 chữ cái (bấm nút hoặc gõ bàn phím).','Chữ có trong từ: được điểm bằng số lần chữ đó xuất hiện, chọn tiếp. Không có: đổi lượt.','Đoán ra cả từ: thưởng +2. Sai đủ 7 lần: lộ đáp án, sang từ mới.'],
+scram:['Các từ của 1 câu trong truyện bị xáo trộn.','Đội đang lượt bấm lần lượt từng từ theo đúng thứ tự. Bấm nhầm thì "Xóa từ cuối".','"Gợi ý" cho biết từ đầu tiên nhưng mất 1 điểm.','Xếp đúng: +2 (dùng gợi ý còn +1). Xong 1 câu thì đổi lượt.'],
+tf:['Máy đọc 1 từ tiếng Anh và hiện 1 nghĩa tiếng Việt, có khi đúng, có khi sai.','Hai đội cùng thi: Đỏ bấm ĐÚNG/SAI bên trái (phím A/S), Xanh bấm bên phải (phím K/L).','Chỉ đội bấm trước được tính. Bấm đúng: +1. Bấm sai: −1.','Câu mới tự hiện sau 1,5 giây.'],
+listen:['Máy đọc 1 từ tiếng Anh. Bấm "Nghe lại" để nghe lần nữa.','Đội đang lượt chọn hình (lớp 2–5) hoặc nghĩa đúng.','Đúng: +1. Sau mỗi câu đổi lượt.'],
+jeo:['Bảng có 5 chủ đề, mỗi chủ đề 5 ô từ 100 đến 500. Ô điểm cao thì câu khó hơn.','Đội đang lượt chọn 1 ô và trả lời. Đúng: được điểm của ô (100 = 1 điểm, 500 = 5 điểm).','Sai: đội kia được trả lời để cướp điểm.','Cột "Xếp câu": đội đọc to câu đúng, thầy/cô bấm "Xem đáp án" rồi chọn đội đọc đúng.','Hết 25 ô là hết ván.'],
+wheel:['Đội đang lượt bấm "Quay!".','Vòng quay dừng ở ô nào thì đó là phần thưởng nếu trả lời đúng: +1, +2, +3; "×2" = nhân đôi điểm đang có; "Cướp 2" = lấy 2 điểm của đội kia.','Ô "Mất lượt": không được trả lời, chuyển lượt luôn.','Trả lời sai thì không được gì. Mỗi lượt đổi đội.'],
+spell:['Màn hình có hình và nghĩa, máy đọc từ.','Đội đang lượt gõ từ tiếng Anh vào ô rồi bấm "Nộp".','Đúng chính tả: +2. Đã bấm "Gợi ý chữ đầu" thì chỉ +1.','Mỗi từ đổi lượt.'],
+reveal:['Một bức tranh bị che bởi 9 ô số. Mục tiêu: đoán ra tranh là từ tiếng Anh nào.','Đội đang lượt chọn 1 ô số rồi trả lời câu hỏi hiện bên cạnh. Đúng: +1 và ô đó mở ra, lộ một phần tranh. Sai: ô vẫn đóng.','Mỗi câu đổi lượt.','Bất cứ lúc nào, đội nào nghĩ ra tranh là gì thì gõ từ tiếng Anh vào ô dưới tranh rồi bấm nút đoán của đội mình.','Đoán đúng: +5, sang tranh mới. Đoán sai: −1 và mất lượt. Đoán khi mới mở ít ô sẽ hồi hộp hơn!'],
+bomb:['Quả bom ở đội nào thì đội đó trả lời.','Đúng: chuyền bom sang đội kia. Sai: trả lời câu khác, bom vẫn ở đội mình.','Bom nổ sau 20–45 giây, không ai biết trước. Bom nổ ở đội nào thì đội kia +2.'],
+pairs:['Đội đang lượt bấm "Bắt đầu" rồi có 35 giây (lớp 2–3: 45 giây).','Bấm 1 từ tiếng Anh bên trái, rồi bấm nghĩa của nó bên phải.','Mỗi cặp đúng +1. Nối hết trước khi hết giờ: thưởng +2.','Xong thì bấm chuyển sang đội kia.'],
+quick:['Đội đang lượt bấm "Bắt đầu", có 30 giây.','Trả lời liên tục, câu nọ nối câu kia. Mỗi câu đúng +1, sai thì sang câu mới ngay.','Hết giờ thì sang đội kia. So xem đội nào được nhiều hơn.','Mẹo: mỗi bạn trả lời 1 câu rồi nhường bạn khác.'],
+zoom:['Bức tranh hiện lên phóng to rất lớn, cứ 2 giây lại thu nhỏ dần.','Đội nào đoán ra thì bấm chuông (phím A / L) rồi chọn từ đúng.','Đoán càng sớm càng nhiều điểm: 5 → 4 → 3 → 2 → 1.','Sai: tranh tiếp tục thu nhỏ, chỉ đội kia được bấm chuông.'],
+kim:['Đội đang lượt bấm "Bắt đầu". Cả lớp có 10 giây nhìn và nhớ các bức tranh.','Màn hình tắt, sau đó hiện lại nhưng mất 1 tranh.','Đội đang lượt chọn tên tranh bị mất. Đúng: +2.','Đổi lượt, chơi tranh mới.'],
+mole:['Đội đang lượt cử 1 bạn lên, bấm "Bắt đầu". Có 30 giây.','Trên cùng là nghĩa tiếng Việt. Chuột chũi thò lên mang từ tiếng Anh.','Đập con mang từ đúng nghĩa: +1 và đổi nghĩa mới. Đập nhầm: −1.','Hết giờ thì đổi đội.'],
+bingo:['Mỗi đội có 1 bảng từ riêng.','Thầy/cô bấm "Đọc từ tiếp", máy đọc 1 từ. Lớp 2–3 có thể bật "Hiện nghĩa".','Đội nào có từ đó trong bảng thì bấm vào ô để đánh dấu. Bấm nhầm từ chưa đọc: −1.','Đội nào đủ 1 hàng ngang, dọc hoặc chéo trước: BINGO! +5.'],
+snake:['Đội đang lượt bấm "Trả lời & gieo".','Trả lời đúng: +1 và máy gieo xúc xắc 1–6, quân đi tới. Sai: mất lượt.','Dừng ở ô 🪜 thì leo lên ô cao hơn. Dừng ở ô 🐍 thì tụt xuống.','Về ô 30 trước: +5, thắng.'],
+ttt:['Đội đang lượt chọn 1 ô trống, rồi trả lời câu hỏi.','Đúng: chiếm ô (Đỏ là X, Xanh là O). Sai: ô vẫn trống.','Mỗi câu đổi lượt. Đội nào có 3 ô thẳng hàng (ngang, dọc, chéo) trước: +3.'],
+c4:['Đội đang lượt bấm "trả lời câu hỏi".','Đúng: bấm 1 cột để thả quân, quân rơi xuống ô thấp nhất. Sai: mất lượt.','Đội nào có 4 quân liền nhau (ngang, dọc, chéo) trước: +5, thắng.','Mẹo: vừa xếp quân mình, vừa chặn quân đối thủ.'],
+basket:['Đội đang lượt trả lời 1 câu. Sai: không được ném.','Đúng: chọn cú ném. Gần = 1 điểm, rất dễ vào. Giữa = 2 điểm. Xa = 3 điểm, khó vào.','Bóng vào rổ mới được điểm. Mỗi lượt đổi đội.'],
+pen:['Mỗi đội 5 lượt sút, thay nhau.','Đội sút trả lời 1 câu. Sai: sút ra ngoài ❌.','Đúng: đội sút chọn góc Trái/Giữa/Phải (đội kia quay mặt đi). Sau đó đội kia làm thủ môn, chọn hướng bay người.','Thủ môn chọn trùng góc: cản được 🧤. Khác góc: VÀO ⚽ +1.','Đội nhiều bàn hơn sau 5 lượt: +3. Hòa thì sút tiếp đến khi phân thắng thua.'],
+auct:['Một câu hiện lên. Có thể đúng, có thể sai.','Cả hai đội cùng chơi: mỗi đội chọn ✔ Đúng hoặc ✘ Sai, rồi chọn cược 1, 2 hoặc 3 điểm.','Hai đội chọn xong thì bấm "Lật đáp án".','Đoán đúng: được cộng số điểm cược. Đoán sai: bị trừ số điểm cược.'],
+hot:['Đội đang lượt cử 1 bạn ngồi ghế quay lưng lại màn hình.','Bấm "Bắt đầu". Từ hiện lên, cả đội giải thích bằng tiếng Anh (lớp nhỏ được dùng cử chỉ) nhưng KHÔNG được nói từ đó.','Bạn ngồi ghế đoán đúng: thầy/cô bấm "✓ Đoán đúng", +1, sang từ mới. Khó quá thì "Bỏ qua".','60 giây hết thì đổi đội.'],
+mime:['Đội đang lượt cử 1 bạn lên diễn, bấm "Bắt đầu".','Bạn diễn giữ nút "👁 Giữ để xem từ" để xem từ (cả lớp không nhìn). Thả tay ra là từ ẩn đi.','Bạn diễn chỉ dùng động tác, không nói. Cả đội đoán từ tiếng Anh.','Đúng: bấm "✓ Đoán đúng", +1. 60 giây hết thì đổi đội.'],
+draw:['Đội đang lượt cử 1 bạn lên vẽ, bấm "Bắt đầu".','Bạn vẽ giữ nút "👁 Giữ để xem từ" để xem từ, rồi vẽ lên bảng trắng bằng ngón tay hoặc chuột. Không được viết chữ.','Cả đội đoán từ tiếng Anh. Đúng: "✓ Đoán đúng", +2, bảng tự xóa, sang từ mới.','90 giây hết thì đổi đội.'],
+chain:['Màn hình hiện 1 chữ cái to: chữ cuối của từ trước.','Đội đang lượt nói một từ tiếng Anh bắt đầu bằng chữ đó, gõ vào ô rồi bấm "Nộp". Đúng: +1, đổi lượt.','Từ chưa có trong sách nhưng vẫn đúng: thầy/cô bấm "chấp nhận". Không được lặp từ đã dùng.','Hết giờ hoặc bấm "Bí rồi": đội kia +1. "Gợi ý" cho biết nghĩa của 1 từ hợp lệ (−1 điểm).'],
+order:['Màn hình có 3–4 câu liên tiếp trong truyện nhưng bị xáo trộn.','Đội đang lượt bấm các câu theo đúng thứ tự xảy ra trong truyện.','Đúng cả: +2. Sai: hiện thứ tự đúng để cả lớp đọc lại.','Mỗi lượt đổi đội.'],
+mil:['Đội đang lượt chơi một mạch 7 câu, câu sau khó hơn câu trước, điểm tăng dần đến 15.','Có 2 quyền trợ giúp, mỗi quyền dùng 1 lần: 50:50 (bỏ bớt đáp án sai) và Đổi câu.','Có thể bấm "Dừng" để giữ điểm của câu đã qua.','Trả lời sai: chỉ được điểm mốc an toàn 🛟 (câu 3) nếu đã qua, chưa qua thì 0 điểm. Xong thì đổi đội.'],
+treasure:['Bãi cát có 25 ô giấu: 💎 kim cương +3, 🪙 tiền vàng +1, 🕳️ hố bẫy −2, 🏴‍☠️ cướp biển lấy 2 điểm của đội kia, 🌊 ô trống.','Đội đang lượt chọn 1 ô rồi trả lời câu hỏi. Đúng mới được đào. Sai: mất lượt.','Mỗi lượt đổi đội. Đào hết 3 viên kim cương là hết ván.'],
+ship:['Mỗi đội có 3 tàu (1 tàu 3 ô, 2 tàu 2 ô) giấu trên biển của mình. Máy tự giấu, không ai biết.','Đội đang lượt bấm "trả lời để được bắn". Đúng: bấm 1 ô trên biển của đội kia để bắn. Sai: mất lượt.','Trúng 💥 +1. Bắn trúng hết các ô của 1 tàu: chìm tàu 🚢 +2.','Đội nào đánh chìm hết 3 tàu của đối phương trước: +5, thắng.'],
+wsearch:['Bảng chữ cái giấu 5–7 từ tiếng Anh. Bên cạnh là hình và nghĩa tiếng Việt của các từ cần tìm.','Lớp 2–4: từ chỉ nằm ngang hoặc dọc. Lớp 5–7: có thêm từ nằm chéo.','Đội đang lượt bấm chữ ĐẦU rồi chữ CUỐI của một từ. Đúng: +2 và được tìm tiếp. Sai: đổi lượt.','Muốn dễ hơn: tích "Hiện từ tiếng Anh".'],
+anag:['Màn hình có hình, nghĩa tiếng Việt và các chữ cái bị xáo trộn.','Đội đang lượt bấm các chữ theo đúng thứ tự để ghép thành từ tiếng Anh.','Đúng: +2 (mỗi lần "Gợi ý" bớt 1 điểm, còn ít nhất 1). Bấm nhầm thì "Xóa chữ cuối".','Mỗi từ đổi lượt.'],
+typo:['Mấy từ tiếng Anh hiện lên, có đúng 1 từ viết SAI chính tả.','Đội nào tìm ra thì bấm chuông (phím A / L) rồi bấm vào từ viết sai.','Đúng: +1. Sai: đội kia được trả lời.','Sau mỗi câu, màn hình cho biết cách viết đúng.'],
+miss:['Từ tiếng Anh bị che mất chữ cái (lớp 2–3 che 1 chữ, lớp 4–5 che 2, lớp 6–7 che 3). Có hình và nghĩa làm gợi ý.','Đội đang lượt chọn đúng chữ còn thiếu (theo thứ tự từ trái sang phải).','Đúng: +1. Mỗi câu đổi lượt.'],
+fill:['Một câu trong truyện bị che 1 từ.','Đội đang lượt chọn từ đúng để điền vào chỗ trống.','Đúng: +1. Mỗi câu đổi lượt. Mẹo: cho cả lớp đọc to cả câu sau khi điền.'],
+hear:['Máy đọc 1 câu trong truyện. Bấm 🔊 để nghe lại.','Các đáp án gần giống nhau, chỉ khác 1 từ. Đội đang lượt chọn câu vừa nghe.','Đúng: +1. Mỗi câu đổi lượt.'],
+joke:['Một câu đố vui trong mục Joke time hiện lên.','Đội nào biết thì bấm chuông (phím A / L), rồi chọn câu trả lời buồn cười đúng.','Đúng: +1. Sai: đội kia được trả lời. Màn hình giải thích vì sao buồn cười.']};
+const CATS=[['⚡ Nhanh tay · bấm chuông',['buzz','tf','bomb','zoom','quick','mole','typo','joke']],['🎲 Bàn cờ & chiến thuật',['race','snake','ttt','c4','jeo','wheel','treasure','ship','mil','auct','basket','pen','reveal','tug']],['🗣️ Nói · diễn · vẽ',['hot','mime','draw','chain']],['👂 Nghe',['listen','bingo','hear']],['🔤 Chữ & từ',['memory','hang','spell','pairs','kim','anag','miss','wsearch']],['📖 Câu & truyện',['scram','order','fill']]];
+const NEW=new Set(['pairs','quick','zoom','kim','mole','bingo','snake','ttt','c4','basket','pen','auct','hot','mime','draw','chain','order','mil','treasure','ship','wsearch','anag','typo','miss','fill','hear','joke']);
+
 /* ---------- menu / routing ---------- */
-function menu(){$('menu').innerHTML=G.map(g=>`<button class="gm" data-g="${g.id}">${g.ico}<h3>${E(g.name)}</h3><small><i>${g.lv}</i> · ${E(g.desc)}</small></button>`).join('');
+function menu(){const card=g=>`<button class="gm" data-g="${g.id}">${g.ico}<h3>${E(g.name)}${NEW.has(g.id)?' <span class="nw">MỚI</span>':''}</h3><small><i>${g.lv}</i> · ${E(g.desc)}</small></button>`;
+ const seen=new Set();let h=CATS.map(([c,ids])=>{const L=ids.map(id=>G.find(g=>g.id===id)).filter(Boolean);L.forEach(g=>seen.add(g.id));return`<h2 class="cat">${c} <small>${L.length} trò</small></h2>`+L.map(card).join('')}).join('');
+ const rest=G.filter(g=>!seen.has(g.id));if(rest.length)h+=`<h2 class="cat">Khác</h2>`+rest.map(card).join('');$('menu').innerHTML=h;$('gcount').textContent=G.length;
  $('menu').querySelectorAll('.gm').forEach(b=>b.onclick=()=>start(b.dataset.g))}
-function start(id){const g=G.find(x=>x.id===id);if(!g)return;EP++;try{speechSynthesis.cancel()}catch(e){}G.stop&&G.stop();G.stop=null;G.key=null;G.cur=g;$('menu').style.display='none';$('stage').style.display='block';$('gt').textContent=g.name;$('gd').textContent=g.desc+` · Lớp ${ST.g}, Unit ${ST.u1}–${ST.u2}`;try{if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}catch(e){}
- G.cur={fn:()=>{EP++;G.stop&&G.stop();G.stop=null;G.key=null;g.fn()}};G.cur.fn();window.scrollTo(0,0)}
-function home(){EP++;try{speechSynthesis.cancel()}catch(e){}G.stop&&G.stop();G.stop=null;G.key=null;$('stage').style.display='none';$('menu').style.display='grid';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+function start(id){const g=G.find(x=>x.id===id);if(!g)return;EP++;try{speechSynthesis.cancel()}catch(e){}G.stop&&G.stop();G.stop=null;G.key=null;G.cur=g;$('menu').style.display='none';$('stage').style.display='block';$('gt').textContent=g.name;$('gd').textContent=g.desc+` · Lớp ${ST.g}, Unit ${ST.u1}–${ST.u2}`;$('how').innerHTML=HOW[id]?`<summary>📖 Cách chơi</summary><ol>${HOW[id].map(x=>`<li>${E(x)}</li>`).join('')}</ol>`:'';$('how').open=true;try{if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}catch(e){}
+ G.cur={fn:()=>{EP++;document.querySelectorAll('.ov').forEach(x=>x.remove());G.stop&&G.stop();G.stop=null;G.key=null;g.fn()}};G.cur.fn();window.scrollTo(0,0)}
+function home(){EP++;document.querySelectorAll('.ov').forEach(x=>x.remove());try{speechSynthesis.cancel()}catch(e){}G.stop&&G.stop();G.stop=null;G.key=null;$('stage').style.display='none';$('menu').style.display='grid';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 $('home').onclick=home;
 $('full').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;G.key&&G.key(e)});
@@ -305,7 +673,7 @@ function units2(){const us=Object.keys(BK[ST.g]||{}).map(Number).sort((a,b)=>a-b
 $('sg').onchange=e=>{ST.g=+e.target.value;ST.u1=1;ST.u2=5;units2();if(G.cur&&$("stage").style.display==="block")G.cur.fn()};
 $('su1').onchange=e=>{ST.u1=+e.target.value;if(ST.u2<ST.u1){ST.u2=ST.u1;$('su2').value=ST.u2}save()};
 $('su2').onchange=e=>{ST.u2=+e.target.value;if(ST.u2<ST.u1){ST.u1=ST.u2;$('su1').value=ST.u1}save()};
-$('sg').value=ST.g;for(const i of[0,1])$('n'+i).value=ST.names[i];paint();menu();
+$('sq').value=ST.qt||'mix';$('sq').onchange=e=>{ST.qt=e.target.value;save()};$('sg').value=ST.g;for(const i of[0,1])$('n'+i).value=ST.names[i];paint();menu();
 
 fetch('bank.json').then(r=>r.json()).then(d=>{BK=d.B;SV=d.SV;$('load').remove();units2();const h=location.hash.slice(1);if(h&&G.find(g=>g.id===h))start(h)}).catch(()=>{$('load').textContent='Không tải được ngân hàng câu hỏi.'});
 }
