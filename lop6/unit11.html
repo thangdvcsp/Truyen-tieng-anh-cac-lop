@@ -561,7 +561,7 @@ const M3=[
  [`But the farmer wanted more, and faster. “One egg a day? That’s too slow!” His wife frowned. “<mark class="g">If you are greedy,</mark> <mark class="w">you will lose everything</mark>.”`,`What did the farmer’s wife say?`],
  [`The farmer didn’t listen. He picked up the goose and shook her. “Lay two eggs! Ten! A hundred!” <mark class="sg">Instead of</mark> an egg, the goose gave a loud, angry HONK!`,`What did the farmer shout?`],
  [`She flapped out of his hands and flew up into the sky, far away over the hills. “Come back! <mark class="g">If you come back,</mark> <mark class="w">I will give you all my corn</mark>!” But the goose never came back.`,`Where did the goose go?`],
- [`No more golden eggs. Soon they were poor again. The farmer sat with his empty basket. “I had a golden egg every day… and I wanted more.” Be happy with what you have.`,`Why were they poor again?`]
+ [`No more golden eggs. Soon they were poor again. One day the farmer walked to the next village. There was the goose — in a poor old woman’s garden! Every morning one golden egg, and every morning the old woman shared it with the hungry children. The farmer stood there for a long time. He had a golden egg every day… and he wanted more.`,`Why were they poor again?`]
 ];
 const VOC=[['piper','người thổi sáo','1'],['mayor','thị trưởng','1'],['rat','con chuột cống','1'],['pipe','cây sáo','1'],['ant','con kiến','2'],['dove','chim bồ câu','2'],['leaf','chiếc lá','2'],['goose','con ngỗng','3'],['egg','quả trứng','3'],['net','cái lưới','2']];
 const artC11=`<rect width="400" height="280" fill="#cfe8c8"/><circle cx="340" cy="46" r="26" fill="#ffd24a"/><rect y="215" width="400" height="65" fill="#9ccf7a"/>${G(90,262,1.2,piper())}${G(230,266,1.4,goose())}${eggG(310,262,1.3)}${G(350,266,1.4,ant())}`;
@@ -682,8 +682,8 @@ const LAST=relayout(epp('The Pied Piper of Hamelin','Story 1',M1,PP,`Unit 8: pla
 document.head.insertAdjacentHTML('beforeend','<style>mark.sg{background:transparent!important;color:#0b57b8;font-weight:800;border-bottom:3px solid #2f8cf0;border-radius:0;padding:0 1px}</style>');
 P[1]+=`<div style="margin:10px 4px 0;padding:10px 14px;border-radius:14px;background:#eef5ff;border:2px solid #bcd6fa;font-size:.95em;line-height:1.7"><b style="color:#0b57b8">Từ SGK Unit 11 – Our greener world (gạch chân xanh trong truyện):</b> <b>environment</b> môi trường · <b>rubbish</b> rác · <b>pick up</b> nhặt· <b>reduce</b> giảm · <b>container</b> đồ đựng · <b>fair</b> hội chợ · <b>exchange</b> trao đổi · <b>instead of</b> thay vì · <b>recycle</b> tái chế · <b>reuse</b> tái sử dụng· <b>be in need of</b> cần<br><b style="color:#0b57b8">Ôn từ unit trước:</b> whose · mine · played · will · bank</div>`;
 /* morals */
-[[LAST[0],`Always keep your promise.`],[LAST[1],`No act of kindness is too small.`],[LAST[2],`Be happy with what you have.`]].forEach(([i,t])=>{P[i]+=`<div class="moral">💡 ${t}</div>`});
-P[1]+=`<div class="saying"><b>Bài học cuối mỗi truyện:</b> <b>Always keep your promise.</b> = Luôn giữ lời hứa. · <b>No act of kindness is too small.</b> = Việc tốt nào cũng đáng quý. · <b>Be happy with what you have.</b> = Hãy biết đủ với những gì mình có.</div>`;
+[[LAST[0],`Always keep your promise.`],[LAST[1],`No act of kindness is too small.`],[LAST[2],`Greed loses the golden goose.`]].forEach(([i,t])=>{P[i]+=`<div class="moral">💡 ${t}</div>`});
+P[1]+=`<div class="saying"><b>Bài học cuối mỗi truyện:</b> <b>Always keep your promise.</b> = Luôn giữ lời hứa. · <b>No act of kindness is too small.</b> = Việc tốt nào cũng đáng quý. · <b>Greed loses the golden goose.</b> = Tham thì thâm — mất cả con ngỗng vàng. </div>`;
 
 /* ===== PL core: phát âm + nghe (chèn trước khi dựng sách) ===== */
 const plE=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
