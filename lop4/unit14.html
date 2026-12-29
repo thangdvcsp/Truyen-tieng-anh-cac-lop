@@ -518,7 +518,7 @@ const ST1=[
  [`The farmer waits all morning. He waits all afternoon. He waits in the evening. No rabbit comes.`,`Does a rabbit come?`],
  [`Days and weeks go by. The farmer waits and waits. Weeds grow in his field. His rice gets yellow and dry.`,`What happens to the rice?`],
  [`The neighbours laugh. “Look at him! He waits for a rabbit, and his rice is dying!”`,`Why do the neighbours laugh?`],
- [`At last, the farmer understands. “Good luck doesn’t come every day. I must work!” He picks up his hoe and goes back to work.`,`What does the farmer learn?`]
+ [`At last, the farmer understands. “Good luck doesn’t come every day. I must work!” He picks up his hoe and goes back to work. Bump! Another rabbit runs into the stump. The farmer doesn’t look. “No, thank you. I’m busy!”`,`What does the farmer learn?`]
 ];
 Object.assign(IC,{farmer:G(40,78,.42,farmer()), stump:stump(40,66), rabbit:G(40,68,.7,rabbit()), field:rice(1).replace(/M(\d+) 230/g,(m,x)=>`M${x/5} 70`).replace(/v-26/g,'v-30'), hoe:hoe(22,70), soup:potS(40,60), weeds:`<path d="M20 70l6 -26l6 26M44 70l6 -26l6 26" fill="#5a8a2a"/>`, wait:`<circle cx="40" cy="40" r="26" fill="#fff" stroke="#555" stroke-width="3"/><path d="M40 40v-16M40 40l12 8" stroke="#555" stroke-width="3"/>`, neighbour:G(40,78,.42,man('#c0392b')), lucky:`<text x="40" y="54" font-size="34" text-anchor="middle">🍀</text>`, getup:sun.replace(/cx="\d+"/,'cx="40"').replace(/cy="\d+"/,'cy="40"'), evening:moonS(40,40,22)});
 const GT='What do you do in the morning? · When do you…? – I … in the evening.',GI='What do you do in the morning? – I get up / have breakfast / go to school. When do you watch TV? – I watch TV in the evening.';
