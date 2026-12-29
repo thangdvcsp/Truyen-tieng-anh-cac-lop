@@ -633,21 +633,21 @@ const hrt=(x,y,s=1,c="#ff5c8a")=>`<path transform="translate(${x} ${y}) scale(${
 const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}" paint-order="stroke" stroke="${/^#f|^#e|^white|^#ff/i.test(c)?'#1a1a2ecc':'#ffffffd9'}" stroke-width="5" stroke-linejoin="round">${t}</text>`;
 const nightS=`<rect width="400" height="260" fill="#1f2a5c"/>`+snowdots(26)+`<rect y="205" width="400" height="55" fill="#e8eef8"/>`;
 const C6=[
- [`It is Christmas Eve. Scrooge is in his cold office. He is counting his money. His clerk Bob is wearing a thin coat. “Please, sir, <mark class="w">may I have some coal?</mark>” “No!” says Scrooge. “<mark class="g">You shouldn't waste coal.</mark>”`,`Who is counting money?`],
- STC[0],
- [`Scrooge walks home. People <b>are buying</b> food and gifts to <mark class="sg">celebrate</mark> Christmas. They <b>are decorating</b> their houses. Everybody is going to a <mark class="sg">family gathering</mark>. Children <b>are singing</b>. “Bah!” says Scrooge. <mark class="w">He doesn't buy</mark> <b>anything</b>. <mark class="w">He doesn't have any friends.</mark> He eats a little soup alone.`,`What are the people buying?`],
- [`At midnight Scrooge hears a noise: clank, clank! It is the ghost of his old friend Marley. He has heavy chains. The clock <mark class="sg">strikes</mark> twelve. “I was mean,” says Marley. “I didn't <mark class="sg">behave</mark> well. <mark class="g">You shouldn't be like me.</mark> Be <mark class="sg">careful</mark>! Another ghost will come tonight.”`,`Who is Marley?`],
- STC[1],
- [`The ghost takes Scrooge to his old school. A little boy <b>is sitting</b> alone. <mark class="w">He doesn't have any friends.</mark> He is sad. “That is you, Scrooge,” says the ghost. Scrooge is quiet.`,`Who is sitting alone?`],
- STC[2],
- [`Tiny Tim's family is small, but they are happy. They have <mark class="w">some chicken</mark> and <mark class="w">some potatoes</mark>, but they don't have any pudding. They are singing. “<mark class="g">We should be happy,</mark>” says Tiny Tim.`,`What do they have for dinner?`],
- STC[3],
- [`A third ghost comes. It is tall and black and quiet. Scrooge sees a dark room. People are talking. “<mark class="w">He didn't have any friends,</mark>” they say. “<mark class="w">Nobody is sad.</mark>” “Is that me?” asks Scrooge.`,`Who comes next?`],
- STC[4],
- [`The sun is shining. The church bells are ringing. Children <mark class="sg">cheer</mark> in the street. “I'm alive!” shouts Scrooge. He laughs. He opens the window. “Boy! What day is it?” “It's Christmas Day!” “<mark class="g">I should buy a big turkey!</mark>” says Scrooge.`,`What day is it?`],
- [`Scrooge meets a man in the street. “<mark class="w">Do you have any money</mark> for the poor?” asks the man. Scrooge gives him <mark class="w">a lot of money</mark>. “Thank you!” says the man. “Good <mark class="sg">luck</mark>!”`,`What does Scrooge give?`],
- STC[5],
- [`Everybody <b>is eating</b> turkey at Bob's house. Bob, Tiny Tim and many <mark class="sg">relatives</mark> are there. “<mark class="sg">Welcome</mark>, Mr Scrooge!” says Bob. Scrooge laughs and sings. They have a lot of <mark class="sg">fun</mark>. He is <mark class="sg">friendly</mark> and <mark class="sg">caring</mark> now. “It is never too late to be kind,” he says. “I <mark class="sg">wish</mark> you a Merry Christmas!”`,`Who laughs and sings?`]
+ [`It is Christmas Eve. Old Scrooge sits in his freezing office, counting his money. Clink, clink. His clerk Bob is shivering in a thin coat. “Please, sir, <mark class="w">may I have some coal</mark> for the fire?” “Coal? No! <mark class="g">You shouldn’t waste coal.</mark> Put on a hat!”`,`Who is counting money?`],
+ [`Scrooge is very rich, but he is very mean. A little boy sings at his door: “Merry Christmas!” “Bah! Humbug!” shouts Scrooge. “<mark class="w">I don’t have any gifts</mark> for you. Go away!” The boy runs.`,`Is Scrooge kind?`],
+ [`On his way home the streets are bright. People <b>are buying</b> food and gifts to <mark class="sg">celebrate</mark>. They <b>are decorating</b> their windows. Families are hurrying to a <mark class="sg">family gathering</mark>. Scrooge <mark class="w">doesn’t buy</mark> <b>anything</b>. <mark class="w">He doesn’t have any friends.</mark> He eats a little cold soup, alone.`,`What are the people buying?`],
+ [`The clock <mark class="sg">strikes</mark> twelve. Clank… clank… A ghost walks through the wall! It is his old business partner, Marley, with heavy chains on his arms. “I was mean like you. I didn’t <mark class="sg">behave</mark> well, and now I carry these chains forever. <mark class="g">You shouldn’t be like me.</mark> Be <mark class="sg">careful</mark>: three ghosts will visit you tonight!”`,`Who is Marley?`],
+ [`At one o’clock the first ghost comes. It glows like a candle. “Scrooge, <mark class="g">you shouldn’t be mean.</mark> <mark class="g">You should be kind.</mark> Come — I will show you your past.” It takes his cold hand.`,`What should Scrooge be?`],
+ [`They fly to an old school. A little boy <b>is sitting</b> alone in an empty classroom on Christmas Day. <mark class="w">He doesn’t have any friends</mark> to play with. “That boy… is me,” whispers Scrooge. For the first time in years, his eyes are wet.`,`Who is sitting alone?`],
+ [`The second ghost is big and jolly. It shows him Bob’s tiny house. Bob’s little son, Tiny Tim, is small and sick, in an old coat. <mark class="w">They have some soup, but they don’t have any meat.</mark> Still, Tiny Tim smiles. “Merry Christmas, everyone!” He is happier than Scrooge.`,`What is Tiny Tim wearing?`],
+ [`The family is poor, but they laugh a lot. They share <mark class="w">some chicken</mark> and <mark class="w">some potatoes</mark>. There isn’t <mark class="w">any</mark> pudding, but nobody minds. “<mark class="g">We should be happy</mark> — we are together,” says Tiny Tim. Scrooge’s heart feels strange and warm.`,`What do they have for dinner?`],
+ [`Next, the ghost shows him a party. People are dancing and singing. <mark class="w">They have some bread and some cake</mark>, and everyone is laughing. The ghost turns to him. “<mark class="w">Do you have any friends</mark>, Scrooge?” Scrooge looks at his shoes. “No… I don’t.”`,`Does Scrooge have any friends?`],
+ [`The third ghost is tall, black and silent. It shows him a cold, dark room. People are talking about a dead old man. “<mark class="w">He didn’t have any friends</mark>.” “<mark class="w">Nobody is sad</mark>.” Scrooge shakes. “Ghost… is that man me?”`,`Who comes next?`],
+ [`“No! No! <mark class="g">I should be kind! I shouldn’t be mean!</mark> I can change!” shouts Scrooge — and he wakes up in his own bed. Sunlight! It is Christmas morning!`,`What should Scrooge be?`],
+ [`The church bells <mark class="sg">strike</mark> nine. Children <mark class="sg">cheer</mark> in the street. “I’m alive!” Scrooge laughs and opens the window. “Boy! What day is it?” “It’s Christmas Day, sir!” “Wonderful! <mark class="g">I should buy a big turkey!</mark>”`,`What day is it?`],
+ [`In the street he meets a man who collects money for the poor. Yesterday Scrooge said no. Today he gives him <mark class="w">a lot of money</mark>. The man’s mouth falls open. “Thank you, sir! Good <mark class="sg">luck</mark> to you!”`,`What does Scrooge give?`],
+ [`Scrooge buys the biggest turkey in the shop and <mark class="w">some gifts</mark> for Tiny Tim. “Merry Christmas, Tiny Tim!” “Mr Scrooge! You are kinder than before!” Scrooge laughs. “<mark class="g">You should always be kind</mark> — I know that now.”`,`What does Scrooge buy?`],
+ [`That evening everybody <b>is eating</b> turkey at Bob’s house: Bob, Tiny Tim and lots of <mark class="sg">relatives</mark>. “<mark class="sg">Welcome</mark>, Mr Scrooge!” Scrooge sings, dances and has great <mark class="sg">fun</mark>. He is <mark class="sg">friendly</mark> and <mark class="sg">caring</mark> now. “It is never too late to be kind. I <mark class="sg">wish</mark> you all a Merry Christmas!”`,`Who laughs and sings?`]
 ];
 const SC6=[
  ()=>dark+`<rect x="60" y="150" width="140" height="14" fill="#8a5a2b"/><rect x="70" y="164" width="10" height="42" fill="#6b4226"/>`+candle(120,150,1.2)+G(240,246,1.1,scrooge())+G(330,246,1.0,tim().replace('#b3402e','#6a6a7a'),true),
@@ -667,16 +667,16 @@ const SC6=[
  ()=>warm+tbl(100,170,200)+turkey(200,160,1)+G(70,246,1.0,scrooge())+G(140,246,1.0,tim())+G(290,246,1.0,woman('#c0392b','#7a3b1e'),true)+G(350,246,.9,woman('#2a8a5a','#6b3a1e'),true)+hrt(200,70,1.4)
 ];
 const R6=[
- STR[0],
- [`The animals hear the news. It is Tết, and they <mark class="sg">celebrate</mark>. Cat and Rat are good friends. “<mark class="g">You should wake me up early,</mark>” says Cat. “OK, I will,” says Rat. “Let's go to the race together!”`,`Who are good friends?`],
- [`It is early morning. All the animals are standing at the river. The river is wide and deep. “<mark class="w">Do you have any ideas?</mark>” Rat thinks. “How can I cross?” “Good <mark class="sg">luck</mark>!” says the Emperor.`,`Where are the animals standing?`],
- [STR[1][0].split(' Cat is sleeping')[0],`Who is bigger, Ox or Rat?`],
- [`Cat is sleeping. Rat doesn't wake Cat. “I want to win,” thinks Rat. He is <mark class="sg">clever</mark>. “<mark class="g">I shouldn't wake her.</mark>” He climbs on Ox's head. “Shh!”`,`Who is sleeping?`],
- [`Ox <b>is swimming</b>. The river is fast and cold. The water is deeper than a house. Tiger <b>is swimming</b> too. Rat holds on to Ox's horn. “<mark class="g">You should swim faster,</mark> Ox!”`,`Who is swimming?`],
- [`Ox swims across the river. Rat jumps off his head. “I am first!” says Rat. The animals <mark class="sg">cheer</mark>.`,`Who is first?`],
- [`Ox is second. Tiger is third. Then Rabbit, Dragon, Snake, Horse, Goat, Monkey, Rooster, Dog and Pig come. <mark class="w">There aren't any places</mark> now. The Emperor counts and <mark class="sg">welcomes</mark> twelve animals!`,`How many animals are there?`],
- [`The sun is high. Cat wakes up. “Where is everybody?” she asks. She runs to the river. But there is <b>nobody</b> there. The race is finished! Cat is late.`,`Who wakes up?`],
- [`Cat is late. “<mark class="g">You shouldn't sleep so much,</mark> Cat,” says the Emperor. “<mark class="w">You don't have any year.</mark>”`,`Who doesn't have a year?`]
+ [`Long ago, at Tết, the Jade Emperor makes an announcement. “There is a great race across the river. The first twelve animals will each get a year. <mark class="g">You should run fast</mark>, and you must be there at six. <mark class="w">Do you have any questions?</mark>” “No!” shout the animals.`,`Where is the race?`],
+ [`The animals <mark class="sg">celebrate</mark> the news. Cat and Rat are best friends. Cat loves sleeping. “<mark class="g">You should wake me up early</mark>,” she tells Rat. “I promise!” says Rat. “We go together!”`,`Who are good friends?`],
+ [`Early in the morning, all the animals are standing by the river. It is wide, deep and fast. Little Rat looks at the water. “<mark class="w">Do you have any ideas?</mark>” he asks himself. “I can’t swim that!” “Good <mark class="sg">luck</mark>, everyone!” calls the Emperor.`,`Where are the animals standing?`],
+ [`Rat is small, but Ox is big and strong. Rat smiles sweetly. “Ox, my friend, <mark class="w">do you have any room</mark> on your back?” Ox is kind. “Yes, I do. <mark class="g">You should sit here</mark>, little one.”`,`Who is bigger, Ox or Rat?`],
+ [`And Cat? Cat is still sleeping at home. Rat thinks, “Cat swims badly… and she wants to win too. <mark class="g">I shouldn’t wake her.</mark>” Rat is <mark class="sg">clever</mark> — but not a very good friend. He climbs up onto Ox’s head. “Shh!”`,`Who is sleeping?`],
+ [`Ox <b>is swimming</b> through the cold, fast water. Tiger <b>is swimming</b> too, and Dragon is flying above. Rat holds Ox’s horn tightly and stays dry. “<mark class="g">You should swim faster</mark>, Ox! Faster!”`,`Who is swimming?`],
+ [`Ox reaches the bank. He steps out — and Rat jumps off his head and runs past the finish line! “I am first!” The animals <mark class="sg">cheer</mark>. Ox blinks. “Hey!”`,`Who is first?`],
+ [`Ox is second. Then Tiger, Rabbit, Dragon, Snake, Horse, Goat, Monkey, Rooster, Dog and — last, after a snack — Pig. <mark class="w">There aren’t any places</mark> now. The Emperor <mark class="sg">welcomes</mark> twelve animals: twelve years!`,`How many animals are there?`],
+ [`The sun is high when Cat wakes up. “Where is everybody?” She runs to the river. <b>Nobody</b> is there. The race is over! Cat is too late.`,`Who wakes up?`],
+ [`“<mark class="g">You shouldn’t sleep so much</mark>, Cat,” says the Emperor. “<mark class="w">You don’t have any year.</mark>” Cat looks at Rat with angry eyes. And that, people say, is why cats always chase rats!`,`Who doesn't have a year?`]
 ];
 const SR6=[
  SRa[0],
@@ -691,15 +691,15 @@ const SR6=[
  SRa[2]
 ];
 const M6=[
- [`It is the last night of the year. <mark class="sg">Fireworks</mark> are in the sky, but it is dark. A poor girl <b>is walking</b> in the street. <mark class="w">She doesn't have any shoes.</mark> Her feet are red and cold.`,`Does the girl have any shoes?`],
- STM[0],
- [`Rich people <b>are hurrying</b> past with big gifts. “Please buy some matches!” says the girl. A man says, “<mark class="w">I don't have any money.</mark>” A woman says, “Not today.” <mark class="w">Nobody buys any matches.</mark> She has no <mark class="sg">luck</mark>.`,`Who is hurrying past?`],
- [`The girl sits between two houses. The windows are warm and bright. In the houses, families <b>are having</b> a <mark class="sg">family gathering</mark>. She smells hot food. “<mark class="g">I shouldn't go home,</mark>” she thinks. “<mark class="w">I don't have any money.</mark>”`,`Where does the girl sit?`],
- STM[1],
- [`She lights another match. Look! A big Christmas tree <mark class="sg">decorated</mark> with candles and <mark class="w">some</mark> shining gifts. “It is beautiful!” she says. “I <mark class="sg">wish</mark> for a warm home.” The match goes out. The tree goes away.`,`What does she see now?`],
- [`She lights a third match. She sees her grandmother's kind face. Grandmother is her only <mark class="sg">relative</mark>. “Don't be sad,” says Grandmother. “<mark class="g">You should be warm.</mark>” The match goes out. “Grandma!” she cries.`,`Whose face does she see?`],
- STM[2],
- [`“<mark class="sg">Welcome</mark> to my house,” says the woman. It is warm. The girl has <mark class="w">some soup</mark>, <mark class="w">some bread</mark> and a soft blanket. She is not cold now.`,`Is the girl cold now?`]
+ [`It is the last night of the year. <mark class="sg">Fireworks</mark> light up the sky, but the street is dark and icy. A poor little girl <b>is walking</b> in the snow. <mark class="w">She doesn’t have any shoes.</mark> Her feet are red with cold.`,`Does the girl have any shoes?`],
+ [`She has an old apron full of <mark class="w">matches</mark>. “Matches! Please buy some matches!” she calls. Her coat is thin, and the snow is falling on her hair. But nobody buys <mark class="w">any</mark>.`,`What does the girl have?`],
+ [`Rich people <b>are hurrying</b> past with big gifts. “Please, sir, buy some matches!” “<mark class="w">I don’t have any money</mark> on me,” says a man in a fur coat. “Not today,” says a lady. <mark class="w">Nobody buys any matches.</mark> No <mark class="sg">luck</mark> tonight.`,`Who is hurrying past?`],
+ [`She sits down in a corner between two houses. Inside, families <b>are having</b> a <mark class="sg">family gathering</mark>. She can smell roast goose. “<mark class="g">I shouldn’t go home</mark>,” she thinks. “<mark class="w">I don’t have any money</mark>, and Father will be angry.”`,`Where does the girl sit?`],
+ [`Her fingers are so cold. She strikes one match. Fsst! In the little flame she sees a warm room, a table and a bowl of <mark class="w">some hot soup</mark>! She reaches out — and the match goes out.`,`What does she see in the match?`],
+ [`She lights another match. Now she sees a huge Christmas tree, <mark class="sg">decorated</mark> with candles and <mark class="w">some</mark> shining gifts. “It’s beautiful! I <mark class="sg">wish</mark> I had a warm home.” The match goes out. The tree disappears.`,`What does she see now?`],
+ [`She lights a third match — and there is her grandmother, smiling. Grandmother was her only kind <mark class="sg">relative</mark>. “Don’t be sad, my love. <mark class="g">You should be warm.</mark>” The match goes out. “Grandma! Don’t go!”`,`Whose face does she see?`],
+ [`Footsteps in the snow. A kind woman with a lantern stops. “Child! You are frozen! <mark class="g">You should come home with me.</mark> <mark class="g">You should have some soup.</mark>” The girl can’t believe it. “You are kinder than everyone,” she whispers.`,`What should the girl have?`],
+ [`“<mark class="sg">Welcome</mark> to my home.” A fire is burning. The girl has <mark class="w">some soup</mark>, <mark class="w">some bread</mark> and a soft blanket. Her toes are warm again. Outside, the New Year begins — and for her, a new life too.`,`Is the girl cold now?`]
 ];
 const SM6=[
  ()=>nightS+G(150,246,1.3,mgirl())+qm(240,90,'Brr!','#fff',26),
