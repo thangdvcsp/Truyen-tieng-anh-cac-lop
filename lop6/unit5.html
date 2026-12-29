@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Unit 5 – Food and Rules (The Magic Porridge Pot · Stone Soup · Sinbad and the Valley of Diamonds)</title>
+<title>Unit 5 – Food and Rules (Ali Baba and the Forty Thieves · The Monkey King · Mulan)</title>
 <meta name="claude:search" content="Sách truyện tiếng Anh lật trang trên màn hình: Aladdin and the Magic Lamp cho học sinh lớp 6, có tranh vẽ, từ mới, bài hát chant, trang so sánh will và going to, bài tập bấm chọn và trang đáp án cho giáo viên. Giống một cuốn truyện thiếu nhi có hiệu ứng lật trang.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap">
 <style>
@@ -388,7 +388,7 @@ const relayout=(s1,s2,s3)=>{const o=[...P],n=[...NAMES],c=[...CLS];
  P.splice(0,P.length,...np);NAMES.splice(0,NAMES.length,...nn);CLS.splice(0,CLS.length,...nc);
  const e1=1+s1.length,e2=e1+4+s2.length,e3=e2+3+s3.length;return [e1,e2,e3]};
 
-// TITLE: Unit 5 – Food and Rules (The Magic Porridge Pot · Stone Soup · Sinbad and the Valley of Diamonds)
+// TITLE: Unit 5 – Food and Rules (Ali Baba and the Forty Thieves · The Monkey King · Mulan)
 /* ===== Unit 5 art ===== */
 const FC5=(y=-77)=>`<circle cx="-5" cy="${y}" r="2" fill="#2b1b17"/><circle cx="5" cy="${y}" r="2" fill="#2b1b17"/><path d="M-5 ${y+6}q5 5 10 0" stroke="#7a3b1e" stroke-width="2" fill="none" stroke-linecap="round"/>`;
 const girl5=()=>`${SH}<path d="M-22 -2L-14 -62h28L22 -2z" fill="#f0c24a"/><path d="M-12 -2L-8 -50h16l4 48z" fill="#fff" opacity=".9"/><rect x="-27" y="-60" width="10" height="26" rx="5" fill="#e3a273"/><rect x="17" y="-60" width="10" height="26" rx="5" fill="#e3a273"/><circle cy="-78" r="15" fill="#e3a273"/><path d="M-17 -80a17 17 0 0 1 34 0q-17 -10 -34 0z" fill="#6b3a1e"/><rect x="14" y="-84" width="8" height="36" rx="4" fill="#6b3a1e"/><rect x="-22" y="-84" width="8" height="36" rx="4" fill="#6b3a1e"/>${FC5(-77)}`;
@@ -412,320 +412,320 @@ const carrot5=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path 
 const potato5=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="13" ry="9" fill="#b8844a"/><circle cx="-4" cy="-2" r="1.5" fill="#8a5a2b"/><circle cx="4" cy="2" r="1.5" fill="#8a5a2b"/></g>`;
 const hill5=`<path d="M-20 205Q70 90 180 205z" fill="#9a7b5a"/><path d="M190 205Q290 110 420 205z" fill="#8a6b4a"/>`;
 const valley5=`<rect width="400" height="260" fill="#f6c98a"/><path d="M0 0h130L90 260H0z" fill="#8a6b4a"/><path d="M400 0H270l40 260h90z" fill="#7a5b3a"/><path d="M90 260L130 0h140l40 260z" fill="#c9a06a"/><rect y="215" width="400" height="45" fill="#b88a55"/>`;
-/* story 1 scenes (6) */
-const SP=[
- ()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+house(255)+G(100,240,1.05,girl5())+G(170,240,1.05,mum5())+`<ellipse cx="225" cy="232" rx="16" ry="5" fill="#d9b27c"/><path d="M211 232q14 12 28 0z" fill="#fff" stroke="#bbb" stroke-width="2"/>`,
- ()=>sky('#c9ecff')+ground('#8fc56f',200)+G(345,225,.9,tree('#3f8a4a'))+stone5(260,236,1.5)+G(262,228,1.05,old5())+G(325,240,1.5,pot5(false))+G(80,243,1.1,girl5()),
- ()=>room+G(215,236,1.7,pot5(true))+G(90,246,1.1,girl5())+G(340,246,1.05,mum5(),true)+spark(150,70,8)+spark(280,60,6,'#ff9ccc'),
- ()=>room+`<ellipse cx="250" cy="232" rx="110" ry="16" fill="#f1e2b8"/>`+G(250,236,1.7,pot5(true))+G(95,246,1.1,mum5())+`<text x="130" y="70" font-size="34" font-weight="800" fill="#c0392b" paint-order="stroke" stroke="#ffffffd9" stroke-width="5" stroke-linejoin="round">!</text>`,
- ()=>sky('#bfe6f5')+house(20)+house(270)+flood5(168)+G(150,200,.9,vwoman5())+G(235,205,.9,farmer5())+flood5(210).replace(/#f1e2b8/g,'#f1e2b8')+`<text x="196" y="72" font-size="30" font-weight="800" fill="#c0392b" paint-order="stroke" stroke="#ffffffd9" stroke-width="5" stroke-linejoin="round">HELP!</text>`,
- ()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+house(255)+G(90,240,1.05,girl5())+G(150,240,1.05,mum5())+G(225,236,1.1,pot5(false))+spark(300,70,8)+spark(60,70,6,'#ff9ccc')+spark(190,50,7),
+const hrt=(x,y,s=1,c="#ff5c8a")=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 8C-14 -2 -12 -14 -5 -14Q0 -14 0 -8Q0 -14 5 -14C12 -14 14 -2 0 8z" fill="${c}"/>`;
+const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}" paint-order="stroke" stroke="${/^#f|^#e|^white|^#ff/i.test(c)?'#1a1a2ecc':'#ffffffd9'}" stroke-width="5" stroke-linejoin="round">${t}</text>`;
+/* ===== Unit 5 art (Ali Baba · Monkey King · Mulan) ===== */
+const turban=(c,g='#ffd24a')=>`<path d="M-20 -100q0 -22 20 -24q20 2 20 24q-20 -8 -40 0z" fill="${c}"/><circle cx="0" cy="-116" r="3.5" fill="${g}"/>`;
+const alibaba5=()=>man5('#4f8a3a',turban('#f5f5f5'),'#2b1f14');
+const thief5=()=>man5('#2a2a33',turban('#1d1d22','#c0392b')+'<rect x="-16" y="-99" width="32" height="8" rx="4" fill="#111"/><circle cx="-6" cy="-95" r="1.8" fill="#fff"/><circle cx="6" cy="-95" r="1.8" fill="#fff"/>','#111');
+const leader5=()=>man5('#3a1d1d',turban('#c0392b','#ffd24a')+'<path d="M-10 -84q10 14 20 0q-4 10 -10 10q-6 0 -10 -10z" fill="#111"/>','#111');
+const cassim5=()=>man5('#7b3fa0',turban('#e9a820','#c0392b'),'#2b1f14');
+const morgiana5=()=>woman('#e07a2a','#2b1b17');
+const wife5=()=>woman('#4f86d6','#2b1b17');
+const animal5=(c,big)=>`<ellipse rx="36" ry="5" fill="#0003"/><rect x="-28" y="-32" width="7" height="32" fill="${c}"/><rect x="18" y="-32" width="7" height="32" fill="${c}"/><ellipse cy="-40" rx="36" ry="16" fill="${c}"/><path d="M26 -48l16 -26l11 6l-15 28z" fill="${c}"/><ellipse cx="50" cy="-72" rx="12" ry="8" fill="${c}"/><circle cx="53" cy="-74" r="1.8" fill="#222"/>${big?`<path d="M30 -52l10 -24l-6 -2z" fill="#3a2414"/><path d="M-36 -44q-16 10 -12 28" stroke="#3a2414" stroke-width="5" fill="none"/>`:`<path d="M44 -78l-4 -16l6 4zM52 -79l2 -16l4 6z" fill="${c}"/><path d="M-36 -42q-12 6 -8 18" stroke="${c}" stroke-width="4" fill="none"/>`}`;
+const donkey5=()=>animal5('#9a9aa4',false);
+const horse5=()=>animal5('#8a5a2b',true);
+const rock5=(open)=>`<path d="M50 212Q70 50 200 42Q330 50 350 212z" fill="#8a8fa3"/><path d="M85 120q30 -22 60 -12M250 96q32 0 52 30" stroke="#a9aec0" stroke-width="6" fill="none"/>`+(open?`<path d="M148 212v-72q52 -52 104 0v72z" fill="#2a1f3d"/><circle cx="200" cy="196" r="7" fill="#ffd24a"/><circle cx="183" cy="204" r="6" fill="#ffd24a"/><circle cx="216" cy="203" r="6" fill="#ffd24a"/>`:`<path d="M148 212v-72q52 -52 104 0v72z" fill="#757a8e" stroke="#5f6475" stroke-width="4"/>`);
+const gold5=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#ffd24a" stroke="#c98c10" stroke-width="2"><circle cx="-14" cy="0" r="10"/><circle cx="6" cy="2" r="10"/><circle cx="-4" cy="-14" r="10"/><circle cx="16" cy="-12" r="8"/></g>`;
+const bag5=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-16 0q-8 -26 8 -32h16q16 6 8 32z" fill="#b8844a"/><path d="M-8 -32q8 -8 16 0" stroke="#8a5a2b" stroke-width="4" fill="none"/><circle cx="0" cy="-36" r="5" fill="#ffd24a"/></g>`;
+const jar5=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="22" ry="4" fill="#0003"/><path d="M-20 0q-10 -34 6 -48h28q16 14 6 48z" fill="#b8693a"/><rect x="-16" y="-56" width="32" height="9" rx="4" fill="#8a4a24"/><path d="M-16 -24h32" stroke="#d98a5a" stroke-width="3"/></g>`;
+const silk5=(x,y)=>`<path d="M${x} ${y}h40l-6 -20h-28z" fill="#c75b8a"/><path d="M${x+4} ${y-8}h32" stroke="#ff9ccc" stroke-width="3"/>`;
+const mts=`<path d="M-30 205L70 80L170 205z" fill="#8a9bb0"/><path d="M110 205L230 60L350 205z" fill="#7d8ea6"/><path d="M270 205L370 100L470 205z" fill="#8a9bb0"/><path d="M230 60l-24 30h48zM70 80l-20 26h40z" fill="#fff"/>`;
+const monkey5=(staff=true)=>`${SH}<path d="M14 -20q32 0 28 -30q-2 -16 -14 -12" stroke="#8a5a2b" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="-12" y="-36" width="9" height="34" rx="4.5" fill="#8a5a2b"/><rect x="3" y="-36" width="9" height="34" rx="4.5" fill="#8a5a2b"/><rect x="-16" y="-70" width="32" height="38" rx="12" fill="#c0392b"/><rect x="-16" y="-44" width="32" height="6" fill="#ffd24a"/><rect x="-26" y="-68" width="10" height="28" rx="5" fill="#8a5a2b"/><rect x="16" y="-68" width="10" height="28" rx="5" fill="#8a5a2b"/><circle cy="-86" r="17" fill="#8a5a2b"/><circle cx="-17" cy="-88" r="6" fill="#e3b58a"/><circle cx="17" cy="-88" r="6" fill="#e3b58a"/><ellipse cy="-82" rx="11" ry="10" fill="#e3b58a"/><circle cx="-5" cy="-86" r="2" fill="#2b1b17"/><circle cx="5" cy="-86" r="2" fill="#2b1b17"/><path d="M-5 -78q5 4 10 0" stroke="#7a3b1e" stroke-width="2" fill="none"/><rect x="-18" y="-101" width="36" height="5" rx="2.5" fill="#ffd24a"/>${staff?'<rect x="26" y="-112" width="5" height="110" rx="2" fill="#c98c10"/><rect x="25" y="-112" width="7" height="8" fill="#c0392b"/><rect x="25" y="-10" width="7" height="8" fill="#c0392b"/>':''}`;
+const emperor5=()=>man5('#e0b020','<rect x="-18" y="-118" width="36" height="14" rx="3" fill="#2b1f14"/><rect x="-26" y="-121" width="52" height="5" rx="2" fill="#2b1f14"/><path d="M-20 -110v10M-10 -110v10M0 -110v10M10 -110v10M20 -110v10" stroke="#ffd24a" stroke-width="2"/>','#2b1f14');
+const fairy5=(c='#ff9ccc')=>woman(c,'#2b1b17');
+const buddha5=()=>`${SH}<path d="M-30 -2q-6 -70 30 -76q36 6 30 76z" fill="#e9a820"/><circle cy="-92" r="18" fill="#f2c48f"/><path d="M-18 -98q18 -22 36 0q-18 -10 -36 0z" fill="#3b2a6b"/><circle cx="-6" cy="-92" r="1.8" fill="#2b1b17"/><circle cx="6" cy="-92" r="1.8" fill="#2b1b17"/><path d="M-6 -84q6 4 12 0" stroke="#7a3b1e" stroke-width="2" fill="none"/><circle cy="-92" r="28" fill="none" stroke="#ffd24a" stroke-width="3" opacity=".7"/>`;
+const hand5=`<path d="M40 262q-6 -64 26 -84h268q32 20 26 84z" fill="#f2c48f"/>`+[0,1,2,3,4].map(i=>`<rect x="${62+i*58}" y="${70+Math.abs(2-i)*14}" width="42" height="${130-Math.abs(2-i)*14}" rx="21" fill="#f2c48f" stroke="#d9a36a" stroke-width="3"/>`).join('');
+const cloud5=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fff"><ellipse rx="30" ry="13"/><ellipse cx="-22" cy="4" rx="18" ry="10"/><ellipse cx="22" cy="4" rx="18" ry="10"/></g>`;
+const peach5=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle r="9" fill="#ff9c8a"/><path d="M0 -8q-2 8 0 16" stroke="#e8735f" stroke-width="2" fill="none"/><path d="M0 -9q6 -8 12 -4q-6 6 -12 4z" fill="#4fa05a"/></g>`;
+const peachTree5=(x,n=5)=>`<g transform="translate(${x} 205)"><rect x="-6" y="-60" width="12" height="60" fill="#8a5a2b"/><circle cy="-84" r="38" fill="#5aa85f"/><circle cx="-24" cy="-66" r="24" fill="#5aa85f"/><circle cx="24" cy="-66" r="24" fill="#5aa85f"/>${[[-22,-84],[14,-98],[24,-70],[-6,-62],[0,-86],[-30,-60]].slice(0,n).map(([a,b])=>peach5(a,b,1)).join('')}</g>`;
+const heaven=`<rect width="400" height="260" fill="#fff3d6"/>${cloud5(70,60,1.2)}${cloud5(300,40,1)}<rect y="210" width="400" height="50" fill="#fff"/><ellipse cx="200" cy="212" rx="240" ry="18" fill="#fffaf0"/>`;
+const falls=`<rect width="400" height="260" fill="#bfe6f5"/><path d="M0 260V60L120 26L150 260z" fill="#6f8a5a"/><path d="M400 260V46L270 26L250 260z" fill="#6f8a5a"/><rect x="140" y="26" width="120" height="234" fill="#7cc6f0"/><path d="M160 36v200M188 36v200M216 36v200M242 36v200" stroke="#e9f8ff" stroke-width="5" opacity=".8"/><ellipse cx="200" cy="246" rx="130" ry="18" fill="#e9f8ff"/>`;
+const mulan5=()=>woman('#c0392b','#111');
+const mulanA5=()=>man5('#b03a3a','<path d="M-19 -98a19 19 0 0 1 38 0z" fill="#9aa7b5"/><rect x="-21" y="-100" width="42" height="5" rx="2" fill="#6f7c8a"/><path d="M0 -118v-12" stroke="#c0392b" stroke-width="4"/>','#111');
+const father5=()=>man5('#6b6b7a','<path d="M-8 -84q8 18 16 0q-2 14 -8 16q-6 -2 -8 -16z" fill="#e4e4ea"/>','#d0d0d6');
+const boy5=()=>G(0,0,.75,man5('#4f86d6','','#111'));
+const scroll5=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-26" y="-18" width="52" height="36" fill="#f7efd6"/><rect x="-30" y="-22" width="6" height="44" rx="3" fill="#8a5a2b"/><rect x="24" y="-22" width="6" height="44" rx="3" fill="#8a5a2b"/><path d="M-16 -8h32M-16 0h32M-16 8h20" stroke="#8a5a2b" stroke-width="2"/></g>`;
+const rice5=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-20 -6h40q-2 20 -20 20q-18 0 -20 -20z" fill="#4f86d6"/><ellipse cy="-6" rx="20" ry="9" fill="#fff"/><circle cx="-6" cy="-10" r="2" fill="#eee"/><circle cx="6" cy="-9" r="2" fill="#eee"/></g>`;
+const village=`<rect width="400" height="260" fill="#bfe6f5"/>${sun}<rect y="205" width="400" height="55" fill="#d9c08a"/><g transform="translate(10 120)"><rect width="110" height="86" fill="#f1d9a8"/><path d="M-12 4L55 -40L122 4z" fill="#8a3a2a"/><rect x="42" y="40" width="26" height="46" fill="#8a5a2b"/></g><g transform="translate(290 120)"><rect width="110" height="86" fill="#f1d9a8"/><path d="M-12 4L55 -40L122 4z" fill="#8a3a2a"/><rect x="42" y="40" width="26" height="46" fill="#8a5a2b"/></g>`;
+const camp=`<rect width="400" height="260" fill="#f4c98a"/>${mts}<rect y="205" width="400" height="55" fill="#cfa86e"/><path d="M300 205l40 -60l40 60z" fill="#e9e2cf"/><path d="M340 145v60" stroke="#8a5a2b" stroke-width="3"/>`;
+
+/* ---------- STORY 1: Ali Baba and the Forty Thieves ---------- */
+const P5=[
+ [`Ali Baba is a poor woodcutter. He lives with his wife in a small house. His brother Cassim is rich, but he isn't kind. “<mark class="g">How much money do we have?</mark>” asks Ali Baba's wife. “<mark class="g">Not much,</mark>” says Ali Baba.`,`Is Ali Baba rich or poor?`],
+ [`Every day Ali Baba <b>has to</b> go to the forest near a <mark class="sg">mountain range</mark>. He cuts wood and puts it on his donkey. One day he hears horses. “<mark class="g">How many horses are there?</mark>” A lot! He climbs a tree and hides.`,`Where does Ali Baba hide?`],
+ [`<mark class="g">Forty thieves</mark> stop in front of a big <mark class="sg">rock</mark>. They <b>are wearing</b> black clothes. Their leader shouts, “Open, Sesame!” The rock opens like a door! It is a secret cave. The thieves carry <mark class="g">many bags</mark> into the cave.`,`What does the leader shout?`],
+ [`Later the thieves come out. “Close, Sesame!” says the leader, and the rock closes. “<mark class="w">You must remember the words,</mark>” he tells the thieves. “<mark class="w">You mustn't tell anyone about the cave!</mark>” Then they ride away.`,`What mustn't the thieves do?`],
+ [`Ali Baba comes down from the tree. His legs <b>are shaking</b>. He stands in front of the rock. “Open, Sesame!” The rock opens! The cave is <b>bigger than</b> his house. It is <mark class="sg">amazing</mark>! There is <mark class="g">a lot of gold</mark> and <mark class="g">a lot of silk</mark>.`,`What is in the cave?`],
+ [`Ali Baba is not greedy. He takes only <mark class="g">a little gold</mark>: one bag. “<mark class="w">I must go home now.</mark> Close, Sesame!” At home he <mark class="sg">shows</mark> the gold to his wife. “We <b>don't have to</b> be hungry now!” she says.`,`How much gold does Ali Baba take?`],
+ [`Cassim sees the gold. “<mark class="w">You must tell me the words!</mark>” he shouts. Ali Baba tells him. The next day Cassim goes to the cave with <mark class="g">ten donkeys</mark>. “Open, Sesame!” He fills <mark class="g">twenty bags</mark>. “More! More!” He takes <mark class="g">too much gold</mark>.`,`How many donkeys does Cassim take?`],
+ [`Now Cassim wants to go out. But he <b>can't</b> remember the words! “Open, Rice! Open, Bean!” The rock doesn't open. Then the thieves come back. They are very angry. Cassim <b>couldn't</b> get out, and the thieves take him away.`,`Why can't Cassim open the rock?`],
+ [`The leader wants to find Ali Baba. He comes to the town with <mark class="g">thirty-eight big jars</mark> on his donkeys. “I'm a merchant. <b>Would you like</b> some oil?” he asks. But there isn't <mark class="g">much oil</mark> in the jars. The thieves <b>are hiding</b> in them!`,`Who is hiding in the jars?`],
+ [`Ali Baba has a <mark class="sg">clever</mark> servant, Morgiana. That night she needs <mark class="g">some oil</mark> for her lamp. She goes to a jar. “Is it time?” says a voice inside. Morgiana is surprised, but she answers quietly, “Not yet.”`,`Who hears a voice in the jar?`],
+ [`Morgiana is clever and brave. She closes every jar with a heavy lid. The thieves <b>can't</b> get out! In the morning the police come and take <mark class="g">all the thieves</mark> away. The leader runs away and never comes back.`,`What does Morgiana do?`],
+ [`“You saved our family!” Ali Baba tells Morgiana. He shares the gold with <mark class="g">many poor people</mark> in the town. “<mark class="w">We must be kind. We mustn't be greedy like Cassim,</mark>” he says.`,`What does Ali Baba do with the gold?`]
 ];
-const SSOUP=[
- ()=>sky('#bfe6f5')+sun+ground('#cfa86e',205)+house(20)+house(250)+G(40,240,.95,soldier5())+G(115,240,.95,soldier5())+G(190,240,.95,soldier5())+G(360,240,.9,vwoman5('#7b4fb0'),true),
- ()=>sky('#c9ecff')+ground('#cfa86e',205)+G(200,225,1.1,fire5())+G(200,226,1.15,bigpot5())+G(60,240,1.05,soldier5())+G(335,240,1.0,vwoman5('#7b4fb0'),true)+carrot5(300,170,1.5)+G(380,240,1.0,farmer5(),true)+potato5(355,160,1.3)+stone5(150,160,.7),
- ()=>room+G(80,246,1.05,soldier5())+G(160,246,1.0,farmer5())+G(250,246,1.0,vwoman5('#7b4fb0'))+G(335,246,1.0,vwoman5('#4f86d6'),true)+`<rect x="130" y="170" width="140" height="12" rx="4" fill="#8a5a2b"/>`+G(200,170,.75,bigpot5())+spark(110,70,8)+spark(300,60,6,'#ff9ccc'),
+const SP5=[
+ ()=>village+G(150,240,1.05,alibaba5())+G(215,240,1.05,wife5())+G(345,240,1.0,cassim5(),true)+qm(200,80,'?'),
+ ()=>sky('#c9ecff')+mts+ground('#8fc56f',205)+G(70,225,1.0,tree('#3f8a4a'))+G(300,225,1.25,tree('#3f8a4a'))+G(300,170,.55,alibaba5())+G(150,240,.9,donkey5())+qm(230,80,'!'),
+ ()=>sky('#f4c98a')+rock5(true)+G(70,240,.85,leader5())+G(115,240,.8,thief5())+G(290,240,.8,thief5(),true)+G(335,240,.8,thief5(),true)+bag5(150,238,.8)+bag5(255,238,.8),
+ ()=>sky('#f4c98a')+rock5(false)+G(110,240,.9,leader5())+G(60,240,.8,thief5())+G(300,240,.8,thief5(),true)+G(350,240,.8,thief5(),true)+`<text x="160" y="40" font-size="26" font-weight="800" fill="#c0392b" paint-order="stroke" stroke="#ffffffd9" stroke-width="5">Shh!</text>`,
+ ()=>caveBg+coins+gold5(300,236,1.3)+gold5(340,226,1)+silk5(250,236)+silk5(120,244)+G(200,240,1.1,alibaba5())+spark(150,90,9)+spark(270,80,7)+spark(320,150,6),
+ ()=>room+G(110,246,1.05,alibaba5())+G(300,246,1.05,wife5(),true)+bag5(200,240,1.2)+gold5(205,206,.7)+hrt(200,80,1.3,'#ff9ccc'),
+ ()=>sky('#f4c98a')+rock5(true)+G(130,240,1.0,cassim5())+G(60,240,.7,donkey5())+G(290,240,.7,donkey5())+bag5(200,240,.8)+bag5(225,240,.8)+bag5(250,240,.8)+qm(130,60,'More!','#c0392b',24),
+ ()=>caveBg+coins+bag5(300,240,1)+bag5(330,240,1)+G(200,240,1.1,cassim5())+qm(140,80,'Open, Rice?','#ffd24a',22)+qm(300,120,'?','#ffd24a',34),
+ ()=>village+G(90,240,1.0,leader5())+G(170,240,.75,donkey5())+jar5(250,240,1)+jar5(300,240,1)+jar5(350,240,1),
+ ()=>`<rect width="400" height="260" fill="#2a2140"/><circle cx="340" cy="46" r="20" fill="#f3efc2"/><rect y="205" width="400" height="55" fill="#4a3a2a"/>`+jar5(220,240,1.2)+jar5(290,240,1.2)+jar5(360,240,1.2)+G(110,246,1.05,morgiana5())+`<circle cx="150" cy="150" r="7" fill="#ffd24a"/>`+qm(250,120,'Is it time?','#fff',20),
+ ()=>village+jar5(210,240,1.1)+jar5(260,240,1.1)+jar5(310,240,1.1)+`<rect x="186" y="176" width="48" height="8" fill="#555"/><rect x="236" y="176" width="48" height="8" fill="#555"/><rect x="286" y="176" width="48" height="8" fill="#555"/>`+G(90,240,1.05,morgiana5())+spark(90,90,8),
+ ()=>village+G(90,240,1.0,alibaba5())+G(150,240,1.0,morgiana5())+G(220,240,.9,vwoman5('#7b4fb0'))+G(280,240,.9,farmer5())+G(340,240,.75,girl5())+gold5(200,190,.6)+hrt(120,80,1.3)+hrt(280,70,1.1,'#ff9ccc')
 ];
-const SVAL=[
- ()=>valley5+snake5(60,236,.9)+snake5(300,238,1)+diamond5(150,240,1.4)+diamond5(210,244,1.6)+diamond5(260,236,1.2)+diamond5(110,236,1)+G(200,225,1.0,sinbad5())+spark(190,60,8)+spark(250,90,5),
- ()=>valley5+meat5(130,60,1.2)+meat5(260,100,1.2)+G(300,52,.7,eagle5())+diamond5(100,240,1.3)+diamond5(300,244,1.3)+G(190,228,1.0,sinbad5())+meat5(210,196,.8),
- ()=>sky('#bfe6f5')+sun+ground('#cfa86e',205)+hill5+G(240,92,1.0,eagle5())+meat5(246,132,1.0)+G(110,240,1.15,sinbad5())+`<g transform="translate(150 224)"><path d="M-14 0q-4 -26 14 -26q18 0 14 26z" fill="#8a5a2b"/>${diamond5(0,-12,.9)}</g>`+spark(70,80,7)+spark(180,60,6,'#ff9ccc'),
+
+/* ---------- STORY 2: The Monkey King and the Peaches of Heaven ---------- */
+const S5=[
+ [`On a beautiful <mark class="sg">island</mark> there is a high mountain with a big <mark class="sg">waterfall</mark>. Behind the waterfall there is a cave. It is a <mark class="sg">natural wonder</mark>! A <mark class="sg">famous</mark> monkey lives there. He is Sun Wukong, the Monkey King.`,`Where does the Monkey King live?`],
+ [`The Monkey King is strong and fast. He <b>can</b> jump over clouds. He <b>can</b> change into seventy-two things! “I am <b>stronger than</b> everybody!” he says. He isn't polite, and he doesn't like rules.`,`What can the Monkey King do?`],
+ [`The Jade Emperor lives in Heaven. He gives the Monkey King a job. “<mark class="w">You must look after my Peach Garden.</mark> These peaches are magic. One peach can make you live for a thousand years. <mark class="w">You mustn't eat them!</mark>”`,`What job does the Emperor give him?`],
+ [`The garden is beautiful. “<mark class="g">How many peach trees are there?</mark>” asks the Monkey King. “Three thousand six hundred!” says a gardener. The peaches are big, pink and sweet. They smell wonderful.`,`How many peach trees are there?`],
+ [`The Monkey King looks at the peaches. “Just one,” he says. He eats one. Then he eats another one, and another… He eats <mark class="g">too many peaches</mark>! Then he falls asleep in a tree.`,`What does he do after eating?`],
+ [`The Queen of Heaven <b>is having</b> a big party. Seven fairies come to the garden with baskets. “We <b>have to</b> pick peaches for the party. <b>Can</b> we have some, please?” But there aren't <mark class="g">many peaches</mark>. There are only <mark class="g">a few small ones</mark>!`,`Why do the fairies come?`],
+ [`Nobody invites the Monkey King to the party, but he goes. He eats <mark class="g">a lot of food</mark> and drinks <mark class="g">a lot of wine</mark>. Then he takes the Emperor's magic pills too. “<mark class="w">He must stop!</mark>” shouts the Emperor. Heaven is very angry.`,`Is Heaven happy or angry?`],
+ [`<mark class="g">A lot of soldiers</mark> come to catch him, but they <b>couldn't</b>. He fights them all with his gold stick. At last the Emperor asks the Buddha, “<b>Could</b> you help me, please?”`,`Who does the Emperor ask for help?`],
+ [`The Buddha smiles. “Jump out of my hand, and you win.” The Monkey King jumps far, far away over the <mark class="sg">landscape</mark>. He sees five tall pillars. “This is the end of the world!” He writes his name on one pillar.`,`What does he see?`],
+ [`He comes back. “I win!” But the five pillars are the Buddha's fingers! He <b>couldn't</b> jump out of the Buddha's hand. The Buddha puts a mountain on him. Five hundred years later, he says sorry and helps a monk on a long journey. “<mark class="w">I must keep my promises now.</mark>”`,`What are the five pillars?`]
 ];
-Object.assign(IC,{
- porridge:`<ellipse cx="40" cy="48" rx="28" ry="10" fill="#fff" stroke="#bbb" stroke-width="2"/><path d="M12 48q4 24 28 24q24 0 28 -24z" fill="#f0f0f0" stroke="#bbb" stroke-width="2"/><ellipse cx="40" cy="46" rx="22" ry="7" fill="#f1e2b8"/><circle cx="34" cy="42" r="4" fill="#f8efd0"/><path d="M58 20l-14 26" stroke="#b8844a" stroke-width="4" stroke-linecap="round"/>`,
- pot:`<g transform="translate(40 72) scale(1.5)">${pot5(false)}</g>`,
- soup:`<path d="M10 40h60q0 30 -30 30q-30 0 -30 -30z" fill="#e9a820" stroke="#c98c10" stroke-width="3"/><ellipse cx="40" cy="40" rx="30" ry="7" fill="#e8884a"/><path d="M28 28q-6 -8 0 -14M42 26q-6 -8 0 -14M54 28q-6 -8 0 -14" stroke="#aaa" stroke-width="3" fill="none" stroke-linecap="round"/>`,
- stone:`<g transform="translate(40 66) scale(1.6)">${stone5(0,0,1)}</g>`,
- carrot:`<g transform="translate(40 40) scale(2.2)">${carrot5(0,0,1)}</g>`,
- potato:`<g transform="translate(40 44) scale(2.4)">${potato5(0,0,1)}</g>`,
- diamond:`<g transform="translate(40 44) scale(2.6)">${diamond5(0,0,1)}</g>`,
- valley:`<path d="M2 18L30 70h20L78 18z" fill="#c9a06a"/><path d="M2 18L22 70H2z" fill="#8a6b4a"/><path d="M78 18L58 70h20z" fill="#7a5b3a"/><path d="M34 62l6 -12l6 12z" fill="#6fd3f5"/>`,
- eagle:`<g transform="translate(40 56) scale(.62)">${eagle5()}</g>`,
- meat:`<g transform="translate(40 44) scale(1.9)">${meat5(0,0,1).replace(diamond5(8,-6,.55),'')}</g>`
-});
-/* ===== Unit 5: stories, cover, words, chant ===== */
+const SS5=[
+ ()=>falls+`<path d="M168 150q32 -40 64 0v40h-64z" fill="#2a1f3d" opacity=".55"/>`+G(200,232,1.0,monkey5())+spark(120,60,8)+spark(300,80,7),
+ ()=>sky('#bfe6f5')+cloud5(110,190,1.6)+cloud5(300,150,1.3)+G(210,120,1.0,monkey5())+spark(80,60,8)+spark(330,50,7)+qm(300,70,'72!','#c0392b',26),
+ ()=>heaven+palace(220)+G(110,236,1.05,emperor5())+G(200,236,1.0,monkey5(false),true)+peach5(160,120,1.5),
+ ()=>sky('#d8f0ff')+ground('#9ccf7a',205)+peachTree5(60)+peachTree5(170)+peachTree5(280)+G(345,240,1.0,monkey5(false),true)+G(130,240,.8,farmer5()),
+ ()=>sky('#d8f0ff')+ground('#9ccf7a',205)+peachTree5(90,2)+peachTree5(300,1)+G(200,240,1.05,monkey5(false))+`<g fill="#e8d6a0">`+[150,170,230,250,270].map(x=>`<ellipse cx="${x}" cy="244" rx="7" ry="4"/>`).join('')+`</g>`+qm(240,100,'Zzz','#3b2a6b',22),
+ ()=>sky('#d8f0ff')+ground('#9ccf7a',205)+peachTree5(200,1)+G(80,240,.95,fairy5())+G(130,240,.95,fairy5('#b39ddb'))+G(290,240,.95,fairy5('#80cbc4'),true)+G(340,240,.95,fairy5('#ffcc80'),true)+qm(200,60,'?'),
+ ()=>heaven+`<rect x="80" y="170" width="240" height="14" rx="4" fill="#c98c10"/>`+peach5(130,160,1.3)+rice5(200,166,.9)+peach5(270,160,1.3)+G(200,236,1.1,monkey5(false))+G(340,236,1.0,emperor5(),true)+qm(320,70,'Stop!','#c0392b',26),
+ ()=>heaven+G(70,236,.9,soldier5())+G(130,236,.9,soldier5())+G(270,236,.9,soldier5(),true)+G(330,236,.9,soldier5(),true)+G(200,150,1.0,monkey5())+cloud5(200,160,1.3),
+ ()=>sky("#fff3d6")+hand5+G(178,66,.5,monkey5())+cloud5(80,40,.8),
+ ()=>sky('#bfe6f5')+`<path d="M60 205L200 70L340 205z" fill="#8a8fa3"/>`+ground('#9ccf7a',205)+`<circle cx="230" cy="190" r="16" fill="#8a5a2b"/><circle cx="230" cy="190" r="10" fill="#e3b58a"/>`+G(100,240,.9,buddha5())+spark(300,80,8)
+];
+
+/* ---------- STORY 3: Mulan ---------- */
+const V5=[
+ [`Mulan lives in a small village in China. She is <mark class="sg">friendly</mark> and <mark class="sg">kind</mark>. Every day she <b>has to</b> help at home: she cooks rice and makes clothes. She <b>can</b> ride a horse too, and she rides <b>faster than</b> the boys!`,`What does Mulan have to do at home?`],
+ [`One day a soldier comes to the <mark class="sg">busy</mark> village <mark class="sg">square</mark>. He has a letter from the Emperor. “There is a war! Every family <b>has to</b> send one man to the army!” Everybody is worried.`,`Who comes to the village square?`],
+ [`Mulan's father is old and ill. He <b>can't</b> walk fast. Her brother is only five. “<mark class="g">How many men are there in our family?</mark>” asks Mulan. “Only your father,” says Mother. Mulan looks at her old father. She is very sad.`,`Why can't her father go?`],
+ [`That night Mulan cuts her long hair. She puts on her father's armour. “<mark class="w">I must go for my father,</mark>” she says. “<b>Do</b> you <b>have to</b> go?” asks her little brother. “Yes, I do. <mark class="w">You mustn't tell anyone!</mark>”`,`What does Mulan cut?`],
+ [`She buys a horse at the market. She puts <mark class="g">some rice</mark> and <mark class="g">a little water</mark> in her <mark class="sg">backpack</mark>. Then she rides away across a long river and a high <mark class="sg">mountain range</mark>.`,`What does Mulan put in her backpack?`],
+ [`Life in the army is hard. The soldiers <b>have to</b> get up early and walk for many hours. “<mark class="g">How much rice do we have?</mark>” “<mark class="g">Not much!</mark>” Mulan is <b>smaller than</b> the other soldiers, but she works harder.`,`Is life in the army easy?`],
+ [`Mulan <mark class="w">mustn't</mark> show that she is a girl. She is careful every day. She is <mark class="sg">clever</mark> too. She finds a <mark class="sg">narrow</mark> path through the mountains, and her team gets home safely. Now <mark class="g">many soldiers</mark> are her friends.`,`What does Mulan find?`],
+ [`Twelve years pass, and the war ends. Mulan is a hero now. The Emperor wants to give her <mark class="g">a lot of gold</mark> and a big job. “<b>Would you like</b> a big house in the city?” “No, thank you,” says Mulan. “I'd like a fast horse. I want to go home.”`,`What would Mulan like?`],
+ [`Her family <b>is waiting</b> at the door. Mulan goes inside and puts on her dress again. Then she comes out. Her friends from the army <b>can't</b> believe their eyes. “You are a girl! That's <mark class="sg">amazing</mark>!”`,`Why are her friends surprised?`],
+ [`Everybody <mark class="sg">joins in</mark> a big party. For twelve years Mulan <b>had to</b> hide her secret. Her father is very proud. “You <b>didn't have to</b> go, but you went for me,” he says. Mulan smiles. “Family is the most important thing.”`,`Who is proud of Mulan?`]
+];
+const SV5=[
+ ()=>village+G(140,240,1.05,mulan5())+rice5(200,200,1)+G(300,240,.9,horse5(),true)+hrt(140,80,1.1,'#ff9ccc'),
+ ()=>village+G(200,240,1.05,soldier5())+scroll5(250,150,1.2)+G(90,240,.9,vwoman5())+G(330,240,.9,farmer5(),true)+qm(200,60,'!','#c0392b',34),
+ ()=>room+G(110,246,1.05,father5())+G(200,246,1.0,mulan5())+G(290,246,1.0,mum5(),true)+G(340,246,1,boy5(),true)+qm(200,60,'?'),
+ ()=>`<rect width="400" height="260" fill="#2a2140"/><circle cx="340" cy="46" r="20" fill="#f3efc2"/><rect y="205" width="400" height="55" fill="#4a3a2a"/>`+G(150,246,1.05,mulanA5())+G(260,246,1,boy5(),true)+`<path d="M90 230q10 -12 20 0" stroke="#111" stroke-width="5" fill="none"/>`+qm(260,120,'Shh!','#fff',22),
+ ()=>sky('#f4c98a')+mts+ground('#cfa86e',205)+`<path d="M0 240q100 -14 200 0t200 0" stroke="#7cc6f0" stroke-width="14" fill="none"/>`+G(200,230,1.1,horse5())+G(190,196,.7,mulanA5()),
+ ()=>camp+G(80,240,1.0,soldier5())+G(150,240,1.0,soldier5())+G(220,240,.85,mulanA5())+rice5(280,236,1)+qm(280,90,'Not much!','#c0392b',20),
+ ()=>sky('#bfe6f5')+`<path d="M-20 205L100 40L190 205zM210 205L300 40L420 205z" fill="#7d8ea6"/><path d="M190 205L200 120L210 205z" fill="#d9c08a"/>`+ground('#cfa86e',205)+G(200,240,.85,mulanA5())+G(130,240,.85,soldier5())+G(270,240,.85,soldier5(),true)+spark(200,100,8),
+ ()=>sky('#fff3d6')+palace(200)+G(110,240,1.05,emperor5())+G(190,240,.95,mulanA5(),true)+gold5(150,236,.8)+G(330,240,.8,horse5(),true),
+ ()=>village+G(200,240,1.1,mulan5())+G(80,240,.9,soldier5())+G(130,240,.9,soldier5())+G(300,240,.9,father5(),true)+qm(110,70,'Wow!','#c0392b',26),
+ ()=>village+G(90,240,.95,father5())+G(150,240,1.0,mulan5())+G(210,240,.9,mum5())+G(260,240,1,boy5())+G(320,240,.9,soldier5(),true)+hrt(150,70,1.4)+spark(250,60,8)+spark(330,80,6,'#ff9ccc')
+];
+/* short versions (only used before relayout) */
 const LEG5=`<span class="lg">How much / How many · a lot of · some</span><span class="lw">must / mustn't</span>`;
-const STP=[
- [`A girl and her mother are poor. There is no food at home. “<mark class="g">How much food is there?</mark>” asks the girl. “<mark class="g">There isn't much,</mark>” says Mother. The girl is wearing an old dress. Every day she <b>has to</b> find food in the forest.`,`Is there much food at home?`],
- [`In the forest an old woman is sitting on a stone. She is wearing a long black coat. She has a small pot. “This pot is smaller than a cup, but it is magic. It <b>can</b> cook porridge,” she says. “Say: Cook, little pot, cook! You <mark class="w">must</mark> say: Stop, little pot, stop!” “<b>Would you like</b> this pot?” she asks.`,`What must the girl say to stop the pot?`],
- [`At home the girl says, “Cook, little pot, cook!” Bubble, bubble! The pot is full of porridge. “<mark class="g">How much porridge is there?</mark>” asks Mother. “<mark class="g">A lot of porridge!</mark>” They eat and eat. “Stop, little pot, stop!” The pot stops.`,`How much porridge is there?`],
- [`One day the girl is not at home. Mother is hungry. “Cook, little pot, cook!” Bubble, bubble! The porridge comes. Mother is happy. But she <b>can't</b> remember the words, so she <b>can't</b> stop the pot. “Stop! Please stop!” The pot does not stop.`,`Who forgets the words?`],
- [`Porridge is on the table, under the bed and in the street. It is bigger than a hill! “Help!” shout the people. “<mark class="w">You must stop the pot!</mark>” <mark class="g">How many people are running? A lot of people!</mark>`,`Where is the porridge?`],
- [`The girl comes home. “Stop, little pot, stop!” The pot stops. “I <b>couldn't</b> stop the pot! <mark class="w">We must remember the words,</mark>” says Mother. “<mark class="w">We mustn't forget!</mark>” Now the town has <mark class="g">too much porridge</mark> and <mark class="g">many happy children</mark>. The people <b>had to</b> eat porridge all the way home!`,`Who stops the pot?`]
-];
-const STS=[
- [`Three soldiers are walking to a village. They are hungry. The villagers have food, but they hide it. “<mark class="g">How much food is there?</mark>” “<mark class="g">There isn't any!</mark>” The soldiers have a big pot and a stone. “We <b>can</b> make soup from a stone!” “We <b>have to</b> find some food,” says a soldier.`,`Who is walking to the village?`],
- [`“We are making stone soup!” say the soldiers. They put the stone and water in the pot. “It is good, but it needs <mark class="g">some carrots</mark>.” “<b>Would you like</b> some carrots?” asks a woman. “<mark class="g">How many potatoes are there?</mark>” A man gives <mark class="g">some potatoes</mark>. “<b>Do</b> we <b>have to</b> give meat?” asks an old man. “No, you <b>don't have to</b>. A carrot is OK!”`,`What does the woman give?`],
- [`“Now it needs <mark class="g">a little salt</mark>.” <mark class="g">How much soup is there?</mark> “A lot!” All the villagers eat the soup. “We <b>don't have to</b> be hungry. <mark class="w">We must share our food,</mark>” says a villager. “<mark class="w">We mustn't hide it.</mark>”`,`What does the soup need at the end?`]
-];
-const STV=[
- [`Sinbad is in a big valley. It is bigger than a town. There are <mark class="g">many diamonds</mark> on the ground, and <mark class="g">many snakes</mark>! Sinbad is wearing a red hat. “I <mark class="w">must</mark> get out!” But he <b>can't</b> climb the walls. “I <b>have to</b> find a way out!”`,`Where is Sinbad?`],
- [`Big pieces of meat are falling into the valley. Diamonds stick to the meat. Eagles are picking up the meat. “<mark class="g">How many diamonds are there?</mark>” “A lot!” Sinbad has an idea. “I <mark class="w">must</mark> tie myself to the meat!”`,`What sticks to the meat?`],
- [`An eagle is flying up with the meat, and Sinbad! The eagle puts the meat on a hill. “I'm out!” says Sinbad. He has a bag of diamonds. He <b>had to</b> hold on tight, but now he is rich. “You <mark class="w">mustn't</mark> go in the valley!” he tells everyone.`,`Where does the eagle put the meat?`]
-];
-const storyP=(k)=>ep('The Magic Porridge Pot','Story 1 · '+(k+1)+'/2',STP.slice(k*3,k*3+3),SP.slice(k*3,k*3+3),k?null:`Unit 4: The pot is smaller than a cup. · Unit 3: She is wearing a long coat. · Unit 2: in / on / under.`,LEG5).replace(/<span class="num">(\d)<\/span>/g,(m,n)=>`<span class="num">${+n+k*3}</span>`);
-const storyS=ep('Stone Soup','Story 2 · Short story',STS,SSOUP,`Story 1: How much porridge is there? · You must say stop! · The porridge is bigger than a hill.`,LEG5);
-const storyV=ep('Sinbad and the Valley of Diamonds','Story 3 · Short story',STV,SVAL,`Story 1 and 2: How many …? How much …? · We must share our food. · A stone in a pot.`,LEG5);
-const VOC=[['porridge','cháo','1'],['pot','cái nồi','1'],['soup','món súp','2'],['stone','hòn đá','123'],['carrot','cà rốt','2'],['potato','khoai tây','2'],['meat','thịt','3'],['diamond','kim cương','3'],['valley','thung lũng','3'],['eagle','đại bàng','3']];
-const artC5=`<rect width="400" height="280" fill="#cfe9ff"/><circle cx="330" cy="52" r="28" fill="#ffd24a"/><rect y="238" width="400" height="42" fill="#9ccf7a"/>${G(190,252,2.6,pot5(true))}${G(70,262,1.5,girl5())}${G(330,262,1.3,sinbad5(),true)}${G(120,70,.6,eagle5())}${diamond5(60,200,1.6)}${diamond5(350,150,1.3)}${carrot5(260,236,1.6)}${potato5(300,246,1.6)}${spark(250,40,9)}${spark(40,110,7,'#ff9ccc')}`;
-const cover=coverPage(artC5,'Food and Rules','Classic Tales · Lớp 6 · Unit 5 · 3 stories',[['1 The Magic Porridge Pot','#c75b8a'],['2 Stone Soup','#c98c10'],['3 Sinbad and the Valley of Diamonds','#1f8a8a']]);
-const words=wordsPage('Unit 5 · Today','Key sentences and new words',[['g','Counting food','How much …? How many …?','<mark class="g">How much porridge is there?</mark> <mark class="g">How many diamonds are there?</mark>'],['w','Rules','must / mustn\'t','You <mark class="w">must</mark> say stop! You <mark class="w">mustn\'t</mark> forget!']],VOC,`so sánh hơn: The pot is <b>smaller than</b> a cup. · has / is wearing: She is <b>wearing</b> a long coat. · in / on / under: Porridge is <b>under</b> the bed.`);
-const chantPage=`<div class="ph"><span class="pn">Chant</span><h2>How much? How many? Stop!</h2></div>
-<div class="chant"><p class="g">How much porridge? A lot, a lot! How many pots? Just one, just one! <em>(giơ tay rộng, giơ 1 ngón)</em></p><p class="g">How many diamonds? A lot, a lot! How much meat? Not much, not much! <em>(đếm ngón tay, lắc đầu)</em></p><p class="w">You must say STOP! You mustn't forget! <em>(giơ tay như biển báo)</em></p><p class="w">Cook, little pot, cook! Stop, little pot, STOP! <em>(xoay tay như khuấy nồi, rồi dừng)</em></p></div>
-<div class="two"><div class="card"><h3>🎭 Act it out</h3><ol><li>Choose a story: the Porridge Pot, Stone Soup or Sinbad.</li><li>One student says: “How much …?” or “How many …?”</li><li>Another answers: “A lot!” or “Not much!”</li><li>Teacher shouts a rule: “You must …!” Everyone shows the sign.</li></ol></div>
-<div class="card"><h3>💬 Think and say</h3><ol><li>Which food is countable? Which is uncountable?</li><li>How much porridge is in the street?</li><li>What must we do at school? What mustn't we do?</li><li>What must you do before an exam?</li></ol></div></div>`;
+const STP=P5,SP=SP5,STS=S5,SSOUP=SS5,STV=V5,SVAL=SV5;
+const storyP=(k)=>ep('Ali Baba and the Forty Thieves','Story 1 · '+(k+1)+'/2',STP.slice(k*3,k*3+3),SP.slice(k*3,k*3+3),null,LEG5);
+const storyS=ep('The Monkey King and the Peaches of Heaven','Story 2',STS.slice(0,3),SSOUP.slice(0,3),null,LEG5);
+const storyV=ep('Mulan','Story 3',STV.slice(0,3),SVAL.slice(0,3),null,LEG5);
+Object.assign(IC,{
+ gold:`<g transform="translate(40 52) scale(1.6)">${gold5(0,0,1)}</g>`,
+ cave:`<path d="M4 76Q10 10 40 8Q70 10 76 76z" fill="#8a8fa3"/><path d="M24 76v-26q16 -20 32 0v26z" fill="#2a1f3d"/><circle cx="40" cy="70" r="4" fill="#ffd24a"/>`,
+ thief:`<g transform="translate(40 78) scale(.62)">${thief5()}</g>`,
+ jar:`<g transform="translate(40 74) scale(1.2)">${jar5(0,0,1)}</g>`,
+ monkey:`<g transform="translate(36 78) scale(.62)">${monkey5(false)}</g>`,
+ peach:`<g transform="translate(40 44) scale(3)">${peach5(0,0,1)}</g>`,
+ waterfall:`<rect x="4" y="6" width="22" height="70" fill="#6f8a5a"/><rect x="54" y="6" width="22" height="70" fill="#6f8a5a"/><rect x="26" y="6" width="28" height="70" fill="#7cc6f0"/><path d="M32 10v60M40 10v60M48 10v60" stroke="#e9f8ff" stroke-width="3"/><ellipse cx="40" cy="74" rx="34" ry="6" fill="#e9f8ff"/>`,
+ horse:`<g transform="translate(30 70) scale(.7)">${horse5()}</g>`,
+ rice:`<g transform="translate(40 46) scale(1.7)">${rice5(0,0,1)}</g>`,
+ army:`<g transform="translate(26 78) scale(.5)">${soldier5()}</g><g transform="translate(54 78) scale(.5)">${soldier5()}</g>`
+});
+const VOC=[['gold','vàng','1'],['cave','hang động','12'],['thief','tên trộm (số nhiều: thieves)','1'],['jar','cái chum, lọ','1'],['monkey','con khỉ','2'],['peach','quả đào','2'],['waterfall','thác nước','2'],['horse','con ngựa','3'],['rice','gạo, cơm','3'],['army','quân đội','3']];
+const artC5=`<rect width="400" height="280" fill="#cfe9ff"/><circle cx="330" cy="52" r="28" fill="#ffd24a"/>${mts}<rect y="238" width="400" height="42" fill="#d9c08a"/>${G(70,262,1.2,alibaba5())}${G(200,256,1.3,monkey5())}${G(330,262,1.2,mulanA5(),true)}${gold5(120,250,1.1)}${jar5(260,262,.9)}${peach5(160,120,1.8)}${peach5(250,100,1.5)}${spark(250,40,9)}${spark(40,110,7,'#ff9ccc')}`;
+const cover=coverPage(artC5,'Food and Rules','Classic Tales · Lớp 6 · Unit 5 · 3 stories',[['1 Ali Baba and the Forty Thieves','#c75b8a'],['2 The Monkey King and the Peaches of Heaven','#c98c10'],['3 Mulan','#1f8a8a']]);
+const words=wordsPage('Unit 5 · Today','Key sentences and new words',[['g','Counting','How much …? How many …?','<mark class="g">How much gold is there?</mark> <mark class="g">How many peaches are there?</mark>'],['w','Rules','must / mustn\'t','You <mark class="w">must</mark> say “Open, Sesame!” You <mark class="w">mustn\'t</mark> eat the peaches!']],VOC,`so sánh hơn: The cave is <b>bigger than</b> a house. · is wearing: The thieves <b>are wearing</b> black clothes. · in / behind: The cave is <b>behind</b> the waterfall.`);
+const chantPage=`<div class="ph"><span class="pn">Chant</span><h2>Open, Sesame! How much? How many?</h2></div>
+<div class="chant"><p class="g">How much gold? A lot, a lot! How many thieves? Forty, forty! <em>(giơ tay rộng, đếm ngón tay)</em></p><p class="g">How many peaches? Too many, too many! How much rice? Not much, not much! <em>(xoa bụng, lắc đầu)</em></p><p class="w">You must say: Open, Sesame! You mustn't eat the peaches! <em>(đẩy tay mở cửa đá, xua tay)</em></p><p class="w">I must go for my father! You mustn't tell! Shh! <em>(đặt tay lên ngực, ngón tay lên môi)</em></p></div>
+<div class="two"><div class="card"><h3>🎭 Act it out</h3><ol><li>Choose a story: Ali Baba, the Monkey King or Mulan.</li><li>One student is the leader / the Emperor and gives 2 rules: “You must …! You mustn't …!”</li><li>Another student breaks a rule (like Cassim or the Monkey King).</li><li>The class asks: “How much gold? How many peaches?” and answers.</li></ol></div>
+<div class="card"><h3>💬 Think and say</h3><ol><li>Ali Baba takes a little gold. Cassim takes too much. Who is right? Why?</li><li>Why mustn't the Monkey King eat the peaches?</li><li>Mulan goes to the army for her father. What must you do for your family?</li><li>What must you do at a natural wonder? What mustn't you do?</li></ol></div></div>`;
+
 const rot=(items)=>items.map(([p,o,a,w],i)=>{if(o===T2)return [p,o,a,w];const n=o.length,k=(i*2+1)%n;return [p,o.map((_,j)=>o[(j+k)%n]),(a-k+n)%n,w]});
 const exr=(t,ti,ins,items)=>ex(t,ti,ins,rot(items));
 const kc=(items)=>rot(items).map((r,i)=>(i+1)+' '+'abc'[r[2]]).join(' · ');
 /* ===== Unit 5: exercises, grammar, review, teacher ===== */
 const PM9=[5,2,7,0,8,3,1,6,4],PM8=[3,6,1,4,7,0,5,2],PM12=[7,4,10,1,8,5,11,2,9,0,6,3];
-const QA1=[['Are the girl and her mother rich?','No, they are poor.'],['What is the old woman wearing?','A long black coat.'],['Where is the old woman sitting?','On a stone.'],['What does the old woman have?','A small pot.'],['What must the girl say to stop the pot?','Stop, little pot, stop!'],['Is the pot smaller than a cup?','Yes, it is.'],['Who forgets the words?','Mother.'],['Where is the porridge?','Under the bed and in the street.'],['Who stops the pot at the end?','The girl.']];
-const QA2=[['Who is walking to the village?','Three soldiers.'],['Do the villagers show their food?','No, they hide it.'],['What do the soldiers put in the pot?','A stone and water.'],['What does the woman give?','Some carrots.'],['What does the man give?','Some potatoes.'],['What does the soup need at the end?','A little salt.'],['Who eats the soup?','All the villagers.'],['What must the villagers do?','Share their food.']];
-const QA3=[['Where is Sinbad?','In a big valley.'],['What is Sinbad wearing?','A red hat.'],['What is falling into the valley?','Meat.'],['What sticks to the meat?','Diamonds.'],['What are picking up the meat?','Eagles.'],['What does Sinbad tie himself to?','A big piece of meat.'],['Where does the eagle put the meat?','On a hill.'],['What mustn\'t people do?','Go into the valley.']];
-const QR=[['What must the girl say?','Stop, little pot, stop!',1],['Who forgets the words?','Mother.',1],['How much porridge is there?','A lot!',1],['Where is the old woman sitting?','On a stone.',1],['What do the soldiers put in the pot?','A stone and water.',2],['What does the woman give?','Some carrots.',2],['What does the soup need?','A little salt.',2],['What must the villagers do?','Share their food.',2],['Where is Sinbad?','In a big valley.',3],['What sticks to the meat?','Diamonds.',3],['What are picking up the meat?','Eagles.',3],['What mustn\'t people do?','Go into the valley.',3]];
-/* ---- story 1: The Magic Porridge Pot (5 core + 3 star) ---- */
-const A1=matchEx('A','Match: questions about the Magic Porridge Pot',QA1,PM9);
-const A2=exr('B','Odd one out: countable or not?','Ba từ đếm được, một từ không đếm được (hoặc ngược lại). Chọn từ khác loại.',[['Which is different?',['porridge','girl','pot','woman'],0,'“porridge” không đếm được. Ba từ còn lại đếm được (a girl, a pot, a woman).'],['Which is different?',['rice','water','egg','milk'],2,'“egg” đếm được (an egg). Ba từ còn lại không đếm được.'],['Which is different?',['carrot','potato','soup','onion'],2,'“soup” không đếm được. Ba từ còn lại đếm được.']]);
+const QA1=[['Is Ali Baba rich or poor?','He is poor.'],['Where does Ali Baba hide?','In a tree.'],['How many thieves are there?','Forty.'],['What must you say to open the rock?','Open, Sesame!'],['What is in the cave?','A lot of gold and silk.'],['How much gold does Ali Baba take?','A little: one bag.'],['Who can\'t remember the words?','Cassim.'],['Where are the thieves hiding?','In the big jars.'],['Who saves Ali Baba\'s family?','Morgiana.']];
+const QA2=[['Where does the Monkey King live?','In a cave behind a waterfall.'],['What can he do?','Jump over clouds.'],['What job does the Emperor give him?','Look after the Peach Garden.'],['What mustn\'t he do?','Eat the peaches.'],['How many peach trees are there?','Three thousand six hundred.'],['Who comes to pick peaches?','Seven fairies.'],['What are the five pillars?','The Buddha\'s fingers.'],['What does the Buddha put on him?','A mountain.']];
+const QA3=[['What does Mulan have to do at home?','Cook rice and make clothes.'],['Who comes to the village square?','A soldier.'],['Why can\'t Father go?','He is old and ill.'],['What does Mulan cut?','Her long hair.'],['What does she put in her backpack?','Some rice and a little water.'],['What mustn\'t Mulan show?','That she is a girl.'],['What would Mulan like?','A fast horse.'],['Who is proud of Mulan?','Her father.']];
+const QR=[['What must the thieves say?','Open, Sesame!',1],['How much gold does Ali Baba take?','A little: one bag.',1],['How many donkeys does Cassim take?','Ten.',1],['Who is hiding in the jars?','The thieves.',1],['Where does the Monkey King live?','Behind a waterfall.',2],['What mustn\'t he eat?','The magic peaches.',2],['How many peaches does he eat?','Too many!',2],['Who helps the Emperor?','The Buddha.',2],['Why does Mulan go to the army?','For her father.',3],['How much rice do the soldiers have?','Not much.',3],['What mustn\'t Mulan show?','That she is a girl.',3],['What would Mulan like?','A fast horse.',3]];
+/* ---- story 1: Ali Baba (5 core + 3 star) ---- */
+const A1=matchEx('A','Match: questions about Ali Baba',QA1,PM9);
+const A2=exr('B','Odd one out: countable or not?','Ba từ đếm được, một từ không đếm được (hoặc ngược lại). Chọn từ khác loại.',[['Which is different?',['gold','thief','jar','rock'],0,'“gold” không đếm được. Ba từ còn lại đếm được (a thief, a jar, a rock).'],['Which is different?',['silk','rice','donkey','water'],2,'“donkey” đếm được (a donkey). Ba từ còn lại không đếm được.'],['Which is different?',['bag','horse','money','cave'],2,'“money” không đếm được. Ba từ còn lại đếm được.']]);
 const A3=exr('C','How much / How many / a lot of','Chọn từ đúng. Hỏi mình: đếm được hay không đếm được?',[
- ['______ porridge is there?',['How much','How many'],0,'porridge không đếm được → How much.'],
- ['______ people are running?',['How much','How many'],1,'people đếm được → How many.'],
- ['There isn\'t ______ food at home.',['many','much'],1,'food không đếm được → much.'],
- ['There aren\'t ______ eggs.',['much','many'],1,'eggs đếm được → many.'],
- ['“A lot ______ porridge!”',['of','much','many'],0,'a lot of.'],
- ['How ______ girls are in the story?',['much','many'],1,'girls đếm được → many.']]);
+ ['______ gold is there in the cave?',['How much','How many'],0,'gold không đếm được → How much.'],
+ ['______ thieves are there?',['How much','How many'],1,'thieves đếm được → How many.'],
+ ['There isn\'t ______ money in Ali Baba\'s house.',['many','much'],1,'money không đếm được → much.'],
+ ['Cassim takes ______ donkeys: ten!',['much','many'],1,'donkeys đếm được → many.'],
+ ['There is a lot ______ silk in the cave.',['of','much','many'],0,'a lot of.'],
+ ['Ali Baba takes only ______ gold.',['a little','a few'],0,'gold không đếm được → a little.']]);
 const A4=exr('D','must or mustn\'t?','Chọn đáp án đúng.',[
- ['You ______ say: Stop, little pot, stop!',['must','mustn\'t'],0,'Việc cần làm → must.'],
- ['You ______ forget the words.',['must','mustn\'t'],1,'Việc cấm → mustn\'t.'],
- ['We ______ remember the words.',['must','mustn\'t'],0,'Việc cần làm → must.'],
- ['You ______ eat all the porridge. It is too much!',['must','mustn\'t'],1,'Không được → mustn\'t.'],
- ['You must ______ the pot.',['stop','stops','to stop'],0,'must + V nguyên mẫu.'],
- ['We mustn\'t ______.',['forget','forgets','forgetting'],0,'mustn\'t + V nguyên mẫu.']]);
+ ['You ______ say “Open, Sesame!” to open the rock.',['must','mustn\'t'],0,'Việc cần làm → must.'],
+ ['You ______ tell anyone about the cave.',['must','mustn\'t'],1,'Việc cấm → mustn\'t.'],
+ ['“You ______ tell me the words!” shouts Cassim.',['must','mustn\'t'],0,'Cassim bắt phải nói → must.'],
+ ['We ______ be greedy like Cassim.',['must','mustn\'t'],1,'Không được tham → mustn\'t.'],
+ ['You must ______ the words.',['remember','remembers','to remember'],0,'must + V nguyên mẫu.'],
+ ['We mustn\'t ______ greedy.',['be','are','to be'],0,'mustn\'t + V nguyên mẫu.']]);
 const A5=exr('E','Review: bigger than, is wearing, in / on / under','Ôn bài cũ (Unit 4, 3, 2).',[
- ['The pot is ______ than a cup.',['smaller','small','more small'],0,'So sánh hơn: smaller than.'],
- ['The porridge is ______ than the house.',['bigger','big','biger'],0,'big → bigger than.'],
- ['The old woman is ______ a long coat.',['wearing','wear','wears'],0,'is + wearing.'],
- ['Porridge is ______ the bed.',['in','on','under'],2,'Dưới giường → under.']]);
-const S1F=unsc('F',[['porridge','cháo'],['pot','cái nồi'],['stone','hòn đá'],['soup','món súp']]);
-const S1G=mksent('G',["You must say stop.","How much porridge is there?","The pot is smaller than a cup."]);
+ ['The cave is ______ than Ali Baba\'s house.',['bigger','big','biger'],0,'big → bigger than.'],
+ ['Cassim is ______ than Ali Baba.',['richer','rich','more rich'],0,'rich → richer than.'],
+ ['The thieves are ______ black clothes.',['wearing','wear','wears'],0,'are + wearing.'],
+ ['The thieves are hiding ______ the jars.',['in','on','under'],0,'Trong chum → in.']]);
+const S1F=unsc('F',[['gold','vàng'],['cave','hang động'],['thief','tên trộm'],['jar','cái chum']]);
+const S1G=mksent('G',["You must say Open Sesame.","How much gold is there?","The cave is bigger than his house."]);
 const S1Hd=[
- ['',['You must to stop.','You must stop.','You musts stop.'],1,'must + V nguyên mẫu.'],
- ['',['How many porridge is there?','How much porridge is there?','How much porridges is there?'],1,'porridge không đếm được → How much.'],
- ['',['We mustn\'t forgets.','We mustn\'t forget.','We not must forget.'],1,'mustn\'t + V.'],
- ['',['There are much people.','There are many people.','There is many people.'],1,'people đếm được → many, are.']];
+ ['',['You must to remember.','You must remember.','You musts remember.'],1,'must + V nguyên mẫu.'],
+ ['',['How many gold is there?','How much gold is there?','How much golds is there?'],1,'gold không đếm được → How much.'],
+ ['',['We mustn\'t tells anyone.','We mustn\'t tell anyone.','We not must tell anyone.'],1,'mustn\'t + V.'],
+ ['',['There are forty thief.','There are forty thieves.','There is forty thieves.'],1,'thief → thieves, dùng are.']];
 const S1H=choose('H',rot(S1Hd));
-/* ---- story 2: Stone Soup (4 core + 2 star) ---- */
-const B1=matchEx('A','Match: questions about Stone Soup',QA2,PM8);
-const B2=exr('B','True or False?','Đúng hay sai? Chọn True hoặc False.',[['The soldiers are hungry.',T2,0,'Đúng.'],['The villagers give a lot of food at first.',T2,1,'Sai. Họ giấu thức ăn.'],['The soldiers put a stone in the pot.',T2,0,'Đúng.'],['The soup needs some carrots.',T2,0,'Đúng.'],['The villagers mustn\'t share their food.',T2,1,'Sai. Họ must share (phải chia sẻ).']]);
+/* ---- story 2: Monkey King (4 core + 2 star) ---- */
+const B1=matchEx('A','Match: questions about the Monkey King',QA2,PM8);
+const B2=exr('B','True or False?','Đúng hay sai? Chọn True hoặc False.',[['The Monkey King lives behind a waterfall.',T2,0,'Đúng.'],['The Emperor says: “You must eat the peaches.”',T2,1,'Sai. “You mustn\'t eat them!”'],['There are a lot of peach trees in the garden.',T2,0,'Đúng: 3 600 cây.'],['The fairies find a lot of big peaches.',T2,1,'Sai. Chỉ còn vài quả nhỏ.'],['The Monkey King can jump out of the Buddha\'s hand.',T2,1,'Sai. He couldn\'t.']]);
 const B3=exr('C','How much / How many','Chọn từ đúng.',[
- ['How ______ carrots are there?',['much','many'],1,'carrots đếm được → many.'],
- ['How ______ soup is there?',['much','many'],0,'soup không đếm được → much.'],
- ['There aren\'t ______ potatoes.',['much','many'],1,'potatoes đếm được → many.'],
- ['We don\'t have ______ salt.',['much','many'],0,'salt không đếm được → much.'],
- ['A lot ______ villagers are eating.',['of','many','much'],0,'a lot of.'],
- ['How ______ soldiers are there?',['much','many'],1,'soldiers đếm được → many.']]);
-const B4=exr('D','Review: bigger than, wearing, in / on','Ôn Unit 4, 3, 2.',[
- ['The big pot is ______ than the stone.',['bigger','big','biger'],0,'big → bigger than.'],
- ['The soldier is ______ a red coat.',['wearing','wear','wears'],0,'is + wearing.'],
- ['The stone is ______ the pot.',['in','on','under'],0,'Trong nồi → in.'],
- ['The pot is ______ the fire.',['in','on','under'],1,'Trên lửa → on.']]);
-const S2F=mksent('F',["How much soup is there?","We must share our food.","The soldiers put a stone in the pot."]);
+ ['How ______ peaches does he eat?',['much','many'],1,'peaches đếm được → many.'],
+ ['How ______ wine is there at the party?',['much','many'],0,'wine không đếm được → much.'],
+ ['There aren\'t ______ peaches for the party.',['much','many'],1,'peaches đếm được → many.'],
+ ['He eats a lot ______ food.',['of','many','much'],0,'a lot of.'],
+ ['How ______ fairies come to the garden?',['much','many'],1,'fairies đếm được → many.'],
+ ['There is ______ water in the waterfall.',['a lot of','many'],0,'water không đếm được → a lot of.']]);
+const B4=exr('D','Review: stronger than, is wearing, in / behind','Ôn Unit 4, 3, 2.',[
+ ['The Monkey King is ______ than the soldiers.',['stronger','strong','more strong'],0,'strong → stronger than.'],
+ ['He is ______ a gold headband.',['wearing','wear','wears'],0,'is + wearing.'],
+ ['The cave is ______ the waterfall.',['behind','on','under'],0,'Sau thác nước → behind.'],
+ ['The peaches are ______ the trees.',['on','in','under'],0,'Quả trên cây → on.']]);
+const S2F=mksent('F',["You mustn't eat the peaches.","How many peaches are there?","The cave is behind the waterfall."]);
 const S2Gd=[
- ['',['How many soup is there?','How much soup is there?','How much soups is there?'],1,'soup không đếm được → How much.'],
- ['',['There are many potatoes.','There is many potatoes.','There are much potatoes.'],0,'potatoes đếm được → many, are.'],
- ['',['We mustn\'t hide food.','We mustn\'t to hide food.','We don\'t must hide food.'],0,'mustn\'t + V.']];
+ ['',['How much peaches are there?','How many peaches are there?','How many peach is there?'],1,'peaches đếm được → How many.'],
+ ['',['There is a lot of water.','There are a lot of water.','There is many water.'],0,'water không đếm được → There is a lot of.'],
+ ['',['You mustn\'t eat them.','You mustn\'t to eat them.','You don\'t must eat them.'],0,'mustn\'t + V.']];
 const S2G=choose('G',rot(S2Gd));
-/* ---- story 3: Sinbad (4 core + 2 star) ---- */
-const C1=matchEx('A','Match: questions about Sinbad',QA3,PM8);
-const WS=['Sinbad','Girl','Soldier','Old woman'];
-const C2=exr('B','Who said it?','Ai nói câu này? Chọn nhân vật (có cả truyện 1 và 2).',[['“I must get out!”',WS,0,'Sinbad nói.'],['“Stop, little pot, stop!”',WS,1,'Cô bé nói.'],['“We are making stone soup!”',WS,2,'Người lính nói.'],['“This pot is smaller than a cup.”',WS,3,'Bà lão nói.']]);
+/* ---- story 3: Mulan (4 core + 2 star) ---- */
+const C1=matchEx('A','Match: questions about Mulan',QA3,PM8);
+const WS=['Mulan','Ali Baba','Monkey King','Jade Emperor'];
+const C2=exr('B','Who said it?','Ai nói câu này? Chọn nhân vật (có cả truyện 1 và 2).',[['“I must go for my father.”',WS,0,'Mộc Lan nói.'],['“I must go home now. Close, Sesame!”',WS,1,'Ali Baba nói.'],['“I am stronger than everybody!”',WS,2,'Tôn Ngộ Không nói.'],['“You mustn\'t eat the peaches!”',WS,3,'Ngọc Hoàng nói.']]);
 const C3=exr('C','must or mustn\'t?','Chọn đáp án đúng.',[
- ['I ______ get out of the valley!',['must','mustn\'t'],0,'Việc cần làm → must.'],
- ['You ______ go in the valley. It isn\'t safe.',['must','mustn\'t'],1,'Cấm → mustn\'t.'],
- ['We ______ share our food.',['must','mustn\'t'],0,'must.'],
- ['You ______ forget the words.',['must','mustn\'t'],1,'mustn\'t.'],
- ['Sinbad ______ hold on tight.',['must','mustn\'t'],0,'must.'],
- ['You ______ eat too much porridge.',['must','mustn\'t'],1,'mustn\'t.']]);
-const C4=exr('D','Review: bigger than, wearing, on, How many','Ôn bài cũ.',[
- ['The valley is ______ than a town.',['bigger','big','biger'],0,'big → bigger than.'],
- ['Sinbad is ______ a red hat.',['wearing','wear','wears'],0,'is + wearing.'],
- ['The diamonds are ______ the ground.',['in','on','under'],1,'Trên mặt đất → on.'],
- ['How ______ diamonds are there?',['much','many'],1,'diamonds đếm được → many.']]);
-const S3F=unsc('F',[['diamond','kim cương'],['valley','thung lũng'],['eagle','đại bàng']]);
+ ['“I ______ go for my father,” says Mulan.',['must','mustn\'t'],0,'Việc cần làm → must.'],
+ ['Mulan ______ show that she is a girl.',['must','mustn\'t'],1,'Phải giữ bí mật → mustn\'t.'],
+ ['“You ______ tell anyone!” Mulan tells her brother.',['must','mustn\'t'],1,'mustn\'t.'],
+ ['We ______ help our family.',['must','mustn\'t'],0,'must.'],
+ ['The Monkey King ______ eat the Emperor\'s peaches.',['must','mustn\'t'],1,'mustn\'t.'],
+ ['“I ______ keep my promises now,” says the Monkey King.',['must','mustn\'t'],0,'must.']]);
+const C4=exr('D','Review: smaller than, wearing, at, How much','Ôn bài cũ.',[
+ ['Mulan is ______ than the other soldiers.',['smaller','small','more small'],0,'small → smaller than.'],
+ ['She is ______ her father\'s armour.',['wearing','wear','wears'],0,'is + wearing.'],
+ ['Her family is waiting ______ the door.',['at','on','under'],0,'Ở cửa → at the door.'],
+ ['How ______ rice do the soldiers have?',['much','many'],0,'rice không đếm được → much.']]);
+const S3F=unsc('F',[['horse','con ngựa'],['rice','gạo'],['army','quân đội']]);
 const S3Gd=[
- ['',['Sinbad must to hold on.','Sinbad must hold on.','Sinbad musts hold on.'],1,'must + V.'],
- ['',['How many meat is there?','How much meat is there?','How much meats is there?'],1,'meat không đếm được → How much.'],
- ['',['You mustn\'t go in the valley.','You don\'t must go in the valley.','You mustn\'t to go in the valley.'],0,'mustn\'t + V.']];
+ ['',['Mulan must to go.','Mulan must go.','Mulan musts go.'],1,'must + V.'],
+ ['',['How many rice is there?','How much rice is there?','How much rices is there?'],1,'rice không đếm được → How much.'],
+ ['',['You mustn\'t tell anyone.','You don\'t must tell anyone.','You mustn\'t to tell anyone.'],0,'mustn\'t + V.']];
 const S3G=choose('G',rot(S3Gd));
 /* ---- grammar pages ---- */
 const gA=`<div class="ph"><span class="pn">Grammar · Story 1</span><h2>Countable or uncountable? much / many · must</h2></div>
 <div class="gr"><div class="gc g"><div class="tg">Đếm được · không đếm được</div><h3>How many …? · How much …?</h3><ul>
-<li><b>Đếm được (số nhiều) → How many</b><br><mark class="g">How many</mark> people are running? — A lot of people.</li>
-<li><b>Không đếm được → How much</b><br><mark class="g">How much</mark> porridge is there? — A lot of porridge.</li>
-<li><b>Phủ định</b><br>There isn't <mark class="g">much</mark> food. There aren't <mark class="g">many</mark> eggs.</li></ul></div>
+<li><b>Đếm được (số nhiều) → How many</b><br><mark class="g">How many</mark> thieves are there? — Forty!</li>
+<li><b>Không đếm được → How much</b><br><mark class="g">How much</mark> gold is there? — A lot of gold.</li>
+<li><b>Phủ định</b><br>We haven't got <mark class="g">much</mark> money. There aren't <mark class="g">many</mark> bags.</li></ul></div>
 <div class="gc w"><div class="tg">Quy tắc · luật</div><h3>must / mustn't + V</h3><ul>
-<li><b>must = phải</b><br>You <mark class="w">must</mark> say: Stop, little pot, stop!</li>
-<li><b>mustn't = cấm, không được</b><br>We <mark class="w">mustn't</mark> forget the words.</li></ul></div></div>
-<table class="ft"><tr><th>Đếm được (a / an, số nhiều)</th><th>Không đếm được</th></tr><tr><td>a pot · two pots · a girl · an egg · carrots · people</td><td>porridge · soup · rice · water · milk · meat · salt</td></tr></table>
-<div class="rule">Hỏi mình: <b>đếm được không?</b> Có → <b>many</b>. Không → <b>much</b>. <span class="bad">✗ How many porridge? ✗ You must to stop.</span> <span class="good">✓ How much porridge? ✓ You must stop.</span></div>
-<div class="recap"><b>Look back at the story:</b> “How much porridge is there?” · “A lot of porridge!” · “You must stop the pot!” · “We mustn't forget!”</div>
-<div class="recall"><b>Again (Unit 4, 3, 2):</b> The pot is <b>smaller than</b> a cup. · She is <b>wearing</b> a long coat. · Porridge is <b>under</b> the bed.</div>`;
-const gS=`<div class="ph"><span class="pn">Grammar · Story 2</span><h2>a lot of · some · a little · not many</h2></div>
+<li><b>must = phải</b><br>You <mark class="w">must</mark> remember the words.</li>
+<li><b>mustn't = cấm, không được</b><br>You <mark class="w">mustn't</mark> tell anyone about the cave!</li></ul></div></div>
+<table class="ft"><tr><th>Đếm được (a / an, số nhiều)</th><th>Không đếm được</th></tr><tr><td>a thief · forty thieves · a jar · a bag · a donkey · horses</td><td>gold · silk · money · oil · rice · water</td></tr></table>
+<div class="rule">Hỏi mình: <b>đếm được không?</b> Có → <b>many</b>. Không → <b>much</b>. <span class="bad">✗ How many gold? ✗ You must to remember.</span> <span class="good">✓ How much gold? ✓ You must remember.</span></div>
+<div class="recap"><b>Look back at the story:</b> “How much money do we have?” – “Not much.” · “How many horses are there?” · “You must remember the words!” · “You mustn't tell anyone!”</div>
+<div class="recall"><b>Again (Unit 4, 3, 2):</b> The cave is <b>bigger than</b> his house. · The thieves <b>are wearing</b> black clothes. · The thieves are hiding <b>in</b> the jars.</div>`;
+const gS=`<div class="ph"><span class="pn">Grammar · Story 2</span><h2>a lot of · too many · a few · a little</h2></div>
 <div class="gr"><div class="gc g"><div class="tg">Nói về số lượng</div><h3>Quantity words</h3><ul>
-<li><b>a lot of</b> dùng cho cả hai loại.<br>A <mark class="g">lot of</mark> soup. A <mark class="g">lot of</mark> villagers.</li>
-<li><b>some</b> = một ít, vài.<br>It needs <mark class="g">some</mark> carrots. <mark class="g">some</mark> potatoes.</li>
-<li><b>a little</b> + không đếm được.<br>It needs <mark class="g">a little</mark> salt.</li></ul></div>
+<li><b>a lot of</b> dùng cho cả hai loại.<br>He eats <mark class="g">a lot of</mark> food. <mark class="g">A lot of</mark> soldiers come.</li>
+<li><b>too many / too much</b> = nhiều quá.<br>He eats <mark class="g">too many</mark> peaches! Cassim takes <mark class="g">too much</mark> gold.</li>
+<li><b>a few</b> + đếm được · <b>a little</b> + không đếm được.<br>There are only <mark class="g">a few</mark> small peaches. Some rice and <mark class="g">a little</mark> water.</li></ul></div>
 <div class="gc w"><div class="tg">Hỏi và trả lời</div><h3>How much / How many</h3><ul>
-<li><mark class="g">How many</mark> carrots are there? — Some. A lot. Not many.</li>
-<li><mark class="g">How much</mark> soup is there? — A lot. Not much.</li>
-<li><b>Rule</b><br>We <mark class="w">must</mark> share. We <mark class="w">mustn't</mark> hide food.</li></ul></div></div>
-<div class="rule">Đếm được: <b>many · a few · some carrots</b>. Không đếm được: <b>much · a little · some soup</b>. <span class="bad">✗ How many soup is there?</span> <span class="good">✓ How much soup is there?</span></div>
-<div class="recap"><b>Look back at the story:</b> “How many potatoes are there?” · “It needs some carrots.” · “It needs a little salt.” · “We must share our food.”</div>
-<div class="recall"><b>Again (Story 1, Unit 4):</b> How much porridge is there? · You must say stop! · The porridge is <b>bigger than</b> the house.</div>`;
+<li><mark class="g">How many</mark> peach trees are there? — Three thousand six hundred!</li>
+<li><mark class="g">How much</mark> water is there? — A lot!</li>
+<li><b>Rule:</b> You <mark class="w">must</mark> look after the garden. You <mark class="w">mustn't</mark> eat the peaches!</li></ul></div></div>
+<div class="rule">Đếm được: many · too many · a few peaches. Không đếm được: much · too much · a little water. <span class="bad">✗ too much peaches ✗ a few water</span> <span class="good">✓ too many peaches ✓ a little water</span></div>
+<div class="recap"><b>Look back at the story:</b> “How many peach trees are there?” · “He eats too many peaches!” · “There are only a few small ones!” · “You mustn't eat them!”</div>
+<div class="recall"><b>Again (Story 1, Unit 4):</b> How much gold is there? · You must remember the words! · He is <b>stronger than</b> everybody.</div>`;
 const gV=`<div class="ph"><span class="pn">Grammar · Story 3</span><h2>must and mustn't</h2></div>
-<div class="gr"><div class="gc w"><div class="tg">Phải làm</div><h3>must + V</h3><ul>
-<li>I <mark class="w">must</mark> get out of the valley!</li>
-<li>Sinbad <mark class="w">must</mark> hold on tight.</li>
-<li>Hỏi: <mark class="w">Must I</mark> go? — Yes, you must. / No, you needn't.</li></ul></div>
-<div class="gc g"><div class="tg">Cấm, không được</div><h3>mustn't + V</h3><ul>
-<li>You <mark class="w">mustn't</mark> go in the valley!</li>
-<li>We <mark class="w">mustn't</mark> hide food.</li>
-<li>Nhắc lại: <mark class="g">How many</mark> diamonds are there? <mark class="g">How much</mark> meat is there?</li></ul></div></div>
-<table class="ft"><tr><th></th><th>must</th></tr><tr><th>+</th><td>You must stop the pot.</td></tr><tr><th>−</th><td>You mustn't forget. (must not)</td></tr><tr><th>?</th><td>Must I stop? — Yes, you must.</td></tr></table>
-<div class="rule"><b>must + V nguyên mẫu</b>, không thêm to, không thêm s. <span class="bad">✗ He musts go. ✗ You must to go.</span> <span class="good">✓ He must go.</span></div>
-<div class="recap"><b>Look back at the story:</b> “I must get out!” · “I must tie myself to the meat!” · “You mustn't go in the valley!”</div>
-<div class="recall"><b>Again (Unit 4, 3, 2):</b> The valley is <b>bigger than</b> a town. · Sinbad is <b>wearing</b> a red hat. · The diamonds are <b>on</b> the ground.</div>`;
+<div class="gr"><div class="gc g"><div class="tg">Phải làm</div><h3>must + V</h3><ul>
+<li>“I <mark class="w">must</mark> go for my father,” says Mulan.</li>
+<li>“I <mark class="w">must</mark> keep my promises now,” says the Monkey King.</li>
+<li>Hỏi: Must I go? — Yes, you must. / No, you needn't.</li></ul></div>
+<div class="gc w"><div class="tg">Cấm, không được</div><h3>mustn't + V</h3><ul>
+<li>“You <mark class="w">mustn't</mark> tell anyone!” Mulan tells her brother.</li>
+<li>Mulan <mark class="w">mustn't</mark> show that she is a girl.</li>
+<li>Nhắc lại: How much rice do we have? How many soldiers are there?</li></ul></div></div>
+<table class="ft"><tr><td><b>+</b></td><td>You must go.</td></tr><tr><td><b>−</b></td><td>You mustn't tell. (must not)</td></tr><tr><td><b>?</b></td><td>Must I go? — Yes, you must.</td></tr></table>
+<div class="rule">must + V nguyên mẫu, không thêm to, không thêm s. <span class="bad">✗ She musts go. ✗ You must to go.</span> <span class="good">✓ She must go.</span></div>
+<div class="recap"><b>Look back at the story:</b> “I must go for my father!” · “You mustn't tell anyone!” · “How much rice do we have?” – “Not much!”</div>
+<div class="recall"><b>Again (Unit 4, 3, 2):</b> Mulan is <b>smaller than</b> the other soldiers. · She <b>is wearing</b> her father's armour. · Her family is waiting <b>at</b> the door.</div>`;
 /* ---- review ---- */
 const R1=matchEx('★','Match: all 3 stories',QR,PM12,'Kéo từ câu hỏi bên trái sang đáp án đúng bên phải. Màu viền = truyện 1, 2, 3.');
-const R2=EX('★','Put the story in order','Bấm các câu theo đúng thứ tự của truyện.',B('The girl gets a pot. → Mother forgets the words. → Porridge is in the street. → The girl stops the pot.',' → ',`<span>The Magic Porridge Pot</span>`)+B('The soldiers put a stone in the pot. → The woman gives carrots. → The soup needs a little salt. → All the villagers eat.',' → ',`<span>Stone Soup</span>`)+B('Sinbad is in the valley. → He ties himself to the meat. → An eagle is flying. → Sinbad is rich.',' → ',`<span>Sinbad and the Valley of Diamonds</span>`),3);
+const R2=EX('★','Put the story in order','Bấm các câu theo đúng thứ tự của truyện.',B('The thieves say “Open, Sesame!” → Ali Baba takes one bag of gold. → Cassim forgets the words. → Morgiana closes the jars.',' → ',`<span>Ali Baba and the Forty Thieves</span>`)+B('The Emperor gives him a job. → He eats too many peaches. → He goes to the party. → He can\'t jump out of the Buddha\'s hand.',' → ',`<span>The Monkey King</span>`)+B('A soldier brings a letter. → Mulan cuts her hair. → She finds a narrow path. → She goes home to her family.',' → ',`<span>Mulan</span>`),3);
 const pageRev=hd('Unit 5 · Review','All 3 stories')+R1+R2;
 /* ---- pages ---- */
-const ex1a=hd('Story 1 · Porridge Pot · Exercises 1','Questions · Countable or not')+A1+A2;
-const ex1b=hd('Story 1 · Porridge Pot · Exercises 2','How much / many · must / mustn\'t · Review')+A3+A4+A5;
-const ex1c=hd('Story 1 · Porridge Pot · ⭐ Bonus','Làm một mình khi xong sớm')+S1F+S1G+S1H;
-const ex2=hd('Story 2 · Stone Soup · Exercises','Questions · True/False · How much / many')+B1+B2+B3+B4;
-const ex2s=hd('Story 2 · Stone Soup · ⭐ Bonus','Làm một mình khi xong sớm')+S2F+S2G;
-const ex3=hd('Story 3 · Sinbad · Exercises','Questions · Who said it · must / mustn\'t')+C1+C2+C3+C4;
-const ex3s=hd('Story 3 · Sinbad · ⭐ Bonus','Làm một mình khi xong sớm')+S3F+S3G;
-const PLUSG=`<div class="ph"><span class="pn">Grammar plus</span><h2>must · have to · mustn't · don't have to</h2></div><div class="gr"><div class="gc g"><div class="tg">Phải làm</div><h3>must / have to + V</h3><ul><li><b>must</b> = phải (người nói thấy cần): “We <mark class="g">must</mark> remember the words,” says Mother.</li><li><b>have to / has to</b> = phải (luật, hoàn cảnh bắt): “We <mark class="g">have to</mark> find some food,” says a soldier. · Every day the girl <mark class="g">has to</mark> find food in the forest.</li><li><b>had to</b> = đã phải (quá khứ của cả must và have to): The people <mark class="g">had to</mark> eat porridge all the way home!</li></ul></div><div class="gc w"><div class="tg">Cấm · không cần</div><h3>mustn't ≠ don't have to</h3><ul><li><b>mustn't</b> = cấm, đừng làm: “You <mark class="w">mustn't</mark> go in the valley!” says Sinbad.</li><li><b>don't / doesn't have to</b> = không cần (làm hay không đều được): “No, you <mark class="w">don't have to</mark>. A carrot is OK!”</li><li>Hỏi: “<mark class="w">Do</mark> we <mark class="w">have to</mark> give meat?” — Yes, you do. / No, you don't.</li></ul></div></div><table class="ft"><tr><th></th><th>I / you / we / they</th><th>he / she / it</th><th>quá khứ</th></tr><tr><td><b>+</b></td><td>have to go</td><td>has to go</td><td>had to go</td></tr><tr><td><b>−</b></td><td>don't have to go</td><td>doesn't have to go</td><td>didn't have to go</td></tr><tr><td><b>?</b></td><td>Do … have to go?</td><td>Does … have to go?</td><td>Did … have to go?</td></tr></table><div class="rule"><span class="bad">✗ She have to go. ✗ He musts go. ✗ You don't must go. ✗ Yesterday I must go.</span> <span class="good">✓ She has to go. ✓ He must go. ✓ You mustn't go. ✓ Yesterday I had to go.</span></div>`;
-const PLUSG2=`<div class="ph"><span class="pn">Grammar plus</span><h2>Rules at a natural wonder · luật khi đi tham quan</h2></div><table class="ft"><tr><th>must / have to · phải</th><th>mustn't · cấm</th><th>don't have to · không cần</th></tr><tr><td>You <b>have to</b> buy a ticket.</td><td>You <b>mustn't</b> touch the rocks.</td><td>Children under six <b>don't have to</b> pay.</td></tr><tr><td>You <b>must</b> stay with the guide.</td><td>You <b>mustn't</b> leave rubbish in the cave.</td><td>You <b>don't have to</b> bring food. There is a café.</td></tr><tr><td>Visitors <b>have to</b> wear a life jacket on the boat.</td><td>You <b>mustn't</b> swim in the river. It's deep.</td><td>You <b>don't have to</b> take photos, but you can.</td></tr></table><div class="gr"><div class="gc g"><div class="tg">Cặp dễ nhầm</div><h3>mustn't hay don't have to?</h3><ul><li>You <mark class="g">mustn't</mark> swim here. → nguy hiểm, cấm.</li><li>You <mark class="g">don't have to</mark> swim. → không bắt buộc, thích thì bơi.</li><li>Mẹo: thêm “…nhưng bạn có thể” vào sau. Nghe hợp lý → <b>don't have to</b>.</li></ul></div><div class="gc w"><div class="tg">Mời · trả lời</div><h3>would like</h3><ul><li>“<mark class="w">Would you like</mark> some carrots?” asks a woman.</li><li>Trả lời: <b>Yes, please.</b> / <b>No, thank you.</b> (✗ Yes, I like.)</li><li>I<mark class="w">'d like</mark> some soup. (= I would like: muốn, lịch sự hơn I want)</li></ul></div></div><div class="recap"><b>Trong truyện:</b> “We <b>have to</b> find some food.” · “<b>Do</b> we <b>have to</b> give meat?” – “No, you <b>don't have to</b>.” · “You <b>mustn't</b> go in the valley!” · The people <b>had to</b> eat porridge all the way home!</div>`;
-const PLUSX=hd('Grammar plus',"must · have to · mustn't · don't have to")+exr('P',"must · have to · mustn't · don't have to","Chọn dạng đúng.",[["“We ______ remember the words,” says Mother.", ["must", "musts", "must to"], 0, "must + V nguyên mẫu."], ["Every day the girl ______ find food in the forest.", ["has to", "have to", "haves to"], 0, "the girl (she) → has to."], ["“______ we have to give meat?” asks an old man.", ["Do", "Does", "Are"], 0, "we → Do … have to …?"], ["“No, you ______. A carrot is OK!”", ["don't have to", "mustn't", "haven't to"], 0, "Không cần (cà rốt cũng được) → don't have to."], ["Yesterday the people ______ eat porridge all the way home.", ["had to", "have to", "must"], 0, "Yesterday → had to."], ["“You ______ go in the valley! There are snakes!”", ["mustn't", "don't have to", "doesn't have to"], 0, "Nguy hiểm → cấm: mustn't."], ["It's Sunday. Students ______ go to school.", ["don't have to", "mustn't", "must"], 0, "Chủ nhật: không cần đi học."], ["In Phong Nha Cave, you ______ touch the rocks. They are very old.", ["mustn't", "don't have to", "has to"], 0, "Cấm chạm → mustn't."], ["My brother is five. He ______ pay for a ticket.", ["doesn't have to", "mustn't", "don't have to"], 0, "Trẻ nhỏ miễn vé, he → doesn't have to."], ["“______ you like some carrots?” – “Yes, please.”", ["Would", "Do", "Are"], 0, "Mời: Would you like…?"]]);
+const ex1a=hd('Story 1 · Ali Baba · Exercises 1','Questions · Countable or not')+A1+A2;
+const ex1b=hd('Story 1 · Ali Baba · Exercises 2','How much / many · must / mustn\'t · Review')+A3+A4+A5;
+const ex1c=hd('Story 1 · Ali Baba · ⭐ Bonus','Làm một mình khi xong sớm')+S1F+S1G+S1H;
+const ex2=hd('Story 2 · Monkey King · Exercises','Questions · True/False · How much / many')+B1+B2+B3+B4;
+const ex2s=hd('Story 2 · Monkey King · ⭐ Bonus','Làm một mình khi xong sớm')+S2F+S2G;
+const ex3=hd('Story 3 · Mulan · Exercises','Questions · Who said it · must / mustn\'t')+C1+C2+C3+C4;
+const ex3s=hd('Story 3 · Mulan · ⭐ Bonus','Làm một mình khi xong sớm')+S3F+S3G;
+const PLUSG=`<div class="ph"><span class="pn">Grammar plus</span><h2>must · have to · mustn't · don't have to</h2></div><div class="gr"><div class="gc g"><div class="tg">Phải làm</div><h3>must / have to + V</h3><ul><li><b>must</b> = phải (người nói thấy cần): “You <mark class="g">must</mark> remember the words,” says the leader.</li><li><b>have to / has to</b> = phải (luật, hoàn cảnh bắt): “Every family <mark class="g">has to</mark> send one man to the army!” · Every day Ali Baba <mark class="g">has to</mark> go to the forest.</li><li><b>had to</b> = đã phải (quá khứ của cả must và have to): For twelve years Mulan <mark class="g">had to</mark> hide her secret.</li></ul></div><div class="gc w"><div class="tg">Cấm · không cần</div><h3>mustn't ≠ don't have to</h3><ul><li><b>mustn't</b> = cấm, đừng làm: “You <mark class="w">mustn't</mark> eat the peaches!” says the Emperor.</li><li><b>don't / doesn't have to</b> = không cần (làm hay không đều được): “We <mark class="w">don't have to</mark> be hungry now!” says Ali Baba's wife.</li><li>Hỏi: “<mark class="w">Do</mark> you <mark class="w">have to</mark> go?” asks Mulan's brother. — “Yes, I do.” / No, I don't.</li></ul></div></div><table class="ft"><tr><th></th><th>I / you / we / they</th><th>he / she / it</th><th>quá khứ</th></tr><tr><td><b>+</b></td><td>have to go</td><td>has to go</td><td>had to go</td></tr><tr><td><b>−</b></td><td>don't have to go</td><td>doesn't have to go</td><td>didn't have to go</td></tr><tr><td><b>?</b></td><td>Do … have to go?</td><td>Does … have to go?</td><td>Did … have to go?</td></tr></table><div class="rule"><span class="bad">✗ She have to go. ✗ He musts go. ✗ You don't must go. ✗ Yesterday I must go.</span> <span class="good">✓ She has to go. ✓ He must go. ✓ You mustn't go. ✓ Yesterday I had to go.</span></div>`;
+const PLUSG2=`<div class="ph"><span class="pn">Grammar plus</span><h2>Rules at a natural wonder · luật khi đi tham quan</h2></div><table class="ft"><tr><th>must / have to · phải</th><th>mustn't · cấm</th><th>don't have to · không cần</th></tr><tr><td>You <b>have to</b> buy a ticket.</td><td>You <b>mustn't</b> touch the rocks.</td><td>Children under six <b>don't have to</b> pay.</td></tr><tr><td>You <b>must</b> stay with the guide.</td><td>You <b>mustn't</b> leave rubbish in the cave.</td><td>You <b>don't have to</b> bring food. There is a café.</td></tr><tr><td>Visitors <b>have to</b> wear a life jacket on the boat.</td><td>You <b>mustn't</b> swim in the river. It's deep.</td><td>You <b>don't have to</b> take photos, but you can.</td></tr></table><div class="gr"><div class="gc g"><div class="tg">Cặp dễ nhầm</div><h3>mustn't hay don't have to?</h3><ul><li>You <mark class="g">mustn't</mark> swim here. → nguy hiểm, cấm.</li><li>You <mark class="g">don't have to</mark> swim. → không bắt buộc, thích thì bơi.</li><li>Mẹo: thêm “…nhưng bạn có thể” vào sau. Nghe hợp lý → <b>don't have to</b>.</li></ul></div><div class="gc w"><div class="tg">Mời · trả lời</div><h3>would like</h3><ul><li>“<mark class="w">Would you like</mark> some oil?” asks the leader of the thieves.</li><li>Trả lời: <b>Yes, please.</b> / <b>No, thank you.</b> (✗ Yes, I like.)</li><li>I<mark class="w">'d like</mark> some soup. (= I would like: muốn, lịch sự hơn I want)</li></ul></div></div><div class="recap"><b>Trong truyện:</b> “Every family <b>has to</b> send one man!” · “<b>Do</b> you <b>have to</b> go?” – “Yes, I do.” · “You <b>mustn't</b> eat the peaches!” · “We <b>don't have to</b> be hungry now!” · Mulan <b>had to</b> hide her secret.</div>`;
+const PLUSX=hd('Grammar plus',"must · have to · mustn't · don't have to")+exr('P',"must · have to · mustn't · don't have to","Chọn dạng đúng.",[["“You ______ remember the words,” says the leader.", ["must", "musts", "must to"], 0, "must + V nguyên mẫu."], ["Every day Ali Baba ______ go to the forest.", ["has to", "have to", "haves to"], 0, "Ali Baba (he) → has to."], ["“______ you have to go?” asks Mulan's little brother.", ["Do", "Does", "Are"], 0, "you → Do … have to …?"], ["“Now we ______ be hungry!” says Ali Baba's wife. We have gold!", ["don't have to", "mustn't", "haven't to"], 0, "Có vàng rồi, không cần chịu đói → don't have to."], ["Long ago, Mulan ______ hide her secret for twelve years.", ["had to", "have to", "must"], 0, "Quá khứ (long ago) → had to."], ["“You ______ eat the peaches!” says the Emperor.", ["mustn't", "don't have to", "doesn't have to"], 0, "Cấm → mustn't."], ["It's Sunday. Students ______ go to school.", ["don't have to", "mustn't", "must"], 0, "Chủ nhật: không cần đi học."], ["In Phong Nha Cave, you ______ touch the rocks. They are very old.", ["mustn't", "don't have to", "has to"], 0, "Cấm chạm → mustn't."], ["My brother is five. He ______ pay for a ticket.", ["doesn't have to", "mustn't", "don't have to"], 0, "Trẻ nhỏ miễn vé, he → doesn't have to."], ["“______ you like some oil?” asks the thief. – “Yes, please.”", ["Would", "Do", "Are"], 0, "Mời: Would you like…?"]]);
 const teacher=teacherPage([["Plus","1 must · 2 has to · 3 Do · 4 don't have to · 5 had to · 6 mustn't · 7 don't have to · 8 mustn't · 9 doesn't have to · 10 Would"],
- ['1A',keyOf(PM9)],['1B','1 porridge · 2 egg · 3 soup'],['1C','1 How much · 2 How many · 3 much · 4 many · 5 of · 6 many'],['1D','1 must · 2 mustn\'t · 3 must · 4 mustn\'t · 5 stop · 6 forget'],['1E','1 smaller · 2 bigger · 3 wearing · 4 under'],
- ['1 ⭐F','porridge · pot · stone · soup'],['1 ⭐G','You must say stop. · How much porridge is there? · The pot is smaller than a cup.'],['1 ⭐H',kc(S1Hd)],
- ['2A',keyOf(PM8)],['2B','1 True · 2 False · 3 True · 4 True · 5 False'],['2C','1 many · 2 much · 3 many · 4 much · 5 of · 6 many'],['2D','1 bigger · 2 wearing · 3 in · 4 on'],
- ['2 ⭐F','How much soup is there? · We must share our food. · The soldiers put a stone in the pot.'],['2 ⭐G',kc(S2Gd)],
- ['3A',keyOf(PM8)],['3B','1 Sinbad · 2 Girl · 3 Soldier · 4 Old woman'],['3C','1 must · 2 mustn\'t · 3 must · 4 mustn\'t · 5 must · 6 mustn\'t'],['3D','1 bigger · 2 wearing · 3 on · 4 many'],
- ['3 ⭐F','diamond · valley · eagle'],['3 ⭐G',kc(S3Gd)],
- ['Review ★',keyOf(PM12)],['Order','Dòng 1: pot → forgets → street → stops · Dòng 2: stone → carrots → salt → eat · Dòng 3: valley → ties → eagle → rich']
+ ['1A',keyOf(PM9)],['1B','1 gold · 2 donkey · 3 money'],['1C','1 How much · 2 How many · 3 much · 4 many · 5 of · 6 a little'],['1D','1 must · 2 mustn\'t · 3 must · 4 mustn\'t · 5 remember · 6 be'],['1E','1 bigger · 2 richer · 3 wearing · 4 in'],
+ ['1 ⭐F','gold · cave · thief · jar'],['1 ⭐G','You must say Open Sesame. · How much gold is there? · The cave is bigger than his house.'],['1 ⭐H',kc(S1Hd)],
+ ['2A',keyOf(PM8)],['2B','1 True · 2 False · 3 True · 4 False · 5 False'],['2C','1 many · 2 much · 3 many · 4 of · 5 many · 6 a lot of'],['2D','1 stronger · 2 wearing · 3 behind · 4 on'],
+ ['2 ⭐F','You mustn\'t eat the peaches. · How many peaches are there? · The cave is behind the waterfall.'],['2 ⭐G',kc(S2Gd)],
+ ['3A',keyOf(PM8)],['3B','1 Mulan · 2 Ali Baba · 3 Monkey King · 4 Jade Emperor'],['3C','1 must · 2 mustn\'t · 3 mustn\'t · 4 must · 5 mustn\'t · 6 must'],['3D','1 smaller · 2 wearing · 3 at · 4 much'],
+ ['3 ⭐F','horse · rice · army'],['3 ⭐G',kc(S3Gd)],
+ ['Review ★',keyOf(PM12)],['Order','Dòng 1: Open, Sesame → one bag → forgets → jars · Dòng 2: job → peaches → party → Buddha\'s hand · Dòng 3: letter → hair → narrow path → home']
 ],[
- ['Buổi 1','Porridge Pot: 2 trang truyện → ngữ pháp đếm được / much / many / must → bài tập (5 Core, 3 bài ⭐ cho bạn xong sớm). Từ mới: porridge, pot, stone. Chủ điểm: How much …? How many …? You must stop!'],
- ['Buổi 2','Gọi nhớ truyện 1. Stone Soup → ngữ pháp a lot of / some / a little → bài tập 2 (4 Core + 2 ⭐). Từ mới: soup, carrot, potato. Cài lại smaller / bigger than.'],
- ['Buổi 3','Gọi nhớ truyện 1 và 2. Sinbad → must / mustn\'t → bài tập 3 (4 Core + 2 ⭐). Từ mới: meat, diamond, valley, eagle. Cài lại is wearing, in / on.'],
- ['Buổi 4','Chant + làm miệng: hỏi đáp How much / How many với đồ vật trong lớp, rồi nói 3 luật của lớp (must / mustn\'t).'],
+ ['Buổi 1','Ali Baba: 4 trang truyện → ngữ pháp đếm được / much / many / must → bài tập (5 Core, 3 bài ⭐ cho bạn xong sớm). Từ mới: gold, cave, thief, jar. Chủ điểm: How much gold? How many thieves? You must remember the words!'],
+ ['Buổi 2','Gọi nhớ truyện 1. Monkey King → ngữ pháp a lot of / too many / a few / a little → bài tập 2 (4 Core + 2 ⭐). Từ mới: monkey, peach, waterfall. Cài lại stronger than, behind.'],
+ ['Buổi 3','Gọi nhớ truyện 1 và 2. Mulan → must / mustn\'t → bài tập 3 (4 Core + 2 ⭐). Từ mới: horse, rice, army. Cài lại smaller than, is wearing, at.'],
+ ['Buổi 4','Chant + Act it out: một em làm “thủ lĩnh / Ngọc Hoàng” ra 2 luật must / mustn\'t, một em phá luật như Cassim hay Ngộ Không. Thảo luận: Ai đúng? Vì sao?'],
  ['Buổi 5','Trang Review: nối 12 câu + xếp thứ tự 3 truyện. Bài ⭐ chưa xong thì làm tiếp.'],
  ['90 phút','0–5 gọi nhớ · 5–40 từ mới và đọc truyện từng cảnh · 40–80 bài Core (bạn chậm dừng ở Core) · 80–90 bạn nhanh làm ⭐, cả lớp nói 1 câu How much / many và 1 câu must / mustn\'t.'],
- ['Ôn giãn cách','Cuối buổi: mỗi em nói 1 câu. Đầu buổi sau: viết 5 từ và câu chủ điểm. Sau 1 tuần: hỏi đáp How much / many với 5 loại thức ăn mới. Sau 3–4 tuần: kể lại 3 truyện, mỗi truyện 3 câu.']
+ ['Ôn giãn cách','Cuối buổi: mỗi em nói 1 câu. Đầu buổi sau: viết 5 từ và câu chủ điểm. Sau 1 tuần: hỏi đáp How much / many với 5 loại đồ vật mới. Sau 3–4 tuần: kể lại 3 truyện, mỗi truyện 3 câu, nói bài học của truyện.']
 ],`Giữ cố định: nối câu hỏi truyện, bài ngữ pháp chủ điểm, ôn bài cũ. Thay Odd one out, True/False, Who said it bằng: ô chữ, tìm từ, sửa câu sai, điền từ, so sánh hai tranh.`);
 const NAMES=['Bìa','Từ mới','Truyện 1 (1/2)','Truyện 1 (2/2)','Ngữ pháp 1','Bài tập truyện 1 (a)','Bài tập truyện 1 (b)','Bài ⭐ truyện 1','Truyện 2','Ngữ pháp 2','Bài tập truyện 2','Bài ⭐ truyện 2','Truyện 3','Ngữ pháp 3','Bài tập truyện 3','Bài ⭐ truyện 3','Ngữ pháp thêm','Ngữ pháp thêm (2)','Bài tập thêm','Chant','Ôn cả unit','Giáo viên'];
 const P=[cover,words,storyP(0),storyP(1),gA,ex1a,ex1b,ex1c,storyS,gS,ex2,ex2s,storyV,gV,ex3,ex3s,PLUSG,PLUSG2,PLUSX,chantPage,pageRev,teacher];
 const CLS=['','','','','','zx','zx','zx','','','zx','zx','','','zx','zx','','','zx','','zx',''];
 /* ===== Unit 5: long stories (original sentences kept, scenes added) ===== */
-const hrt=(x,y,s=1,c="#ff5c8a")=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 8C-14 -2 -12 -14 -5 -14Q0 -14 0 -8Q0 -14 5 -14C12 -14 14 -2 0 8z" fill="${c}"/>`;
-const qm=(x,y,t='?',c='#c0392b',f=30)=>`<text x="${x}" y="${y}" font-size="${f}" font-weight="800" fill="${c}" paint-order="stroke" stroke="${/^#f|^#e|^white|^#ff/i.test(c)?'#1a1a2ecc':'#ffffffd9'}" stroke-width="5" stroke-linejoin="round">${t}</text>`;
 const berry=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse rx="34" ry="20" fill="#4fa05a"/><circle cx="-12" cy="-4" r="4" fill="#c0392b"/><circle cx="8" cy="-8" r="4" fill="#c0392b"/><circle cx="16" cy="4" r="4" fill="#c0392b"/></g>`;
 const ship=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-50 0h100l-16 22h-68z" fill="#8a5a2b"/><rect x="-2" y="-70" width="4" height="70" fill="#6b4226"/><path d="M4 -66l44 46h-44z" fill="#fff" stroke="#ddd" stroke-width="2"/><path d="M-4 -60l-34 36h34z" fill="#f3e3c0" stroke="#ddd" stroke-width="2"/></g>`;
 const seaS=`<rect y="140" width="400" height="120" fill="#5aa8e0"/><path d="M20 200q20 -6 40 0M200 230q20 -6 40 0M310 180q20 -6 40 0" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>`;
 const roadS5=`<path d="M-10 238q160 -34 420 -8" stroke="#d9c08a" stroke-width="30" fill="none"/>`;
 const grn=sky('#bfe6f5')+sun+ground('#9ccf7a',205);
-const P5=[
- STP[0],
- [`The girl <b>is going</b> to the forest. She wants some berries. “<mark class="g">How many berries are there?</mark>” she asks. “<mark class="g">There aren't many.</mark>” She picks a few. She is hungry and sad.`,`Are there many berries?`],
- [`The girl sits down and cries. “Why are you sad, little girl?” says a <mark class="sg">kind</mark> voice. “<mark class="g">We haven't got much food,</mark>” says the girl. “Mother and I are hungry.” Someone <b>is coming</b> through the trees.`,`Who is talking to the girl?`],
- STP[1],
- [`The girl runs home. “Mother, look! It is a magic pot! It is <mark class="sg">amazing</mark>!” “That pot is <mark class="g">smaller than</mark> a cup,” says Mother. “<mark class="g">How much porridge can it cook?</mark>” “Let's try it!” says the girl.`,`What does Mother say about the pot?`],
- STP[2],
- [`Every day the pot cooks <mark class="g">a lot of</mark> porridge. The girl and Mother are not hungry now. They give <mark class="g">some</mark> porridge to their neighbours. Everybody in the street is happy.`,`Who gets some porridge?`],
- [`One day the girl <b>is going</b> to the market. She has a small <mark class="sg">backpack</mark>. The market is <mark class="sg">busy</mark> today. “Mother, you <mark class="w">must</mark> remember the words,” she says. “Don't worry,” says Mother. “I <mark class="w">mustn't</mark> forget!”`,`Where is the girl going?`],
- STP[3],
- [`The porridge is coming out of the pot. It is on the floor. It is on the chairs. It is on the table. “Stop! Stop!” shouts Mother. She <b>is running</b> out of the house.`,`Where is the porridge?`],
- STP[4],
- [`The porridge is coming down the <mark class="sg">narrow</mark> street like a river. The girl is at the market. She sees the people. “My mother! The pot!” She <b>is running</b> home.`,`Who is running home?`],
- [`The girl comes home. “Stop, little pot, stop!” The pot stops.`,`Who stops the pot?`],
- [`Everybody <mark class="sg">joins in</mark>: they <b>are eating</b> porridge in the street. They have spoons and bowls. “<mark class="g">How much porridge is there?</mark>” asks a boy. “<mark class="g">Too much!</mark>” says his father.`,`Who is eating porridge?`],
- [`“I <b>couldn't</b> stop the pot! <mark class="w">We must remember the words,</mark>” says Mother. “<mark class="w">We mustn't forget!</mark>” Now the town has <mark class="g">too much porridge</mark> and <mark class="g">many happy children</mark>. The people <b>had to</b> eat porridge all the way home!`,`What must they remember?`]
-];
-const SP5=[
- SP[0],
- ()=>sky('#c9ecff')+ground('#8fc56f',200)+G(40,225,.9,tree('#3f8a4a'))+G(370,225,.9,tree('#3f8a4a'))+berry(250,225)+berry(320,232)+G(110,243,1.1,girl5())+qm(170,100,'?'),
- ()=>sky('#c9ecff')+ground('#8fc56f',200)+G(345,225,.9,tree('#3f8a4a'))+stone5(260,236,1.5)+G(262,228,1.05,old5())+G(110,243,1.1,girl5())+hrt(190,110,1.2,'#ff9ccc'),
- SP[1],
- ()=>room+G(95,246,1.1,girl5())+G(330,246,1.05,mum5(),true)+G(215,238,1.5,pot5(false))+qm(200,90,'?'),
- SP[2],
- ()=>sky('#bfe6f5')+sun+ground('#9ccf7a',205)+house(20)+house(270)+G(180,240,1.0,girl5())+G(220,240,1.05,mum5())+`<ellipse cx="200" cy="238" rx="14" ry="5" fill="#fff" stroke="#bbb"/>`+hrt(190,100,1.3)+spark(100,60,7)+spark(310,70,7,'#ff9ccc'),
- ()=>grn+house(255)+G(80,240,1.05,girl5())+G(150,240,1.05,mum5())+`<rect x="30" y="180" width="30" height="22" rx="3" fill="#b8844a"/>`+qm(110,80,'!'),
- SP[3],
- ()=>room+`<ellipse cx="200" cy="232" rx="170" ry="26" fill="#f1e2b8"/>`+G(200,236,1.5,pot5(true))+G(90,246,1.1,mum5())+qm(150,80,'Stop!','#c0392b',28),
- SP[4],
- ()=>sky('#bfe6f5')+ground('#9ccf7a',205)+house(270)+`<path d="M330 215q-40 -10 -100 4t-120 14L0 240V260H400V222z" fill="#f1e2b8"/>`+G(80,225,1.0,girl5(),true)+G(150,215,.9,vwoman5())+G(230,215,.9,farmer5())+qm(150,70,'Help!','#c0392b',26),
- SP[5],
- ()=>sky('#bfe6f5')+sun+ground('#f1e2b8',205)+house(20)+house(270)+G(120,240,.95,vwoman5())+G(190,240,.95,farmer5())+G(260,240,.95,man5())+G(330,240,.8,girl5(),true)+spark(170,60,7),
- SP[5]
-];
-const S5=[
- [`It is evening. A long road goes through a <mark class="sg">mountain range</mark>. Three tired soldiers <b>are coming</b> home with big <mark class="sg">backpacks</mark>. “Look!” says a soldier. “A village! There must be food there.”`,`Who sees a village?`],
- STS[0],
- [`The villagers <b>are hiding</b> the bread. They <b>are hiding</b> the carrots under the bed. “Quick! Hide the food!” “<mark class="g">We haven't got much food,</mark>” they say. The soldiers are waiting at the door.`,`What are the villagers hiding?`],
- [`The soldiers are <mark class="sg">clever</mark>. They make a fire in the <mark class="sg">square</mark>. They fill the big pot with water. They put a stone in it. The soldiers <mark class="sg">show</mark> the stone to the villagers. The villagers <b>are looking</b> from their windows. “What are they doing?” they ask.`,`What do the soldiers put in the pot?`],
- [STS[1][0].split(' “How many')[0],`What does the woman give?`],
- [`The soldiers <b>are stirring</b> the soup. “Mmm! It smells good,” says a soldier. More villagers come to look. “<mark class="g">How much soup will there be?</mark>” they ask.`,`Who is stirring the soup?`],
-  [`Now everybody <b>is bringing</b> food. <mark class="g">Some</mark> bread, <mark class="g">some</mark> onions and <mark class="g">an</mark> egg. “It is <mark class="g">better than</mark> yesterday!” says a woman. The soup smells wonderful.`,`What are the villagers bringing?`],
- [STS[2][0].split(' “We must')[0],`What does the soup need at the end?`],
- [`The soldiers smile. “Thank you for the stone soup,” they say. “It is the best soup in the world!” That night the soldiers sleep in warm beds. In the morning the villagers say goodbye. “We <b>couldn't</b> believe it — soup from a stone! Come again!”`,`Where do the soldiers sleep?`]
-];
-const SS5=[
- ()=>sky('#f4b36a')+ground('#cfa86e',205)+roadS5+G(60,240,.95,soldier5())+G(120,240,.95,soldier5())+G(180,240,.95,soldier5())+house(300)+G(370,225,.7,tree()),
- SSOUP[0],
- ()=>room+G(90,246,1.05,soldier5())+G(330,246,1.0,vwoman5('#7b4fb0'),true)+`<rect x="150" y="180" width="30" height="24" rx="3" fill="#b8844a"/><rect x="200" y="186" width="40" height="18" rx="3" fill="#e9a820"/>`+qm(190,90,'Quick!','#c0392b',24),
- ()=>sky('#f4b36a')+ground('#cfa86e',205)+house(20)+house(270)+G(190,225,1.1,fire5())+G(190,226,1.15,bigpot5())+G(70,240,1.0,soldier5())+G(310,240,1.0,soldier5(),true)+stone5(160,170,.7),
- SSOUP[1],
- ()=>sky('#c9ecff')+ground('#cfa86e',205)+G(200,225,1.1,fire5())+G(200,226,1.15,bigpot5())+G(80,240,1.05,soldier5())+G(310,240,1.0,vwoman5('#7b4fb0'),true)+G(360,240,.9,farmer5(),true)+spark(200,90,7)+spark(250,70,5,'#ff9ccc'),
- ()=>sky('#c9ecff')+ground('#cfa86e',205)+G(200,225,1.1,fire5())+G(200,226,1.15,bigpot5())+G(60,240,1.0,soldier5())+G(310,240,1.0,vwoman5('#4f86d6'),true)+G(360,240,.9,man5(),true)+`<circle cx="270" cy="160" r="9" fill="#f6e3bc"/><rect x="300" y="150" width="26" height="16" rx="6" fill="#d9a85a"/>`+hrt(120,100,1.2),
- SSOUP[2],
- ()=>room+G(80,246,1.05,soldier5())+G(160,246,1.0,farmer5())+G(250,246,1.0,vwoman5('#7b4fb0'))+G(335,246,1.0,vwoman5('#4f86d6'),true)+`<rect x="130" y="170" width="140" height="12" rx="4" fill="#8a5a2b"/>`+G(200,170,.75,bigpot5())+hrt(110,70,1.4)+hrt(300,70,1.2,'#ff9ccc')
-];
-const V5=[
- [`Sinbad is a <mark class="sg">famous</mark> sailor. His ship <b>is sailing</b> to many countries. Today it is stopping at a small <mark class="sg">island</mark>. Sinbad <b>is sleeping</b> under a tree. The ship leaves without him!`,`Who is sleeping under a tree?`],
- [`Sinbad wakes up. “Where is my ship?” he shouts. He is alone. He <b>is walking</b> and walking. At last he sees a <mark class="sg">natural wonder</mark>: a very deep valley with a high <mark class="sg">waterfall</mark> under a <mark class="sg">mountain range</mark>. He slides down the hill and hurts his knee. He puts a <mark class="sg">plaster</mark> on it.`,`What does Sinbad see?`],
- STV[0],
- [`It is night. Big snakes <b>are coming</b> out. They are <mark class="g">bigger than</mark> Sinbad's arm! Sinbad hides behind a big <mark class="sg">rock</mark>. “I <mark class="w">must</mark> stay awake!” he says.`,`Where does Sinbad hide?`],
- [`In the morning the sun is shining. The diamonds are shining too. They are <mark class="sg">amazing</mark>! Sinbad puts <mark class="g">some</mark> diamonds in his bag. “There are too many!” he says. “I can't count them!”`,`What does Sinbad put in his bag?`],
- [STV[1][0].split(' “How many')[0],`What sticks to the meat?`],
-  [`Sinbad takes off his hat. He ties himself under a big piece of meat. His bag of diamonds is on his back. He is waiting. “Come, eagle, come!” he says.`,`What does Sinbad tie to the meat?`],
- [`A big eagle comes down. It picks up the meat — and Sinbad! Sinbad holds on tight. Up, up, up! He <b>is looking</b> down at the <mark class="sg">landscape</mark>. The valley is <mark class="g">smaller than</mark> a plate now.`,`Who picks up the meat?`],
- [`An eagle is flying up with the meat, and Sinbad! The eagle puts the meat on a hill. “I'm out!” says Sinbad.`,`Where does the eagle put the meat?`],
- [`Some <mark class="sg">friendly</mark> merchants run to the hill. “Who are you?” they ask. “How did you get here?” “<b>Could</b> you take me home, please?” asks Sinbad. He <mark class="sg">shows</mark> them his diamonds. “Wow! <mark class="g">What a lot of diamonds</mark> you have!” says a merchant.`,`Who runs to the hill?`],
- [`Sinbad has a bag of diamonds. Now he is rich. “In the valley I <b>couldn't</b> climb the walls, but the eagle <b>could</b> fly!” “You <mark class="w">mustn't</mark> go in the valley!” he tells everyone.`,`What does Sinbad tell everyone?`]
-];
-const SV5=[
- ()=>sky('#bfe6f5')+sun+seaS+`<path d="M200 140q80 -40 200 0v40H200z" fill="#e5c487"/>`+ship(110,150,.9)+G(330,150,.9,tree())+G(300,160,.9,sinbad5()),
- ()=>sky('#bfe6f5')+sun+ground('#cfa86e',205)+hill5+G(150,240,1.1,sinbad5())+qm(190,90,'?')+`<path d="M310 150L400 205v-40z" fill="#8a8fa3"/><path d="M352 172v30" stroke="#6fd3f5" stroke-width="9" stroke-linecap="round"/>`,
- SVAL[0],
- ()=>valley5.replace(/#[0-9a-f]{6}/i,m=>m)+snake5(60,236,1.2)+snake5(300,238,1.3)+`<path d="M170 250q0 -50 30 -50q30 0 30 50z" fill="#2a1f3d"/>`+G(200,248,.7,sinbad5())+`<circle cx="340" cy="46" r="22" fill="#f3efc2"/>`,
- ()=>valley5+diamond5(100,240,1.6)+diamond5(150,244,1.8)+diamond5(260,238,1.4)+diamond5(310,242,1.6)+G(200,228,1.0,sinbad5())+spark(190,70,9)+spark(120,90,6)+spark(280,100,7),
- SVAL[1],
- ()=>valley5+meat5(200,190,1.3)+G(150,228,1.0,sinbad5())+G(290,236,.8,eagle5())+diamond5(310,244,1.2),
- ()=>sky('#bfe6f5')+sun+`<path d="M-20 260L120 120L260 260z" fill="#8a8fa3"/>`+G(200,60,1.1,eagle5())+meat5(206,104,1.0)+G(206,200,.6,sinbad5())+`<path d="M206 118L206 146" stroke="#8a5a2b" stroke-width="3"/>`+G(60,240,.5,tree()),
- SVAL[2],
- ()=>sky('#bfe6f5')+sun+ground('#cfa86e',205)+hill5+G(80,240,1.0,sinbad5())+`<g transform="translate(130 224)"><path d="M-14 0q-4 -26 14 -26q18 0 14 26z" fill="#8a5a2b"/>${diamond5(0,-12,.9)}</g>`+G(260,240,1.0,man5('#7a4fd0'),true)+G(330,240,1.0,vwoman5('#4f86d6'),true)+qm(190,70,'Wow!','#c0392b',26),
- ()=>sky('#bfe6f5')+sun+ground('#cfa86e',205)+G(190,240,1.2,sinbad5())+diamond5(110,240,1.5)+diamond5(290,242,1.4)+spark(190,70,9)+spark(110,100,6)+spark(290,90,7)+hrt(200,110,1.3,'#ffd24a')
-];
-const LAST=relayout(epp('The Magic Porridge Pot','Story 1',P5,SP5,`Unit 4: The pot is smaller than a cup. · Unit 3: She is wearing a long coat. · Unit 2: in / on / under.`,LEG5),epp('Stone Soup','Story 2 · Short story',S5,SS5,`Story 1: How much porridge is there? · You must say stop! · The porridge is bigger than a hill.`,LEG5),epp('Sinbad and the Valley of Diamonds','Story 3 · Short story',V5,SV5,`Story 1 and 2: How many …? How much …? · We must share our food. · A stone in a pot.`,LEG5));
+const LAST=relayout(epp('Ali Baba and the Forty Thieves','Story 1',P5,SP5,`Unit 4: The cave is bigger than a house. · Unit 3: The thieves are wearing black clothes. · Unit 2: in / on / under.`,LEG5),epp('The Monkey King and the Peaches of Heaven','Story 2',S5,SS5,`Story 1: How much gold is there? · You must remember the words! · Cassim takes too much gold.`,LEG5),epp('Mulan','Story 3',V5,SV5,`Story 1 and 2: How many …? How much …? · You mustn't eat the peaches! · He eats too many peaches.`,LEG5));
 
 document.head.insertAdjacentHTML('beforeend','<style>mark.sg{background:transparent!important;color:#0b57b8;font-weight:800;border-bottom:3px solid #2f8cf0;border-radius:0;padding:0 1px}</style>');
-P[1]+=`<div style="margin:10px 4px 0;padding:10px 14px;border-radius:14px;background:#eef5ff;border:2px solid #bcd6fa;font-size:.95em;line-height:1.7"><b style="color:#0b57b8">Từ SGK Unit 5 – Natural wonders (gạch chân xanh trong truyện):</b> <b>amazing</b> tuyệt vời · <b>backpack</b> ba lô · <b>island</b> hòn đảo · <b>join in</b> tham gia · <b>landscape</b> phong cảnh · <b>mountain range</b> dãy núi · <b>natural wonder</b> kỳ quan thiên nhiên · <b>rock</b> tảng đá · <b>show</b> cho xem · <b>waterfall</b> thác nước · <b>plaster</b> băng dán<br><b style="color:#0b57b8">Ôn từ unit trước:</b> <b>busy</b> · <b>narrow</b> · <b>square</b> · <b>famous</b> (Unit 4) · <b>clever</b> · <b>friendly</b> · <b>kind</b> (Unit 3)</div>`;
+P[1]+=`<div style="margin:10px 4px 0;padding:10px 14px;border-radius:14px;background:#eef5ff;border:2px solid #bcd6fa;font-size:.95em;line-height:1.7"><b style="color:#0b57b8">Từ SGK Unit 5 – Natural wonders (gạch chân xanh trong truyện):</b> <b>amazing</b> tuyệt vời · <b>backpack</b> ba lô · <b>island</b> hòn đảo · <b>join in</b> tham gia · <b>landscape</b> phong cảnh · <b>mountain range</b> dãy núi · <b>natural wonder</b> kỳ quan thiên nhiên · <b>rock</b> tảng đá · <b>show</b> cho xem · <b>waterfall</b> thác nước<br><b style="color:#0b57b8">Ôn từ unit trước:</b> <b>busy</b> · <b>narrow</b> · <b>square</b> · <b>famous</b> (Unit 4) · <b>clever</b> · <b>friendly</b> · <b>kind</b> (Unit 3)</div>`;
 /* morals */
-[[LAST[0],`Too much is not good.`],[LAST[1],`Sharing is caring.`],[LAST[2],`Look before you leap.`]].forEach(([i,t])=>{P[i]+=`<div class="moral">💡 ${t}</div>`});
-P[1]+=`<div class="saying"><b>Bài học cuối mỗi truyện:</b> <b>Too much is not good.</b> = Nhiều quá cũng không tốt. · <b>Sharing is caring.</b> = Biết chia sẻ là biết quan tâm. · <b>Look before you leap.</b> = Nhìn kỹ rồi hãy nhảy (nghĩ trước khi làm).</div>`;
+[[LAST[0],`Don't be greedy.`],[LAST[1],`Keep your promises.`],[LAST[2],`Love makes us brave.`]].forEach(([i,t])=>{P[i]+=`<div class="moral">💡 ${t}</div>`});
+P[1]+=`<div class="saying"><b>Bài học cuối mỗi truyện:</b> <b>Don't be greedy.</b> = Đừng tham lam (Cassim lấy quá nhiều nên bị bắt). · <b>Keep your promises.</b> = Hãy giữ lời hứa (Ngộ Không ăn trộm đào nên bị phạt). · <b>Love makes us brave.</b> = Tình yêu thương giúp ta dũng cảm (Mộc Lan thay cha ra trận).</div>`;
 
 /* ===== PL core: phát âm + nghe (chèn trước khi dựng sách) ===== */
 const plE=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
@@ -797,8 +797,8 @@ function GPinsert(L,P,NAMES,CLS,before){const R=GPbuild(L);let i=P.indexOf(befor
  P.splice(i,0,...R.pages);NAMES.splice(i,0,...R.names);CLS.splice(i,0,...R.cls);window.__GPKEY=R.key;}
 function GPkey(P){if(window.__GPKEY)P[P.length-1]+=`<div class="plkey"><b>Đáp án Grammar plus (thêm)</b><table>${window.__GPKEY}</table></div>`;}
 
-const GPD=[{"t": "can / could — trong 3 truyện của unit", "gh": "Khả năng: bây giờ và quá khứ", "gt": "can / can’t (bây giờ) · could / couldn’t (quá khứ)", "gl": ["The magic pot <mark class=\"g\">can</mark> cook porridge.", "“We <mark class=\"g\">can</mark> make soup from a stone!” say the soldiers.", "“I <mark class=\"g\">couldn’t</mark> stop the pot!” says Mother.", "“I <mark class=\"g\">couldn’t</mark> climb the walls, but the eagle <mark class=\"g\">could</mark> fly!” says Sinbad."], "wh": "Xin phép · nhờ", "wt": "Can I…? · Could you…? (lịch sự hơn)", "wl": ["“<mark class=\"w\">Could you</mark> take me home, please?” asks Sinbad.", "“<mark class=\"w\">Can I</mark> have some porridge, please?” – “Sure!”", "“<mark class=\"w\">Would you like</mark> some carrots?” (mời — xem trang Rules at a natural wonder)"], "extra": "<table class=\"ft\"><tr><th></th><th>bây giờ</th><th>quá khứ</th></tr><tr><td>làm được</td><td>can + V</td><td>could + V</td></tr><tr><td>không làm được</td><td>can’t (cannot) + V</td><td>couldn’t (could not) + V</td></tr><tr><td>nhờ, xin phép</td><td colspan=\"2\">Can I…? · Could you…? (could lịch sự hơn, không phải quá khứ)</td></tr></table>", "rule": "<span class=\"bad\">✗ The pot can cooks. ✗ He could to fly. ✗ Yesterday I can’t stop it.</span> <span class=\"good\">✓ The pot can cook. ✓ He could fly. ✓ Yesterday I couldn’t stop it.</span>", "recap": "Truyện 1: Mother <b>can’t</b> remember the words, so she <b>can’t</b> stop the pot. Later she says: “I <b>couldn’t</b> stop the pot!”", "items": [["The magic pot ______ cook porridge.", "can", "could to", "cans", "Bây giờ, khả năng: can."], ["“Yesterday I ______ stop the pot!” says Mother.", "couldn’t", "can’t", "didn’t could", "Yesterday → couldn’t."], ["“We ______ make soup from a stone!” say the soldiers.", "can", "could to", "cans", "can + V."], ["The villagers ______ believe it: soup from a stone!", "couldn’t", "can’t to", "not could", "Quá khứ, không thể: couldn’t."], ["“______ you take me home, please?” asks Sinbad.", "Could", "Did", "Are", "Nhờ lịch sự: Could you…?"], ["In the valley, Sinbad ______ climb the walls.", "couldn’t", "couldn’t to", "can’t not", "couldn’t + V."], ["The eagle ______ fly, so Sinbad got out.", "could", "can to", "coulded", "Quá khứ: could."], ["“______ I have some porridge, please?” asks a boy.", "Can", "Do", "Am", "Xin phép: Can I…?"]]}];GPinsert(GPD,P,NAMES,CLS,chantPage);
-const PLD={"pron":{"title":"/t/ và /d/","sub":"Âm SGK Unit 5 · luyện theo cặp","sounds":{"/t/":{"how":"Đầu lưỡi chạm chân răng trên, bật <b>hơi mạnh</b>, cổ không rung.","words":["tall","top","pot","stone","team","forest","beautiful"]},"/d/":{"how":"Giống /t/ nhưng cổ <b>rung</b>, không bật hơi. Khác chữ “đ” tiếng Việt.","words":["desert","diamond","island","cold","wonder","dark","cloud"]}},"repeat":["time – dime","town – down","tie – die","The pot makes hot porridge.","There are diamonds in the dark valley.","Ha Long Bay has many islands."],"pairs":[["town","down"],["tie","die"],["dry","try"],["writer","rider"],["bet","bed"],["card","cart"]],"which":[["tall","/t/"],["desert","/d/"],["stone","/t/"],["island","/d/"],["forest","/t/"],["diamond","/d/"]],"extra":{"title":"Nhóm phụ âm cuối","sub":"-nd · -st · -ts · -ks","rule":"Từ kết thúc bằng <b>2–3 phụ âm</b> phải đọc đủ: isla<b>nd</b>, fore<b>st</b>, roc<b>ks</b>, pla<b>nts</b>. Đừng chỉ đọc âm đầu!","repeat":["island · sand · pond","forest · coast · first","rocks · plants · lakes","The coast has white sand.","Waterfalls and forests are wonders."],"qtitle":"Âm cuối nào?","qins":"Nghe từ rồi chọn nhóm âm cuối.","choices":["-nd","-st","-ks"],"items":[["sand","-nd"],["coast","-st"],["rocks","-ks"],["pond","-nd"],["first","-st"],["lakes","-ks"]]}},"listen":[{"type":"circle","title":"Listen and circle","ins":"Bấm 🔊 ở từng câu, nghe rồi khoanh đáp án đúng.","items":[["The little girl must say “Stop, little pot!” to stop the porridge.","What must she say?",["🛑 “Stop, little pot!”","🍲 “Cook, pot!”","👋 “Hello, pot!”"],"“Stop, little pot!”."],["The soldier puts a big stone in the pot of water.","What does the soldier put in the pot?",["🪨 a stone","🥕 a carrot","🧂 salt"],"“a big stone”."],["Many villagers bring carrots, onions and meat.","What do the villagers bring?",["🥕 carrots and onions","🍰 cakes","🍎 apples"],"“carrots, onions and meat”."],["Sinbad finds a valley full of diamonds and snakes.","What is in the valley?",["💎 diamonds","🌻 flowers","🐄 cows"],"“full of diamonds and snakes”."]]},{"type":"number","title":"Listen and order the trip","audio":"Last summer, my family went on a trip. First, we visited Ha Long Bay and saw many islands. Then, we went to Phong Nha Cave. After that, we climbed Fansipan Mountain. Finally, we relaxed on Mui Ne beach.","ins":"Nghe rồi bấm các nơi theo thứ tự chuyến đi.","order":["🏝️ Ha Long Bay","🕳️ Phong Nha Cave","⛰️ Fansipan","🏖️ Mui Ne"]},{"type":"tf","title":"Listen: A trip to the mountains","audio":"Guide: Welcome to the mountains, everyone! It’s cold here, so you must wear a coat.|Boy: Can we climb to the top today?|Guide: Yes, but you mustn’t leave the group. And you must take some water.|Girl: How much water do we need?|Guide: Two bottles each. There isn’t much water on the mountain.","ins":"Nghe rồi chọn True hoặc False.","items":[["It is cold in the mountains.",1,"Đúng."],["They can leave the group.",0,"Sai. They mustn’t leave the group."],["They must take some water.",1,"Đúng."],["Each person needs one bottle.",0,"Sai. Two bottles."]]},{"type":"dmc","title":"Listen: Packing for the trip","audio":"Mum: Are you ready for the trip, Lan?|Lan: Almost. I have a map and a camera.|Mum: How many T-shirts do you have?|Lan: Three. And I have some sun cream.|Mum: Good. How much money do you have?|Lan: Not much. Only fifty thousand dong.|Mum: OK, take this. And don’t forget your hat!","ins":"Nghe hội thoại rồi chọn đáp án đúng.","items":[["What does Lan already have?",["🗺️📷 a map and a camera","🎒 a big bag","👟 new shoes"],"“a map and a camera”."],["How many T-shirts does she have?",["3️⃣ three","2️⃣ two","5️⃣ five"],"“Three”."],["How much money does she have?",["💵 fifty thousand dong","💰 a lot of money","🪙 no money"],"“fifty thousand dong”."],["What mustn’t she forget?",["👒 her hat","🧥 her coat","📱 her phone"],"“don’t forget your hat”."]]},{"type":"dwrite","title":"Listen and complete: Phong Nha Cave","audio":"Phong Nha Cave is in Quang Binh Province. It is one of the natural wonders of Viet Nam. The cave is very long and dark inside. There is a river in the cave, so visitors go by boat. You must bring a torch. The best time to visit is in summer.","ins":"Nghe rồi điền MỘT từ.","items":[["Phong Nha Cave is in Quang ___ Province.","Binh"],["The cave is long and ___ inside.","dark"],["There is a ___ in the cave.","river"],["Visitors go by ___ .","boat"],["You must bring a ___ .","torch"]]}],"lpages":[["Listen and circle · Order the trip",0,2],["True or False · Packing",2,4],["Phong Nha Cave",4,5]]};
+const GPD=[{"t": "can / could — trong 3 truyện của unit", "gh": "Khả năng: bây giờ và quá khứ", "gt": "can / can’t (bây giờ) · could / couldn’t (quá khứ)", "gl": ["The Monkey King <mark class=\"g\">can</mark> jump over clouds.", "Mulan <mark class=\"g\">can</mark> ride a horse.", "Cassim <mark class=\"g\">couldn’t</mark> get out of the cave.", "The Monkey King <mark class=\"g\">couldn’t</mark> jump out of the Buddha’s hand."], "wh": "Xin phép · nhờ", "wt": "Can I…? · Could you…? (lịch sự hơn)", "wl": ["“<mark class=\"w\">Could you</mark> help me, please?” the Emperor asks the Buddha.", "“<mark class=\"w\">Can</mark> we have some peaches, please?” ask the fairies.", "“<mark class=\"w\">Would you like</mark> some oil?” (mời — xem trang Rules at a natural wonder)"], "extra": "<table class=\"ft\"><tr><th></th><th>bây giờ</th><th>quá khứ</th></tr><tr><td>làm được</td><td>can + V</td><td>could + V</td></tr><tr><td>không làm được</td><td>can’t (cannot) + V</td><td>couldn’t (could not) + V</td></tr><tr><td>nhờ, xin phép</td><td colspan=\"2\">Can I…? · Could you…? (could lịch sự hơn, không phải quá khứ)</td></tr></table>", "rule": "<span class=\"bad\">✗ He can jumps. ✗ She could to ride. ✗ Yesterday he can’t get out.</span> <span class=\"good\">✓ He can jump. ✓ She could ride. ✓ Yesterday he couldn’t get out.</span>", "recap": "Truyện 1: Cassim <b>can’t</b> remember the words, so he <b>can’t</b> open the rock. In the end he <b>couldn’t</b> get out.", "items": [["The Monkey King ______ jump over clouds.", "can", "could to", "cans", "Bây giờ, khả năng: can."], ["In the end, Cassim ______ get out of the cave.", "couldn’t", "can’t to", "didn’t could", "Quá khứ, không thể: couldn’t."], ["He ______ change into seventy-two things.", "can", "cans", "can to", "can + V."], ["The soldiers ______ catch the Monkey King.", "couldn’t", "can’t to", "not could", "couldn’t + V."], ["“______ you help me, please?” the Emperor asks the Buddha.", "Could", "Did", "Are", "Nhờ lịch sự: Could you…?"], ["The Monkey King ______ jump out of the Buddha’s hand.", "couldn’t", "couldn’t to", "can’t not", "couldn’t + V."], ["Mulan ______ ride a horse very well.", "can", "can to", "cans", "can + V."], ["“______ we have some peaches, please?” ask the fairies.", "Can", "Do", "Are", "Xin phép: Can we…?"]]}];GPinsert(GPD,P,NAMES,CLS,chantPage);
+const PLD={"pron":{"title":"/t/ và /d/","sub":"Âm SGK Unit 5 · luyện theo cặp","sounds":{"/t/":{"how":"Đầu lưỡi chạm chân răng trên, bật <b>hơi mạnh</b>, cổ không rung.","words":["tall","top","pot","stone","team","forest","beautiful"]},"/d/":{"how":"Giống /t/ nhưng cổ <b>rung</b>, không bật hơi. Khác chữ “đ” tiếng Việt.","words":["desert","diamond","island","cold","wonder","dark","cloud"]}},"repeat":["time – dime","town – down","tie – die","Forty thieves stand in front of the door.","Mulan's dad is old and tired.","Ha Long Bay has many islands."],"pairs":[["town","down"],["tie","die"],["dry","try"],["writer","rider"],["bet","bed"],["card","cart"]],"which":[["tall","/t/"],["desert","/d/"],["stone","/t/"],["island","/d/"],["forest","/t/"],["diamond","/d/"]],"extra":{"title":"Nhóm phụ âm cuối","sub":"-nd · -st · -ts · -ks","rule":"Từ kết thúc bằng <b>2–3 phụ âm</b> phải đọc đủ: isla<b>nd</b>, fore<b>st</b>, roc<b>ks</b>, pla<b>nts</b>. Đừng chỉ đọc âm đầu!","repeat":["island · sand · pond","forest · coast · first","rocks · plants · lakes","The coast has white sand.","Waterfalls and forests are wonders."],"qtitle":"Âm cuối nào?","qins":"Nghe từ rồi chọn nhóm âm cuối.","choices":["-nd","-st","-ks"],"items":[["sand","-nd"],["coast","-st"],["rocks","-ks"],["pond","-nd"],["first","-st"],["lakes","-ks"]]}},"listen":[{"type": "circle", "title": "Listen and circle", "ins": "Bấm 🔊 ở từng câu, nghe rồi khoanh đáp án đúng.", "items": [["The thieves must say “Open, Sesame!” to open the rock.", "What must they say?", ["🪨 “Open, Sesame!”", "🚪 “Open, door!”", "👋 “Hello, rock!”"], "“Open, Sesame!”."], ["Ali Baba takes only one bag of gold from the cave.", "How much gold does Ali Baba take?", ["💰 one bag", "💰 ten bags", "❌ no gold"], "“only one bag”."], ["The Monkey King eats a lot of peaches in the garden.", "What does he eat?", ["🍑 peaches", "🍌 bananas", "🍎 apples"], "“a lot of peaches”."], ["Mulan puts some rice and a little water in her backpack.", "What does Mulan put in her backpack?", ["🍚 rice and water", "🍰 cakes", "🥕 carrots"], "“some rice and a little water”."]]},{"type":"number","title":"Listen and order the trip","audio":"Last summer, my family went on a trip. First, we visited Ha Long Bay and saw many islands. Then, we went to Phong Nha Cave. After that, we climbed Fansipan Mountain. Finally, we relaxed on Mui Ne beach.","ins":"Nghe rồi bấm các nơi theo thứ tự chuyến đi.","order":["🏝️ Ha Long Bay","🕳️ Phong Nha Cave","⛰️ Fansipan","🏖️ Mui Ne"]},{"type":"tf","title":"Listen: A trip to the mountains","audio":"Guide: Welcome to the mountains, everyone! It’s cold here, so you must wear a coat.|Boy: Can we climb to the top today?|Guide: Yes, but you mustn’t leave the group. And you must take some water.|Girl: How much water do we need?|Guide: Two bottles each. There isn’t much water on the mountain.","ins":"Nghe rồi chọn True hoặc False.","items":[["It is cold in the mountains.",1,"Đúng."],["They can leave the group.",0,"Sai. They mustn’t leave the group."],["They must take some water.",1,"Đúng."],["Each person needs one bottle.",0,"Sai. Two bottles."]]},{"type":"dmc","title":"Listen: Packing for the trip","audio":"Mum: Are you ready for the trip, Lan?|Lan: Almost. I have a map and a camera.|Mum: How many T-shirts do you have?|Lan: Three. And I have some sun cream.|Mum: Good. How much money do you have?|Lan: Not much. Only fifty thousand dong.|Mum: OK, take this. And don’t forget your hat!","ins":"Nghe hội thoại rồi chọn đáp án đúng.","items":[["What does Lan already have?",["🗺️📷 a map and a camera","🎒 a big bag","👟 new shoes"],"“a map and a camera”."],["How many T-shirts does she have?",["3️⃣ three","2️⃣ two","5️⃣ five"],"“Three”."],["How much money does she have?",["💵 fifty thousand dong","💰 a lot of money","🪙 no money"],"“fifty thousand dong”."],["What mustn’t she forget?",["👒 her hat","🧥 her coat","📱 her phone"],"“don’t forget your hat”."]]},{"type":"dwrite","title":"Listen and complete: Phong Nha Cave","audio":"Phong Nha Cave is in Quang Binh Province. It is one of the natural wonders of Viet Nam. The cave is very long and dark inside. There is a river in the cave, so visitors go by boat. You must bring a torch. The best time to visit is in summer.","ins":"Nghe rồi điền MỘT từ.","items":[["Phong Nha Cave is in Quang ___ Province.","Binh"],["The cave is long and ___ inside.","dark"],["There is a ___ in the cave.","river"],["Visitors go by ___ .","boat"],["You must bring a ___ .","torch"]]}],"lpages":[["Listen and circle · Order the trip",0,2],["True or False · Packing",2,4],["Phong Nha Cave",4,5]]};
 PLinsert(PLD,P,NAMES,CLS,chantPage,teacher);GPkey(P);
 /*JK*//* Joke time page (shared). JKins(P,NAMES,CLASSES,items,unit) inserts before the teacher page. */
 function JKpage(J,u){
@@ -816,7 +816,7 @@ function JKpage(J,u){
 }
 function JKins(P,N,C,J,u){if(!J)return;let i=N.indexOf('Giáo viên');if(i<0)i=P.length;P.splice(i,0,JKpage(J,u));N.splice(i,0,'Joke time');C.splice(i,0,'')}
 
-JKins(P,NAMES,CLS,[["How do you make stone soup?", "Ask everybody to bring the REAL food!", "Mẹo của súp đá."], ["Why did the porridge pot need a holiday?", "It couldn’t stop working!", "Nồi cháo thần kì không chịu dừng."]],5);
+JKins(P,NAMES,CLS,[["What’s a thief’s favourite seed?", "Sesame — it opens every door!", "“Open, Sesame!” — sesame là hạt vừng, câu thần chú mở hang."], ["Why was the Monkey King sent away from the garden?", "He was a peach-y thief! He ate too many!", "Chơi chữ peach / peachy: Ngộ Không ăn trộm quá nhiều đào."]],5);
 const book=document.getElementById('book'),dots=document.getElementById('dots'),pg=document.getElementById('pg');
 book.innerHTML=P.map((h,i)=>`<section class="sheet far ${CLS[i]}" aria-label="${NAMES[i]}"><div class="paper">${h}</div></section>`).join('');
 dots.innerHTML=P.map((_,i)=>`<button data-go="${i}" title="${NAMES[i]}" aria-label="${NAMES[i]}"></button>`).join('');
