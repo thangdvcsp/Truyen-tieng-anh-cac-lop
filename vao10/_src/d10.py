@@ -1,0 +1,62 @@
+from lib import *
+PARTS = [
+G([
+ ("The sun ______ in the east and sets in the west.", "rises", ["rose", "is rising", "has risen"]),
+ ("I ______ a strange noise while I was doing my homework.", "heard", ["was hearing", "have heard", "hear"]),
+ ("She ______ to the dentist since last summer.", "hasn't been", ["didn't go", "doesn't go", "wasn't"]),
+ ("Your homework must ______ before Friday.", "be handed in", ["hand in", "be handing in", "handed in"]),
+ ("If the weather is fine, we ______ camping this weekend.", "will go", ["went", "would go", "go to"]),
+ ("Lan wanted to know ______ I was going to do after the exam.", "what", ["that", "if", "which"]),
+ ("The hotel ______ we stayed last summer was near the beach.", "where", ["which", "when", "who"]),
+ ("Remember ______ off the TV before you go out.", "to turn", ["turning", "turn", "turned"]),
+ ("My sister is always late. She ______ arrives on time.", "hardly ever", ["always", "usually", "often"]),
+ ("Your bag is heavier ______ mine.", "than", ["as", "from", "to"]),
+]),
+ERR([
+ ("We {have} lived {in} this house {for} we {moved} here in 2018.", 2, "since"),
+ ("The {number} of students {in} my school {are} {increasing}.", 2, "is"),
+ ("Hoa is {interesting} {in} {learning} Japanese {now}.", 0, "interested"),
+]),
+COMM([
+ ("Minh: \"Let's go swimming this afternoon.\" – Lan: \"______ It's too cold.\"", "I'd rather not.", ["Yes, let's.", "Good idea!", "Why not?"]),
+ ("Mai: \"Excuse me. Where's the nearest bus stop?\" – Stranger: \"______\"", "It's just around the corner.", ["It's 10,000 dong.", "Every 15 minutes.", "No, it isn't."]),
+ ("Son: \"I've got a terrible headache.\" – Mum: \"______\"", "You should lie down and have a rest.", ["That's a good idea.", "Me neither.", "I'm glad to hear that."]),
+]),
+CLOZE("""Hoi An Ancient Town is a well-preserved trading port in Quang Nam Province. It was [] a World Heritage Site by UNESCO in 1999. In the past, traders from Japan, China and Europe came here to buy silk and spices. [] a result, the town has a mix of different architectural styles. One of its symbols is the Japanese Covered Bridge, [] was built in the 16th century. Every month, on the night of the full moon, the town turns off its electric lights and [] colourful lanterns. Visitors can also take a boat trip [] the Thu Bon River and float paper lanterns on the water.""",
+[("recognised", ["recognising", "recognise", "recognition"]),
+ ("As", ["For", "In", "By"]),
+ ("which", ["what", "who", "where"]),
+ ("lights", ["light up of", "lighting", "is lit"]),
+ ("on", ["in", "by", "at"])]),
+TEXTC("""Nowadays, many students study online. [] For example, they can learn at home and don't have to travel to school. However, online learning also has some disadvantages. [] Besides, some students find it hard to concentrate without a teacher in front of them. []""",
+[("Online learning has several advantages.", ["Online learning is never used in Viet Nam.", "Students hate studying at home.", "Teachers don't like computers."]),
+ ("Students may spend too much time looking at screens.", ["Students can save a lot of time.", "Online lessons are always free.", "Students can sleep longer."]),
+ ("In my opinion, the best way is to combine online and face-to-face lessons.", ["In my opinion, schools should close forever.", "In short, computers are very expensive.", "That's why I always study in the park."]),
+]),
+READ("""Lan's school organised a "Green Week" last month. During the week, students had to bring their own water bottles and lunch boxes instead of buying drinks in plastic bottles. Each class also had a recycling box for paper and cans.
+The most exciting event was the "Trash to Treasure" competition. Students had to make useful things from rubbish. Lan's class made a bookshelf from old wooden boxes, and another class made bags from used jeans. The winning team made a small garden on the school roof, using plastic bottles as plant pots.
+At the end of the week, the school collected 150 kilograms of paper and 2,000 cans. The money from selling them was given to a charity for poor children. The headmaster was so pleased that he decided to make Green Week an annual event.""",
+[("What did students have to bring during Green Week?", "Their own water bottles and lunch boxes", ["Plastic bottles", "Old jeans", "Plant pots"]),
+ ("What did Lan's class make?", "A bookshelf", ["Bags", "A roof garden", "Lunch boxes"]),
+ ("What did the winning team use as plant pots?", "Plastic bottles", ["Old wooden boxes", "Cans", "Used jeans"]),
+ ("What happened to the money from selling the paper and cans?", "It was given to a charity.", ["It was used to buy new books.", "It was given to the winning team.", "It was kept by the headmaster."]),
+ ("The word \"annual\" in the last paragraph means ______.", "happening every year", ["happening every week", "very expensive", "very difficult"]),
+ ("What is the passage mainly about?", "An environmental week at Lan's school", ["How to make a bookshelf", "A charity for poor children", "Lan's favourite subject"]),
+]),
+CB([
+ ("I have a friend. She can speak three languages.", "I have a friend who can speak three languages.", ["I have a friend which can speak three languages.", "I have a friend whose can speak three languages.", "I have a friend who she can speak three languages."]),
+ ("The film was boring. We stayed until the end.", "Although the film was boring, we stayed until the end.", ["Because the film was boring, we stayed until the end.", "The film was boring, so we stayed until the end.", "Despite the film was boring, we stayed until the end."]),
+ ("He wanted to improve his English. He watched English films every day.", "He watched English films every day so as to improve his English.", ["He watched English films every day so that improving his English.", "He watched English films every day because improving his English.", "Although he wanted to improve his English, he watched English films."]),
+ ("She isn't here. She can't help us.", "If she were here, she could help us.", ["If she is here, she can't help us.", "If she weren't here, she could help us.", "Unless she were here, she could help us."]),
+]),
+TR([
+ ("My mother cooks better than me.", "I don't cook as well as my mother.", ["I cook better than my mother.", "My mother doesn't cook as well as me.", "I cook as well as my mother."]),
+ ("Someone is repairing my bike.", "My bike is being repaired.", ["My bike is repairing.", "My bike has repaired.", "My bike was being repaired by someone yesterday."]),
+ ("\"I'm going to study medicine,\" said Hung.", "Hung said that he was going to study medicine.", ["Hung said that I was going to study medicine.", "Hung said that he is going to study medicine yesterday.", "Hung asked me to study medicine."]),
+ ("Let's take a taxi to save time.", "Why don't we take a taxi to save time?", ["Why did we take a taxi to save time?", "We took a taxi but we didn't save time.", "Shall I take a taxi alone?"]),
+]),
+RO([
+ ["Good afternoon. City Library. How can I help you?", "Hi. I'd like to know your opening hours, please.", "We're open from 8 a.m. to 8 p.m., Monday to Saturday.", "Are you open on Sundays?", "No, I'm afraid we're closed on Sundays."],
+ ["My best friend is called Ngoc.", "We have been friends since we were in Grade 1.", "She is kind and always ready to help others.", "I hope our friendship will last forever."],
+]),
+]

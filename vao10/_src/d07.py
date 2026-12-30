@@ -1,0 +1,62 @@
+from lib import *
+PARTS = [
+G([
+ ("My grandfather often ______ a walk in the park after dinner.", "takes", ["take", "is taking", "took"]),
+ ("We ______ to Nha Trang three times so far.", "have been", ["went", "were", "had gone"]),
+ ("The phone rang while she ______ a shower.", "was having", ["had", "has", "is having"]),
+ ("Our classroom ______ every afternoon by the students on duty.", "is cleaned", ["cleans", "is cleaning", "cleaned"]),
+ ("I wish my best friend ______ next to me now.", "were sitting", ["is sitting", "will sit", "sits"]),
+ ("If you heat ice, it ______.", "melts", ["melted", "would melt", "has melted"]),
+ ("The students asked the teacher when the exam ______.", "would start", ["will start", "starts", "did start"]),
+ ("The person ______ I admire most is my mother.", "whom", ["whose", "which", "what"]),
+ ("My parents encouraged me ______ part in the speaking contest.", "to take", ["taking", "take", "took"]),
+ ("It was ______ a nice day that we went to the beach.", "such", ["so", "too", "very"]),
+ ("You can't use your phone during the test, ______?", "can you", ["can't you", "do you", "are you"]),
+ ("I couldn't sleep last night because of the ______ from the street.", "noise", ["noisy", "noisily", "noises of"]),
+]),
+COMM([
+ ("Tam: \"How often do you go to the library?\" – Duc: \"______\"", "Twice a week.", ["For two hours.", "By bike.", "Last Monday."]),
+ ("Hanh: \"I'm afraid I can't come to your party.\" – Quang: \"______\"", "What a pity!", ["Well done!", "That's great!", "Me too, I'm coming."]),
+ ("Lien: \"Do you mind if I sit here?\" – Hung: \"______\"", "No, please go ahead.", ["Yes, please sit down.", "Yes, of course you can.", "No, you can't mind."]),
+]),
+TEXTC("""Have you ever wondered why so many young people love K-pop? First, the music is catchy and easy to dance to. [] Second, K-pop stars often have colourful costumes and amazing music videos. [] Third, the stars are very active on social media, so fans feel close to them. []
+However, some parents are worried about their children's interest in K-pop. [] It's important for fans to enjoy music in a balanced way.""",
+[("Many fans learn the dance moves and perform them at school events.", ["Many fans have never heard a K-pop song.", "K-pop songs are usually very sad and slow.", "Nobody can dance to K-pop music."]),
+ ("Watching these videos is like watching a short film.", ["These videos are usually very short and boring.", "Music videos are not important at all.", "K-pop stars never make music videos."]),
+ ("They share photos and talk to fans almost every day.", ["They hardly ever use the Internet.", "They don't like their fans at all.", "They only write letters to their fans."]),
+ ("Some teenagers spend too much money and time following their idols.", ["Some teenagers don't know any K-pop songs.", "All parents love K-pop more than their children.", "K-pop is only popular in Korea."]),
+]),
+READ("""The Mekong Delta in southern Viet Nam is often called the "rice bowl" of the country. It produces more than half of Viet Nam's rice. The area has many rivers and canals, so boats are an important means of transport. One of the most famous attractions is the floating market, where people buy and sell fruit and vegetables on boats. Sellers hang their goods on a tall pole so that buyers can see what they sell from far away.
+However, the delta is facing serious problems. Because of climate change, the sea level is rising, and salt water is coming into the rice fields. Some farmers have changed from growing rice to raising shrimp, which can live in salty water.""",
+[("Why is the Mekong Delta called the \"rice bowl\" of Viet Nam?", "It produces more than half of the country's rice.", ["People there use special bowls.", "It is shaped like a bowl.", "All of Viet Nam's rice is sold there."]),
+ ("Why are boats important in the Mekong Delta?", "There are many rivers and canals.", ["There are no roads at all.", "Boats are cheaper than bikes.", "Tourists like taking photos of them."]),
+ ("Why do sellers hang their goods on a tall pole?", "So buyers can see what they sell from far away.", ["To keep the fruit fresh.", "To stop people from stealing.", "Because the boats are too small."]),
+ ("What problem is the delta facing?", "Salt water is coming into the rice fields.", ["There are too many tourists.", "The rivers are drying up.", "There are not enough boats."]),
+ ("Why have some farmers started raising shrimp?", "Shrimp can live in salty water.", ["Shrimp are easier to sell at floating markets.", "Rice is no longer popular.", "The government asked them to."]),
+], title='Reading comprehension A'),
+READ("""Thomas Edison was one of the greatest inventors in history. He was born in the USA in 1847. As a child, he asked so many questions that his teacher thought he was slow. His mother took him out of school and taught him at home.
+Edison loved doing experiments. At the age of 12, he sold newspapers on trains and even built a small laboratory in one of the carriages. During his life, he invented more than 1,000 things, including the record player and a practical electric light bulb. He failed thousands of times before he made a light bulb that worked. When people asked him about it, he said, "I have not failed. I've just found 10,000 ways that won't work." """,
+[("Why did Edison's teacher think he was slow?", "He asked too many questions.", ["He never did his homework.", "He was always late.", "He couldn't read."]),
+ ("Who taught Edison at home?", "His mother", ["His father", "His teacher", "A scientist"]),
+ ("Where did Edison build his first laboratory?", "On a train", ["At school", "In his bedroom", "In a newspaper office"]),
+ ("Which of these did Edison invent?", "The record player", ["The telephone", "The car", "The computer"]),
+ ("What does Edison's famous quote show about him?", "He never gave up.", ["He was very lucky.", "He didn't like experiments.", "He often made jokes."]),
+], title='Reading comprehension B'),
+TR([
+ ("Nam hasn't visited his grandparents for a month.", "The last time Nam visited his grandparents was a month ago.", ["Nam visited his grandparents for a month.", "Nam has visited his grandparents every month.", "Nam will visit his grandparents in a month."]),
+ ("People believe that this tree is 500 years old.", "This tree is believed to be 500 years old.", ["This tree believes to be 500 years old.", "This tree is believed being 500 years old.", "People are believed that this tree is 500 years old."]),
+ ("\"Can you swim?\" the coach asked me.", "The coach asked me if I could swim.", ["The coach asked me can I swim.", "The coach asked me if could I swim.", "The coach told me to swim."]),
+ ("It isn't necessary for you to bring your own lunch.", "You needn't bring your own lunch.", ["You mustn't bring your own lunch.", "You must bring your own lunch.", "You can't bring your own lunch."]),
+]),
+CB([
+ ("She saved money. She wanted to buy a bike.", "She saved money in order to buy a bike.", ["She saved money so that buying a bike.", "She saved money although she wanted a bike.", "She saved money because of buying a bike."]),
+ ("He got up late. He missed the bus.", "Because he got up late, he missed the bus.", ["Although he got up late, he missed the bus.", "He got up late, but he missed the bus.", "Despite getting up late, he missed the bus."]),
+ ("The weather was bad. We still enjoyed the trip.", "In spite of the bad weather, we still enjoyed the trip.", ["Because of the bad weather, we still enjoyed the trip.", "The weather was bad, so we still enjoyed the trip.", "In spite the weather was bad, we still enjoyed the trip."]),
+]),
+RO([
+ ["Hi, Lan. What's wrong? You look worried.", "I lost my wallet on the way to school.", "Oh no! Was there much money in it?", "Not much, but my student ID card was in it.", "Let's go to the office and ask if anyone has found it."],
+ ["Ha Noi has many interesting places to visit.", "The most famous one is Hoan Kiem Lake in the city centre.", "Not far from the lake is the Old Quarter with its 36 old streets.", "Visitors can also try delicious street food such as pho and bun cha there."],
+ ["To keep fit, you should do some exercise every day.", "You don't have to go to a gym.", "Simple activities like walking or cycling are good enough.", "The most important thing is to keep doing them regularly."],
+ ["Dear Sir,", "I bought a pair of trainers from your shop last week.", "Unfortunately, one of the shoes broke after only two days.", "I would like to change them or get my money back.", "Yours faithfully, Le Hoang"],
+]),
+]

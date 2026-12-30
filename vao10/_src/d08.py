@@ -1,0 +1,60 @@
+from lib import *
+PARTS = [
+G([
+ ("Water ______ at 100 degrees Celsius.", "boils", ["boiled", "is boiling", "has boiled"]),
+ ("I ______ this book twice, but I still want to read it again.", "have read", ["read", "am reading", "had read"]),
+ ("What ______ you doing at 8 o'clock last night?", "were", ["did", "are", "have"]),
+ ("This museum ______ by thousands of tourists every year.", "is visited", ["visits", "visited", "is visiting"]),
+ ("If he ______ harder last year, he would have passed the exam.", "had studied", ["studied", "has studied", "would study"]),
+ ("My teacher asked me ______ I had done my homework.", "whether", ["that", "what", "which"]),
+ ("Mr Long, ______ teaches us History, is very humorous.", "who", ["that", "whom", "whose"]),
+ ("I'm interested in ______ about other cultures.", "learning", ["learn", "to learn", "learned"]),
+ ("My house is ______ from school than yours.", "farther", ["far", "farthest", "more far"]),
+ ("She speaks English very ______.", "fluently", ["fluent", "fluency", "more fluent"]),
+ ("It's raining heavily. You'd better take ______ umbrella with you.", "an", ["a", "the", "some"]),
+]),
+ERR([
+ ("My father {gave} up {to smoke} {because} it was bad {for} his health.", 1, "smoking"),
+ ("There {isn't} {many} milk {in} the {fridge}.", 1, "much"),
+ ("I {have bought} this bag {when} I {was} in Da Lat {last} year.", 0, "bought"),
+ ("She {said} me {that} she {would come} {back} soon.", 0, "told"),
+]),
+COMM([
+ ("Ha: \"What a beautiful dress you're wearing!\" – Mai: \"______\"", "Thanks. My mum bought it for me.", ["Yes, it's beautiful, isn't it?", "You're welcome.", "No, I don't think so."]),
+ ("Bao: \"How long does it take to get to the airport?\" – Driver: \"______\"", "About 40 minutes.", ["It's 20 kilometres.", "By taxi.", "At 9 a.m."]),
+]),
+CLOZE("""Social media has become a part of teenagers' daily lives. Many students use Facebook, TikTok or Zalo to keep in [] with their friends and share photos. Social media can also be useful [] learning. For example, students can join online groups to discuss homework or watch videos [] explain difficult lessons. However, spending too much time on social media can be harmful. Some teenagers feel [] when they compare their lives with others' perfect photos. Others become victims of cyberbullying. Therefore, young people should use social media [] and limit their screen time. They should also never share personal [] such as their home address with strangers.""",
+[("touch", ["contact with", "connect", "relation"]),
+ ("for", ["at", "with", "by"]),
+ ("that", ["who", "whose", "what"]),
+ ("unhappy", ["happily", "happiness", "unhappiness"]),
+ ("wisely", ["wise", "wisdom", "wiser"]),
+ ("information", ["informations", "inform", "informative"])]),
+READ("""In 1960, a young woman named Jane Goodall travelled from England to Tanzania in Africa to study chimpanzees. At that time, she had no university degree, and many scientists did not take her seriously.
+Jane lived in the forest for months, watching the chimpanzees every day. At first, the animals ran away when they saw her. Slowly, they got used to her, and she was able to watch them closely. She made an amazing discovery: chimpanzees could make and use tools. She saw one chimpanzee take a stick, remove the leaves and use it to catch insects from a termite hill. Before that, people thought only humans could make tools.
+Jane's work changed the way we understand animals. Today, she travels around the world to teach people about protecting wildlife and the environment.""",
+[("Why did Jane Goodall go to Tanzania?", "To study chimpanzees", ["To get a university degree", "To teach English", "To find a job in a zoo"]),
+ ("Why did many scientists not take her seriously at first?", "She had no university degree.", ["She was from Africa.", "She was afraid of animals.", "She lived in a big city."]),
+ ("What did the chimpanzees do when they first saw Jane?", "They ran away.", ["They attacked her.", "They gave her food.", "They followed her home."]),
+ ("The phrase \"got used to\" in paragraph 2 is closest in meaning to ______.", "became familiar with", ["were afraid of", "were angry with", "looked for"]),
+ ("What was Jane's amazing discovery?", "Chimpanzees could make and use tools.", ["Chimpanzees could speak to humans.", "Chimpanzees only ate leaves.", "Chimpanzees lived in termite hills."]),
+ ("What does Jane do today?", "She teaches people about protecting wildlife.", ["She lives with chimpanzees in Tanzania.", "She works at a university in England.", "She builds tools for animals."]),
+]),
+SYN([
+ ("CLOSEST: The flight was <u>cancelled</u> because of the storm.", "called off", ["put on", "taken off", "carried out"]),
+ ("CLOSEST: Mai is a very <u>sociable</u> girl; she has lots of friends.", "friendly", ["shy", "lazy", "clever"]),
+ ("OPPOSITE: My grandfather was very <u>weak</u> after his illness.", "strong", ["tired", "ill", "thin"]),
+]),
+TR([
+ ("My father started working for this company in 2010.", "My father has worked for this company since 2010.", ["My father worked for this company for 2010.", "My father has worked for this company for 2010.", "My father didn't work for this company until now."]),
+ ("I don't know his phone number, so I can't call him.", "If I knew his phone number, I could call him.", ["If I know his phone number, I can't call him.", "If I didn't know his phone number, I could call him.", "Unless I knew his phone number, I could call him."]),
+ ("\"Please close the window,\" the teacher said to Lan.", "The teacher asked Lan to close the window.", ["The teacher asked Lan close the window.", "The teacher asked Lan if she closed the window.", "The teacher said Lan to close the window."]),
+ ("This is the most delicious cake I've ever eaten.", "I've never eaten a more delicious cake than this.", ["I've never eaten this delicious cake.", "This cake is less delicious than any cake I've eaten.", "I've eaten many more delicious cakes than this."]),
+]),
+RO([
+ ["Excuse me, is this seat free?", "Yes, it is. Please sit down.", "Thanks. Are you going to Hai Phong too?", "No, I'm getting off in Hai Duong.", "Oh, I see. Have a nice trip!"],
+ ["Hue was the capital of Viet Nam from 1802 to 1945.", "Today, it is famous for its old citadel and royal tombs.", "Visitors can also take a boat trip on the Perfume River.", "In the evening, they can enjoy traditional music on the boat."],
+ ["Saving electricity is easier than you think.", "First, turn off the lights when you leave a room.", "Second, unplug the TV and phone chargers when you are not using them.", "These small actions can save money and help the environment."],
+ ["Dear Ms Hoa,", "I'm sorry that I couldn't come to class yesterday.", "I had a high temperature, so my mother took me to the doctor.", "I will catch up with the lessons as soon as possible.", "Yours sincerely, Pham Duc"],
+]),
+]

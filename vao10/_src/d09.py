@@ -1,0 +1,60 @@
+from lib import *
+PARTS = [
+G([
+ ("Be quiet! The baby ______.", "is sleeping", ["sleeps", "slept", "has slept"]),
+ ("When I was a child, I ______ climb trees in my grandparents' garden.", "used to", ["am used to", "use to", "was used to"]),
+ ("My parents ______ married since 2005.", "have been", ["are", "were", "will be"]),
+ ("The new shopping mall ______ next year.", "will be opened", ["will open by", "opens by", "is opening by"]),
+ ("If I ______ you, I would apologise to her.", "were", ["am", "will be", "had"]),
+ ("She asked me what time I ______ up the day before.", "had got", ["get", "have got", "will get"]),
+ ("Is this the bag ______ you lost yesterday?", "that", ["who", "whose", "where"]),
+ ("I don't mind ______ the dishes after dinner.", "washing", ["to wash", "wash", "washed"]),
+ ("______ being tired, Mai kept working until midnight.", "Despite", ["Although", "Because of", "However"]),
+ ("Hung is the ______ student in our class; he never makes mistakes in Maths.", "most careful", ["more careful", "carefullest", "most carefully"]),
+ ("We ran out ______ sugar, so I went to the shop.", "of", ["off", "from", "with"]),
+ ("Everyone enjoyed the party, ______?", "didn't they", ["did they", "didn't he", "wasn't it"]),
+]),
+WF([
+ ("The ______ of the festival is to bring people in the community together.", "purpose", ["purposeful", "purposely", "purposed"]),
+ ("Many young people are not ______ in traditional crafts any more.", "interested", ["interesting", "interest", "interestingly"]),
+ ("Lack of sleep can affect your ______.", "health", ["healthy", "healthily", "healthful"]),
+]),
+COMM([
+ ("Teacher: \"You've made great progress this term.\" – Student: \"______\"", "Thank you. I've tried my best.", ["Never mind.", "It doesn't matter.", "Yes, I'm sorry."]),
+ ("Customer: \"Can I try this shirt on?\" – Shop assistant: \"______\"", "Of course. The changing room is over there.", ["No, I can't try.", "It costs 200,000 dong.", "You're welcome to buy."]),
+]),
+SIGN([
+ ("Swimming pool rules:<br>Children under 10 must be with an adult.", "What does the notice say?", "Young children can't swim without a grown-up.", ["Children under 10 can't swim here at all.", "Adults must be over 10 years old.", "Children must swim alone."]),
+ ("LIBRARY<br>Books must be returned within 14 days.", "What does the notice mean?", "You can keep a book for up to two weeks.", ["You can borrow 14 books at a time.", "The library is open for 14 days.", "You must read 14 books."]),
+ ("CAUTION<br>WET FLOOR", "What should you do when you see this sign?", "Walk carefully.", ["Clean the floor.", "Run quickly.", "Pour some water."]),
+]),
+TR([
+ ("Hoa didn't come to class because she was ill.", "Hoa's illness prevented her from coming to class.", ["Hoa came to class although she was ill.", "Hoa was ill because she didn't come to class.", "Hoa's illness made her come to class."]),
+ ("You can't enter the room without a ticket.", "Unless you have a ticket, you can't enter the room.", ["If you have a ticket, you can't enter the room.", "Unless you don't have a ticket, you can't enter the room.", "You can enter the room without a ticket."]),
+ ("\"Where did you buy this hat?\" Lan asked me.", "Lan asked me where I had bought that hat.", ["Lan asked me where did I buy this hat.", "Lan asked me where I bought this hat.", "Lan asked me if I had bought that hat."]),
+ ("It's a long time since we last went to the cinema.", "We haven't been to the cinema for a long time.", ["We often go to the cinema.", "We went to the cinema for a long time.", "We have been to the cinema for a long time."]),
+]),
+RO([
+ ["Hi, Thu. Have you finished your science project?", "Not yet. I'm still looking for information.", "Why don't you go to the school library?", "Good idea. Would you like to come with me?", "Sure. Let's go after lunch."],
+ ["Bees are very important to our planet.", "They help plants grow by carrying pollen from flower to flower.", "Without bees, we would have much less fruit and vegetables.", "Sadly, the number of bees is falling because of pesticides."],
+ ["Mr Kien is a famous chef in our town.", "He started cooking when he was only twelve.", "Now he owns three restaurants and has written two cookbooks.", "He says the secret of his success is using fresh local ingredients."],
+]),
+CLOZE("""Ba Na Hills is one of the most popular tourist [] in Da Nang. It is located about 25 kilometres west of the city centre and is [] 1,400 metres above sea level. Because of its height, the weather there is cool all year []. Visitors can get to the top by cable car, [] is one of the longest in the world. The most famous attraction is the Golden Bridge, which looks [] it is held up by two giant stone hands. Many visitors say that the views from the bridge are [].""",
+[("attractions", ["attract", "attractive", "attracted"]),
+ ("over", ["over than", "more", "much"]),
+ ("round", ["long", "time", "through"]),
+ ("which", ["that", "where", "it"]),
+ ("as if", ["like as", "such as", "so that"]),
+ ("breathtaking", ["breath", "breathtaken", "breathe"])]),
+READ("""In many countries, people celebrate Earth Hour once a year. On a Saturday evening in March, people turn off their lights for one hour, from 8:30 to 9:30 p.m. The event was first held in Sydney, Australia, in 2007, when more than two million people switched off their lights. Since then, it has spread to more than 190 countries, including Viet Nam.
+The purpose of Earth Hour is not only to save electricity for one hour. It is a way to remind people about climate change and to encourage them to protect the planet every day. During Earth Hour, many famous buildings, such as the Eiffel Tower in Paris and the Opera House in Sydney, go dark.
+In Viet Nam, many cities hold events with music, cycling and candle-lighting. Young people often take part by sharing messages on social media to ask others to join in.""",
+[("When does Earth Hour take place?", "On a Saturday evening in March", ["Every evening in March", "On New Year's Eve", "On a Sunday morning"]),
+ ("Where was Earth Hour first held?", "In Sydney", ["In Paris", "In Ha Noi", "In London"]),
+ ("How many countries take part in Earth Hour now?", "More than 190", ["Two", "About 2 million", "Only 7"]),
+ ("According to paragraph 2, the main purpose of Earth Hour is to ______.", "remind people about climate change", ["save electricity for one hour", "close famous buildings", "sell more candles"]),
+ ("The phrase \"go dark\" in paragraph 2 means ______.", "turn off their lights", ["become dirty", "are painted black", "close for repairs"]),
+ ("How do young people in Viet Nam often take part?", "By sharing messages on social media", ["By building new cities", "By travelling to Sydney", "By buying new lights"]),
+ ("Which of the following is TRUE?", "Earth Hour started in 2007.", ["Earth Hour lasts all night.", "Viet Nam does not take part.", "Earth Hour is held every month."]),
+]),
+]
