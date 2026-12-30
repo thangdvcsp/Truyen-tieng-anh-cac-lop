@@ -567,7 +567,7 @@ const M1=[
  [`They passed a ${S('sign')} by the road. It said “20”. “You ${WL('should')} drive slowly here,” said Rat. “${IF('It is')} dangerous.” But Toad only laughed and went faster. “You <b>mustn't</b> drive faster than twenty!” said Rat.`,`What did the sign say?`],
  [`A ${S('police')} officer stepped into the road. “Stop!” he said. “You are going too fast. You ${WL('should')} obey the ${S('traffic')} rules.” Toad did not stop. The police officer was very angry.`,`Who stepped into the road?`],
  [`Toad’s car crashed into a tree. His friends were safe, but the car was broken. “You ${WL('should not')} drive like that,” said Mole. “It is ${IF('far from')} here to the house, and we have no car now.”`,`What happened to the car?`],
- [`They walked home. ${IF('It is')} five miles ${IF('from')} the tree ${IF('to')} the river. Toad was sad for one day. On the second day he forgot. He wanted a new car. <b>It took</b> them two hours to walk home.`,`How far was it from the tree to the river?`],
+ [`They walked home. ${IF('It is')} five miles ${IF('from')} the tree ${IF('to')} the river. <b>It took</b> them two hours to walk home. Toad was sad for one day. On the second day he forgot. He wanted a new car.`,`How far was it from the tree to the river?`],
  [`One morning Toad saw a yellow car near the road. Nobody was in it. “${IF('It is')} only a mile ${IF('to')} the sea,” he thought. “I will take it for one short drive.” He jumped in and drove off.`,`What did Toad see?`],
  [`But the car was not his. The police officer saw him. “You stole that car!” he said. “You ${WL('should not')} take things that are not yours.” Toad was taken away.`,`Who saw Toad?`],
  [`Toad was put in ${S('jail')}. The walls were thick and the windows were small. “I am sorry! I am sorry!” he cried. “I will not drive a car again!” But nobody believed him.`,`Where was Toad put?`],
@@ -584,18 +584,18 @@ const M2=[
  [`Soon they met a woman. “Look at that boy!” she said. “You ${WL('should not')} let him ride while his father walks! You ${WL('should')} both ride!”`,`What did this woman say?`],
  [`So the man and the boy both got on the donkey. The poor animal was tired. Its legs were shaking. “It is ${IF('far from')} here to town,” said the man. “But we will get there.”`,`How did the donkey feel?`],
  [`They came to a river with a narrow ${S('bridge')}. The donkey was scared. It kicked and jumped. Splash! The man, the boy and the donkey all fell into the river.`,`What happened at the bridge?`],
- [`They got out of the river wet and muddy. “We tried to please everyone,” said the man, “and we pleased no one.” You can not please everyone. You ${WL('should')} do what you think is right. “You <b>don't need to</b> listen to everybody,” said an old miller.`,`What did the man say at the end?`]
+ [`They got out of the river wet and muddy. “We tried to please everyone,” said the man, “and we pleased no one.” “You <b>don't need to</b> listen to everybody,” said an old miller. “You ${WL('should')} do what you think is right.” You can not please everyone.`,`What did the man say at the end?`]
 ];
 const M3=[
  [`Two friends walked ${IF('through')} a deep forest. They were going home from a long trip. “${IF('It is')} fifty miles ${IF('to')} our village,” said one. “We ${WL('should')} help each other.”`,`Where were the friends going?`],
- [`They looked at their map. “${IF('It is')} a long way home,” said the second man. “We have no food, but we have each other. We ${WL('should')} stay together.” “<b>It takes</b> a whole day to walk there.”`,`What did they look at?`],
+ [`They looked at their map. “${IF('It is')} a long way home,” said the second man. “We have no food, but we have each other. We ${WL('should')} stay together. <b>It takes</b> a whole day to walk there.”`,`What did they look at?`],
  [`“Yes,” said the first man. “We should stay together. A friend in need is a friend indeed.” They walked ${IF('along')} the path and sang a song.`,`What did the first man say?`],
  [`Suddenly they heard a noise. A big brown bear came out of the trees! “A bear! Run!” cried the first man. The two friends ran down the path.`,`What came out of the trees?`],
  [`The second man was slow. “Help me, friend!” he cried. But the first man did not stop. He ran away ${IF('from')} him, and he left his friend alone ${IF('on')} the path.`,`Who did not stop?`],
  [`The first man climbed a ${S('tree')} and hid. ${IF('It is')} not far ${IF('from')} the tree ${IF('to')} the path, but the bear could not climb up. The first man shook with fear.`,`Where did the first man hide?`],
  [`The second man could not climb. “I should be still,” he thought. “I have heard that bears do not eat dead things.” He lay down on the path and did not move at all.`,`What did the second man do?`],
  [`The bear came to him and sniffed his face and ears. Sniff, sniff. The man did not breathe. The bear thought he was dead. “I ${WL('should not')} eat a dead man,” it said, and went into the forest.`,`What did the bear do?`],
- [`The first man came down. “What did the bear say to you?” he asked. “It said, ‘You ${WL('should not')} trust a friend who leaves you in trouble,’” said the other. United we stand, divided we fall.`,`What did the bear tell the second man?`]
+ [`The first man came down. “What did the bear say to you?” he asked. “It said, ‘You ${WL('should not')} trust a friend who leaves you in trouble,’” said the other. A true friend stays in hard times.`,`What did the bear tell the second man?`]
 ];
 const VOC=[['car','xe hơi','1'],['road','con đường','1'],['sign','biển báo','1'],['traffic','giao thông','1'],['police','cảnh sát','1'],['train','tàu hỏa','1'],['bridge','cây cầu','2'],['donkey','con lừa','2'],['bear','con gấu','3'],['map','bản đồ','3']];
 const artC4=`<rect width="400" height="280" fill="#cfe8c8"/><circle cx="340" cy="46" r="26" fill="#ffd24a"/><rect y="215" width="400" height="65" fill="#8a8a92"/>${carS(100,262,1.3)}${G(200,266,1.0,toadS())}${G(280,266,.9,donkeyS())}${G(350,266,.9,bearS())}`;
@@ -660,8 +660,8 @@ const P=[cover,words,'','',gA,X1.pages[0],X1.pages[1],X1.pages[2],'',gO,X2.pages
 const LAST=relayout(epp('Mr Toad and the Motor-car','Story 1',M1,TD,`Unit 6: at eight o’clock · on the road. · Unit 5: some food. · Unit 4: as fast as the wind.`,LEG4),epp('The Man, the Boy and the Donkey','Story 2 · Short story',M2,DK,`Story 1: It is ten miles to town. · You should drive slowly.`,LEG4),epp('The Two Travellers and the Bear','Story 3 · Short story',M3,BR,`Story 1, 2: should · should not. · Unit 6: in the forest.`,LEG4));
 document.head.insertAdjacentHTML('beforeend','<style>mark.sg{background:transparent!important;color:#0b57b8;font-weight:800;border-bottom:3px solid #2f8cf0;border-radius:0;padding:0 1px}</style>');
 P[1]+=`<div style="margin:10px 4px 0;padding:10px 14px;border-radius:14px;background:#eef5ff;border:2px solid #bcd6fa;font-size:.95em;line-height:1.7"><b style="color:#0b57b8">Từ SGK Unit 7 – Traffic (gạch chân xanh trong truyện):</b> <b>vehicle</b> phương tiện · <b>car</b> xe hơi · <b>road</b> đường · <b>sign</b> biển báo · <b>traffic</b> giao thông · <b>police</b> cảnh sát · <b>train</b> tàu hỏa · <b>bridge</b> cầu · <b>tree</b> cây<br><b style="color:#0b57b8">Ôn từ unit trước:</b> at · on · in · some · as … as</div>`;
-[[LAST[0],`Haste makes waste.`],[LAST[1],`You can not please everyone.`],[LAST[2],`United we stand, divided we fall.`]].forEach(([i,t])=>{P[i]+=`<div class="moral">💡 ${t}</div>`});
-P[1]+=`<div class="saying"><b>Bài học cuối mỗi truyện:</b> <b>Haste makes waste.</b> = Vội vàng chỉ hỏng việc. · <b>You can not please everyone.</b> = Không thể làm vừa lòng tất cả. · <b>United we stand, divided we fall.</b> = Đoàn kết thì đứng vững, chia rẽ thì sụp đổ.</div>`;
+[[LAST[0],`Haste makes waste.`],[LAST[1],`You can not please everyone.`],[LAST[2],`A true friend stays in hard times.`]].forEach(([i,t])=>{P[i]+=`<div class="moral">💡 ${t}</div>`});
+P[1]+=`<div class="saying"><b>Bài học cuối mỗi truyện:</b> <b>Haste makes waste.</b> = Vội vàng chỉ hỏng việc. · <b>You can not please everyone.</b> = Không thể làm vừa lòng tất cả. · <b>A true friend stays in hard times.</b> = Bạn thật sự ở lại khi khó khăn.</div>`;
 
 /* ===== PL core: phát âm + nghe (chèn trước khi dựng sách) ===== */
 const plE=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');

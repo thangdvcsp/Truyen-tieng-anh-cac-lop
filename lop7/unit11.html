@@ -492,7 +492,7 @@ const TM=[
  ()=>shopB()+G(120,246,1.1,gent('#4a4a5a'))+tmach(260,236,1.3)+qm(20,40,'I will travel in time!','#2a2140',19),
  ()=>shopB()+G(110,246,1.1,gent('#4a4a5a'))+G(240,246,1.0,gent('#6a3a2a'),true)+qm(20,40,'A time machine? Impossible!','#7a1a2a',16),
  ()=>shopB()+G(130,246,1.0,gent('#4a4a5a'))+tmach(260,236,1.3)+qm(20,40,'Look! The hands are moving!','#2a2140',17),
- ()=>sky('#e8d0ff')+`<g opacity=".7">${clockW(100,100)}${clockW(200,70)}${clockW(300,110)}</g>`+tmach(200,236,1.2)+qm(20,40,'Days and years fly past.','#2a2140',18),
+ ()=>sky('#e8d0ff')+`<g opacity=".7">${clockW(100,100)}${clockW(200,70)}${clockW(300,110)}</g>`+tmach(200,236,1.2)+qm(20,40,'Days and years flew past.','#2a2140',18),
  ()=>futureB()+tmach(100,236,1.1)+G(220,246,1.0,gent('#4a4a5a'))+hovercar(320,160,1.0)+qm(20,40,'This is the year 802,701.','#2a2140',17),
  ()=>futureB()+G(110,246,1.0,gent('#4a4a5a'))+G(240,246,.9,kidG('#7ab0e8'))+G(310,246,.9,kidB('#7ab0e8'),true)+qm(20,40,'The people are small and gentle.','#2a2140',14),
  ()=>futureB()+G(110,246,1.0,gent('#4a4a5a'))+hovercar(290,180,1.2)+qm(20,40,'Their cars fly!','#2a2140',20),
@@ -506,8 +506,8 @@ const FC=[
  ()=>shopB()+G(110,246,1.0,kidB('#d6372b'))+G(240,246,1.0,oldMan('#6b4a2b'),true)+carpetT(290,200,.8)+qm(20,40,'Is it for sale?','#2a2140',20),
  ()=>shopB()+G(110,246,1.0,kidB('#d6372b'))+G(240,246,1.0,oldMan('#6b4a2b'),true)+carpetT(290,200,.8)+qm(20,40,'It will fly you anywhere!','#2a2140',17),
  ()=>shopB()+G(110,246,1.0,kidB('#4f86d6'))+G(240,246,1.0,oldMan('#6b4a2b'),true)+apple(220,190)+qm(20,40,'This apple will heal anyone.','#2a2140',16),
- ()=>desertB()+carpetT(150,150,1.0)+G(150,152,.6,kidB('#d6372b'))+qm(20,40,'Take me to the princess!','#2a2140',17),
- ()=>sky('#bfe6f5')+sun+cloudS(80,70,1)+carpetT(220,160,1.3)+G(220,150,.5,kidB('#d6372b'))+qm(20,40,'We will fly over the sea!','#2a2140',16),
+ ()=>shopB()+G(100,246,.8,kidB('#2a6db0'))+G(200,246,.8,kidB('#d6372b'))+G(300,246,.8,kidB('#4f86d6'),true)+carpetT(200,250,.8)+qm(20,40,'Take us to the princess!','#2a2140',17),
+ ()=>sky('#bfe6f5')+sun+cloudS(80,70,1)+carpetT(220,160,1.3)+G(190,150,.45,kidB('#2a6db0'))+G(220,150,.45,kidB('#d6372b'))+G(250,150,.45,kidB('#4f86d6'))+qm(20,40,'Over the hills and the sea!','#2a2140',16),
  ()=>palaceB()+G(110,246,.8,kidB('#4f86d6'))+G(200,246,.8,kidB('#d6372b'))+G(290,246,.9,princessT(),true)+apple(232,196)+qm(20,40,'You will be well, princess!','#2a2140',15),
  ()=>palaceB()+G(100,246,.8,kidB('#d6372b'))+G(190,246,.9,princessT())+G(280,246,1.0,sultan(),true)+hrtS(190,60,1.4)+qm(20,40,'The carpet is mine!','#2a2140',17),
 ];
@@ -563,16 +563,16 @@ const IF=w=>`<mark class="g">${w}</mark>`;
 const WL=w=>`<mark class="w">${w}</mark>`;
 const LEG4=`<span class="lg">will + V</span><span class="lw">mine · yours · his · hers · ours · theirs</span>`;
 const M1=[
- [`Mr Fogg lived in London. He was a calm, rich gentleman. Every day he went to his club. He liked clocks, and he never was late.`,`Where did Mr Fogg live?`],
+ [`Mr Fogg lived in London. He was a calm, rich gentleman. Every day he went to his club. He liked clocks, and he was never late.`,`Where did Mr Fogg live?`],
  [`One evening his friends laughed at him. “You ${IF('will')} ${IF('not')} go round the world in 80 days!” they said. “The ${S('train')} ${IF('will')} be late. The ${S('ship')} ${IF('will')} be late.”`,`How many days did his friends say?`],
  [`“I ${IF('will')}! I ${IF('will')} win the ${S('bet')},” said Mr Fogg. “The money on the table is ${WL('mine')} if I win. If I lose, it is ${WL('yours')}.” Then he went home.`,`What did Mr Fogg want to win?`],
- [`He called his servant, Passepartout. “Passepartout, we <b>are leaving</b> tonight!” he said. “Pack one small bag. The rest of the things are not ${WL('ours')}.” Passepartout was very surprised.`,`Who was Passepartout?`],
+ [`He called his servant, Passepartout. “Passepartout, we <b>are leaving</b> tonight!” he said. “Pack one small bag.” Passepartout was very surprised.`,`Who was Passepartout?`],
  [`They looked at a ${S('map')} of the world. “This is our ${S('map')},” said Mr Fogg. “That bag is ${WL('mine')}, and this one is ${WL('yours')}.” He drew a red line from London to India. “We <b>are leaving tonight</b> at eight forty-five!”`,`What did they look at?`],
  [`They went to the station. “The ${S('train')} ${IF('will')} take us to Italy,” said Mr Fogg. The big red engine puffed and whistled. Passepartout had his ticket, and Mr Fogg had ${WL('his')}. “We <b>are taking a ship to India next</b> week.”`,`Where will the train take them?`],
  [`In Italy they got on a ${S('ship')}. “The ${S('ship')} ${IF('will')} cross the sea,” said Mr Fogg. The wind blew, and the sails filled. “It ${IF('will')} be a fast trip,” said Passepartout.`,`What will cross the sea?`],
- [`India was very hot. “India is very hot,” said Passepartout. “Drink water. It will help you.” Mr Fogg looked at his watch. “The clock is ${WL('mine')},” he said. “It will not stop.”`,`Which country was very hot?`],
+ [`India was very hot. “Phew!” said Passepartout. “Drink water. It will help you.” Mr Fogg looked at his watch. “This watch is ${WL('mine')},” he said. “It is never wrong.”`,`Which country was very hot?`],
  [`A kind rajah came to meet them. “Will you help us?” asked Mr Fogg. “Yes, I ${IF('will')},” said the rajah. “My horses are ${WL('mine')}, but today they are ${WL('yours')}.” They rode to the next town.`,`Who helped them in India?`],
- [`“We are losing time!” said Passepartout. “The clock is ${WL('ours')}, and it is running fast.” Mr Fogg did not worry. “We ${IF('will')} be there,” he said. “We ${IF('will')} win.”`,`Who was worried about the time?`],
+ [`“We are losing time!” said Passepartout. “Every day is precious, sir!” Mr Fogg did not worry. “We ${IF('will')} be there,” he said. “We ${IF('will')} win.”`,`Who was worried about the time?`],
  [`The ship went out to sea. The wind began to blow. “The storm ${IF('will')} not stop us,” said Mr Fogg. The waves were high, but the old ship was strong. At last the storm passed.`,`What did Mr Fogg say about the storm?`],
  [`In America the snow was deep. The train stopped. “The snow is deep,” said Passepartout. “The train will not move.” Mr Fogg looked at his watch. “Time is ${WL('ours')},” he said, “but we cannot waste it.”`,`Why did the train stop?`],
  [`“We ${IF('will')} walk to the port,” said Mr Fogg. They walked through the snow. They were cold and tired, but they did not stop. “The adventure is ${WL('ours')},” said Passepartout.`,`Where did they walk?`],
@@ -582,24 +582,24 @@ const M1=[
 const M2=[
  [`A man lived in a shop full of clocks. He was a clever ${S('traveller')}. One night he said, “I ${IF('will')} ${S('travel')} in time!” He started to build a machine.`,`What did the man want to do?`],
  [`His friends came to see him. “A time ${S('machine')}? Impossible!” they said. “You ${IF('will')} not go anywhere.” “You ${IF('will')} see,” said the man. “The ${S('machine')} is ${WL('mine')}.”`,`What did his friends say?`],
- [`The machine had a big seat and a little clock. The man sat down. “Look! The hands are moving!” he said. He pushed a lever, and the room began to spin. “I<b>'m travelling to the future tomorrow</b>,” he said.`,`What did the man push?`],
- [`Days and years fly past. The sun came up and went down. The shop got old and fell apart. “It ${IF('will')} stop soon,” said the man. The machine was still moving.`,`What did the sun do?`],
+ [`The machine had a big seat and a little clock. The man sat down. “Look! The hands are moving!” he said. “I<b>'m travelling to the future</b> now!” he said. He pushed a lever, and the room began to spin.`,`What did the man push?`],
+ [`Days and years flew past. The sun came up and went down. The shop got old and fell apart. “It ${IF('will')} stop soon,” said the man. The machine was still moving.`,`What did the sun do?`],
  [`The machine stopped. “This is the year 802,701,” said the man. He looked out at a green garden with big white buildings. “This is the ${S('future')}. It is ${WL('theirs')}.”`,`What year was it?`],
  [`Some small people came to meet him. They were small and gentle. They did not work much. “The garden is ${WL('ours')},” they said. “The food is ${WL('yours')} today.”`,`What were the people like?`],
- [`The people had wonderful ${S('flying car')}s. Their cars fly! The man looked up and smiled. “Your cars ${IF('will')} be famous,” he said. “They are not like ${WL('mine')} at all.”`,`What did their cars do?`],
+ [`The people had wonderful ${S('flying car')}s. The man looked up and smiled. “Your cars ${IF('will')} be famous,” he said. “They are not like ${WL('mine')} at all.”`,`What did their cars do?`],
  [`The man went back to the place where he left his machine. It was gone! “My machine is gone!” he cried. “Who took it?” The little people shook their heads. “It is not ${WL('ours')},” they said.`,`What was gone?`],
  [`At last he found his machine in a hall. “I ${IF('will')} go back home,” he said. He pushed the lever, and the years flew by. Soon he was home again. Time flies.`,`Where did he go at last?`]
 ];
 const M3=[
  [`A sultan had three sons. He was getting old. The sultan’s daughter was ill, and no doctor could help her. “I ${IF('will')} give half my land to the man who heals her,” he said.`,`How many sons had the sultan?`],
- [`The sultan called his sons. “Bring me a wonderful gift,” he said. “The best gift ${IF('will')} win.” “We <b>are leaving</b> tomorrow,” said the three sons. They said goodbye and went into the world. The gifts were not ${WL('theirs')} yet. “I <b>am choosing</b> the new sultan next month.”`,`What did the sultan ask for?`],
+ [`The sultan called his sons. “Bring me a wonderful gift,” he said. “The best gift ${IF('will')} win. I <b>am choosing</b> the new sultan next month.” “We <b>are leaving</b> tomorrow,” said the three sons. They said goodbye and went into the world.`,`What did the sultan ask for?`],
  [`The first son went to a market. He found an old man with a small carpet. “Is it for sale?” he asked. “Yes,” said the old man. “It is ${WL('yours')} for a coin.”`,`What did the old man have?`],
  [`The old man smiled. “It ${IF('will')} fly you anywhere!” he said. “Sit on it and say where you want to go.” The young man laughed. “I ${IF('will')} try it,” he said.`,`What will the carpet do?`],
  [`The second son went to another town. An old man sold him a red apple. “This apple ${IF('will')} heal anyone,” he said. “It is ${WL('yours')} for a coin.”`,`What will the apple do?`],
- [`The first son sat on the carpet. “Take me to the princess!” he said. The carpet rose into the air. It flew over the hills and the desert. The wind was warm and soft.`,`Where did the first son ask the carpet to go?`],
- [`The carpet flew over the sea. “We ${IF('will')} fly over the sea!” said the son. Below him the water was blue and wide. “The ${S('palace')} ${IF('will')} be there soon,” he said.`,`What did they fly over?`],
+ [`The third son bought an old telescope. The three brothers met at an inn, and he looked through it. “Our sister is very ill!” he cried. The first son put the carpet on the floor. “Sit down! Take us to the princess!”`,`Where did the first son ask the carpet to go?`],
+ [`The carpet rose into the air. It flew over the hills, the desert and the sea. Below them the water was blue and wide. “The ${S('palace')} ${IF('will')} be there soon,” he said.`,`What did they fly over?`],
  [`They reached the palace together. The second son gave the apple to the princess. “You ${IF('will')} be well, princess!” he said. She ate it, and she smiled. She stood up. She was healthy again!`,`Who gave the apple to the princess?`],
- [`The sultan was very happy. “Whose gift is better?” he asked. “The carpet is ${WL('mine')}!” said the first son. “The apple is ${WL('mine')}!” said the second. “Together, they are ${WL('yours')},” said the sultan. Two heads are better than one.`,`Why was the sultan happy?`]
+ [`The sultan was very happy. “Whose gift is better?” he asked. “The carpet is ${WL('mine')}!” said the first son. “The apple is ${WL('mine')}!” said the second. “The telescope is ${WL('mine')}!” said the third. The sultan laughed. “Without one of them, she was lost. Together, they saved her. The kingdom is ${WL('yours')} — all three of you!” Two heads are better than one — and three are even better.`,`Why was the sultan happy?`]
 ];
 const VOC=[['train','tàu hỏa','1'],['ship','tàu thủy','1'],['map','bản đồ','1'],['bet','cuộc cá cược','1'],['machine','máy','2'],['future','tương lai','2'],['flying car','xe bay','2'],['carpet','tấm thảm','3'],['palace','cung điện','3'],['time','thời gian','2']];
 const artC4=`<rect width="400" height="280" fill="#cfe8f5"/><circle cx="340" cy="46" r="26" fill="#ffd24a"/><rect y="215" width="400" height="65" fill="#9ccf7a"/>${trainT(110,250,.9)}${balloonT(330,200,.9)}${carpetT(230,120,1.0)}${hovercar(80,140,.9)}`;
