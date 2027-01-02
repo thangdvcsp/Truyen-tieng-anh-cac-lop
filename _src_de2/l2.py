@@ -19,37 +19,37 @@ L2('lop2/de-giua-ki-1-de2.html','BÀI KIỂM TRA GIỮA KÌ 1 – TIẾNG ANH 2 
  story='Little Pig has a house of bricks. The Big Bad Wolf comes. "Little pig, little pig, let me come in!" "No, no, no!" The wolf huffs and puffs. But the house does not fall down. The wolf is very tired, so he goes home. Little Pig is happy. He makes soup.',
  tf=[('The house is made of straw.','F'),('The wolf goes home.','T')],
  rmc=[('Why does the house not fall down?','*It is made of bricks.|The wolf is small.|It is a tree.'),('What does Little Pig make?','bread|*soup|a cake')],
- order=[ORD('let / come / me / in','Let me come in!'),ORD('my / you / are / mother / ?','Are you my mother?')])
+ order=[ORD('cow / big / the / is','The cow is big.'),ORD('bread / the / eats / hen / the','The hen eats the bread.')])
 L2('lop2/de-cuoi-ki-1-de2.html','BÀI KIỂM TRA CUỐI KÌ 1 – TIẾNG ANH 2 (ĐỀ 2)','Unit 1–10 · Thời gian: 35 phút · 20 câu (mỗi câu 0,5 điểm)',
  pic=[('🐐','*goat|sheep|horse'),('🧤','*mitten|hat|sock'),('🐒','*monkey|mouse|bear')],
  picw=[('🦊','x / o / f','fox'),('🐻','a / e / b / r','bear'),('❄️','w / o / n / s','snow')],
- mc=[('Five little monkeys ___ on the bed.','*jump|jumps|jumping'),('The troll lives ___ the bridge.','on|*under|in'),
+ mc=[('Five little monkeys ___ on the bed.','*jump|jumps|jumping'),('The bear sleeps ___ the cave.','*in|on|under'),
      ('___ I come in? – Yes, come in!','*Can|Am|Is'),('It is ___. There is snow.','hot|*cold|big'),('The goats ___ very hungry.','is|am|*are')],
  box=['Yes, come in!','A goat.','It is falling!','No, it is a fox.'],
  match=[('Can I come in?','a'),("What's wrong with the sky?",'c'),('Is it a dog?','d')],
  story='Three goats are hungry. The grass is green over the bridge. But a big troll lives under the bridge. The little goat goes first. "Trip, trap!" "Don\'t eat me! My big brother is fatter!" The troll waits. Then the big goat comes. He is very strong. He pushes the troll into the river. Now the goats can eat the green grass.',
- tf=[('The troll lives under the bridge.','T'),('The little goat pushes the troll.','F')],
+ tf=[('The big goat goes first.','F'),('The little goat pushes the troll.','F')],
  rmc=[('Why do the goats go over the bridge?','*to eat the green grass|to see the troll|to swim'),('Where is the troll at the end?','on the bridge|*in the river|in the grass')],
- order=[ORD('the / open / please / door','Open the door, please!'),ORD('on / jump / don\'t / the / bed',"Don't jump on the bed!")])
+ order=[ORD('cold / snow / is / the','The snow is cold.'),ORD('on / jump / don\'t / the / bed',"Don't jump on the bed!")])
 L2('lop2/de-giua-ki-2-de2.html','BÀI KIỂM TRA GIỮA KÌ 2 – TIẾNG ANH 2 (ĐỀ 2)','Unit 11–15 · Thời gian: 35 phút · 20 câu (mỗi câu 0,5 điểm)',
  pic=[('🐢','*tortoise|hare|frog'),('🚂','*train|tree|bell'),('🥞','*pancake|pan|plate')],
  picw=[('🐭','s / u / m / o / e','mouse'),('🔔','l / e / b / l','bell'),('🐸','o / f / r / g','frog')],
  mc=[('The hare is fast. The tortoise is ___.','*slow|big|happy'),('The pancake ___ away.','roll|*rolls|rolling'),
      ('I think I ___! I think I can!','*can|am|do'),('The mice ___ scared of the cat.','is|am|*are'),("Stop! Don't ___ away!",'*run|runs|running')],
- box=['Not me!','Yes, it can.',"It's a bell.",'No, it isn\'t.'],
- match=[('Who will put the bell on the cat?','a'),('Is the tortoise fast?','d'),('Can a frog jump?','b')],
+ box=['The hare.','Yes, it can.',"It's a bell.",'No, it isn\'t.'],
+ match=[('Who is faster, the hare or the tortoise?','a'),('Is the tortoise fast?','d'),('Can a frog jump?','b')],
  story='A little train is on a hill. It is full of toys for the children. "I can\'t go up! The hill is too big," says the train. A big engine comes. "Help me, please!" "No, I am too busy." Then a small blue engine comes. "I think I can! I think I can!" It pulls and pulls. The little train goes over the hill. The children are happy.',
  tf=[('The train is full of toys.','T'),('The big engine helps the train.','F')],
  rmc=[('What does the small blue engine say?','"Not me!"|*"I think I can!"|"Stop, stop!"'),('How are the children at the end?','sad|*happy|tired')],
- order=[ORD('fast / hare / is / the','The hare is fast.'),ORD('catch / you / me / can\'t',"You can't catch me!")])
+ order=[ORD('train / the / hill / goes / over / the','The train goes over the hill.'),ORD('frog / the / jumps / high','The frog jumps high.')])
 L2('lop2/de-cuoi-ki-2-de2.html','BÀI KIỂM TRA CUỐI KÌ 2 – TIẾNG ANH 2 (ĐỀ 2)','Unit 11–20 · Thời gian: 35 phút · 20 câu (mỗi câu 0,5 điểm)',
  pic=[('🎈','*balloon|cake|candle'),('🐓','*rooster|hen|duck'),('🎁','*present|party|card')],
  picw=[('🎂','k / a / c / e','cake'),('☁️','o / u / c / l / d','cloud'),('🐱','t / a / c','cat')],
- mc=[('Happy birthday ___ you!','*to|at|on'),('The bear ___ sleeping in the cave.','are|am|*is'),
-     ('It is too ___! I can\'t sleep.','quiet|*noisy|happy'),('Yesterday the kittens ___ their mittens.','lose|*lost|losing'),('Blow out the ___!','*candles|clouds|cakes')],
+ mc=[('Happy birthday ___ you!','*to|at|on'),('The kittens ___ playing with a ball.','is|am|*are'),
+     ('It is too ___! I can\'t sleep.','quiet|*noisy|happy'),('Yesterday the kittens ___ their mittens.','lose|*lost|losing'),('The rooster says "Cock-a-doodle-___!"','*doo|moo|quack')],
  box=['Thank you!','Shh! He is sleeping.',"It's a balloon.",'They are in the box.'],
  match=[('Happy birthday, Teddy!','a'),("Let's play with Bear!",'b'),('Where are the mittens?','d')],
  story='It is Rooster\'s birthday. His friends make a big cake with five candles. But Rooster is not there! "Where is Rooster?" They look in the barn. They look in the garden. Then they hear "Cock-a-doodle-doo!" Rooster is on the roof. "I am waiting for the sun," he says. "But it is night!" say his friends. Everyone laughs, and they eat the cake.',
  tf=[('There are five candles on the cake.','T'),('Rooster is in the barn.','F')],
  rmc=[('Where is Rooster?','in the garden|*on the roof|in the barn'),('Why is it funny?','The cake is small.|*Rooster waits for the sun at night.|The friends are sad.')],
- order=[ORD('birthday / happy / Teddy','Happy birthday, Teddy!'),ORD('wake / don\'t / bear / the',"Don't wake the bear!")])
+ order=[ORD('candles / blow / the / out','Blow out the candles!'),ORD('is / the / big / cake','The cake is big.')])

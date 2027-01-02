@@ -27,8 +27,8 @@ P('Part III. Vocabulary and Grammar','Choose the best answer A, B, C or D.','mc'
  ('Lan: "I\'m going to spend a week without my phone." – Minh: "___"',['Yes, I do.','*Wow! That sounds like a real challenge.',"You're welcome.","No, I won't."])]),
 P('Part IV. Find the mistake','Choose the underlined part A, B, C or D that needs correcting.','err',[
  ('My cousin {is keen on} {collect} stamps, {and} she has {over} 500 of them.','B → collecting'),
- ('Life in the countryside {moves} {more slow} {than} life in {the} city.','B → more slowly'),
- ("We {will} go to {the} Mid-Autumn Festival if it {won't} rain {tomorrow}.","C → doesn't rain")]),
+ ('My brother {plays} the guitar {more good} {than} {anyone} in his band.','B → better'),
+ ("If you {will} {join} the club, you {will} {make} many new friends.",'A → bỏ "will" (If you join…)')]),
 P('Part V. Read and choose','Read the passage and choose the word or phrase (A, B, C or D) that best fits each numbered blank.','cloze',[
  ['but','or','*so','because'],
  ['get','*to getting','to get','getting'],
@@ -50,9 +50,9 @@ P('Part VII. Rewrite the sentences','Complete the second sentence so that it has
  (f'I find collecting coins interesting.<div class="ln">→ I am interested {D}</div>',"I am interested in collecting coins.")]),
 P('Part VIII. Make sentences','Use the words given to write complete sentences.','open',[
  (f"she / not enjoy / play / computer games / , / but / she / love / read<div class=\"ln\">→ {D}</div>","She doesn't enjoy playing computer games, but she loves reading."),
- (f'How many / ethnic groups / there / Viet Nam?<div class="ln">→ {D}</div>','How many ethnic groups are there in Viet Nam?'),
+ (f'how much / time / you / spend / online / every day?<div class="ln">→ {D}</div>','How much time do you spend online every day?'),
  (f'If / we / not save / water / now / , / we / not have / enough / future<div class="ln">→ {D}</div>',"If we don't save water now, we won't have enough in the future."),
- (f'It / be / custom / Viet Nam / give / lucky money / children / Tết<div class="ln">→ {D}</div>','It is a custom in Viet Nam to give lucky money to children at Tết.')]),
+ (f"my grandparents / not use / smartphones / , / but / they / enjoy / watch / TV<div class=\"ln\">→ {D}</div>","My grandparents don't use smartphones, but they enjoy watching TV.")]),
 ]
 N=build(OUT+'lop8/de-cuoi-ki-1-de2.html','ĐỀ THI THỬ CUỐI KÌ 1 – TIẾNG ANH 8 (ĐỀ 2)','Unit 1–6 · Thời gian: 45 phút · 40 câu (mỗi câu 0,25 điểm)',parts)
 print(N)
