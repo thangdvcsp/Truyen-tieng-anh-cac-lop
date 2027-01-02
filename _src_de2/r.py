@@ -161,3 +161,19 @@ VF=('Part II. Verb forms','Write the correct form of the verbs in brackets.')
 ORD=lambda c,a:(f'{c}<div class="ln">→ {D}</div>',a)
 def PRI(path,title,sub,parts,headfile='head_pri.html'):
     n=build(OUT+path,title,sub,parts,headfile=headfile); print(path,n)
+
+KI={'giua-ki-1':('GIỮA KÌ 1','Unit 1–3'),'cuoi-ki-1':('CUỐI KÌ 1','Unit 1–6'),'giua-ki-2':('GIỮA KÌ 2','Unit 7–9'),'cuoi-ki-2':('CUỐI KÌ 2','Unit 7–12')}
+def EX(g,ki,d,pr,st,wf,mc,er,cl_p,cl,rd_p,rd,rw,ms,wfh='Part II. Word forms'):
+    """Đề 3/4 lớp 6–9. wf = trắc nghiệm (stem, opts)."""
+    path=f'lop{g}/de-{ki}-de{d}.html'
+    title=f'ĐỀ THI THỬ {KI[ki][0]} – TIẾNG ANH {g} (ĐỀ {d})'
+    sub=f'{KI[ki][1]} · Thời gian: 45 phút · 40 câu (mỗi câu 0,25 điểm)'
+    parts=[P('Part I. Pronunciation',PRON,'row',pr),P('',STRESS,'row',st),
+     P(wfh,'Choose the correct form of the word or verb to complete each sentence.','mc',wf),
+     P('Part III. Vocabulary and Grammar',MCI,'mc',mc),
+     P('Part IV. Find the mistake',ERRI,'err',er),
+     P('Part V. Read and choose',CLI,'cloze',cl,passage=cl_p),
+     P('Part VI. Reading',RDI,'mc',rd,passage=rd_p),
+     P('Part VII. Rewrite the sentences',RWI,'open',rw),
+     P('Part VIII. Make sentences',MSI,'open',ms)]
+    n=build(OUT+path,title,sub,parts); assert n==40,(path,n); print(path,'ok')
