@@ -28,6 +28,7 @@ def _place(opts):
     t=_POS.pop(0); c=[o for o in opts if o.startswith('*')][0]; rest=[o for o in opts if not o.startswith('*')]
     rest.insert(t,c); return rest
 def opts_html(opts):
+    if isinstance(opts,str): opts=opts.split('|')
     opts=_place(opts)
     clean = [o.lstrip('*') for o in opts]
     ans = [i for i, o in enumerate(opts) if o.startswith('*')]
@@ -101,3 +102,26 @@ def P(h, ins, kind, items, passage=None):
 
 PRON = 'Choose the word whose underlined part is pronounced differently from the others.'
 STRESS = 'Choose the word that has a different stress pattern from the others.'
+
+D='.........................................................................'
+WF='Write the correct form of the word in brackets.'
+MCI='Choose the best answer A, B, C or D.'
+ERRI='Choose the underlined part A, B, C or D that needs correcting.'
+CLI='Read the passage and choose the word or phrase (A, B, C or D) that best fits each numbered blank.'
+RDI='Read the passage and choose the best answer.'
+RWI='Complete the second sentence so that it has the same meaning as the first one.'
+MSI='Use the words given to write complete sentences.'
+def R(*xs): return list(xs)
+def RW(s,pre,a): return (f'{s}<div class="ln">→ {pre} {D}</div>',a)
+def MS(c,a): return (f'{c}<div class="ln">→ {D}</div>',a)
+def STD(path,title,sub,pr,st,wf,mc,er,cl_p,cl,rd_p,rd,rw,ms,wfh=('Part II. Word form',None)):
+    parts=[P('Part I. Pronunciation',PRON,'row',pr),P('',STRESS,'row',st),
+     P(wfh[0],wfh[1] or WF,'open',wf),
+     P('Part III. Vocabulary and Grammar',MCI,'mc',mc),
+     P('Part IV. Find the mistake',ERRI,'err',er),
+     P('Part V. Read and choose',CLI,'cloze',cl,passage=cl_p),
+     P('Part VI. Reading',RDI,'mc',rd,passage=rd_p),
+     P('Part VII. Rewrite the sentences',RWI,'open',rw),
+     P('Part VIII. Make sentences',MSI,'open',ms)]
+    n=build(OUT+path,title,sub,parts); assert n==40,(path,n); print(path,'ok')
+VF=('Part II. Verb forms','Write the correct form of the verbs in brackets.')
