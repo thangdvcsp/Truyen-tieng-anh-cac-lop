@@ -9,7 +9,7 @@ P('Part I. Pronunciation',PRON,'row',[
 P('',STRESS,'row',[
  ['peaceful','harvest','*relax','village'],
  ['traditional','community','*ceremony','activity']]),
-P('Part II. Word form',WF,'open',[
+P('Part II. Word form','Choose the correct form of the word or verb to complete each sentence.','mc',__import__('wfmc').W['lop8/de-cuoi-ki-1-de2.html']+0*[
  ('Life in the countryside is ............... than life in a big city. (PEACE)','more peaceful'),
  ('Many teenagers feel ............... when they have too many exams at the same time. (STRESS)','stressed'),
  ('The Cham people are famous for their ............... pottery. (TRADITION)','traditional'),

@@ -29,6 +29,17 @@ def _place(opts):
     if not _POS or any(o.startswith('!') for o in opts): return [o.lstrip('!') for o in opts]
     t=_POS.pop(0) if len(opts)==4 else _POS3.pop(0); c=[o for o in opts if o.startswith('*')][0]; rest=[o for o in opts if not o.startswith('*')]
     rest.insert(t,c); return rest
+def missp(w):
+    rnd=random.Random(w); c=[]
+    for i in range(1,len(w)-1):
+        if w[i]!=w[i+1] and w[i].isalpha() and w[i+1].isalpha(): c.append(w[:i]+w[i+1]+w[i]+w[i+2:])
+    sub={'a':'e','e':'a','i':'e','o':'u','u':'o','y':'i'}
+    for i,ch in enumerate(w):
+        if i and ch in sub: c.append(w[:i]+sub[ch]+w[i+1:])
+    for i,ch in enumerate(w):
+        if i and ch.isalpha() and ch not in 'aeiou': c.append(w[:i]+ch+w[i:])
+    c=[x for x in dict.fromkeys(c) if x!=w]
+    rnd.shuffle(c); return c[:2]
 def opts_html(opts):
     if isinstance(opts,str): opts=opts.split('|')
     opts=_place(opts)
@@ -90,7 +101,8 @@ def build(path, title, sub, parts, start=1, headfile=None):
                 body.append(f'<div class="q row prow"><span class="n">{n}.</span><span class="pic">{e}</span>{oh}</div>'); ks.append(f'{n} {a}')
             elif kind == 'picw':
                 e, l, a = it
-                body.append(f'<div class="q row prow"><span class="n">{n}.</span><span class="pic">{e}</span><span style="flex:1">{l} &nbsp;→ ..............................</span></div>'); ks.append(f'{n} {a}')
+                oh, a2 = opts_html(['*'+a]+missp(a))
+                body.append(f'<div class="q row prow"><span class="n">{n}.</span><span class="pic">{e}</span>{oh}</div>'); ks.append(f'{n} {a2}')
             elif kind in ('tf','match'):
                 q, a = it
                 body.append(f'<div class="q"><span class="n">{n}.</span>{q} &nbsp;……</div>'); ks.append(f'{n} {a}')
@@ -136,7 +148,7 @@ def RW(s,pre,a): return (f'{s}<div class="ln">→ {pre} {D}</div>',a)
 def MS(c,a): return (f'{c}<div class="ln">→ {D}</div>',a)
 def STD(path,title,sub,pr,st,wf,mc,er,cl_p,cl,rd_p,rd,rw,ms,wfh=('Part II. Word form',None)):
     parts=[P('Part I. Pronunciation',PRON,'row',pr),P('',STRESS,'row',st),
-     P(wfh[0],wfh[1] or WF,'open',wf),
+     P(wfh[0].replace('Part II. Word and verb forms','Part II. Word forms').replace('Part II. Verb forms','Part II. Verb forms'),'Choose the correct form of the word or verb to complete each sentence.','mc',__import__('wfmc').W[path]),
      P('Part III. Vocabulary and Grammar',MCI,'mc',mc),
      P('Part IV. Find the mistake',ERRI,'err',er),
      P('Part V. Read and choose',CLI,'cloze',cl,passage=cl_p),
