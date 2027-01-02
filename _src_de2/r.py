@@ -20,12 +20,14 @@ import random
 _POS=[]
 def _reset(seed):
     global _POS
-    rnd=random.Random(seed); _POS=[]
+    global _POS3
+    rnd=random.Random(seed); _POS=[]; _POS3=[]
     for _ in range(20):
         b=list(range(4)); rnd.shuffle(b); _POS+=b
+        b=list(range(3)); rnd.shuffle(b); _POS3+=b
 def _place(opts):
     if not _POS or any(o.startswith('!') for o in opts): return [o.lstrip('!') for o in opts]
-    t=_POS.pop(0); c=[o for o in opts if o.startswith('*')][0]; rest=[o for o in opts if not o.startswith('*')]
+    t=_POS.pop(0) if len(opts)==4 else _POS3.pop(0); c=[o for o in opts if o.startswith('*')][0]; rest=[o for o in opts if not o.startswith('*')]
     rest.insert(t,c); return rest
 def opts_html(opts):
     if isinstance(opts,str): opts=opts.split('|')
@@ -34,8 +36,9 @@ def opts_html(opts):
     ans = [i for i, o in enumerate(opts) if o.startswith('*')]
     assert len(ans) == 1, opts
     mx = max(len(c) for c in clean)
-    cls = 'opts' + (' w2' if mx > 24 else '') if mx <= 48 else 'opts w1'
-    if mx > 48: cls = 'opts w1'
+    if len(clean)==3: cls = 'opts w3' if mx <= 30 else 'opts w1'
+    else:
+        cls = 'opts' + (' w2' if mx > 24 else '') if mx <= 48 else 'opts w1'
     spans = ''.join(f'<span>{L[i]}. {u(c)}</span>' for i, c in enumerate(clean))
     return f'<div class="{cls}">{spans}</div>', L[ans[0]]
 
@@ -43,16 +46,21 @@ def stem(s):
     s = u(s).replace('___', BL)
     return s
 
-def build(path, title, sub, parts, start=1):
+def build(path, title, sub, parts, start=1, headfile=None):
     _reset(path)
     n = start
     body = [f'<h1>{title}</h1><div class="sub">{sub}</div><div class="info">Họ và tên: ................................................................ Lớp: ................ Điểm: ............</div>']
     key = []
     for p in parts:
         body.append((f'<h2>{p["h"]}</h2>' if p['h'] else '')+f'<p class="ins">{p["ins"]}</p>')
+        if p.get('box'):
+            if p['kind']=='match':
+                body.append('<div class="obox">'+''.join(f'<span>{chr(97+i)}. {b}</span>' for i,b in enumerate(p['box']))+'</div>')
+            else:
+                body.append('<div class="box">'+' · '.join(p['box'])+'</div>')
         if p.get('passage'):
             ps = p['passage']
-            if p['kind'] == 'cloze':
+            if p['kind'] in ('cloze','wbox'):
                 k = n
                 def rep(m):
                     nonlocal k
@@ -76,6 +84,18 @@ def build(path, title, sub, parts, start=1):
             elif kind == 'open':
                 s, a = it
                 body.append(f'<div class="q"><span class="n">{n}.</span>{u(s)}</div>'); ks.append(f'{n} {a}')
+            elif kind == 'pic':
+                e, o = it
+                oh, a = opts_html(o)
+                body.append(f'<div class="q row prow"><span class="n">{n}.</span><span class="pic">{e}</span>{oh}</div>'); ks.append(f'{n} {a}')
+            elif kind == 'picw':
+                e, l, a = it
+                body.append(f'<div class="q row prow"><span class="n">{n}.</span><span class="pic">{e}</span><span style="flex:1">{l} &nbsp;→ ..............................</span></div>'); ks.append(f'{n} {a}')
+            elif kind in ('tf','match'):
+                q, a = it
+                body.append(f'<div class="q"><span class="n">{n}.</span>{q} &nbsp;……</div>'); ks.append(f'{n} {a}')
+            elif kind == 'wbox':
+                ks.append(f'{n} {it}')
             elif kind == 'err':
                 s, a = it
                 i = 0
@@ -91,14 +111,14 @@ def build(path, title, sub, parts, start=1):
     rows = ''.join(f'<tr><td style="width:30%"><b>{h}</b></td><td>{k}</td></tr>' for h, k in key)
     tail = (f'\n<div id="key"><h2>Đáp án (chỉ giáo viên)</h2><table class="k">{rows}</table></div>\n'
             '<a id="hm" href="../index.html#exams">☰ Mục lục</a><button id="kb" onclick="var k=document.getElementById(\'key\');k.classList.toggle(\'on\');this.textContent=k.classList.contains(\'on\')?\'Ẩn đáp án\':\'Hiện đáp án\'">Hiện đáp án</button>\n</body></html>')
-    head = HEAD.replace('{{TITLE}}', title)
+    head = (open(os.path.join(os.path.dirname(__file__), headfile)).read() if headfile else HEAD).replace('{{TITLE}}', title)
     doc = head + '\n<body>\n' + ''.join(body) + tail
     open(path, 'w').write(doc)
     open(path.replace('.html', '-gv.html'), 'w').write(head + '\n<body class="gv">\n' + ''.join(body) + tail)
     return n - 1
 
-def P(h, ins, kind, items, passage=None):
-    return dict(h=h, ins=ins, kind=kind, items=items, passage=passage)
+def P(h, ins, kind, items, passage=None, box=None):
+    return dict(h=h, ins=ins, kind=kind, items=items, passage=passage, box=box)
 
 PRON = 'Choose the word whose underlined part is pronounced differently from the others.'
 STRESS = 'Choose the word that has a different stress pattern from the others.'
@@ -125,3 +145,7 @@ def STD(path,title,sub,pr,st,wf,mc,er,cl_p,cl,rd_p,rd,rw,ms,wfh=('Part II. Word 
      P('Part VIII. Make sentences',MSI,'open',ms)]
     n=build(OUT+path,title,sub,parts); assert n==40,(path,n); print(path,'ok')
 VF=('Part II. Verb forms','Write the correct form of the verbs in brackets.')
+
+ORD=lambda c,a:(f'{c}<div class="ln">→ {D}</div>',a)
+def PRI(path,title,sub,parts,headfile='head_pri.html'):
+    n=build(OUT+path,title,sub,parts,headfile=headfile); print(path,n)
