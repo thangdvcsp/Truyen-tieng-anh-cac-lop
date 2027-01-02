@@ -1,0 +1,103 @@
+"""Renderer cho Đề 2. Dùng: from r import *; build(path, title, sub, parts)
+Part = dict(h, ins, kind, items, passage, key_label)
+kinds:
+  row   : items = [('n?', ['*A','B',...])]  -> 4 cột, dấu * = đáp án; hỗ trợ [xx] = gạch chân
+  mc    : items = [(stem, ['*opt',...])]    -> ___ = chỗ trống
+  open  : items = [(stem, answer)]          -> câu tự luận, stem có ......
+  err   : items = [(stem_with_{}, 'A → fix')]
+  cloze : passage có (n) ___ ; items = [[opts]]
+"""
+import re, html, os
+OUT='/home/claude/truyen-tieng-anh-cac-lop/'
+HEAD = open(os.path.join(os.path.dirname(__file__), 'head.html')).read()
+BL = '<span class="bl">________</span>'
+L = 'ABCD'
+
+def u(s):
+    return re.sub(r'\[(.+?)\]', r'<u>\1</u>', s)
+
+import random
+_POS=[]
+def _reset(seed):
+    global _POS
+    rnd=random.Random(seed); _POS=[]
+    for _ in range(20):
+        b=list(range(4)); rnd.shuffle(b); _POS+=b
+def _place(opts):
+    if not _POS or any(o.startswith('!') for o in opts): return [o.lstrip('!') for o in opts]
+    t=_POS.pop(0); c=[o for o in opts if o.startswith('*')][0]; rest=[o for o in opts if not o.startswith('*')]
+    rest.insert(t,c); return rest
+def opts_html(opts):
+    opts=_place(opts)
+    clean = [o.lstrip('*') for o in opts]
+    ans = [i for i, o in enumerate(opts) if o.startswith('*')]
+    assert len(ans) == 1, opts
+    mx = max(len(c) for c in clean)
+    cls = 'opts' + (' w2' if mx > 24 else '') if mx <= 48 else 'opts w1'
+    if mx > 48: cls = 'opts w1'
+    spans = ''.join(f'<span>{L[i]}. {u(c)}</span>' for i, c in enumerate(clean))
+    return f'<div class="{cls}">{spans}</div>', L[ans[0]]
+
+def stem(s):
+    s = u(s).replace('___', BL)
+    return s
+
+def build(path, title, sub, parts, start=1):
+    _reset(path)
+    n = start
+    body = [f'<h1>{title}</h1><div class="sub">{sub}</div><div class="info">Họ và tên: ................................................................ Lớp: ................ Điểm: ............</div>']
+    key = []
+    for p in parts:
+        body.append((f'<h2>{p["h"]}</h2>' if p['h'] else '')+f'<p class="ins">{p["ins"]}</p>')
+        if p.get('passage'):
+            ps = p['passage']
+            if p['kind'] == 'cloze':
+                k = n
+                def rep(m):
+                    nonlocal k
+                    r = f'<b>({k})</b> {BL}'; k += 1; return r
+                ps = re.sub(r'___', rep, ps)
+            for para in ps.split('\n'):
+                body.append(f'<p class="p">{u(para)}</p>')
+        ks = []
+        for it in p['items']:
+            kind = p['kind']
+            if kind == 'row':
+                oh, a = opts_html(it)
+                body.append(f'<div class="q row"><span class="n">{n}.</span>{oh}</div>'); ks.append(f'{n} {a}')
+            elif kind == 'cloze':
+                oh, a = opts_html(it)
+                body.append(f'<div class="q row"><span class="n">{n}.</span>{oh}</div>'); ks.append(f'{n} {a}')
+            elif kind == 'mc':
+                s, o = it
+                oh, a = opts_html(o)
+                body.append(f'<div class="q"><span class="n">{n}.</span>{stem(s)}{oh}</div>'); ks.append(f'{n} {a}')
+            elif kind == 'open':
+                s, a = it
+                body.append(f'<div class="q"><span class="n">{n}.</span>{u(s)}</div>'); ks.append(f'{n} {a}')
+            elif kind == 'err':
+                s, a = it
+                i = 0
+                def mk(m):
+                    nonlocal i
+                    r = f'<span class="mk"><u>{m.group(1)}</u><b>{L[i]}</b></span>'; i += 1; return r
+                s2 = re.sub(r'\{(.+?)\}', mk, s)
+                assert i == 4, s
+                body.append(f'<div class="q"><span class="n">{n}.</span>{s2}</div>'); ks.append(f'{n} {a}')
+            n += 1
+        if p['h'] or not key: key.append((p['h'], ' · '.join(ks)))
+        else: key[-1]=(key[-1][0], key[-1][1]+' · '+' · '.join(ks))
+    rows = ''.join(f'<tr><td style="width:30%"><b>{h}</b></td><td>{k}</td></tr>' for h, k in key)
+    tail = (f'\n<div id="key"><h2>Đáp án (chỉ giáo viên)</h2><table class="k">{rows}</table></div>\n'
+            '<a id="hm" href="../index.html#exams">☰ Mục lục</a><button id="kb" onclick="var k=document.getElementById(\'key\');k.classList.toggle(\'on\');this.textContent=k.classList.contains(\'on\')?\'Ẩn đáp án\':\'Hiện đáp án\'">Hiện đáp án</button>\n</body></html>')
+    head = HEAD.replace('{{TITLE}}', title)
+    doc = head + '\n<body>\n' + ''.join(body) + tail
+    open(path, 'w').write(doc)
+    open(path.replace('.html', '-gv.html'), 'w').write(head + '\n<body class="gv">\n' + ''.join(body) + tail)
+    return n - 1
+
+def P(h, ins, kind, items, passage=None):
+    return dict(h=h, ins=ins, kind=kind, items=items, passage=passage)
+
+PRON = 'Choose the word whose underlined part is pronounced differently from the others.'
+STRESS = 'Choose the word that has a different stress pattern from the others.'
